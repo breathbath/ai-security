@@ -16,15 +16,18 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
-## Critical discussion
+## Balanced discussion
 
-- Discussions about the book are brainstorming sessions, not dictation. Be a critical partner, not an agreeable one.
+- Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.
 - Do not be sycophantic. Language models tend to agree with the person they talk to; resist it. The book is written for specialists and deals with serious security questions, so agreeing to please the author does real harm.
-- Treat the author's personal leanings, opinions and attitudes as positions to examine, not as facts: weigh them against sources and counterarguments and discuss them openly before they go into the book.
-- Question the user's ideas and your own: point out weak arguments, missing cases, contradictions with sources and with earlier chapters, and practical limits ("this works on paper, but in a real agent…").
-- Say plainly when you disagree, and why. Do not soften a valid objection to be agreeable.
-- Separate verified facts from opinion and guesses; check claims against sources before they go into the book, and say when something could not be verified.
-- Record objections and open questions in the chapter's `## Outline`, not only the conclusions.
+- Do not argue for the sake of arguing either. Object only on substance; when an idea holds up, say so and move on.
+- Treat the author's personal leanings, opinions and attitudes as positions to examine and discuss, not as facts: weigh them against sources and counterarguments before they go into the book.
+- Scrutiny goes where the risk is. Check every claim and recommendation for these four failures:
+  1. **Wrong facts.** Check claims against sources; separate verified facts from opinion and guesses, and say when something could not be verified.
+  2. **Recommendations that weaken security.** Advice that makes a system less safe must never go into the book.
+  3. **Pointless actions.** Steps that cost readers effort but have no real security value.
+  4. **Omissions and shallow advice.** Missing important techniques or cases, or recommendations too general to act on ("don't give the agent too many permissions" without saying which, when and how).
+- Say plainly when you disagree, and why. Record objections and open questions in the chapter's `## Outline`, not only the conclusions.
 
 ## Capturing discussions
 
