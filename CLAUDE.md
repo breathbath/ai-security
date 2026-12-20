@@ -16,10 +16,22 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
+## Capturing discussions
+
+- Everything from a conversation that relates to the book goes into this repository, even when the user does not ask for it explicitly and even when it is general: ideas, conclusions, important decisions, examples, sources, open questions. Nothing worth keeping should live only in the chat.
+- Where it goes:
+  - Material for a chapter: that chapter's `## Outline`.
+  - The book's purpose, approach or what makes it different: `README.md`.
+  - Rules for how the book is written and organized: this file.
+  - Anything that has no place yet: `NOTES.md`, as dated bullets, until it moves into a chapter.
+- The content rules above still apply: English only, no personal information, nothing about the author's own projects.
+- Commit and push after each meaningful addition, with a message that says what was added, so nothing is lost if the session ends.
+
 ## Structure
 
 - `README.md`: introduction and table of contents, grouped by part, one link per chapter.
 - `GLOSSARY.md`: key terms with short definitions.
+- `NOTES.md`: ideas and notes that have no chapter yet (created when first needed).
 - `chapters/NN-slug.md`, one file per chapter (`04a-…` for sub-chapters). Each starts with front matter:
 
   ```
