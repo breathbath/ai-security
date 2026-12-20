@@ -4,6 +4,14 @@
 
 **Approach:** claims rest on sources (OWASP, papers, provider documentation).
 
+## Why this book
+
+AI agent security is a new field, and what is known about it is scattered across papers, vendor blogs and conference talks. The first goal of this book is to capture that knowledge in one place and keep it current, as a backup of what the field has learned so far.
+
+The second goal is to draw attention to the risks. Many people adopt agents without much thought: they are impressed by the speed and convenience and rarely stop to ask what could go wrong or how an agent could be attacked. The technology is moving faster than most people can follow. Attackers are catching up, and once they build good tools, those who rely on agents most carelessly will be the first targets. The absence of major incidents today is not proof of safety: the breaches that have already happened show that even well-defended companies are not ready for this technology.
+
+The third goal, and the main focus, is practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
+
 ## What makes this book different
 
 - **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.
