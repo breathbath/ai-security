@@ -12,7 +12,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - Only AI security information. No references to the author's own projects, employers, clients or personal work stories. Turn such cases into neutral, general examples.
 - Strip all personal information before writing anything: names, email addresses, phone numbers, usernames and account IDs, company and product names tied to the author, internal hostnames, URLs, IP addresses, repository names, file paths, keys, tokens and any other secrets. Check text pasted from conversations, logs and documents especially carefully. When in doubt, leave it out.
 - No progress or status markers in the text ("studied", "not started", "draft", "chapter to come", "to be discussed"). Study progress is tracked privately, outside this repository.
-- The book is written in prose. Claims rest on sources; link them.
+- The book is written in prose. Every claim is backed by a linked source, except what follows from plain logic.
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
@@ -23,7 +23,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - Do not argue for the sake of arguing either. Object only on substance; when an idea holds up, say so and move on.
 - Treat the author's personal leanings, opinions and attitudes as positions to examine and discuss, not as facts: weigh them against sources and counterarguments before they go into the book.
 - Scrutiny goes where the risk is. Check every claim and recommendation for these four failures:
-  1. **Wrong facts.** Check claims against sources; separate verified facts from opinion and guesses, and say when something could not be verified.
+  1. **Wrong facts.** Every claim must be backed by a source and linked to it; the only exception is what follows directly from plain logic. Separate verified facts from opinion and guesses. A claim that cannot be confirmed does not go into the chapter text: keep it in the `## Outline` marked as unverified until a source is found.
   2. **Recommendations that weaken security.** Advice that makes a system less safe must never go into the book.
   3. **Pointless actions.** Steps that cost readers effort but have no real security value.
   4. **Omissions and shallow advice.** Missing important techniques or cases, or recommendations too general to act on ("don't give the agent too many permissions" without saying which, when and how).
