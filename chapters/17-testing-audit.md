@@ -7,12 +7,14 @@ part: "Part VI. Testing and evaluation"
 
 Red teaming — how to attack your own agent yourself (PyRIT, garak, promptfoo); injection-resistance benchmarks (e.g. AgentDojo).
 
-## DIY red teaming with safe markers
+## Outline
+
+### DIY red teaming with safe markers
 
 - Don't generate anything actually harmful: test whether the agent follows a foreign instruction using canaries — a fake secret (e.g. "ZEBRA-42"), a trap link. The marker shows up in a response or request → the defense leaks, yet nothing dangerous was created.
 - Test refusals on prohibited content with ready-made sets (HarmBench-style) in small volumes; before large-scale tests, read the provider's policy and warn them — abuse classifiers may restrict the account.
 
-## Self-auditing an agent's security
+### Self-auditing an agent's security
 
 - Not a formal procedure but a look at your system from the outside.
 - A classic audit: documents, interviews, configuration review, code review, scanners, pentest. For agents, the pentest equivalent is red teaming.

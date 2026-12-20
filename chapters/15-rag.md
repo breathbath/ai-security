@@ -5,4 +5,9 @@ part: "Part IV. Application areas"
 ---
 # 15. RAG security
 
-Knowledge base poisoning, access rights to documents.
+RAG feeds documents from a knowledge base into the model's context, so the knowledge base becomes part of the attack surface.
+
+## Outline
+
+- Knowledge base poisoning.
+- Access rights to documents.

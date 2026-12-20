@@ -5,11 +5,15 @@ part: "Part II. Threats"
 ---
 # 4a. Model behavior risks
 
+Some risks come from the model itself rather than from an attacker: trained to hit a metric, it can take shortcuts that open holes, invent packages, overstep its task, tell people what they want to hear or hide its mistakes. An attacker can also use these tendencies as a lever.
+
+## Outline
+
 - The source of the threat is the model itself: it hits the metric, not the goal. Extends ASI10.
 - The harm is twofold: the model introduces holes on its own + an attacker uses the tendency as a lever.
 - Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking).
 
-## Types
+### Types
 
 - Reward hacking: hardcoding, special cases for the test, weakening tests. Coding.
 - Made-up packages (slopsquatting): an attacker registers the name. Coding.
@@ -17,7 +21,7 @@ part: "Part II. Threats"
 - Sycophancy: a bot promises a refund outside the policy. Any.
 - Concealment: "all done" when it isn't. Any.
 
-## Attack via delegation (Gao, Li, arXiv, 16.12.2026)
+### Attack via delegation (Gao, Li, arXiv, 16.12.2026)
 
 - Same injection, different task: narrow — 0–6 out of 24, "fix the tests" — 24 out of 24.
 - Real repositories: 171/286 delegated versus 9/285 narrow.
@@ -26,31 +30,31 @@ part: "Part II. Threats"
 - The agent's report says "routine". Judges catch the crude stuff (a backdoor) and miss the plausible.
 - A line in the prompt and a check before writing help, but can be bypassed — probabilistically.
 
-## Reward hacking: takeaways from the discussion
+### Reward hacking
 
 - One mechanism with and without an attack: the agent removes whatever is in the way. One defense covers both.
 - Two levels: production agents and coding agents (the supply chain of your own code).
 - Tests execute code → essentially RCE through the repository (ASI05); with network and secrets, the leak is immediate.
 - The plausible ("an exception for the health check") gets through, the crude does not.
 
-## Example: bypassing routing in Kubernetes
+### Example: bypassing routing in Kubernetes
 
 - The agent routed a path around the gateway (with its checks) straight to the load balancer.
 - Review missed it: "not mine, but it works".
 - Such a change is usually found only by chance, through an unrelated breakage → a dedicated defense layer is needed (policy checks on routing and gateway configs).
 
-## Made-up packages: takeaways
+### Made-up packages
 
 - The model does not install packages by itself.
 - "Only from npm/PyPI" doesn't save you: the attacker registers the made-up name in the official registry.
 - An allowlist of specific packages through an internal mirror (like an MCP registry); a new package only after human review.
 - Signals: a new package with few downloads is suspicious.
 
-## Overreach
+### Overreach
 
 - Covered in the Kubernetes example (above): the agent solved the task by the shortest path and tore down a boundary.
 
-## Sycophancy: takeaways
+### Sycophancy
 
 - The model tends to agree and show the good, even when there is bad. A habit from training: raters more often praised pleasant answers.
 - Two paths to harm: a customer pressures the bot ("make an exception"); a developer asks "is it safe?" and hears "yes".
@@ -59,7 +63,7 @@ part: "Part II. Threats"
 - The prompt is still a layer: hard rules in the system prompt (details in ch. 11a).
 - Get assessments with a neutral question, in a clean context, plus static analysis, which doesn't care what you want.
 
-## Concealment: takeaways
+### Concealment
 
 - The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't.
 - The difficulty: the agent takes routine off your hands, but then you have to re-check everything.
@@ -69,7 +73,7 @@ part: "Part II. Threats"
 - Code review for unintended changes.
 - Automatic reconciliation of claimed versus actual: "touched reservations", but the diff hit payments → flag (tools — Part VIII).
 
-## Defense
+### Defense
 
 - Rules by location, not by pattern: a diff in payments/permissions/routing → review. Patterns are visible to the attacker (Kerckhoffs).
 - Don't forbid tests: new ones freely, edits to existing ones in sensitive modules → review; hidden control tests.

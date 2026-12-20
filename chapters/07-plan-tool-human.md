@@ -5,6 +5,10 @@ part: "Part III. Defense"
 ---
 # 7. The "plan + tool + human" scheme
 
+
+
+## Outline
+
 **The essence:** the agent only plans: it outputs a structured plan with tool calls and arguments; a deterministic checker compares the plan against policy and approves or rejects it; an executor without AI carries out the plan; a human confirms anything critical.
 
 **Why a plan rather than checking each step:** you know in advance what will happen. Checking a single action cannot see the previous ones; you need a graph in which the set of tools narrows as the process moves forward.

@@ -5,13 +5,17 @@ part: "Part VIII. Cookbook: a practical guide for developers"
 ---
 # Cookbook: a practical guide for developers
 
+The cookbook turns the conclusions of the other chapters into concrete recipes: for each problem, the tool that addresses it and how to set it up, organized by project stage.
+
+## Outline
+
 - Why: after the chapters on threats, people freeze with "so what do I do?". They need concrete do's and don'ts and concrete tools with their setup, not panic and generalities.
 - Assembled from the conclusions of all chapters.
 - Structured by project stage: design → tools and permissions → data → coding agents → operations.
 - For each recipe: problem → tool → how to set it up.
 - No ready-made tool? Commission one and introduce it early, not once the project has matured.
 
-## What to do: what gets slipped in → how to catch it
+### What to do: what gets slipped in → how to catch it
 
 A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it.
 

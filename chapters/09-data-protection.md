@@ -7,4 +7,6 @@ part: "Part III. Defense"
 
 Personal and corporate data: what goes to the provider, masking, leaks through responses and tools, storage and deletion.
 
+## Outline
+
 A common assumption: "I'll move everything local and the data is protected." A local model is only one way to protect data, and it has its own, sometimes even greater, risks — see chapter 2.

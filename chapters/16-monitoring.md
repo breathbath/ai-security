@@ -7,7 +7,9 @@ part: "Part V. Operations"
 
 What to log, how to spot anomalies, what to do after an alert fires.
 
-## Layered detection
+## Outline
+
+### Layered detection
 
 - Cheap code rules on all text fields: invisible characters, links, HTML, command phrases.
 - Small classifiers: Llama Prompt Guard 2, ProtectAI DeBERTa, or your own model fine-tuned on domain data.

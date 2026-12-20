@@ -7,7 +7,9 @@ part: "Part III. Defense"
 
 Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt Injections" (IBM, Google, Microsoft, ETH Zurich and others). Six patterns: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization. All of them are about keeping an injection from controlling the agent's actions; output filtering and other layers are separate (the "output control" layer in chapter 3).
 
-## 6.1 Action-Selector
+## Outline
+
+### 6.1 Action-Selector
 
 **Idea:** the model only picks one action from a fixed list set by the developer; the user sees the tool results, but they never get into the model's context.
 
@@ -27,7 +29,7 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 **Where it fits:** narrow tasks with high security requirements, such as banking bots.
 
-## 6.2 Plan-Then-Execute
+### 6.2 Plan-Then-Execute
 
 **Idea:** the model makes a plan, a list of tool calls, before it sees untrusted data; then the plan is executed, and data from the tools can no longer add new actions.
 
@@ -42,7 +44,7 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 **Connection:** the "plan + tool + human" scheme (ch. 7) = an extended Plan-Then-Execute: plan and argument checks, provenance labels; close to CaMeL (6.7).
 
-## 6.3 LLM Map-Reduce
+### 6.3 LLM Map-Reduce
 
 **Idea:** each untrusted piece of data (an email, a document, a review) is processed by a separate isolated model without tools (map); the results are combined by code or by another model (reduce).
 
@@ -50,7 +52,7 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 **Main takeaway:** the output of the isolated models is validated by code against a strict format (yes/no, a number, a value from a list); otherwise unvalidated data ends up in the main model's context.
 
-## 6.4 Dual LLM
+### 6.4 Dual LLM
 
 **Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code.
 
@@ -65,7 +67,7 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 - Spamming your boss on behalf of the agent is an availability and trust risk: quotas, only known recipients, marking unverified urgency.
 - Hiding how the defense works is just an extra layer (Kerckhoffs's principle).
 
-## 6.5 Code-Then-Execute
+### 6.5 Code-Then-Execute
 
 **Idea:** the model writes a program that calls tools; the program runs in a restricted interpreter, and untrusted data doesn't change its code.
 
@@ -75,10 +77,10 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 **Connection:** CaMeL (6.7) builds on this idea.
 
-## 6.6 Context-Minimization
+### 6.6 Context-Minimization
 
 **Idea:** remove the user's original request and other content that is no longer needed from the context before later steps, so an injection in it cannot steer them.
 
-## 6.7 CaMeL (Google DeepMind)
+### 6.7 CaMeL (Google DeepMind)
 
 A research paper, not a built-in Gemini defense. The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed recipients, and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.

@@ -7,7 +7,9 @@ part: "Part I. Foundations"
 
 Terminology, trust boundaries, and how to find the dangerous spots in your own system: the STRIDE and MAESTRO methodologies.
 
-## Parallels with traditional security
+## Outline
+
+### Parallels with traditional security
 
 Almost every defense for AI agents is an adaptation of a traditional technique, but the root of the problem is new: a model has no separation between commands and data. SQL injection has parameterized queries, which solve it completely; prompt injection has no such solution, and model behavior is probabilistic.
 

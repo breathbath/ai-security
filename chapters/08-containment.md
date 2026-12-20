@@ -5,6 +5,10 @@ part: "Part III. Defense"
 ---
 # 8. Agent containment mechanisms
 
+Containment mechanisms limit what an agent can do and reach, so that the damage stays small even when the agent is compromised or misbehaves.
+
+## Outline
+
 A universal set for any potentially unsafe agent, not only one that has "gone rogue":
 
 1. Least privilege and short-lived tokens.

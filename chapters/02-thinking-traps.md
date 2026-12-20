@@ -7,7 +7,9 @@ part: "Part I. Foundations"
 
 Patterns are proven good solutions; anti-patterns are solutions that seem to protect against everything but in practice create a false sense of security. Because of them, defense in depth gets ignored and the risks grow.
 
-## Traps
+## Outline
+
+### Traps
 
 - "I'll move everything local, and the data is protected" (discussed below).
 - "A closed, internal MCP server is therefore safe": injection comes through the data, not through the network.
@@ -19,7 +21,7 @@ Patterns are proven good solutions; anti-patterns are solutions that seem to pro
 - "A judge model will check the model": the judge can be injected too.
 - "We have no valuable data": an agent with permissions means access to actions, not just to data.
 
-## Trap: "I'll move everything local, and the data is protected"
+### Trap: "I'll move everything local, and the data is protected"
 
 A local model is the obvious answer to corporate data leaks and for heavily regulated industries (banking, insurance, healthcare; see chapter 19). It is one way of protecting data, not protection against everything.
 
