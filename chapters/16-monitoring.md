@@ -2,13 +2,12 @@
 title: "Monitoring and incident response"
 chapter: "16"
 part: "Part V. Operations"
-status: "Not started (draft theses exist)"
 ---
 # 16. Monitoring and incident response
 
-What to log, how to spot anomalies, what to do after an alert fires. Chapter to come.
+What to log, how to spot anomalies, what to do after an alert fires.
 
-## Layered detection (draft)
+## Layered detection
 
 - Cheap code rules on all text fields: invisible characters, links, HTML, command phrases.
 - Small classifiers: Llama Prompt Guard 2, ProtectAI DeBERTa, or your own model fine-tuned on domain data.

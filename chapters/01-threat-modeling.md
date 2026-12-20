@@ -2,11 +2,10 @@
 title: "Foundations and threat modeling"
 chapter: "1"
 part: "Part I. Foundations"
-status: "Not started"
 ---
 # 1. Foundations and threat modeling
 
-Terminology, trust boundaries, and how to find the dangerous spots in your own system: the STRIDE and MAESTRO methodologies. Chapter to come.
+Terminology, trust boundaries, and how to find the dangerous spots in your own system: the STRIDE and MAESTRO methodologies.
 
 ## Parallels with traditional security
 

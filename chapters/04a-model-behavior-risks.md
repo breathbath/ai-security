@@ -2,7 +2,6 @@
 title: "Model behavior risks"
 chapter: "4a"
 part: "Part II. Threats"
-status: "Studied"
 ---
 # 4a. Model behavior risks
 

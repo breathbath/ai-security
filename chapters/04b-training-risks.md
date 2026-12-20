@@ -2,7 +2,6 @@
 title: "Training-related model risks"
 chapter: "4b"
 part: "Part II. Threats"
-status: "Not started (draft exists)"
 ---
 # 4b. Training-related model risks
 
@@ -32,7 +31,7 @@ status: "Not started (draft exists)"
 - What matters is the absolute number, not the share: a bigger model costs no more to poison.
 - Caveats: a simple backdoor (gibberish on `<SUDO>`), models smaller than the flagships.
 
-## Defense (to be discussed)
+## Defense
 
 - We don't control training → the model is not a security boundary.
 - Permissions, code checks, plan + human: the backdoor fires, but there is nothing to act with.

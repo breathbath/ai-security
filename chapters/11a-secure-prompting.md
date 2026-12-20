@@ -2,7 +2,6 @@
 title: "Secure Prompting"
 chapter: "11a"
 part: "Part III. Defense"
-status: "In progress (draft)"
 ---
 # 11a. Secure Prompting
 
@@ -38,5 +37,3 @@ status: "In progress (draft)"
 ## Training people
 
 - Teaching developers and users to ask questions properly really works.
-
-Status: draft, analysis to come.

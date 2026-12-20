@@ -2,11 +2,10 @@
 title: "Insecure ways to implement defenses"
 chapter: "12"
 part: "Part III. Defense"
-status: "In progress (draft)"
 ---
 # 12. Insecure ways to implement defenses
 
-The idea itself isn't bad; the implementation is. Draft list:
+The idea itself isn't bad; the implementation is. Examples:
 
 - Permission checks in a wrapper or the prompt rather than in the tool itself on the backend — like frontend validation.
 - A blocklist of words and regexes against injections instead of an allowlist of actions.
@@ -18,4 +17,3 @@ The idea itself isn't bad; the implementation is. Draft list:
 - A confirmation that shows the model's text rather than data from the server.
 - Broad general-purpose tools ("run code", "send an email to anyone").
 
-Chapter to come; the list will grow.

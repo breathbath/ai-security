@@ -2,7 +2,6 @@
 title: "Defenses on the model provider's side"
 chapter: "5"
 part: "Part III. Defense"
-status: "In progress"
 ---
 # 5. Defenses on the model provider's side
 

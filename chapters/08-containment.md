@@ -2,7 +2,6 @@
 title: "Agent containment mechanisms"
 chapter: "8"
 part: "Part III. Defense"
-status: "In progress: list exists, detailed analysis not started"
 ---
 # 8. Agent containment mechanisms
 
@@ -17,6 +16,6 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 7. Human confirmation of destructive actions.
 8. Immutable constraints — the agent cannot edit its own configuration.
 
-The main risk is letting an agent make decisions and take destructive actions with no human in the loop. A detailed analysis of each mechanism is to come.
+The main risk is letting an agent make decisions and take destructive actions with no human in the loop.
 
 Monitoring and incident response — chapter 16.

@@ -2,7 +2,6 @@
 title: "Data protection"
 chapter: "9"
 part: "Part III. Defense"
-status: "Not started"
 ---
 # 9. Data protection
 

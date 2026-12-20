@@ -2,7 +2,6 @@
 title: "OWASP risks: LLM applications and agents"
 chapter: "3"
 part: "Part II. Threats"
-status: "In progress: agents ASI01–ASI10 studied, LLM Top 10 not started"
 ---
 # 3. OWASP risks: LLM applications and agents
 
@@ -10,7 +9,7 @@ OWASP is a non-profit community that publishes lists of top risks. A Top 10 is n
 
 ## OWASP Top 10 for LLM Applications
 
-The general list of risks for any application built on language models, not only agentic ones. The agentic list (below) extends it for systems where the model calls tools and acts on its own. Breakdown ahead.
+The general list of risks for any application built on language models, not only agentic ones. The agentic list (below) extends it for systems where the model calls tools and acts on its own.
 
 ## Agents: OWASP Agentic Top 10 (ASI01–ASI10)
 
@@ -19,7 +18,7 @@ The general list of risks for any application built on language models, not only
 - Prompt injection is the method; changing the agent's goal is the result. Example: a support bot hands out personal data instead of answering questions.
 - Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS.
 
-* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image). Detailed breakdown ahead.
+* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image).
 
 ## ASI02 Tool Misuse
 

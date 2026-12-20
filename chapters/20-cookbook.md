@@ -2,7 +2,6 @@
 title: "Cookbook: a practical guide for developers"
 chapter: ""
 part: "Part VIII. Cookbook: a practical guide for developers"
-status: "In progress (draft)"
 ---
 # Cookbook: a practical guide for developers
 
@@ -11,11 +10,10 @@ status: "In progress (draft)"
 - Structured by project stage: design → tools and permissions → data → coding agents → operations.
 - For each recipe: problem → tool → how to set it up.
 - No ready-made tool? Commission one and introduce it early, not once the project has matured.
-- Draft; check tools and settings before publication.
 
 ## What to do: what gets slipped in → how to catch it
 
-A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. To be expanded; for each group, work out how the attack typically goes and what shows up in the diff.
+A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it.
 
 - **Where things go** (bank accounts/IBANs, payout recipients, webhooks and callbacks, emails for reports and password resets, external hosts, log and analytics endpoints) → Semgrep with custom rules (IBANs, new URLs and domains); bank accounts only in the database, with confirmation; an allowlist of outbound addresses.
 - **Who is allowed** (admin lists, role checks, authorization exceptions, test/backdoor logins, gateway bypasses) → CODEOWNERS + branch protection on auth and routing; Semgrep on exceptions in checks; conftest (OPA) in CI and Kyverno/OPA Gatekeeper in the cluster.

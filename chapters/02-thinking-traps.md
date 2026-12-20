@@ -2,13 +2,12 @@
 title: "Thinking traps: defense anti-patterns"
 chapter: "2"
 part: "Part I. Foundations"
-status: "In progress (draft)"
 ---
 # 2. Thinking traps: defense anti-patterns
 
 Patterns are proven good solutions; anti-patterns are solutions that seem to protect against everything but in practice create a false sense of security. Because of them, defense in depth gets ignored and the risks grow.
 
-## Traps (draft list)
+## Traps
 
 - "I'll move everything local, and the data is protected" (discussed below).
 - "A closed, internal MCP server is therefore safe": injection comes through the data, not through the network.
@@ -34,5 +33,3 @@ A local model is the obvious answer to corporate data leaks and for heavily regu
 4. None of the provider's protective layers: no classifiers and no abuse monitoring.
 5. Updating the server and the models is your own job.
 6. Logs and request history are stored on your side, and they need protecting too.
-
-A detailed review is ahead; the list of traps will keep growing.

@@ -2,7 +2,6 @@
 title: "The \"plan + tool + human\" scheme"
 chapter: "7"
 part: "Part III. Defense"
-status: "In progress (concept)"
 ---
 # 7. The "plan + tool + human" scheme
 

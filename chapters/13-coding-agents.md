@@ -2,7 +2,6 @@
 title: "Coding agent security"
 chapter: "13"
 part: "Part IV. Application areas"
-status: "In progress"
 ---
 # 13. Coding agent security
 

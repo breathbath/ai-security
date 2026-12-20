@@ -2,7 +2,6 @@
 title: "Secure agent development practices (OWASP \"Securing Agentic Applications\")"
 chapter: "11"
 part: "Part III. Defense"
-status: "Not started"
 ---
 # 11. Secure agent development practices (OWASP "Securing Agentic Applications")
 
@@ -19,6 +18,6 @@ Defenses against AI attacks don't replace classic application security; they wor
 
 **Where to look:** OWASP Top 10 (web), OWASP ASVS (chapter 18), OWASP Cheat Sheet Series, NIST SSDF (SP 800-218) for secure development practices, SLSA for supply chain protection.
 
-A guide to agent development practices. Chapter to come.
+A guide to agent development practices.
 
 - Prompts as a defense layer — separate chapter 11a.

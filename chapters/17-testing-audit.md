@@ -2,11 +2,10 @@
 title: "Agent security testing and auditing"
 chapter: "17"
 part: "Part VI. Testing and evaluation"
-status: "In progress (draft)"
 ---
 # 17. Agent security testing and auditing
 
-Red teaming — how to attack your own agent yourself (PyRIT, garak, promptfoo); injection-resistance benchmarks (e.g. AgentDojo). Chapter to come.
+Red teaming — how to attack your own agent yourself (PyRIT, garak, promptfoo); injection-resistance benchmarks (e.g. AgentDojo).
 
 ## DIY red teaming with safe markers
 
@@ -19,4 +18,3 @@ Red teaming — how to attack your own agent yourself (PyRIT, garak, promptfoo);
 - A classic audit: documents, interviews, configuration review, code review, scanners, pentest. For agents, the pentest equivalent is red teaming.
 - Start with a map: what tools the agent has, what data it reads and from where, what permissions it has.
 - For each point, ask: what happens if an injection lands here? Is there a lethal trifecta?
-- Detailed analysis to come.

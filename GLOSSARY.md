@@ -20,4 +20,3 @@ Key terms used throughout the book.
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |
-| Status: Studied / In progress / Not started | How complete each chapter is. |

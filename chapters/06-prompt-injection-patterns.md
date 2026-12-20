@@ -2,7 +2,6 @@
 title: "Prompt injection defense patterns and CaMeL"
 chapter: "6"
 part: "Part III. Defense"
-status: "In progress: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute studied; CaMeL and Context-Minimization not started (section 6.6 is a placeholder)"
 ---
 # 6. Prompt injection defense patterns and CaMeL
 
@@ -78,7 +77,7 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 ## 6.6 Context-Minimization
 
-Not started.
+**Idea:** remove the user's original request and other content that is no longer needed from the context before later steps, so an injection in it cannot steer them.
 
 ## 6.7 CaMeL (Google DeepMind)
 
