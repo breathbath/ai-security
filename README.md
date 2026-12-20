@@ -2,7 +2,7 @@
 
 **Who it is for:** developers and users of AI agents who are not security experts. Every term is explained, and examples come from practice (a support bot, a coding agent), without academic tone or needless complexity.
 
-**Approach:** claims rest on sources (OWASP, papers, provider documentation). The text is written as concise theses rather than prose and is expanded over time.
+**Approach:** claims rest on sources (OWASP, papers, provider documentation).
 
 Key terms are collected in the [glossary](GLOSSARY.md).
 

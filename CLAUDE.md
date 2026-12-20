@@ -12,7 +12,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - Only AI security information. No references to the author's own projects, employers, clients or personal work stories. Turn such cases into neutral, general examples.
 - Strip all personal information before writing anything: names, email addresses, phone numbers, usernames and account IDs, company and product names tied to the author, internal hostnames, URLs, IP addresses, repository names, file paths, keys, tokens and any other secrets. Check text pasted from conversations, logs and documents especially carefully. When in doubt, leave it out.
 - No progress or status markers in the text ("studied", "not started", "draft", "chapter to come", "to be discussed"). Study progress is tracked privately, outside this repository.
-- Concise theses (bullets, short sentences), not long prose. Claims rest on sources; link them.
+- The book is written in prose. New material may first be captured as short theses (bullets), as an outline of what to write; they are later turned into prose. Claims rest on sources; link them.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
 ## Structure
