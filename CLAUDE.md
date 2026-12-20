@@ -31,7 +31,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 
 ## Sources
 
-- No unsupported claims. Every statement of fact in the book links to where it can be checked; the only exception is what follows from plain logic.
+- No unsupported claims. Every statement of fact in the book links to where it can be checked. The exceptions: what follows from plain logic, and a conclusion or recommendation that follows logically from a fact already confirmed by a source. In that case make the chain visible: name or link the confirmed fact it rests on, so the reader can follow the reasoning.
 - A link lets any reader verify the claim and settles disputes. Example: the lethal trifecta has three parts; a link to the original source shows the reader exactly which three, so an objection like "you forgot a fourth" is answered by the source itself.
 - Kinds of sources, in order of preference:
   - primary sources: the original paper, standard (OWASP, NIST), specification or provider documentation that defines a term or a technique;
