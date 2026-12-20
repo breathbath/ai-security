@@ -29,6 +29,16 @@ This repository is a public textbook on AI agent security. It is published as Ma
   4. **Omissions and shallow advice.** Missing important techniques or cases, or recommendations too general to act on ("don't give the agent too many permissions" without saying which, when and how).
 - Say plainly when you disagree, and why. Record objections and open questions in the chapter's `## Outline`, not only the conclusions.
 
+## Sources
+
+- No unsupported claims. Every statement of fact in the book links to where it can be checked; the only exception is what follows from plain logic.
+- A link lets any reader verify the claim and settles disputes. Example: the lethal trifecta has three parts; a link to the original source shows the reader exactly which three, so an objection like "you forgot a fourth" is answered by the source itself.
+- Kinds of sources, in order of preference:
+  - primary sources: the original paper, standard (OWASP, NIST), specification or provider documentation that defines a term or a technique;
+  - confirmed incidents: news reports and write-ups of real attacks and breaches;
+  - findings of security researchers and specialists: published research, advisories, talks showing that a model or system behaves a certain way.
+- Put the link right at the claim it supports, not only in a list at the end. Prefer the original over a retelling.
+
 ## Capturing discussions
 
 - Everything from a conversation that relates to the book goes into this repository, even when the user does not ask for it explicitly and even when it is general: ideas, conclusions, important decisions, examples, sources, open questions. Nothing worth keeping should live only in the chat.
