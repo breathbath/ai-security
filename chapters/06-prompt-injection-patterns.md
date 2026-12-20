@@ -5,7 +5,7 @@ part: "Part III. Defense"
 ---
 # 6. Prompt injection defense patterns and CaMeL
 
-Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt Injections" (IBM, Google, Microsoft, ETH Zurich and others). Six patterns: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization. All of them are about keeping an injection from controlling the agent's actions; output filtering and other layers are separate (the "output control" layer in chapter 3).
+Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt Injections"](https://arxiv.org/abs/2506.08837) (IBM, Google, Microsoft, ETH Zurich, Invariant Labs and others). Six patterns: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization. All of them are about keeping an injection from controlling the agent's actions; output filtering and other layers are separate (the "output control" layer in chapter 3).
 
 ## Outline
 
@@ -54,18 +54,18 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 ### 6.4 Dual LLM
 
-**Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code.
+**Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code. The pattern was proposed by [Simon Willison](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) and is analyzed in the [design patterns paper](https://arxiv.org/abs/2506.08837).
 
 **Weaknesses:**
 
 - A poisoned variable can end up in a tool argument (for example, an email recipient's address) or be shown to the user.
-- Email scanners open links in emails ahead of time → a link carrying data leaks even without a click. Filter outgoing links on your side.
+- Email scanners open links in emails ahead of time (for example, [Microsoft Defender Safe Links](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about) scans and detonates URLs in inbound mail during mail flow) → a link carrying data leaks even without a click. Filter outgoing links on your side.
 
 **Takeaways:**
 
 - Branching on a value from quarantine is done by code or a tool, not by the model (the path to CaMeL). The attacker can then only choose a branch → every branch must be safe.
 - Spamming your boss on behalf of the agent is an availability and trust risk: quotas, only known recipients, marking unverified urgency.
-- Hiding how the defense works is just an extra layer (Kerckhoffs's principle).
+- Hiding how the defense works is just an extra layer ([Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)).
 
 ### 6.5 Code-Then-Execute
 
@@ -83,4 +83,4 @@ Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt I
 
 ### 6.7 CaMeL (Google DeepMind)
 
-A research paper, not a built-in Gemini defense. The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed recipients, and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.
+A [research paper](https://arxiv.org/abs/2503.18813) (Google, Google DeepMind and ETH Zurich), not a built-in Gemini defense (unverified). The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed readers ([capabilities](https://arxiv.org/html/2503.18813), sec. 5.3), and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.

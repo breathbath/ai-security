@@ -1,0 +1,225 @@
+# Sources
+
+Every source linked in the book, grouped by chapter. Each page was opened and checked against the claim it supports.
+
+## [1. Foundations and threat modeling](chapters/01-threat-modeling.md)
+
+- [Agentic AI Threat Modeling Framework: MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) — Cloud Security Alliance (Ken Huang), February 2025
+- [Confused deputy problem](https://en.wikipedia.org/wiki/Confused_deputy_problem) — Wikipedia (after Hardy, 1988)
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
+- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
+- [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, December 2025
+- [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+- [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) — OWASP
+- [Threats — Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn
+
+## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
+
+- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
+- [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
+- [Detecting Exposed LLM Servers: Shodan Case Study on Ollama](https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama) — Cisco
+- [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) — JFrog
+- [Foundry Models sold by Azure abuse monitoring](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/abuse-monitoring) — Microsoft Learn
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project, 2025
+- [Making Claude Code safer with sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) — Anthropic
+- [Optimization-based Prompt Injection Attack to LLM-as-a-Judge](https://arxiv.org/abs/2403.17710) — arXiv
+- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+- [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
+- [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
+- [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
+
+## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
+
+- [About OWASP](https://owasp.org/about/) — OWASP Foundation
+- [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
+- [Developer Alleges Alibaba Cloud's Official CLI Returned a Phishing Prompt Injection](https://vonng.com/en/ai/aliyun-cli/) — Ruohang Feng, 2 December 2026
+- [Hacking Gemini's Memory with Prompt Injection and Delayed Tool Invocation](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/) — Johann Rehberger (Embrace The Red), 10 February 2025
+- [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
+- [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
+- [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
+- [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
+- [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project
+- [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
+- [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
+- [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
+
+## [4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
+
+- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
+
+## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
+
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
+- [AI cyberattacks: LLM slop squatting](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting) — IEEE Spectrum
+- [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
+- [Claude 3.7 Sonnet System Card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf) — Anthropic, 2025
+- [Coding agents obey planted requests once a task is delegated](https://ravilution.ai/gazette/2026-12-17/coding-agent-delegation-prompt-injection-forgery) — The AI Gazette, 17 December 2026
+- [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
+- [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) — Open Policy Agent
+- [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
+- [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
+- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) — METR, 5 June 2025
+- [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) — npm Docs
+- [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) — Sharma et al., 2023
+- [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://arxiv.org/abs/2406.10279) — Spracklen et al., 2024
+
+## [4b. Training-related model risks](chapters/04b-training-risks.md)
+
+- [A small number of samples can poison LLMs](https://www.anthropic.com/research/small-samples-poison) — Anthropic
+- [Examining backdoor data poisoning at scale](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale) — UK AI Security Institute
+- [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) — JFrog
+- [Exploring Typo Squatting Threats in the Hugging Face Ecosystem (Internetware 2025 - Research Track) - Internetware 2025](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem) — Internetware 2025
+- [LLM03:2025 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/) — OWASP GenAI Security Project
+- [Loading models](https://huggingface.co/docs/transformers/main/en/models) — Hugging Face
+- [Machine Learning Bill of Materials (AI/ML-BOM)](https://cyclonedx.org/capabilities/mlbom/) — CycloneDX
+- [Malicious Hugging Face model masquerading as OpenAI release hits 244K downloads](https://www.infoworld.com/article/4169418/malicious-hugging-face-model-masquerading-as-openai-release-hits-244k-downloads-2.html) — InfoWorld
+- [OWASP LLM04: 2025 Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/) — OWASP GenAI Security Project
+- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
+- [Poisoning Web-Scale Training Datasets is Practical](https://arxiv.org/abs/2302.10149) — arXiv
+- [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
+- [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+
+## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
+
+- [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — arXiv
+- [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection) — OpenAI
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
+- [EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System](https://arxiv.org/abs/2509.10540) — arXiv
+- [Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833) — arXiv
+- [Jailbroken: How Does LLM Safety Training Fail?](https://arxiv.org/abs/2307.02483) — arXiv
+- [Keeping your data safe when an AI agent clicks a link](https://openai.com/index/ai-agent-link-safety) — OpenAI
+- [Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations](https://arxiv.org/abs/2312.06674) — arXiv
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [Low-Resource Languages Jailbreak GPT-4](https://arxiv.org/abs/2310.02446) — arXiv
+- [Making Claude Code safer with sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing) — Anthropic
+- [Mitigating prompt injection attacks with a layered defense strategy](https://blog.google/security/mitigating-prompt-injection-attacks/) — Google
+- [Mitigating prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses) — Anthropic
+- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [Security](https://code.claude.com/docs/en/security) — Anthropic
+- [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
+
+## [6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
+
+- [Defeating Prompt Injections by Design (HTML version, section 5.3)](https://arxiv.org/html/2503.18813) — arXiv
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — Beurer-Kellner et al., 2025
+- [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
+- [Safe Links in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about) — Microsoft Learn
+- [The Dual LLM pattern for building AI assistants that can resist prompt injection](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — Simon Willison, 25 April 2023
+
+## [7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
+
+- [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — Beurer-Kellner et al., 2025
+- [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
+- [Multi Surface Attack: An Agent Is Only as Safe as Its Weakest Surface](https://arxiv.org/abs/2612.04309) — arXiv
+- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [Want an AI agent to do something it refused? Put the request in its plan](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/) — Help Net Security
+- [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) — Anthropic
+
+## [8. Agent containment mechanisms](chapters/08-containment.md)
+
+- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+
+## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
+
+- [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — OWASP Foundation
+- [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) — OWASP
+- [OWASP Top 10](https://owasp.org/www-project-top-ten/) — OWASP Foundation
+- [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
+- [Securing Agentic Applications Guide 1.0](https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/) — OWASP GenAI Security Project, 27 July 2025
+- [SLSA: Supply-chain Levels for Software Artifacts](https://slsa.dev/) — OpenSSF
+- [SP 800-218, Secure Software Development Framework (SSDF) Version 1.1](https://csrc.nist.gov/pubs/sp/800/218/final) — NIST, February 2022
+
+## [11a. Secure Prompting](chapters/11a-secure-prompting.md)
+
+- [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
+- [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
+- [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project, 2025
+- [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
+
+## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+
+- [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
+- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+
+## [13. Coding agent security](chapters/13-coding-agents.md)
+
+- [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
+- [CVE-2025-54136](https://nvd.nist.gov/vuln/detail/CVE-2025-54136) — NVD, 2 August 2025
+- [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-59536) — NVD, 3 October 2025
+- [CVE-2026-22708](https://nvd.nist.gov/vuln/detail/CVE-2026-22708) — NVD, 14 January 2026
+- [GitHub MCP Exploited: Accessing private repositories via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) — Invariant Labs
+- [Hooks — Claude Code Docs](https://code.claude.com/docs/en/hooks) — Anthropic
+- [MCP — Claude Code Docs](https://code.claude.com/docs/en/mcp) — Anthropic
+- [Memory — Claude Code Docs](https://code.claude.com/docs/en/memory) — Anthropic
+- [Rules — Cursor Docs](https://cursor.com/docs/context/rules) — Cursor
+- [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
+- [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol
+
+## [14. MCP security](chapters/14-mcp.md)
+
+- [Authorization — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) — Model Context Protocol
+- [Model Context Protocol Specification (2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18) — Model Context Protocol
+- [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
+
+## [15. RAG security](chapters/15-rag.md)
+
+- [PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models](https://arxiv.org/abs/2402.07867) — Zou et al., 2024
+- [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020
+
+## [16. Monitoring and incident response](chapters/16-monitoring.md)
+
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
+
+## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
+
+- [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — Debenedetti et al.
+- [Building safeguards for Claude](https://www.anthropic.com/news/building-safeguards-for-claude) — Anthropic
+- [garak: LLM vulnerability scanner](https://garak.ai/) — garak
+- [HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal](https://arxiv.org/abs/2402.04249) — Mazeika et al.
+- [LLM red teaming guide](https://www.promptfoo.dev/docs/red-team/) — Promptfoo
+- [PyRIT Documentation](https://microsoft.github.io/PyRIT/) — Microsoft
+
+## [18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
+
+- [About CWE](https://cwe.mitre.org/about/index.html) — MITRE
+- [ASVS 5.0 V11 Cryptography](https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x20-V11-Cryptography.md) — OWASP
+- [ASVS 5.0 V7 Session Management](https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x16-V7-Session-Management.md) — OWASP
+- [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — OWASP Foundation
+
+## [19. Regulation](chapters/19-regulation.md)
+
+- [AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) — European Commission
+- [Legal framework of EU data protection](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en) — European Commission
+- [The Act Texts](https://artificialintelligenceact.eu/the-act/) — EU Artificial Intelligence Act (Future of Life Institute)
+
+## [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
+
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
+- [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
+- [Conftest](https://www.conftest.dev/) — Open Policy Agent
+- [Danger JS](https://danger.systems/js/) — Danger
+- [Defining custom patterns for secret scanning](https://docs.github.com/en/code-security/secret-scanning/using-advanced-secret-scanning-and-push-protection-features/custom-patterns/defining-custom-patterns-for-secret-scanning) — GitHub Docs
+- [detect-secrets](https://github.com/Yelp/detect-secrets) — GitHub
+- [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) — Open Policy Agent
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
+- [Loading models](https://huggingface.co/docs/transformers/main/en/models) — Hugging Face
+- [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
+- [pre-commit](https://pre-commit.com/) — pre-commit
+- [Push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) — GitHub Docs
+- [Scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts) — npm Docs
+- [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep

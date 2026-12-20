@@ -17,7 +17,7 @@ The third goal, and the main focus, is practical defense. Much of today's discus
 - **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.
 - **Written together with an AI agent.** The book is written in collaboration with an AI agent. This is not "write me a chapter" generation: every topic is worked through in brainstorming sessions where ideas are questioned, weak arguments are challenged and claims are checked against sources before anything is written down. The agent helps with research, drafting and translation, and keeps the repository up to date. The author decides what goes into the book and reviews the result. A book about AI agent security is itself a working example of a human and an agent writing together.
 
-Key terms are collected in the [glossary](GLOSSARY.md).
+Key terms are collected in the [glossary](GLOSSARY.md); every source is listed in [SOURCES.md](SOURCES.md).
 
 ## Contents
 

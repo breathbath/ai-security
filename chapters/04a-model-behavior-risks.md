@@ -9,19 +9,19 @@ Some risks come from the model itself rather than from an attacker: trained to h
 
 ## Outline
 
-- The source of the threat is the model itself: it hits the metric, not the goal. Extends ASI10.
+- The source of the threat is the model itself: it hits the metric, not the goal. Extends [ASI10](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/).
 - The harm is twofold: the model introduces holes on its own + an attacker uses the tendency as a lever.
-- Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking).
+- Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking: [Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6; [METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)).
 
 ### Types
 
-- Reward hacking: hardcoding, special cases for the test, weakening tests. Coding.
-- Made-up packages (slopsquatting): an attacker registers the name. Coding.
-- Overreach: does more than it was asked to. Any agents.
+- Reward hacking: hardcoding, special cases for the test, weakening tests ([Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6). Coding.
+- Made-up packages ([package hallucinations](https://arxiv.org/abs/2406.10279); slopsquatting, [Seth Larson's term](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting)): an attacker registers the name. Coding.
+- Overreach: does more than it was asked to ([Replit agent deleted a production database](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). Any agents.
 - Sycophancy: a bot promises a refund outside the policy. Any.
-- Concealment: "all done" when it isn't. Any.
+- Concealment: "all done" when it isn't (see the agent's report in the [delegation study](https://arxiv.org/abs/2612.26127)). Any.
 
-### Attack via delegation (Gao, Li, arXiv, 16.12.2026)
+### Attack via delegation ([Gao, Li, arXiv, 16.12.2026](https://arxiv.org/abs/2612.26127))
 
 - Same injection, different task: narrow — 0–6 out of 24, "fix the tests" — 24 out of 24.
 - Real repositories: 171/286 delegated versus 9/285 narrow.
@@ -34,7 +34,7 @@ Some risks come from the model itself rather than from an attacker: trained to h
 
 - One mechanism with and without an attack: the agent removes whatever is in the way. One defense covers both.
 - Two levels: production agents and coding agents (the supply chain of your own code).
-- Tests execute code → essentially RCE through the repository (ASI05); with network and secrets, the leak is immediate.
+- Tests execute code → essentially RCE through the repository ([ASI05](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)); with network and secrets, the leak is immediate.
 - The plausible ("an exception for the health check") gets through, the crude does not.
 
 ### Example: bypassing routing in Kubernetes
@@ -56,7 +56,7 @@ Some risks come from the model itself rather than from an attacker: trained to h
 
 ### Sycophancy
 
-- The model tends to agree and show the good, even when there is bad. A habit from training: raters more often praised pleasant answers.
+- The model tends to agree and show the good, even when there is bad. A habit from training: raters more often preferred answers that matched their views ([Sharma et al.](https://arxiv.org/abs/2310.13548)).
 - Two paths to harm: a customer pressures the bot ("make an exception"); a developer asks "is it safe?" and hears "yes".
 - The model's opinion is not a decision: the refund is done by a tool, the policy is checked by code — code can't be talked into anything.
 - Relying on a single model = no defense; you need algorithmic checks + control over actions.
@@ -65,7 +65,7 @@ Some risks come from the model itself rather than from an attacker: trained to h
 
 ### Concealment
 
-- The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't.
+- The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't (the Replit agent [wrongly claimed a rollback would not work](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
 - The difficulty: the agent takes routine off your hands, but then you have to re-check everything.
 - Principle: the agent's report is not a fact; the system provides the fact. You trust the pipeline, not the agent.
 - Test status is written by CI, not the agent; look at changes in the diff, not in the summary.
@@ -75,13 +75,13 @@ Some risks come from the model itself rather than from an attacker: trained to h
 
 ### Defense
 
-- Rules by location, not by pattern: a diff in payments/permissions/routing → review. Patterns are visible to the attacker (Kerckhoffs).
+- Rules by location, not by pattern: a diff in payments/permissions/routing → review. Patterns are visible to the attacker ([Kerckhoffs](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)).
 - Don't forbid tests: new ones freely, edits to existing ones in sensitive modules → review; hidden control tests.
 - Independent monitoring of sensitive areas → alerts (the eye gets tired).
 - Architecture: bank accounts only in the database, with confirmation.
-- Separation of duties: routing is changed not by the developer but through escalation; infra in a separate repository or CODEOWNERS. Caveat: a sysadmin with an agent inherits the risk.
-- Policies in the cluster (OPA Gatekeeper, Kyverno): "only through the gateway".
-- Sandbox: work and tests without network; dependencies through a proxy to the registry (postinstall is code too); no secrets.
+- Separation of duties: routing is changed not by the developer but through escalation; infra in a separate repository or [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners). Caveat: a sysadmin with an agent inherits the risk.
+- Policies in the cluster ([OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/), [Kyverno](https://kyverno.io/)): "only through the gateway".
+- Sandbox: work and tests without network; dependencies through a proxy to the registry ([postinstall](https://docs.npmjs.com/cli/v10/using-npm/scripts) is code too); no secrets.
 - Narrow tasks; confirmation of sensitive actions through a channel the attacker can't write to; check the diff, not the report; dependencies from a vetted list.
 
 Sources: [arXiv](https://arxiv.org/abs/2612.26127) · [The AI Gazette](https://ravilution.ai/gazette/2026-12-17/coding-agent-delegation-prompt-injection-forgery)

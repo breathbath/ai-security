@@ -12,7 +12,7 @@ What to log, how to spot anomalies, what to do after an alert fires.
 ### Layered detection
 
 - Cheap code rules on all text fields: invisible characters, links, HTML, command phrases.
-- Small classifiers: Llama Prompt Guard 2, ProtectAI DeBERTa, or your own model fine-tuned on domain data.
+- Small classifiers: [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M), [ProtectAI DeBERTa](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), or your own model fine-tuned on domain data.
 - Embedding similarity against a database of known attacks; the database grows from public datasets and confirmed findings; keep false positives as a set of benign examples.
 - A judge model only on flagged and borderline cases: explanation and filtering out false positives (lower the priority, don't discard).
 - Additionally: a sandbox agent with canary tokens, author context, link and domain reputation, shape anomalies.

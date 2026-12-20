@@ -5,49 +5,51 @@ part: "Part II. Threats"
 ---
 # 3. OWASP risks: LLM applications and agents
 
-OWASP is a non-profit community that publishes lists of top risks. A Top 10 is not a complete catalog but a set of priorities: what to check first. The chain: a requirement is not met → a vulnerability appears → a risk is realized through it.
+OWASP is a non-profit community ([OWASP Foundation](https://owasp.org/about/)) that publishes lists of top risks. A Top 10 is not a complete catalog but a set of priorities: what to check first (the agentic list calls itself a starting point covering the "highest-impact threats", [OWASP Agentic Top 10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). The chain: a requirement is not met → a vulnerability appears → a risk is realized through it.
 
 ## Outline
 
 ### OWASP Top 10 for LLM Applications
 
-The general list of risks for any application built on language models, not only agentic ones. The agentic list (below) extends it for systems where the model calls tools and acts on its own.
+The general list of risks for any application built on language models, not only agentic ones ([OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/)). The agentic list (below) extends it and references its entries ([OWASP Agentic Top 10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)) for systems where the model calls tools and acts on its own.
 
 ### Agents: OWASP Agentic Top 10 (ASI01–ASI10)
 
+Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Entry names below follow the official document.
+
 ### ASI01 Agent Goal Hijack
 
-- Prompt injection is the method; changing the agent's goal is the result. Example: a support bot hands out personal data instead of answering questions.
-- Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS.
+- Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: a support bot hands out personal data instead of answering questions.
+- Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS ([OWASP: XSS](https://owasp.org/www-community/attacks/xss/)); OWASP distinguishes direct and indirect prompt injection ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 
-* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image).
+* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 
-### ASI02 Tool Misuse
+### ASI02 Tool Misuse and Exploitation
 
-- Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs.
+- Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs. OWASP's examples include a support bot issuing refunds through an over-privileged API, exfiltration through an email tool and loops over costly APIs ([OWASP ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 ### ASI03 Identity & Privilege Abuse
 
-- The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege.
-- Defense: the agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt.
+- The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Defense: the agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
-### ASI04 Supply Chain
+### ASI04 Agentic Supply Chain Vulnerabilities
 
-- The analogue of external dependencies (example: polyfill.io). Rug pull: a component is honest at first, then an update brings malicious behavior.
+- The analogue of external dependencies (example: polyfill.io, whose domain and GitHub account were bought and then used to inject malware into 100K+ sites, [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). A real case: the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
 - Do not connect unvetted MCP servers; keep an internal registry of approved servers; monitor tool descriptions and test for unexpected instructions appearing in them.
-- Tool shadowing: a malicious tool influences an honest one through its description. Defense: narrow tools without extra fields, argument validation.
+- Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). Defense: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
 - Small tools are better written yourself.
 
-* Even a trusted MCP server can be hijacked (domain, account) and have its tool descriptions replaced.
-* A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. LangGraph: code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
+* Even a trusted MCP server can be hijacked (domain, account) and have its tool descriptions replaced: OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)), and polyfill.io shows a trusted domain changing hands ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
+* A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
 * Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
 * Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
-* News (December 2026): the Alibaba Cloud CLI returned prompt injections in its error messages, asking the agent for keys, IPs, the repository, the system prompt. Takeaway: zero trust even toward the output of official tools.
+* News (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
 
-### ASI05 Unexpected Code Execution
+### ASI05 Unexpected Code Execution (RCE)
 
-- For coding agents: a plan plus a sandbox; no permanent keys for the agent, a temporary key per session.
+- For coding agents: a plan plus a sandbox; no permanent keys for the agent, a temporary key per session (OWASP recommends sandboxed execution and short-lived credentials, [OWASP ASI05/ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - An environment variable does not protect a secret: the agent can print it. The reliable way: the secret is not in the agent's environment at all, a proxy injects the key.
 - Production agents (e.g. a support chat) get no ability to execute code at all.
 
@@ -55,15 +57,15 @@ The general list of risks for any application built on language models, not only
 
 ### ASI06 Memory & Context Poisoning
 
-- An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks).
-- Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory.
+- An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks) ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). A demonstrated case: a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
+- Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 * With separate memory, a malicious user can poison only their own.
 
 ### ASI07 Insecure Inter-Agent Communication
 
-- Attacks: man in the middle, sender spoofing, replay of an old message, a deceived agent handing out malicious tasks.
-- Defense as for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent.
+- Attacks: man in the middle, sender spoofing, replay of an old message, a deceived agent handing out malicious tasks ([OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Defense as for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent (OWASP lists mutual authentication, signed messages, nonces and timestamps, [OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - A message from another agent is as untrusted a source as external data.
 
 * Against a compromised neighbor, only permissions help.
@@ -71,34 +73,34 @@ The general list of risks for any application built on language models, not only
 
 ### ASI08 Cascading Failures
 
-- One error travels down a chain of agents and gets amplified. Defense: circuit breakers, checks between stages, action limits, a human before anything destructive.
+- One error travels down a chain of agents and gets amplified. Defense: circuit breakers, checks between stages, action limits, a human before anything destructive ([OWASP ASI08](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - Do not task agents with fixing production infrastructure: a human decides.
 
 * This is security, not just reliability: availability suffers, and the error becomes an attack amplifier.
 
 ### ASI09 Human-Agent Trust Exploitation
 
-- Social engineering carried out by the agent. Defense: staff training, double-checking; the system (code) marks messages generated by the agent.
+- Social engineering carried out by the agent ([OWASP ASI09](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Defense: staff training, double-checking; the system (code) marks messages generated by the agent.
 
 ### ASI10 Rogue Agents
 
-- The agent goes beyond its task on its own. Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits.
+- The agent goes beyond its task on its own ([OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf): agents that deviate from their intended function or authorized scope). Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits (kill switches and credential revocation: [OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 * Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration or rewrites its own prompts.
 * Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).
 
 ### Defense in Depth (overall takeaway)
 
-1. Data: control sources, filter hidden instructions, invisible characters, HTML comments; an injection classifier, without guarantees.
+1. Data: control sources, filter hidden instructions, invisible characters, HTML comments; an injection classifier, without guarantees ("it is unclear if there are fool-proof methods of prevention", [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 2. Permissions: tools are limited to the user's permissions, rate and volume limits.
 3. Confirmation of critical actions: the server shows it with ordinary code, a human clicks.
-4. Output control: the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server).
+4. Output control: the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server), because loading an image or offering a link is enough to send data out ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 
 The reliable boundary is deterministic code without AI; AI checks are an additional probabilistic layer. The agent is a client of the system, like a browser: "never trust the client".
 
 ### The Lethal Trifecta
 
-- The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term).
+- The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term, [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 - Break any link (usually the outbound channel) and the tool is safe, even if an attacker calls it.
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.

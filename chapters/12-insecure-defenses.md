@@ -9,7 +9,7 @@ Some defenses rest on a sound idea but are implemented in a way that does not ho
 
 ## Outline
 
-- Permission checks in a wrapper or the prompt rather than in the tool itself on the backend — like frontend validation.
+- Permission checks in a wrapper or the prompt rather than in the tool itself on the backend — like frontend validation, which is bypassable ([OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)); OWASP calls for authorization in downstream systems instead of relying on the LLM ([LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), complete mediation).
 - A blocklist of words and regexes against injections instead of an allowlist of actions.
 - Secrets in environment variables or .env files the agent can access.
 - Fail open: if the check crashed or the judge didn't respond, the action runs anyway.

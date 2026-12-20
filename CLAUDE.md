@@ -38,6 +38,8 @@ This repository is a public textbook on AI agent security. It is published as Ma
   - confirmed incidents: news reports and write-ups of real attacks and breaches;
   - findings of security researchers and specialists: published research, advisories, talks showing that a model or system behaves a certain way.
 - Put the link right at the claim it supports, not only in a list at the end. Prefer the original over a retelling.
+- Open every page before linking it; a search result snippet is not verification. A claim that cannot be confirmed is marked "(unverified)" in the Outline.
+- Keep `SOURCES.md` in sync: every source linked in the book is listed there, grouped by chapter, with its title, publisher and date. Add a source to `SOURCES.md` in the same commit that adds it to a chapter.
 
 ## Capturing discussions
 
@@ -54,6 +56,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 
 - `README.md`: introduction and table of contents, grouped by part, one link per chapter.
 - `GLOSSARY.md`: key terms with short definitions.
+- `SOURCES.md`: every source linked in the book, grouped by chapter.
 - `NOTES.md`: ideas and notes that have no chapter yet (created when first needed).
 - `chapters/NN-slug.md`, one file per chapter (`04a-…` for sub-chapters). Each starts with front matter:
 

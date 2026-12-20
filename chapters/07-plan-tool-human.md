@@ -15,17 +15,17 @@ part: "Part III. Defense"
 
 **Details:**
 
-- Every tool argument is strictly validated, like a web form field (for example, an order number against a regular expression).
+- Every tool argument is strictly validated, like a web form field (for example, an order number against a regular expression; allowlist validation as in the [OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)).
 - Dangerous tools are flagged (email, external websites); argument sources and secrets are controlled.
-- Provenance labels (taint): tools are marked as handling personal data; after their output, a step with the provider's server-side search does not receive that data. The label is placed on a specific field, not on the whole system: database fields filled in by users are untrusted (a "ticking bomb", like stored XSS). Anything derived from untrusted data is untrusted too.
+- Provenance labels (taint): tools are marked as handling personal data; after their output, a step with the provider's server-side search does not receive that data. The label is placed on a specific field, not on the whole system: database fields filled in by users are untrusted (a "ticking bomb", like [stored XSS](https://owasp.org/www-community/attacks/xss/)). A comparable mechanism, capabilities attached to values and checked by policy before a tool call, is used in [CaMeL](https://arxiv.org/abs/2503.18813). Anything derived from untrusted data is untrusted too.
 - If the model generates new steps inside the plan, that is a sub-plan, and it goes through the same check.
 - Types of checks: per step, on input, on output, on a model call, and of the whole plan (repeated on every change; rejects loops and infeasible plans).
-- The provider's server-side tools (search and the like) are an external step; the defense is to filter what goes into them.
+- The provider's server-side tools (search and the like; e.g. the [web search tool that Anthropic runs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)) are an external step; the defense is to filter what goes into them.
 
-* News (University of Florida, Help Net Security, 7 Dec 2026): models that refuse a request in chat carry it out when it appears in a plan, a system prompt or an approval note. In this scheme the plan is executed by deterministic code (a graph), not by the model, so this does not apply. The real paths to the plan and the prompt are an insider and unauthorized access to where they are stored.
+* News (University of Florida, [Help Net Security, 7 Dec 2026](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/); paper: [Islam et al.](https://arxiv.org/abs/2612.04309)): models that refuse a request in chat carry it out when it appears in a plan, a system prompt or an approval note. In this scheme the plan is executed by deterministic code (a graph), not by the model, so this does not apply. Paths to the plan and the prompt include an insider and unauthorized access to where they are stored; the article also names a compromised orchestration tool, a poisoned memory store and an upstream agent whose output becomes the plan. Open question: which of these paths does the deterministic plan check actually close?
 
-**Link to OWASP:** malicious code inside a tool is classic IT security; altered descriptions are caught by the plan check; writes to memory go through the check; calling another agent is a plan step, and its sub-plan is checked; ASI09 is addressed by training people.
+**Link to OWASP:** malicious code inside a tool is classic IT security; altered descriptions are caught by the plan check; writes to memory go through the check; calling another agent is a plan step, and its sub-plan is checked; ASI09 (Human-Agent Trust Exploitation, [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)) is addressed by training people.
 
-**Link to the literature:** close to Plan-Then-Execute and Code-Then-Execute (chapter 6) and to CaMeL (section 6.7).
+**Link to the literature:** close to Plan-Then-Execute and Code-Then-Execute ([Beurer-Kellner et al., Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837); chapter 6) and to CaMeL ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); section 6.7).
 
 **Goal:** package it as a reusable, general-purpose tool: the audience understands "multi-layer checks" but does not know what to do concretely.
