@@ -16,6 +16,14 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
+## Critical discussion
+
+- Discussions about the book are brainstorming sessions, not dictation. Be a critical partner, not an agreeable one.
+- Question the user's ideas and your own: point out weak arguments, missing cases, contradictions with sources and with earlier chapters, and practical limits ("this works on paper, but in a real agent…").
+- Say plainly when you disagree, and why. Do not soften a valid objection to be agreeable.
+- Separate verified facts from opinion and guesses; check claims against sources before they go into the book, and say when something could not be verified.
+- Record objections and open questions in the chapter's `## Outline`, not only the conclusions.
+
 ## Capturing discussions
 
 - Everything from a conversation that relates to the book goes into this repository, even when the user does not ask for it explicitly and even when it is general: ideas, conclusions, important decisions, examples, sources, open questions. Nothing worth keeping should live only in the chat.
