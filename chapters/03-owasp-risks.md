@@ -101,3 +101,11 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 - The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term).
 - Break any link (usually the outbound channel) and the tool is safe, even if an attacker calls it.
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
+- In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
+- Avoid the "god agent" that can do everything. Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.
+  - An agent that does not work with external sources gets no internet access at all.
+  - An agent that reads untrusted content (web pages, emails, user files) gets no access to private data.
+  - An agent with private data gets no outbound channel; anything it sends out goes through code or a human.
+- The trifecta can reassemble across agents: one agent reads untrusted content, another holds private data, and the link between them closes the circle. Analyze combinations of agents in the architecture, not only each agent on its own.
+- Put an algorithm on the communication between agents: pass structured data with checked fields instead of free text, and let deterministic code, not a model, control the flow.
+- None of this is an absolute defense; it narrows what a single injection can reach.
