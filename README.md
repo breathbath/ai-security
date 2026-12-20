@@ -4,6 +4,10 @@
 
 **Approach:** claims rest on sources (OWASP, papers, provider documentation).
 
+## What makes this book different
+
+- **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.
+
 Key terms are collected in the [glossary](GLOSSARY.md).
 
 ## Contents
