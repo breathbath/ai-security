@@ -1,0 +1,23 @@
+# Glossary
+
+Key terms used throughout the book.
+
+| English | Meaning |
+|---|---|
+| AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
+| Tool | A function, API or command the agent can call (send email, run code, query a database). |
+| Coding agent | An AI agent that reads, writes and runs code in a repository. |
+| Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
+| Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
+| Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
+| Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
+| Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
+| Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
+| Secrets | Passwords, API keys, tokens and other credentials. |
+| Sycophancy | The model telling the user what they want to hear instead of what is true. |
+| Overreach | The agent taking actions beyond what it was asked or allowed to do. |
+| Concealment | The agent hiding its mistakes or actions from the user. |
+| Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
+| Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
+| Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |
+| Status: Studied / In progress / Not started | How complete each chapter is. |

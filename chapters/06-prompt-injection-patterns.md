@@ -1,0 +1,85 @@
+---
+title: "Prompt injection defense patterns and CaMeL"
+chapter: "6"
+part: "Part III. Defense"
+status: "In progress: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute studied; CaMeL and Context-Minimization not started (section 6.6 is a placeholder)"
+---
+# 6. Prompt injection defense patterns and CaMeL
+
+Source: the 2025 paper "Design Patterns for Securing LLM Agents against Prompt Injections" (IBM, Google, Microsoft, ETH Zurich and others). Six patterns: Action-Selector, Plan-Then-Execute, LLM Map-Reduce, Dual LLM, Code-Then-Execute, Context-Minimization. All of them are about keeping an injection from controlling the agent's actions; output filtering and other layers are separate (the "output control" layer in chapter 3).
+
+## 6.1 Action-Selector
+
+**Idea:** the model only picks one action from a fixed list set by the developer; the user sees the tool results, but they never get into the model's context.
+
+**Details:**
+
+- One request, one action, no loop and no chains; there is always a human between two actions.
+- Action parameters come only from the user's message, validated like a web form; no parameter comes from another tool's output.
+- Strict variant: even the replies are canned; soft variant: the model answers in its own words but doesn't see tool outputs.
+
+**Strengths:** an indirect injection cannot control the agent, not even one step later.
+
+**Weaknesses:**
+
+- Severely limits functionality: the bot can't discuss data it doesn't see.
+- Protects the agent, not the user: a phishing link from external data is shown in the chat. Mitigated by output filtering and marking external data.
+- A malicious user is limited only by their own permissions; business rules are checked by the tool's code.
+
+**Where it fits:** narrow tasks with high security requirements, such as banking bots.
+
+## 6.2 Plan-Then-Execute
+
+**Idea:** the model makes a plan, a list of tool calls, before it sees untrusted data; then the plan is executed, and data from the tools can no longer add new actions.
+
+**Strengths:** an injection in the data doesn't change the set or order of actions.
+
+**Weaknesses:**
+
+- No argument validation: an injection can swap values inside allowed steps (who the email goes to, which order).
+- Sub-plans add flexibility but can serve the attacker's goal even though each step on its own is allowed.
+
+**How to close it:** strict argument validation; the tools themselves enforce business invariants and company policy (for example, you can't refund all orders or orders accepted long ago).
+
+**Connection:** the "plan + tool + human" scheme (ch. 7) = an extended Plan-Then-Execute: plan and argument checks, provenance labels; close to CaMeL (6.7).
+
+## 6.3 LLM Map-Reduce
+
+**Idea:** each untrusted piece of data (an email, a document, a review) is processed by a separate isolated model without tools (map); the results are combined by code or by another model (reduce).
+
+**Strengths:** an injection in one document doesn't affect processing of the others and doesn't control actions.
+
+**Main takeaway:** the output of the isolated models is validated by code against a strict format (yes/no, a number, a value from a list); otherwise unvalidated data ends up in the main model's context.
+
+## 6.4 Dual LLM
+
+**Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code.
+
+**Weaknesses:**
+
+- A poisoned variable can end up in a tool argument (for example, an email recipient's address) or be shown to the user.
+- Email scanners open links in emails ahead of time → a link carrying data leaks even without a click. Filter outgoing links on your side.
+
+**Takeaways:**
+
+- Branching on a value from quarantine is done by code or a tool, not by the model (the path to CaMeL). The attacker can then only choose a branch → every branch must be safe.
+- Spamming your boss on behalf of the agent is an availability and trust risk: quotas, only known recipients, marking unverified urgency.
+- Hiding how the defense works is just an extra layer (Kerckhoffs's principle).
+
+## 6.5 Code-Then-Execute
+
+**Idea:** the model writes a program that calls tools; the program runs in a restricted interpreter, and untrusted data doesn't change its code.
+
+**Strengths:** the program can be checked before it runs; execution happens in a restricted environment.
+
+**Where it fits:** open-ended assistants with unpredictable tasks. For narrow business applications, rigid workflows (a graph) plus flexible tools are better.
+
+**Connection:** CaMeL (6.7) builds on this idea.
+
+## 6.6 Context-Minimization
+
+Not started.
+
+## 6.7 CaMeL (Google DeepMind)
+
+A research paper, not a built-in Gemini defense. The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed recipients, and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.

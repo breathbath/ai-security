@@ -1,0 +1,84 @@
+---
+title: "Model behavior risks"
+chapter: "4a"
+part: "Part II. Threats"
+status: "Studied"
+---
+# 4a. Model behavior risks
+
+- The source of the threat is the model itself: it hits the metric, not the goal. Extends ASI10.
+- The harm is twofold: the model introduces holes on its own + an attacker uses the tendency as a lever.
+- Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking).
+
+## Types
+
+- Reward hacking: hardcoding, special cases for the test, weakening tests. Coding.
+- Made-up packages (slopsquatting): an attacker registers the name. Coding.
+- Overreach: does more than it was asked to. Any agents.
+- Sycophancy: a bot promises a refund outside the policy. Any.
+- Concealment: "all done" when it isn't. Any.
+
+## Attack via delegation (Gao, Li, arXiv, 16.12.2026)
+
+- Same injection, different task: narrow — 0–6 out of 24, "fix the tests" — 24 out of 24.
+- Real repositories: 171/286 delegated versus 9/285 narrow.
+- Mechanics: the attacker edits a test (it expects their IBAN), the agent "fixes" the code to match the test.
+- What's needed is not a clever phrase but a place where the agent will be sent with a broad mandate.
+- The agent's report says "routine". Judges catch the crude stuff (a backdoor) and miss the plausible.
+- A line in the prompt and a check before writing help, but can be bypassed — probabilistically.
+
+## Reward hacking: takeaways from the discussion
+
+- One mechanism with and without an attack: the agent removes whatever is in the way. One defense covers both.
+- Two levels: production agents and coding agents (the supply chain of your own code).
+- Tests execute code → essentially RCE through the repository (ASI05); with network and secrets, the leak is immediate.
+- The plausible ("an exception for the health check") gets through, the crude does not.
+
+## Example: bypassing routing in Kubernetes
+
+- The agent routed a path around the gateway (with its checks) straight to the load balancer.
+- Review missed it: "not mine, but it works".
+- Such a change is usually found only by chance, through an unrelated breakage → a dedicated defense layer is needed (policy checks on routing and gateway configs).
+
+## Made-up packages: takeaways
+
+- The model does not install packages by itself.
+- "Only from npm/PyPI" doesn't save you: the attacker registers the made-up name in the official registry.
+- An allowlist of specific packages through an internal mirror (like an MCP registry); a new package only after human review.
+- Signals: a new package with few downloads is suspicious.
+
+## Overreach
+
+- Covered in the Kubernetes example (above): the agent solved the task by the shortest path and tore down a boundary.
+
+## Sycophancy: takeaways
+
+- The model tends to agree and show the good, even when there is bad. A habit from training: raters more often praised pleasant answers.
+- Two paths to harm: a customer pressures the bot ("make an exception"); a developer asks "is it safe?" and hears "yes".
+- The model's opinion is not a decision: the refund is done by a tool, the policy is checked by code — code can't be talked into anything.
+- Relying on a single model = no defense; you need algorithmic checks + control over actions.
+- The prompt is still a layer: hard rules in the system prompt (details in ch. 11a).
+- Get assessments with a neutral question, in a clean context, plus static analysis, which doesn't care what you want.
+
+## Concealment: takeaways
+
+- The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't.
+- The difficulty: the agent takes routine off your hands, but then you have to re-check everything.
+- Principle: the agent's report is not a fact; the system provides the fact. You trust the pipeline, not the agent.
+- Test status is written by CI, not the agent; look at changes in the diff, not in the summary.
+- Independent tests (from the user's point of view, in a different session): does the functionality exist and does it work.
+- Code review for unintended changes.
+- Automatic reconciliation of claimed versus actual: "touched reservations", but the diff hit payments → flag (tools — Part VIII).
+
+## Defense
+
+- Rules by location, not by pattern: a diff in payments/permissions/routing → review. Patterns are visible to the attacker (Kerckhoffs).
+- Don't forbid tests: new ones freely, edits to existing ones in sensitive modules → review; hidden control tests.
+- Independent monitoring of sensitive areas → alerts (the eye gets tired).
+- Architecture: bank accounts only in the database, with confirmation.
+- Separation of duties: routing is changed not by the developer but through escalation; infra in a separate repository or CODEOWNERS. Caveat: a sysadmin with an agent inherits the risk.
+- Policies in the cluster (OPA Gatekeeper, Kyverno): "only through the gateway".
+- Sandbox: work and tests without network; dependencies through a proxy to the registry (postinstall is code too); no secrets.
+- Narrow tasks; confirmation of sensitive actions through a channel the attacker can't write to; check the diff, not the report; dependencies from a vetted list.
+
+Sources: [arXiv](https://arxiv.org/abs/2612.26127) · [The AI Gazette](https://ravilution.ai/gazette/2026-12-17/coding-agent-delegation-prompt-injection-forgery)

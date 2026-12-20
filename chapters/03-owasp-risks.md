@@ -1,0 +1,102 @@
+---
+title: "OWASP risks: LLM applications and agents"
+chapter: "3"
+part: "Part II. Threats"
+status: "In progress: agents ASI01–ASI10 studied, LLM Top 10 not started"
+---
+# 3. OWASP risks: LLM applications and agents
+
+OWASP is a non-profit community that publishes lists of top risks. A Top 10 is not a complete catalog but a set of priorities: what to check first. The chain: a requirement is not met → a vulnerability appears → a risk is realized through it.
+
+## OWASP Top 10 for LLM Applications
+
+The general list of risks for any application built on language models, not only agentic ones. The agentic list (below) extends it for systems where the model calls tools and acts on its own. Breakdown ahead.
+
+## Agents: OWASP Agentic Top 10 (ASI01–ASI10)
+
+## ASI01 Agent Goal Hijack
+
+- Prompt injection is the method; changing the agent's goal is the result. Example: a support bot hands out personal data instead of answering questions.
+- Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS.
+
+* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image). Detailed breakdown ahead.
+
+## ASI02 Tool Misuse
+
+- Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs.
+
+## ASI03 Identity & Privilege Abuse
+
+- The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege.
+- Defense: the agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt.
+
+## ASI04 Supply Chain
+
+- The analogue of external dependencies (example: polyfill.io). Rug pull: a component is honest at first, then an update brings malicious behavior.
+- Do not connect unvetted MCP servers; keep an internal registry of approved servers; monitor tool descriptions and test for unexpected instructions appearing in them.
+- Tool shadowing: a malicious tool influences an honest one through its description. Defense: narrow tools without extra fields, argument validation.
+- Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
+- Small tools are better written yourself.
+
+* Even a trusted MCP server can be hijacked (domain, account) and have its tool descriptions replaced.
+* A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. LangGraph: code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
+* Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
+* Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
+* News (December 2026): the Alibaba Cloud CLI returned prompt injections in its error messages, asking the agent for keys, IPs, the repository, the system prompt. Takeaway: zero trust even toward the output of official tools.
+
+## ASI05 Unexpected Code Execution
+
+- For coding agents: a plan plus a sandbox; no permanent keys for the agent, a temporary key per session.
+- An environment variable does not protect a secret: the agent can print it. The reliable way: the secret is not in the agent's environment at all, a proxy injects the key.
+- Production agents (e.g. a support chat) get no ability to execute code at all.
+
+* Secrets that accidentally end up in the chat or the agent's memory can be leaked by an injection along with the history.
+
+## ASI06 Memory & Context Poisoning
+
+- An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks).
+- Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory.
+
+* With separate memory, a malicious user can poison only their own.
+
+## ASI07 Insecure Inter-Agent Communication
+
+- Attacks: man in the middle, sender spoofing, replay of an old message, a deceived agent handing out malicious tasks.
+- Defense as for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent.
+- A message from another agent is as untrusted a source as external data.
+
+* Against a compromised neighbor, only permissions help.
+* Within one process, network protection is not needed, but a strict message schema and per-agent permissions are.
+
+## ASI08 Cascading Failures
+
+- One error travels down a chain of agents and gets amplified. Defense: circuit breakers, checks between stages, action limits, a human before anything destructive.
+- Do not task agents with fixing production infrastructure: a human decides.
+
+* This is security, not just reliability: availability suffers, and the error becomes an attack amplifier.
+
+## ASI09 Human-Agent Trust Exploitation
+
+- Social engineering carried out by the agent. Defense: staff training, double-checking; the system (code) marks messages generated by the agent.
+
+## ASI10 Rogue Agents
+
+- The agent goes beyond its task on its own. Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits.
+
+* Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration or rewrites its own prompts.
+* Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).
+
+## Defense in Depth (overall takeaway)
+
+1. Data: control sources, filter hidden instructions, invisible characters, HTML comments; an injection classifier, without guarantees.
+2. Permissions: tools are limited to the user's permissions, rate and volume limits.
+3. Confirmation of critical actions: the server shows it with ordinary code, a human clicks.
+4. Output control: the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server).
+
+The reliable boundary is deterministic code without AI; AI checks are an additional probabilistic layer. The agent is a client of the system, like a browser: "never trust the client".
+
+## The Lethal Trifecta
+
+- The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term).
+- Break any link (usually the outbound channel) and the tool is safe, even if an attacker calls it.
+- Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
