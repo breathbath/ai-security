@@ -72,7 +72,9 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 - Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 * With separate memory, a malicious user can poison only their own.
-* Personal assistants with long-term memory carry the same risk for ordinary users: ch. 9.
+* Separate memory per user stops one user from poisoning another, but not a web page, file or email from poisoning the user's own memory through indirect injection.
+* Real cases: 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)); a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)). Poisoned memory can therefore skew advice and also leak data.
+* What to do: personal assistants, ch. 9; coding agents, ch. 13.
 * Short sessions that expire limit how long poisoned context can keep acting.
 
 ### ASI07 Insecure Inter-Agent Communication
