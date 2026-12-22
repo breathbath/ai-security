@@ -15,6 +15,12 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 - For each recipe: problem → tool → how to set it up.
 - No ready-made tool? Commission one and introduce it early, not once the project has matured.
 
+### Recipe: a security baseline for coding agents
+
+- Problem: each developer configures the agent alone, and most keep the defaults.
+- Tool: a shared settings file plus an instruction file; [agent-jackstop](https://github.com/tenet-security/agent-jackstop) is a starting point for Claude Code and Cursor.
+- Setup: trim the network allowlist to the hosts the project needs, replace public registries with an internal mirror, distribute the file as managed settings, review changes to it, and test that a blocked host and a dummy credential file really are out of reach (ch. 13).
+
 ### What to do: what gets slipped in → how to catch it
 
 A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. Still to be worked out for each group: how such an attack typically unfolds and what it looks like in the diff.

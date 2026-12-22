@@ -173,6 +173,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol
 - [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
+- [Settings files and precedence — Claude Code Docs](https://code.claude.com/docs/en/settings) — Anthropic
 
 ## [14. MCP security](chapters/14-mcp.md)
 
@@ -234,3 +235,4 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Scripts](https://docs.npmjs.com/cli/v11/using-npm/scripts) — npm Docs
 - [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
+- [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
