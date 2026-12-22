@@ -7,6 +7,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Agentic AI Threat Modeling Framework: MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) — Cloud Security Alliance (Ken Huang), February 2025
 - [Confused deputy problem](https://en.wikipedia.org/wiki/Confused_deputy_problem) — Wikipedia (after Hardy, 1988)
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025

@@ -64,6 +64,9 @@ Lessons for your own agent:
 - Closing the way out limits the damage even though the injection itself still works. It does not remove the injection: the poisoned memory stays.
 - Enforce the check on the server, once for all clients.
 - An allowlist of domains is not enough. Do not allow hosts where strangers can store content or read logs, follow redirects and check every step, and compare the full address, not only the domain. OpenAI also names redirects as the reason why trusted domains do not suffice ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
+- Treat links and images in an answer as actions, not as text. The program around the model decides whether they may appear, for example through a "with sources" mode that the user switches on; without it, code removes them. Do not derive permission from the wording of the conversation, because an injection can imitate it.
+- Never load external images directly: an image is fetched the moment it is shown, without a click. If images are needed, the server downloads and checks them and delivers its own copy; the address must still pass the checks above, because the server's request can carry data too.
+- Hiding links and images closes only the display channel. Pages the agent opens, search queries and tool calls are separate ways out and need their own limits. A confirmation helps only if the person sees the full address and reads it.
 - Limit the number of requests as well: harmless-looking addresses can carry data through the order in which they are opened.
 
 ### Conclusion
