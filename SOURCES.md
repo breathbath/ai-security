@@ -166,6 +166,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
 - [A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex](https://thenewstack.io/agentjacking-sentry-mcp-attack/) — Janakiram MSV (The New Stack), 21 June 2026
+- [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
 - [CVE-2025-54136](https://nvd.nist.gov/vuln/detail/CVE-2025-54136) — NVD, 2 August 2025
 - [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-59536) — NVD, 3 October 2025

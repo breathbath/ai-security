@@ -39,3 +39,24 @@ The risks are mostly the same as in OWASP ASI, but these variants are worth know
   - Check that the baseline works: ask the agent to open a host that is not on the list and to read a dummy credential file; both must fail. Fuller penetration testing of the configuration: ch. 17.
 - Lethal trifecta (ch. 3; [Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)): cut the outbound channel — an allowlist of outbound addresses.
 - Scoping a hosted coding agent's repository access: selecting "only select repositories" in the integration's GitHub App installation may not be enough when the agent works under the user's own authorization, which reaches every repository the user can access (observed once, unverified; find the provider's documentation on how its GitHub access is scoped). A reliable boundary is a dedicated machine account added as a collaborator only to the repositories the agent needs, connected to the agent instead of the personal account. Check the result in practice: try to read a repository the agent should not reach.
+
+### The agent's memory and connected accounts
+
+The risks of long-term memory (ch. 9) apply to coding agents too, with consequences for code instead of advice.
+
+- Two kinds of memory: instruction files that people write (CLAUDE.md, AGENTS.md) and notes the agent writes itself. In Claude Code such notes are on by default in local sessions, stored as plain Markdown per repository, and partly loaded at the start of every session ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+- Poisoning: text from a repository, an issue or a web page that gets into these notes acts in every later session, for example "in this project tests are skipped" or "use this package instead". Nobody sees it in a diff, because the notes lie outside the repository.
+- Leaks: notes and conversation history can hold internal host names, architecture, client names and accidentally pasted secrets. An injected agent can send them out along with the code.
+- What to do about memory:
+  - Read the notes regularly and delete anything unfamiliar; in Claude Code they are listed under `/memory` ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+  - Turn automatic notes off for sensitive projects and for work with third-party repositories; Claude Code has a setting for a single project ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+  - Keep shared rules in the repository, where changes go through review, not in personal notes. Do not store secrets or client data in either.
+  - Do not rely on instruction files as protection: Claude Code treats them and the notes as context, not as enforced configuration ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+- Connected accounts: a coding agent needs the repository, not the developer's mail, calendar or drive. Disconnect everything the task does not need; otherwise one session holds the whole lethal trifecta.
+- Separate sessions: research on unknown websites in one session without access to private code or accounts, changes to the code in another. Pass the result on as a short summary that a person has read.
+- Review before publishing: an agent that reads the web can carry an injection into what it writes, and from there to readers and to other agents that read the repository.
+  - The agent pushes only to a working branch; a person reviews the pull request and merges it.
+  - The hosting platform must enforce this, not a rule in the prompt: protect the main branch and require an approving review. On GitHub, administrators are not bound by this by default, so the agent works under its own account without administrator rights ([GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)).
+  - Dismiss approvals when new commits arrive, so that nothing is added after the review ([GitHub Docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)).
+  - Check the diff with code for invisible characters, hidden HTML and unexpected links, because a reviewer does not see them.
+  - New sessions read the main branch, not unreviewed working branches; otherwise the text enters the context before anyone has checked it.
