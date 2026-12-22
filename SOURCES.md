@@ -188,6 +188,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
 - [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
+- [Run modes in Azure SRE Agent](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) — Microsoft Learn, 2 June 2026
+- [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 

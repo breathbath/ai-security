@@ -19,3 +19,10 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Focus: free-text fields the agent reads (order notes, comments, addresses) — stored injection.
 - Also watch integration behavior: e.g. one suddenly downloads the entire customer base.
 - This is early detection, not a guarantee.
+
+### When the monitoring itself is an AI agent
+
+- Operations agents read errors and logs, investigate incidents and may also fix them. Outsiders can influence that telemetry, so it is untrusted input, just as it is for a coding agent (agentjacking, ch. 13).
+- Demonstrated attack: by sending requests that cause errors, an attacker plants text in the telemetry and misleads the operations agent into actions that harm the infrastructure it manages ([Pasquini et al.](https://arxiv.org/abs/2508.06394)).
+- This can be worse than with a coding agent: a developer may notice what the agent is doing, while an operations agent can act at night with production access and nobody watching. Azure SRE Agent, for example, has an autonomous mode that acts without approval; Microsoft recommends the review mode for production incidents, yet incident response plans default to autonomous ([Microsoft](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes)).
+- Defense: in production the agent investigates and proposes, a human approves (ASI08, ch. 3); read-only access by default; check the run mode of every response plan instead of trusting the default; strip or mask user-controlled fields in telemetry before the agent reads them. The authors of the attack report that such sanitization reliably blocks it ([Pasquini et al.](https://arxiv.org/abs/2508.06394)); an attacker who adapts to it is an open question.
