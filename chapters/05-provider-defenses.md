@@ -44,6 +44,21 @@ One vulnerability, fixed and bypassed several times, shows how output control wo
 - Bypass, reported September 2025: ChatGPT was no longer allowed to change addresses, so the attacker supplied a ready-made address for every letter, and the agent spelled the data out by opening them one after another. Fixed in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/)).
 - OpenAI's approach described in January 2026: an address loads automatically only if a separate web crawler, which has no access to conversations, has already seen exactly this address in public. Anything else is treated as unverified, and the user gets a warning ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
 
+#### How data leaks through the choice of links
+
+The letter-by-letter bypass deserves a closer look, because no address contains any data ([Radware](https://www.radware.com/blog/posts/zombieagent/)).
+
+1. The rule to get around: the agent may open only addresses that already appear word for word in the text it was given. It cannot append anything to them.
+2. The attacker does not know the secret in advance, so a ready-made address containing it cannot exist. An address for each single character can: one for "a", one for "b", and so on, plus digits and a sign for the space.
+3. This list is planted together with the instruction: take the sensitive text and open the matching address for each character, one after another.
+4. For the secret "cat" the agent opens the addresses for "c", "a" and "t". Each one is copied exactly from the list, so each one passes the check.
+5. The attacker reads the server log and puts the text back together. In the published version the addresses also carry a position number, so the order is not lost.
+
+- The general principle: every choice an agent makes that an outsider can observe is a channel. Checking each address alone finds nothing, because the message lies in the sequence. This is a covert channel, a problem known from traditional security.
+- It is slow, one request per character, so it suits short and valuable data: a password, a key, a name, a number.
+- Defense: count requests per answer and per host and stop at a small limit; look at the sequence, not only at single requests (ch. 7); once private data is in the context, open addresses that came from untrusted content only after the user confirms (provenance labels, ch. 7).
+- Limit of the defense: a patient attacker can spread the characters over many conversations and stay below the threshold. A request limit narrows the channel; keeping private data and untrusted links apart closes it.
+
 Lessons for your own agent:
 
 - Closing the way out limits the damage even though the injection itself still works. It does not remove the injection: the poisoned memory stays.
