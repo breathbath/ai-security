@@ -133,6 +133,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 
+## [9. Data protection](chapters/09-data-protection.md)
+
+- [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
+- [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
+
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
 - [CSS in Action - Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/) — WebAIM, 25 September 2020

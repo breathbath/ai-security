@@ -72,6 +72,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 - Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 * With separate memory, a malicious user can poison only their own.
+* Personal assistants with long-term memory carry the same risk for ordinary users: ch. 9.
 * Short sessions that expire limit how long poisoned context can keep acting.
 
 ### ASI07 Insecure Inter-Agent Communication
