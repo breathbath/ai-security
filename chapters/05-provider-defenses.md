@@ -33,6 +33,42 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 
 Spotlighting (Microsoft): marking external data so the model can tell it apart from instructions ([Hines et al.](https://arxiv.org/abs/2403.14720)); checking links before opening them in ChatGPT ([OpenAI](https://openai.com/index/ai-agent-link-safety)); Gemini's layered defense ([Google](https://blog.google/security/mitigating-prompt-injection-attacks/)); the EchoLeak fix ([Reddy and Gujral](https://arxiv.org/abs/2509.10540): a server-side fix, May 2025) via output filtering (unverified: Microsoft has not published what the fix changed). A detailed review is ahead.
 
+### Case study: closing the data channel in ChatGPT
+
+One vulnerability, fixed and bypassed several times, shows how output control works in practice and where it fails.
+
+- The hole: an injection makes the model show an image or open a link whose address contains the conversation. Loading it delivers the data to the attacker's server, with nothing for the user to click ([Johann Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- First fix, December 2023: before showing an image or link, the app asks a check called `url_safe` whether the address is safe. The check was enforced in the client, and only the web app had it; the mobile and desktop apps stayed open ([Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- SpAIware, 2024: the open apps combined with a poisoned memory gave permanent spying across all new chats. The exfiltration was fixed in September 2024. Writing to memory from an untrusted page still worked; the memory report had been closed as a model safety issue, not a security one ([Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- Bypass, 2025: some domains on the safe list, such as a public cloud storage host, let anyone create an account and read the access logs, so chat history could be sent there. Fixed in August 2025 ([Rehberger, 2025](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration)).
+- Bypass, reported September 2025: ChatGPT was no longer allowed to change addresses, so the attacker supplied a ready-made address for every letter, and the agent spelled the data out by opening them one after another. Fixed in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/)).
+- OpenAI's approach described in January 2026: an address loads automatically only if a separate web crawler, which has no access to conversations, has already seen exactly this address in public. Anything else is treated as unverified, and the user gets a warning ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
+
+#### How data leaks through the choice of links
+
+The letter-by-letter bypass deserves a closer look, because no address contains any data ([Radware](https://www.radware.com/blog/posts/zombieagent/)).
+
+1. The rule to get around: the agent may open only addresses that already appear word for word in the text it was given. It cannot append anything to them.
+2. The attacker does not know the secret in advance, so a ready-made address containing it cannot exist. An address for each single character can: one for "a", one for "b", and so on, plus digits and a sign for the space.
+3. This list is planted together with the instruction: take the sensitive text and open the matching address for each character, one after another.
+4. For the secret "cat" the agent opens the addresses for "c", "a" and "t". Each one is copied exactly from the list, so each one passes the check.
+5. The attacker reads the server log and puts the text back together. In the published version the addresses also carry a position number, so the order is not lost.
+
+- The general principle: every choice an agent makes that an outsider can observe is a channel. Checking each address alone finds nothing, because the message lies in the sequence. This is a covert channel, a problem known from traditional security.
+- It is slow, one request per character, so it suits short and valuable data: a password, a key, a name, a number.
+- Defense: count requests per answer and per host and stop at a small limit; look at the sequence, not only at single requests (ch. 7); once private data is in the context, open addresses that came from untrusted content only after the user confirms (provenance labels, ch. 7).
+- Limit of the defense: a patient attacker can spread the characters over many conversations and stay below the threshold. A request limit narrows the channel; keeping private data and untrusted links apart closes it.
+
+Lessons for your own agent:
+
+- Closing the way out limits the damage even though the injection itself still works. It does not remove the injection: the poisoned memory stays.
+- Enforce the check on the server, once for all clients.
+- An allowlist of domains is not enough. Do not allow hosts where strangers can store content or read logs, follow redirects and check every step, and compare the full address, not only the domain. OpenAI also names redirects as the reason why trusted domains do not suffice ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
+- Treat links and images in an answer as actions, not as text. The program around the model decides whether they may appear, for example through a "with sources" mode that the user switches on; without it, code removes them. Do not derive permission from the wording of the conversation, because an injection can imitate it.
+- Never load external images directly: an image is fetched the moment it is shown, without a click. If images are needed, the server downloads and checks them and delivers its own copy; the address must still pass the checks above, because the server's request can carry data too.
+- Hiding links and images closes only the display channel. Pages the agent opens, search queries and tool calls are separate ways out and need their own limits. A confirmation helps only if the person sees the full address and reads it.
+- Limit the number of requests as well: harmless-looking addresses can carry data through the order in which they are opened.
+
 ### Conclusion
 
 Important decisions are made not by the model but by code outside it: access permissions, action allowlists, plan checks. This matches the "plan + tool + human" scheme (chapter 7): checking each action separately cannot see the history, so you need a graph in which the set of tools narrows as the process goes on.

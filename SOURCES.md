@@ -7,6 +7,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Agentic AI Threat Modeling Framework: MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) — Cloud Security Alliance (Ken Huang), February 2025
 - [Confused deputy problem](https://en.wikipedia.org/wiki/Confused_deputy_problem) — Wikipedia (after Hardy, 1988)
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
@@ -44,6 +45,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
+- [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
 - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project
@@ -96,6 +99,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
 - [EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System](https://arxiv.org/abs/2509.10540) — arXiv
+- [Exfiltrating Your ChatGPT Chat History and Memories With Prompt Injection](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration) — Johann Rehberger (Embrace The Red), 1 August 2025
 - [Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833) — arXiv
 - [Jailbroken: How Does LLM Safety Training Fail?](https://arxiv.org/abs/2307.02483) — arXiv
 - [Keeping your data safe when an AI agent clicks a link](https://openai.com/index/ai-agent-link-safety) — OpenAI
@@ -107,7 +111,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Mitigating prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses) — Anthropic
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [Security](https://code.claude.com/docs/en/security) — Anthropic
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 
 ## [6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 
@@ -132,6 +138,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+
+## [9. Data protection](chapters/09-data-protection.md)
+
+- [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
+- [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
@@ -160,6 +172,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
 - [A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex](https://thenewstack.io/agentjacking-sentry-mcp-attack/) — Janakiram MSV (The New Stack), 21 June 2026
+- [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
 - [CVE-2025-54136](https://nvd.nist.gov/vuln/detail/CVE-2025-54136) — NVD, 2 August 2025
 - [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-59536) — NVD, 3 October 2025
@@ -205,6 +218,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [PyRIT Documentation](https://microsoft.github.io/PyRIT/) — Microsoft
 - [Coding Agent Plugins](https://www.promptfoo.dev/docs/red-team/plugins/coding-agent/) — Promptfoo
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
+- [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
+- [Toxic Flow Analysis](https://invariantlabs.ai/blog/toxic-flow-analysis) — Beurer-Kellner et al. (Invariant Labs), 29 July 2025
+- [Snyk Agent Scan: issue codes](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md) — Snyk
 
 ## [18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
 
