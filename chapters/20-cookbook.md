@@ -27,6 +27,12 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 - Tool: the six questions from ch. 1 as a required part of the pull request template, plus the attack tests from ch. 17 in CI.
 - Setup: a change to the tool list, data sources or permissions cannot be merged without answers and without approval from the owner of those files (CODEOWNERS).
 
+### Recipe: trifecta check in CI
+
+- Problem: tools are added one at a time, and nobody notices when together they complete the lethal trifecta.
+- Tool: a small script of one's own that reads the tool labels and the agent's graph (toxic flow analysis, ch. 17).
+- Setup: three labels in every tool definition; a missing label counts as all three; the script lists every path that collects all three and fails the build unless an exception is recorded; the listed paths become targets for the attack tests.
+
 ### What to do: what gets slipped in → how to catch it
 
 A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. Still to be worked out for each group: how such an attack typically unfolds and what it looks like in the diff.

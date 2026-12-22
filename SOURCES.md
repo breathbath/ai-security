@@ -218,6 +218,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [PyRIT Documentation](https://microsoft.github.io/PyRIT/) — Microsoft
 - [Coding Agent Plugins](https://www.promptfoo.dev/docs/red-team/plugins/coding-agent/) — Promptfoo
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
+- [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
+- [Toxic Flow Analysis](https://invariantlabs.ai/blog/toxic-flow-analysis) — Beurer-Kellner et al. (Invariant Labs), 29 July 2025
+- [Snyk Agent Scan: issue codes](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md) — Snyk
 
 ## [18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
 

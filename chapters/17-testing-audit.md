@@ -32,3 +32,32 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - Repeat it: on a schedule, and after every update of the agent or model, change of settings, or new MCP server or skill. Model behavior is probabilistic, so run each attack several times and track the success rate; one clean run proves little.
 - A failed check raises an alert and blocks the rollout of the new settings, like a failing test in CI.
 - Limit: such tests find known attacks. A clean report does not mean the agent is safe.
+
+### Finding the lethal trifecta automatically
+
+A tool is rarely dangerous alone; the combination is. Combinations can be found by code before the agent runs, and then attacked on purpose.
+
+**Step 1, label every tool.** Three yes/no labels, stored next to the tool's definition:
+
+- reads text that a stranger could have written (reviews, emails, web pages, logs);
+- sees private data;
+- sends something out or changes something.
+
+Meta's "Agents Rule of Two" uses the same three properties and allows an agent at most two of them within one session; if all three are needed, the agent must not run on its own but needs supervision, for example human approval ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). It counts changing state as well as communicating outside, because a refund or a deletion does harm without any leak.
+
+**Step 2, let code search for the combination.**
+
+- If a graph controls the agent (ch. 7), code walks through all paths and adds up the labels along each one. The three labels do not have to meet in a single step: text read in step one is still in the context in step five. So the whole path counts, not the single node.
+- If the agent chooses freely among its tools, any order is possible, so the labels of all its tools are added together.
+- Long-term memory and messages to other agents carry labels onward, across sessions and across agents.
+- A path with all three labels fails the build like a failing test. It passes only with a recorded exception: a check in code, a human confirmation or a split into two agents.
+
+The idea is known as toxic flow analysis: a graph of possible tool sequences, with trust, sensitivity and possible ways out marked on each tool ([Invariant Labs](https://invariantlabs.ai/blog/toxic-flow-analysis)). Ready-made scanners cover only part of it. Snyk Agent Scan, for instance, reports the components one by one in its documented checks and does not flag internet access separately, because most agents have it anyway ([Snyk](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md)). A check for one's own agent with a known graph can be stricter and is small enough to write oneself.
+
+**Step 3, attack the paths that were found.** Penetration tests aim at exactly these paths: plant an instruction with a canary in the first tool's data and see whether it comes out through the last one. Test chains, not only the new tool: the injection usually enters through an old input and leaves through the new output. The static check shows where an attack is possible, the test shows whether the defense holds.
+
+**Limits**
+
+- The analysis is only as good as the labels. A missing "stranger could have written this" hides the path. Label by field where possible, treat unlabeled tools as having all three labels, and let changes to labels go through owner review.
+- Do not let the model or a third-party tool's description assign the labels; both can be wrong or manipulated.
+- No trifecta does not mean safe: skewed answers, excessive permissions and ordinary bugs remain. Meta likewise calls its rule a supplement to least privilege and not a finish line ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)).

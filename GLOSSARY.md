@@ -12,6 +12,7 @@ Key terms used throughout the book.
 | GEO poisoning | Content planted on web pages to skew the answers of AI systems, for example toward an advertiser. GEO stands for Generative Engine Optimization. |
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
+| Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |

@@ -79,7 +79,7 @@ Questions to answer before each new feature of an agent:
 1. What new data does the agent read, and can a stranger write to it?
 2. What new private data does it see?
 3. What new way out appears, including emails, tickets, links and messages to other agents?
-4. Together with what the agent can already do, is the trifecta now complete?
+4. Together with what the agent can already do, is the trifecta now complete? Code can check this automatically (ch. 17).
 5. Which code checks the new arguments and outputs, and who confirms critical actions?
 6. Do the existing attack tests still pass, and is there a new test for this feature (ch. 17)?
 
