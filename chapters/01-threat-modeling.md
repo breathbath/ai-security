@@ -41,3 +41,28 @@ How well an agent can be protected depends first on what it is for.
 - Practical rule: do not take a general-purpose agent and forbid things one by one. Start from the task with no abilities at all and add only what the task needs. Where one agent would need everything, split it into several narrow ones (ch. 3).
 - When a general-purpose agent is unavoidable, separate by session: private data in one, unknown content in another (ch. 9 and 13).
 - Open question: how much convenience does principled protection really cost? CaMeL solves 77% of the tasks in a benchmark with provable security, against 84% for an undefended system ([Debenedetti et al.](https://arxiv.org/abs/2503.18813)). That gap is smaller than the common argument "secure means useless" suggests, but a benchmark is not everyday use.
+
+#### What to cut in a narrow agent, and what still remains
+
+Every restriction below is enforced by code around the model, not by the prompt.
+
+| Way out or in | Narrow agent (support bot) | General-purpose or coding agent |
+| --- | --- | --- |
+| Web access | None; only internal sources | Needed for the work; allowlist and confirmations reduce the risk |
+| Tools | A fixed set of the company's own tools, checked arguments | Shell, third-party tools, new ones added at any time |
+| Links in the answer | Removed; the backend inserts its own | Needed, for example as sources; can only be checked |
+| Images in the answer | Only those the backend inserts | Often shown; must go through a server |
+| Private data | Only the current user's records | Files, mail, code, memory |
+| Text from strangers | Known fields, can be labeled and quarantined | Anything: pages, repositories, documents |
+
+A general-purpose agent is not unprotected: it has the provider's layers, a sandbox and confirmations. But these are partial, because the ways out are part of its job.
+
+Closing the ways out of a narrow agent leaves gaps that need their own checks:
+
+- Its own tools. A tool that sends an email or creates a ticket is a way out too. Code checks the arguments: the recipient comes from the customer record, not from the model, and free text is limited and scanned.
+- The text of the answer. Without a single link the agent can still write "call this number" or "transfer the money to this account". That is social engineering in the agent's name (ASI09, ch. 3). Code compares phone numbers, email addresses, web addresses written as text and account numbers with the company's own list and removes everything else. Obfuscated forms, such as a number written in words, can slip through.
+- Skewed or false content. An injection in a review can make the bot praise a product or state a wrong rule (GEO poisoning, ch. 3). Show prices, deadlines and return rules from the database, not in the model's words.
+- Other users' data. If a tool returns too much, the agent will show it. The tool checks permissions on the backend (ASI03, ch. 3).
+- Text the agent passes on. A ticket or summary written by the bot is read by employees and by other agents, so an injection can travel inside it. Treat it as untrusted there as well.
+
+The difference to a general-purpose agent: here the list of gaps is short and known, so each one can get its own check in code. It is still a reduction of risk, not a guarantee.
