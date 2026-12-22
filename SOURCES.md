@@ -172,6 +172,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Rules — Cursor Docs](https://cursor.com/docs/context/rules) — Cursor
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol
+- [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
 
 ## [14. MCP security](chapters/14-mcp.md)
 
@@ -191,6 +192,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
 - [Run modes in Azure SRE Agent](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) — Microsoft Learn, 2 June 2026
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
+- [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
