@@ -43,6 +43,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
+- [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
 - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project

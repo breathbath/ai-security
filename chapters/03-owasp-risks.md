@@ -24,6 +24,8 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 
 * Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 
+* The channel can be any tool output an outsider can write to, including the team's own monitoring: in "agentjacking", an attacker submits a fake error report to an error-tracking service, and the agent that reads it runs the attacker's command ([Tenet Security](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/); details in ch. 13).
+
 #### GEO poisoning: a partial goal hijack
 
 - Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.
@@ -70,6 +72,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 - Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 * With separate memory, a malicious user can poison only their own.
+* Short sessions that expire limit how long poisoned context can keep acting.
 
 ### ASI07 Insecure Inter-Agent Communication
 
@@ -101,7 +104,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 ### Defense in Depth (overall takeaway)
 
 1. Data: control sources, filter hidden instructions, invisible characters, HTML comments; an injection classifier, without guarantees ("it is unclear if there are fool-proof methods of prevention", [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
-2. Permissions: tools are limited to the user's permissions, rate and volume limits.
+2. Permissions: tools are limited to the user's permissions, rate and volume limits, and tool responses expose no more fields than the user could already see in the regular interface.
 3. Confirmation of critical actions: the server shows it with ordinary code, a human clicks.
 4. Output control: the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server), because loading an image or offering a link is enough to send data out ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 

@@ -17,7 +17,7 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 
 ### What to do: what gets slipped in → how to catch it
 
-A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it.
+A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. Still to be worked out for each group: how such an attack typically unfolds and what it looks like in the diff.
 
 - **Where things go** (bank accounts/IBANs, payout recipients, webhooks and callbacks, emails for reports and password resets, external hosts, log and analytics endpoints) → [Semgrep](https://semgrep.dev/docs/writing-rules/overview) with custom rules (IBANs, new URLs and domains); bank accounts only in the database, with confirmation; an allowlist of outbound addresses.
 - **Who is allowed** (admin lists, role checks, authorization exceptions, test/backdoor logins, gateway bypasses) → [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) + [branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) on auth and routing; Semgrep on exceptions in checks; [conftest](https://www.conftest.dev/) (OPA) in CI and [Kyverno](https://kyverno.io/)/[OPA Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) in the cluster.
