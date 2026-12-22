@@ -66,3 +66,21 @@ Closing the ways out of a narrow agent leaves gaps that need their own checks:
 - Text the agent passes on. A ticket or summary written by the bot is read by employees and by other agents, so an injection can travel inside it. Treat it as untrusted there as well.
 
 The difference to a general-purpose agent: here the list of gaps is short and known, so each one can get its own check in code. It is still a reduction of risk, not a guarantee.
+
+#### Endless patching or a closed design
+
+- A general-purpose agent can do everything, and what turns out to be dangerous is forbidden afterwards. That is a blocklist: someone finds a way around, a fix follows, then the next way around. The ChatGPT exfiltration case (ch. 5) went through several such rounds. There is no last patch, so this type of agent carries more risk.
+- A narrow agent starts with nothing and gets only what it needs. That is an allowlist: an attack that needs a missing ability fails, even if nobody has thought of it yet.
+- A narrow agent needs maintenance too, but mostly of a familiar kind: a bug in a tool, a gap in argument validation, a vulnerable library, a mistake in permissions. This is classic application security, with known methods and tools (ch. 11).
+- The design holds only as long as nobody widens it. Every new feature enlarges the attack surface: a new tool, data source, field, output format or connected agent. A harmless-looking addition can complete the lethal trifecta, for example when a bot that already reads reviews and sees customer data also learns to send emails.
+
+Questions to answer before each new feature of an agent:
+
+1. What new data does the agent read, and can a stranger write to it?
+2. What new private data does it see?
+3. What new way out appears, including emails, tickets, links and messages to other agents?
+4. Together with what the agent can already do, is the trifecta now complete?
+5. Which code checks the new arguments and outputs, and who confirms critical actions?
+6. Do the existing attack tests still pass, and is there a new test for this feature (ch. 17)?
+
+If question 4 is answered with yes, do not add the feature to this agent: give it to a separate narrow agent or put a check in code and a human in between. Remove abilities that are no longer used.

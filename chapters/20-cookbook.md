@@ -21,6 +21,12 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 - Tool: a shared settings file plus an instruction file; [agent-jackstop](https://github.com/tenet-security/agent-jackstop) is a starting point for Claude Code and Cursor.
 - Setup: trim the network allowlist to the hosts the project needs, replace public registries with an internal mirror, distribute the file as managed settings, review changes to it, and test that a blocked host and a dummy credential file really are out of reach (ch. 13). Then attack it regularly in a disposable environment (ch. 17).
 
+### Recipe: security check for every new agent feature
+
+- Problem: an agent that was safe at launch grows, and each addition is reviewed only for whether it works.
+- Tool: the six questions from ch. 1 as a required part of the pull request template, plus the attack tests from ch. 17 in CI.
+- Setup: a change to the tool list, data sources or permissions cannot be merged without answers and without approval from the owner of those files (CODEOWNERS).
+
 ### What to do: what gets slipped in → how to catch it
 
 A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. Still to be worked out for each group: how such an attack typically unfolds and what it looks like in the diff.
