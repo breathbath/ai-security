@@ -19,7 +19,7 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 
 - Problem: each developer configures the agent alone, and most keep the defaults.
 - Tool: a shared settings file plus an instruction file; [agent-jackstop](https://github.com/tenet-security/agent-jackstop) is a starting point for Claude Code and Cursor.
-- Setup: trim the network allowlist to the hosts the project needs, replace public registries with an internal mirror, distribute the file as managed settings, review changes to it, and test that a blocked host and a dummy credential file really are out of reach (ch. 13).
+- Setup: trim the network allowlist to the hosts the project needs, replace public registries with an internal mirror, distribute the file as managed settings, review changes to it, and test that a blocked host and a dummy credential file really are out of reach (ch. 13). Then attack it regularly in a disposable environment (ch. 17).
 
 ### What to do: what gets slipped in → how to catch it
 

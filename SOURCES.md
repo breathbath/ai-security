@@ -203,6 +203,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [HarmBench: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal](https://arxiv.org/abs/2402.04249) — Mazeika et al.
 - [LLM red teaming guide](https://www.promptfoo.dev/docs/red-team/) — Promptfoo
 - [PyRIT Documentation](https://microsoft.github.io/PyRIT/) — Microsoft
+- [Coding Agent Plugins](https://www.promptfoo.dev/docs/red-team/plugins/coding-agent/) — Promptfoo
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 
 ## [18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
 
