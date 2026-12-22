@@ -24,6 +24,15 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 
 * Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 
+#### GEO poisoning: a partial goal hijack
+
+- Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.
+- The hijack is partial: the agent keeps doing its task, but its answer is quietly skewed, for example toward an advertiser. No tool has to be called, so controls on tool calls do not see it.
+- Case (December 2026): hidden text on three websites promoted 35 casino sites in 13 languages. It was pushed thousands to hundreds of thousands of pixels off the screen or shrunk to one pixel, so visitors never saw it while an agent reading the page text or HTML did ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
+- The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
+- Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
+- Defense: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
+
 ### ASI02 Tool Misuse and Exploitation
 
 - Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs. OWASP's examples include a support bot issuing refunds through an over-privileged API, exfiltration through an email tool and loops over costly APIs ([OWASP ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).

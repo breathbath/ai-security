@@ -40,6 +40,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Hacking Gemini's Memory with Prompt Injection and Delayed Tool Invocation](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/) — Johann Rehberger (Embrace The Red), 10 February 2025
 - [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
 - [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
+- [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
@@ -133,6 +134,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
+- [CSS in Action - Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/) — WebAIM, 25 September 2020
+- [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — OWASP Foundation
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) — OWASP
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/) — OWASP Foundation
@@ -155,6 +158,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
+- [A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex](https://thenewstack.io/agentjacking-sentry-mcp-attack/) — Janakiram MSV (The New Stack), 21 June 2026
 - [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
 - [CVE-2025-54136](https://nvd.nist.gov/vuln/detail/CVE-2025-54136) — NVD, 2 August 2025
 - [CVE-2025-59536](https://nvd.nist.gov/vuln/detail/CVE-2025-59536) — NVD, 3 October 2025
@@ -163,6 +167,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Hooks — Claude Code Docs](https://code.claude.com/docs/en/hooks) — Anthropic
 - [MCP — Claude Code Docs](https://code.claude.com/docs/en/mcp) — Anthropic
 - [Memory — Claude Code Docs](https://code.claude.com/docs/en/memory) — Anthropic
+- [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
 - [Rules — Cursor Docs](https://cursor.com/docs/context/rules) — Cursor
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol

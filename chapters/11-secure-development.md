@@ -25,3 +25,12 @@ Defenses against AI attacks don't replace classic application security; they wor
 A guide to agent development practices: [OWASP Securing Agentic Applications Guide 1.0](https://genai.owasp.org/resource/securing-agentic-applications-guide-1-0/).
 
 - Prompts as a defense layer — separate chapter 11a.
+
+### Hidden text on web pages: remove it before the agent reads it
+
+- Rule: the agent gets only what a human visitor would see. Ordinary code renders the page and drops invisible text before anything enters the context; no AI is involved in the decision.
+- What to drop: text positioned far off-screen, one-pixel or clipped blocks, `display:none` and `visibility:hidden`, zero opacity, text in the background color, microscopic fonts. Off-screen and one-pixel text has been used in a real campaign (GEO poisoning, ch. 3; [Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
+- For an injection scanner such text is a red flag, but not proof of an attack: off-screen positioning, one-pixel blocks and clipping are also standard ways to give text to screen readers only ([WebAIM](https://webaim.org/techniques/css/invisiblecontent/)). An honest label is usually a word or two, such as "Search"; whole paragraphs with links are suspicious.
+- Honest labels can be dropped too: only the agent's copy is cleaned and the site does not change, so screen reader users are unaffected. The cost is that the agent loses some icon labels, which matters more for an agent that operates the page than for one that only reads it.
+- Rendering runs the page's own scripts, so do it in an isolated browser without the user's sessions or access to the internal network.
+- Limits: the same advertising in visible text passes the filter, and a site can serve agents a different page than it serves people. The page therefore stays an untrusted source.
