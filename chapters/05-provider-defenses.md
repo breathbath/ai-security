@@ -33,6 +33,24 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 
 Spotlighting (Microsoft): marking external data so the model can tell it apart from instructions ([Hines et al.](https://arxiv.org/abs/2403.14720)); checking links before opening them in ChatGPT ([OpenAI](https://openai.com/index/ai-agent-link-safety)); Gemini's layered defense ([Google](https://blog.google/security/mitigating-prompt-injection-attacks/)); the EchoLeak fix ([Reddy and Gujral](https://arxiv.org/abs/2509.10540): a server-side fix, May 2025) via output filtering (unverified: Microsoft has not published what the fix changed). A detailed review is ahead.
 
+### Case study: closing the data channel in ChatGPT
+
+One vulnerability, fixed and bypassed several times, shows how output control works in practice and where it fails.
+
+- The hole: an injection makes the model show an image or open a link whose address contains the conversation. Loading it delivers the data to the attacker's server, with nothing for the user to click ([Johann Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- First fix, December 2023: before showing an image or link, the app asks a check called `url_safe` whether the address is safe. The check was enforced in the client, and only the web app had it; the mobile and desktop apps stayed open ([Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- SpAIware, 2024: the open apps combined with a poisoned memory gave permanent spying across all new chats. The exfiltration was fixed in September 2024. Writing to memory from an untrusted page still worked; the memory report had been closed as a model safety issue, not a security one ([Rehberger, 2024](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- Bypass, 2025: some domains on the safe list, such as a public cloud storage host, let anyone create an account and read the access logs, so chat history could be sent there. Fixed in August 2025 ([Rehberger, 2025](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration)).
+- Bypass, reported September 2025: ChatGPT was no longer allowed to change addresses, so the attacker supplied a ready-made address for every letter, and the agent spelled the data out by opening them one after another. Fixed in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/)).
+- OpenAI's approach described in January 2026: an address loads automatically only if a separate web crawler, which has no access to conversations, has already seen exactly this address in public. Anything else is treated as unverified, and the user gets a warning ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
+
+Lessons for your own agent:
+
+- Closing the way out limits the damage even though the injection itself still works. It does not remove the injection: the poisoned memory stays.
+- Enforce the check on the server, once for all clients.
+- An allowlist of domains is not enough. Do not allow hosts where strangers can store content or read logs, follow redirects and check every step, and compare the full address, not only the domain. OpenAI also names redirects as the reason why trusted domains do not suffice ([OpenAI](https://openai.com/index/ai-agent-link-safety)).
+- Limit the number of requests as well: harmless-looking addresses can carry data through the order in which they are opened.
+
 ### Conclusion
 
 Important decisions are made not by the model but by code outside it: access permissions, action allowlists, plan checks. This matches the "plan + tool + human" scheme (chapter 7): checking each action separately cannot see the history, so you need a graph in which the set of tools narrows as the process goes on.

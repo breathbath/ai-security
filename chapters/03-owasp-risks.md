@@ -109,7 +109,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 1. Data: control sources, filter hidden instructions, invisible characters, HTML comments; an injection classifier, without guarantees ("it is unclear if there are fool-proof methods of prevention", [OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 2. Permissions: tools are limited to the user's permissions, rate and volume limits, and tool responses expose no more fields than the user could already see in the regular interface.
 3. Confirmation of critical actions: the server shows it with ordinary code, a human clicks.
-4. Output control: the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server), because loading an image or offering a link is enough to send data out ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
+4. Output control (how such controls get bypassed: ch. 5): the agent has no internet access; links and images only from allowed domains (CSP plus sanitizing the response on the server), because loading an image or offering a link is enough to send data out ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 
 The reliable boundary is deterministic code without AI; AI checks are an additional probabilistic layer. The agent is a client of the system, like a browser: "never trust the client".
 

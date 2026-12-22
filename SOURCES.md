@@ -98,6 +98,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
 - [EchoLeak: The First Real-World Zero-Click Prompt Injection Exploit in a Production LLM System](https://arxiv.org/abs/2509.10540) — arXiv
+- [Exfiltrating Your ChatGPT Chat History and Memories With Prompt Injection](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration) — Johann Rehberger (Embrace The Red), 1 August 2025
 - [Great, Now Write an Article About That: The Crescendo Multi-Turn LLM Jailbreak Attack](https://arxiv.org/abs/2404.01833) — arXiv
 - [Jailbroken: How Does LLM Safety Training Fail?](https://arxiv.org/abs/2307.02483) — arXiv
 - [Keeping your data safe when an AI agent clicks a link](https://openai.com/index/ai-agent-link-safety) — OpenAI
@@ -109,7 +110,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Mitigating prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses) — Anthropic
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [Security](https://code.claude.com/docs/en/security) — Anthropic
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 
 ## [6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 
