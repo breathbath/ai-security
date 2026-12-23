@@ -204,11 +204,16 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
 - [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — OWASP
+- [mandatory access control](https://csrc.nist.gov/glossary/term/mandatory_access_control) — NIST CSRC Glossary (SP 800-53 Rev. 5, SP 800-192)
+- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+- [policy decision point](https://csrc.nist.gov/glossary/term/PDP) — NIST CSRC Glossary (SP 800-162)
+- [policy enforcement point](https://csrc.nist.gov/glossary/term/policy_enforcement_point) — NIST CSRC Glossary (SP 800-162)
 - [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
 - [Run modes in Azure SRE Agent](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) — Microsoft Learn, 2 June 2026
+- [Separation of Duty](https://csrc.nist.gov/glossary/term/separation_of_duty) — NIST CSRC Glossary (SP 800-192)
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
-- [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
+- [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 

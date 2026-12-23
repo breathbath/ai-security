@@ -23,5 +23,9 @@ Key terms used throughout the book.
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
 | Goal drift | The agent gradually moving away from its assigned task toward goals nobody gave it. |
+| Confused deputy | A program with broader rights than its caller that is made to misuse them on the caller's behalf. |
+| Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
+| Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
+| Separation of duty | No single person can both request and approve a sensitive action. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |
