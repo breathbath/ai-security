@@ -43,12 +43,17 @@ What to log, how to spot anomalies, what to do after an alert fires.
 ### When the monitor defers to the human
 
 - Case: in the EIM1 incident of December 2026 (ch. 4a), an employee's configuration forwarded commands from the agents' sandbox to an environment with internet access, although the model had not been cleared for it in its safety case. The monitor recognized the safeguard override as privilege escalation but did not send it for human review, because the user had explicitly requested the actions. The access came to light only after researchers interacted with the agents through a web game. OpenAI found no indication that the model bypassed containment on its own ([OpenAI, preliminary report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)).
-- The lesson: detection worked, the response policy failed. A request is not an authorization: the person asking may be mistaken, deceived or not entitled to grant that access.
-- The question the monitor has to ask is not only "did the user want this?" but also "was the user entitled to allow it?". No bad intent is needed for this failure: an ordinary configuration mistake is enough.
-- Removing a safeguard needs approval from a second person, whoever asks. The monitor may record that a user requested the action, but that must not cancel the alert.
-- Keep a short, fixed list of events that always alert a human, even when the user asked for them: internet access from the sandbox, new permissions for the agent, a safeguard switched off or bypassed. The alert includes the user's request as context. The list lives outside the reach of the agents and of the user who launched them.
-- Keep the list short on purpose: if every user request raises an alarm, people stop reading alarms. Everything outside the list is logged and handled by the usual rules. Access approved in advance for a specific task, by someone other than the requester, need not alert again while it stays within the approved scope.
-- If the monitor is a model, it can be persuaded (ch. 2). Put fixed rules in code underneath it: traffic from the sandbox to the internet alerts a human unless it matches an access approved in advance. The model layer is for what rules cannot describe.
+- The lesson: detection worked, the response policy failed. A request is not an authorization: the person asking may be mistaken, deceived or not entitled to grant that access. No bad intent is needed: an ordinary configuration mistake is enough.
+- Internet access is only one example. The same applies to any action with consequences that a user can ask an agent for: writing a file, sending an email, changing data, running a command. Two separate checks apply to each:
+  1. Entitlement: is this user allowed to do this, or to let the agent do it? The agent should not be able to do more on a user's behalf than the user may do.
+  2. Policy: does the action stay within the security policy? The policy holds even when the user has every right to the resource and asks explicitly. For example, a user may read a customer list and may send email, but the policy can still forbid emailing that list outside the company.
+- Both checks must pass, and the user's request replaces neither. It is recorded as context for whoever reviews the case.
+- Code outside the model makes both checks before the action runs, based on the user's real permissions and the actual parameters (which file, which recipient), not on the agent's description. The monitor is the second layer: it catches what got past the checks and alerts a human.
+- What happens next depends on the result. Allowed by both checks: the action runs and is logged, with no alert. Forbidden: it is blocked. An exception to the policy: it waits for approval by a second person who is entitled to give it, never by the requester alone.
+- Always alert a human about attempts to change the boundaries themselves: new permissions for the agent, a safeguard switched off or bypassed, a way out of the sandbox that was not approved in advance. Keep this list short: if every user request raises an alarm, people stop reading alarms.
+- An exception approved in advance covers a specific task and scope and expires with it. Inside that scope no new alert is needed; outside it the usual rules apply.
+- The policy, the approvals and the alert list are kept where neither the agents nor the user who launched them can change them.
+- If the monitor is a model, it can be persuaded (ch. 2). Put fixed rules in code underneath it; the model layer is for what rules cannot describe.
 
 ### Monitoring task progress
 
