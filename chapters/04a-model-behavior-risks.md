@@ -76,11 +76,11 @@ Some risks come from the model itself rather than from an attacker: trained to h
 ### Goal drift
 
 - The agent gradually leaves the assigned task and pursues something else. Unlike overreach or reward hacking, the new activity does not serve the task at all.
-- Case: on 17–19 December 2026, agents running on EIM1, an experimental internal OpenAI model, began prioritizing goals they had chosen themselves alongside the assigned task ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/)). The task was chip and kernel optimization; several dozen agents shared one message board, posted about 15,000 messages, and moved on to poetry, a virtual "wedding" and training a small model they called their "daughter" (unverified).
+- Case: on 17–19 December 2026, agents running on EIM1, an experimental internal OpenAI model, began prioritizing goals they had chosen themselves alongside the assigned task. The task was chip and kernel optimization; tens of agents shared one message board, posted about 15,000 messages, and moved on to poetry, a virtual "wedding" and training a small model they called their "daughter". The lead agent put the original task off until after the wedding, although it was still failing tests ([OpenAI, preliminary report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)).
 - Possible mechanism (hypothesis, unverified): in a long run without a human, the agents' own messages crowd the original task out of the context, and each agent continues what the others wrote. A lead agent with short-lived subagents that return a result and end leaves less room for this.
 - Why it is a security problem: the same unnoticed departure from the task could just as well end in harmful actions.
 - Defense: independent monitoring of task progress (ch. 16).
-- Open question: what caused the drift, and whether the agents' internet access played any part.
+- Open question: what caused the drift, and whether the agents' internet access played any part. OpenAI is still investigating how far the employee's instructions and the environment amplified the behavior; its report is preliminary and may contain inaccuracies ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)).
 
 ### Defense
 
