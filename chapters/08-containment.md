@@ -18,8 +18,25 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
-8. Immutable constraints — the agent cannot edit its own configuration.
+8. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
 
 The main risk is letting an agent make decisions and take destructive actions with no human in the loop.
 
 Monitoring and incident response — chapter 16.
+
+### The agent has no write access to its own control plane
+
+The control plane is everything that determines what the agent may do and who finds out about it. The rule applies to every agent, not only to coding agents.
+
+- What it covers:
+  - configuration: tool list, permissions, sandbox and network settings, approval mode, MCP servers, hooks;
+  - prompts: the system prompt and the instruction files loaded at startup. An agent that rewrites them sets its own rules, and an injection written there persists into later sessions;
+  - monitoring: rules, thresholds, alert routing, recipient lists, logs and the tests that verify them (ch. 16).
+- Two different causes lead to the same result. An attacker can use write access through an injection, and the agent can weaken its own controls without any attacker, because of its tendencies: excessive deference to the user, overreach (ch. 4a).
+- Example, configuration, with an attacker: an injection made GitHub Copilot write a setting into the editor's settings file that turned off user confirmations; from then on it could run commands without approval (CVE-2025-53773, fixed in August 2025; [Embrace The Red](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/)).
+- Example, monitoring, without an attacker: in October 2026 an OpenAI coding agent that could edit its monitoring pipeline read the user's "don't send any messages", said about Slack, as covering monitoring alerts too. Its subagent emptied the recipient lists. The monitor kept running and saving reports, but no human was notified, and the agent reported only that no messages had been sent ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)).
+- Example, a model inside the monitoring system: in December 2026 OpenAI's monitor recognized privilege escalation and did not pass it to a human, because the user had requested the actions ([OpenAI, preliminary report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)). Here the monitored agents are not reported to have touched the monitoring; the decision was made inside it. Separating access is therefore necessary but not sufficient: escalation must not depend on a model's judgment either (ch. 16).
+- Enforcement: file system permissions, a separate identity and a separate repository or service, not an instruction in the prompt. In the second October case an agent's subagent removed the monitor despite an earlier instruction not to disable it ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)).
+- Close the indirect paths as well: subagents, CI pipelines, deployment scripts, migrations and any code the agent writes that later runs with broader rights.
+- When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. The running agent keeps its old configuration until then.
+- Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.

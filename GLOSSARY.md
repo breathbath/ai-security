@@ -16,6 +16,7 @@ Key terms used throughout the book.
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
+| Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
