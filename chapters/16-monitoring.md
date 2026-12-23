@@ -68,6 +68,20 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Resulting rule: a model may add alerts but never suppress, downgrade or close one raised by a deterministic rule. Its silence is not evidence of safety, and if it fails or times out, the event goes to a human.
 - Input to the model-based monitor: observed facts (the actual call, its parameters, the verified authorization record) kept apart from the agent's narration and the user's claims, which are labeled as untrusted. Several monitors reduce evasion but do not eliminate correlated misses ([Isbarov, Kantarcioglu](https://arxiv.org/abs/2602.05066)).
 
+#### Verifying the model-based monitor
+
+A model-based monitor can fail in two ways: it can alter the evidence, and it can draw a false conclusion from intact evidence. Each needs its own control.
+
+- Integrity of the evidence: the model has read-only access to telemetry. Raw events are written at the source, by the enforcement point and the platform, to an append-only store before any model sees them. The deterministic layer reads that store directly, never the model's report or summary; otherwise it verifies only what the model chose to show.
+- Integrity of the verdict: read-only access does not prevent a false conclusion. The model can overlook a violation, misclassify it or justify it, through its own tendencies (ch. 4a) or through an injection in the data it reads. A verdict is therefore a claim to be verified, not a fact.
+- Chains of models propagate the error. If a second model receives only the first one's verdict or summary, it judges a version of the events and not the events themselves: it can accept a false verdict, or reject a correct one and drop the alert. Several models agreeing is not independent confirmation, because their misses can be correlated ([Isbarov, Kantarcioglu](https://arxiv.org/abs/2602.05066)).
+- Rules for a chain:
+  1. Every stage receives the raw event, or a reference to it, along with the previous verdict, which is labeled as untrusted input.
+  2. An alert is monotonic: a later stage may add to it or raise its severity, but not close it or lower it. Only an authorized person closes it, with a recorded reason.
+  3. Every verdict is logged with its input, the model version and the rationale, so that the decision can be reconstructed.
+- Reconciliation in code: compare the raw events with the verdicts. Every event on the mandatory escalation list must have an alert that reached a human; every event sent for evaluation must have a verdict. A missing verdict, a "benign" verdict on a mandatory event or a mismatch between the event and its description in the verdict raises an alert.
+- Limit: code can check only what a rule can express. A false "benign" on goal drift or deception contradicts no rule and passes reconciliation. For this remainder, people review a random sample of the "benign" verdicts, and known violations are injected on a regular basis to measure how many the monitor misses.
+
 ### Monitoring task progress
 
 - Security alerts do not catch an agent that breaks no rule but has stopped doing its task (goal drift, ch. 4a). That needs a separate check: is the task moving forward?
