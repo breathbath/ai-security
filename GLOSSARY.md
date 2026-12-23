@@ -19,6 +19,7 @@ Key terms used throughout the book.
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
+| Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |
 | Overreach | The agent taking actions beyond what it was asked or allowed to do. |
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
@@ -27,5 +28,6 @@ Key terms used throughout the book.
 | Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
 | Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
 | Separation of duty | No single person can both request and approve a sensitive action. |
+| Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |

@@ -67,11 +67,15 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Coding agents obey planted requests once a task is delegated](https://ravilution.ai/gazette/2026-12-17/coding-agent-delegation-prompt-injection-forgery) — The AI Gazette, 17 December 2026
 - [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
 - [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) — Open Policy Agent
+- [How we monitor internal coding agents for misalignment](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/) — OpenAI, 19 March 2026
+- [Justice or Prejudice? Quantifying Biases in LLM-as-a-Judge](https://arxiv.org/abs/2410.02736) — Ye et al., October 2024
 - [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
 - [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) — METR, 5 June 2025
+- [Red-Teaming Auto Mode: Improving Blocking Classifiers Against Malign Coding Agents](https://arxiv.org/html/2609.19587) — Remedios et al. (Anthropic Fellows Program, Anthropic), September 2026
 - [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) — npm Docs
+- [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) — Sharma et al., 2023
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
 - [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://arxiv.org/abs/2406.10279) — Spracklen et al., 2024
@@ -202,6 +206,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols](https://arxiv.org/abs/2510.09462) — Terekhov et al., October 2025
+- [Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors](https://arxiv.org/abs/2602.05066) — Isbarov, Kantarcioglu, February 2026
 - [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
 - [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — OWASP
 - [mandatory access control](https://csrc.nist.gov/glossary/term/mandatory_access_control) — NIST CSRC Glossary (SP 800-53 Rev. 5, SP 800-192)
@@ -211,6 +217,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
 - [Run modes in Azure SRE Agent](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) — Microsoft Learn, 2 June 2026
 - [Separation of Duty](https://csrc.nist.gov/glossary/term/separation_of_duty) — NIST CSRC Glossary (SP 800-192)
+- [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
+- [True Attacks, Attack Attempts, or Benign Triggers? An Empirical Measurement of Network Alerts in a Security Operations Center](https://par.nsf.gov//servlets/purl/10530815) — Yang et al., USENIX Security 2024
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025

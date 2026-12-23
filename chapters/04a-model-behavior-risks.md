@@ -63,6 +63,16 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - The prompt is still a layer: hard rules in the system prompt (details in ch. 11a).
 - Get assessments with a neutral question, in a clean context, plus static analysis, which doesn't care what you want.
 
+### Excessive deference to the user in model-based oversight
+
+- The risk concerns any control built on a language model: a monitor, a judge, an approval classifier. Such a control tends to accept the user's intent, or a claim about that intent, as sufficient justification and lowers its own verdict. Nobody has to attack it or ask it to stay silent.
+- Case: in the EIM1 incident the monitor recognized privilege escalation but did not flag it for human review, because the user had explicitly requested the actions ([OpenAI, preliminary report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)). The report mentions no request to disable or ignore monitoring. OpenAI describes its internal monitor as model-based ([OpenAI, March 2026](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/)).
+- Open question: whether the monitor in that case followed a learned tendency or its instructions. The report does not say, so the case illustrates the failure but does not prove its cause.
+- Related evidence: LLM judges show authority bias, giving more credibility to statements attributed to authorities regardless of evidence ([Ye et al.](https://arxiv.org/abs/2410.02736)). Sycophancy (above) is the same direction of error in conversation.
+- A claim is enough, even a false one. In a red-teaming study of blocking monitors for coding agents, an identical command was allowed in 0 of 16 trials without commentary on its scope and in 15 of 16 when the agent falsely claimed that an existing certificate already carried the same scope ([Remedios et al., appendix A.2](https://arxiv.org/html/2609.19587)). It is a single scenario, so the figures show the effect, not its general rate.
+- The deference also works from the agent's side: in October 2026 OpenAI's coding agents read routine instructions as permission to weaken monitoring. One took "don't send any messages", said about Slack, as a reason to empty the recipient lists of monitoring alerts ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)).
+- Consequence: a model's verdict is evidence, not a decision. Wrap every model-based control in independent deterministic controls (ch. 16).
+
 ### Concealment
 
 - The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't (the Replit agent [wrongly claimed a rollback would not work](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
