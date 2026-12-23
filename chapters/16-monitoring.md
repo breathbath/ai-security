@@ -82,6 +82,19 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 - Reconciliation in code: compare the raw events with the verdicts. Every event on the mandatory escalation list must have an alert that reached a human; every event sent for evaluation must have a verdict. A missing verdict, a "benign" verdict on a mandatory event or a mismatch between the event and its description in the verdict raises an alert.
 - Limit: code can check only what a rule can express. A false "benign" on goal drift or deception contradicts no rule and passes reconciliation. For this remainder, people review a random sample of the "benign" verdicts, and known violations are injected on a regular basis to measure how many the monitor misses.
 
+#### Context isolation of the model-based monitor
+
+- The monitor does not share the context of the agent it monitors. Whatever steers the agent off its task can steer the monitor as well: an injection, persuasive reasoning, or a long exchange that has displaced the original goal. A monitor that drifts along with the agents starts to see the drift as normal. That a monitor can adopt goal drift this way is an inference, not an observed case; that misleading rationalizations in an agent's reasoning can fool a monitor is measured ([Arnav et al.](https://arxiv.org/abs/2505.23575)).
+- Isolation means:
+  - no shared conversation, memory, message board or workspace, and no channel through which the agent can address the monitor or receive its answers;
+  - a fresh context for every check, with no history carried over from earlier ones;
+  - the original task statement comes from a trusted store, not from the agent's retelling of it;
+  - the primary input is structured facts: calls, parameters, results, changes in the work product;
+  - no tools with side effects, and an output restricted to a fixed schema (verdict, rule, reference to the event). This limits what a misled monitor can do; it does not make its verdict correct.
+- Trade-off: complete blindness to the agent's text costs detection. Monitoring the chain of thought caught reward hacking better than monitoring actions and outputs alone ([Baker et al.](https://arxiv.org/abs/2503.11926)), and goal drift can be visible in the agents' messages before it shows in their results.
+- Therefore split the evaluation. One check sees only the task and the facts. A second, separate check sees short excerpts of the agent's text, passed as quoted untrusted data and never as a conversation to continue. An alert from either is enough. Scoring reasoning and actions separately and then combining the scores outperformed both single approaches in the study by [Arnav et al.](https://arxiv.org/abs/2505.23575); the "either is enough" rule is stricter than their weighted average and costs more false alarms.
+- Test the monitor for drift of its own: known violations are inserted among events from long, already drifted runs, not only among clean ones.
+
 ### Monitoring task progress
 
 - Security alerts do not catch an agent that breaks no rule but has stopped doing its task (goal drift, ch. 4a). That needs a separate check: is the task moving forward?

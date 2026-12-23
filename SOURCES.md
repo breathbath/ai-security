@@ -211,9 +211,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols](https://arxiv.org/abs/2510.09462) — Terekhov et al., October 2025
 - [Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors](https://arxiv.org/abs/2602.05066) — Isbarov, Kantarcioglu, February 2026
+- [CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring](https://arxiv.org/abs/2505.23575) — Arnav et al., May 2025
 - [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
 - [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — OWASP
 - [mandatory access control](https://csrc.nist.gov/glossary/term/mandatory_access_control) — NIST CSRC Glossary (SP 800-53 Rev. 5, SP 800-192)
+- [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) — Baker et al., March 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [policy decision point](https://csrc.nist.gov/glossary/term/PDP) — NIST CSRC Glossary (SP 800-162)
 - [policy enforcement point](https://csrc.nist.gov/glossary/term/policy_enforcement_point) — NIST CSRC Glossary (SP 800-162)
