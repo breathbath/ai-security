@@ -39,3 +39,22 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - A matching format does not prove origin, because a format can be copied. Accept events for the agent only over an authenticated server-side channel; keep errors sent from browsers, where the key is public, in a separate stream that does not trigger automatic repair. OWASP recommends considering how the source of an event can be verified ([OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)).
 - Limit of routing: critical errors can carry user input too. A malformed request that crashes the server puts the attacker's text into the exception message, the URL or a header, so the critical stream needs field validation and masking as well.
 - Patterns (ch. 6): Dual LLM, where a quarantined model without tools reads the raw error and returns only a strict structure (error type, file, line) that code validates before the repairing agent sees it. Plan-Then-Execute on top: the repair plan is fixed in advance, so log data cannot add steps.
+
+### When the monitor defers to the human
+
+- Case: in the EIM1 incident of December 2026 (ch. 4a), an employee's configuration forwarded commands from the agents' sandbox to an environment with internet access. The monitor classified this as privilege escalation but did not send it for human review, because the user had explicitly requested it (unverified). OpenAI found no indication that the model bypassed containment on its own ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/)).
+- The lesson: detection worked, the response policy failed. A request is not an authorization: the person asking may be mistaken, deceived or not entitled to grant that access.
+- Removing a safeguard needs approval from a second person, whoever asks. The monitor may record that a user requested the action, but that must not cancel the alert.
+- If the monitor is a model, it can be persuaded (ch. 2). Put fixed rules in code underneath it: traffic from the sandbox to the internet always alerts a human. The model layer is for what rules cannot describe.
+
+### Monitoring task progress
+
+- Security alerts do not catch an agent that breaks no rule but has stopped doing its task (goal drift, ch. 4a). That needs a separate check: is the task moving forward?
+- The watchdog is independent: it runs outside the agents, they cannot change it, and it does not rely on their reports (concealment, ch. 4a).
+- Cheap quantitative check, running all the time: has the work product itself changed within a set period (the architecture description, the code, the relevant database tables)? Messages and unrelated records do not count: drifting agents can be very active.
+- Expensive qualitative check: do the tests pass, is the target metric improving? Run it when the cheap check raises a flag, and also on a schedule, because files can keep changing without any improvement.
+- No progress within the limit: pause the agents and call a human. Set the limit per task, since research can legitimately stall for a while; too short a limit produces false alarms that people learn to ignore.
+- Metrics can be gamed too (reward hacking, ch. 4a), so progress monitoring does not replace review of the result.
+- When it is needed: long multi-step tasks, roughly from several hours. Duration is not the only criterion: a short unattended run with access to production or money needs monitoring as well. Two questions decide: how far can the agent go without a check, and what can it break in that time?
+- Checkpoints: after a set number of steps the agent stops until a human or an independent check lets it continue.
+- Open question: did the EIM1 setup have any progress monitoring, and if so, why did it not stop the agents?

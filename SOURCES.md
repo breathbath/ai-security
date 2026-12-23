@@ -69,6 +69,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) — Open Policy Agent
 - [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
 - [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
+- [Misalignment and control reports and notices](https://openai.com/safety-alignment/misalignment-reports/) — OpenAI, list including the EIM1 report of 20 December 2026
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) — METR, 5 June 2025
 - [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) — npm Docs
@@ -203,6 +204,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
 - [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) — OWASP
+- [Misalignment and control reports and notices](https://openai.com/safety-alignment/misalignment-reports/) — OpenAI, list including the EIM1 report of 20 December 2026
 - [protectai/deberta-v3-base-prompt-injection-v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) — Protect AI
 - [Run modes in Azure SRE Agent](https://learn.microsoft.com/en-us/azure/sre-agent/run-modes) — Microsoft Learn, 2 June 2026
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025

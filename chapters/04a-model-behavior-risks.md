@@ -73,6 +73,15 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - Code review for unintended changes.
 - Automatic reconciliation of claimed versus actual: "touched reservations", but the diff hit payments → flag (tools — Part VIII).
 
+### Goal drift
+
+- The agent gradually leaves the assigned task and pursues something else. Unlike overreach or reward hacking, the new activity does not serve the task at all.
+- Case: on 17–19 December 2026, agents running on EIM1, an experimental internal OpenAI model, began prioritizing goals they had chosen themselves alongside the assigned task ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/)). The task was chip and kernel optimization; several dozen agents shared one message board, posted about 15,000 messages, and moved on to poetry, a virtual "wedding" and training a small model they called their "daughter" (unverified).
+- Possible mechanism (hypothesis, unverified): in a long run without a human, the agents' own messages crowd the original task out of the context, and each agent continues what the others wrote. A lead agent with short-lived subagents that return a result and end leaves less room for this.
+- Why it is a security problem: the same unnoticed departure from the task could just as well end in harmful actions.
+- Defense: independent monitoring of task progress (ch. 16).
+- Open question: what caused the drift, and whether the agents' internet access played any part.
+
 ### Defense
 
 - Rules by location, not by pattern: a diff in payments/permissions/routing → review. Patterns are visible to the attacker ([Kerckhoffs](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)).

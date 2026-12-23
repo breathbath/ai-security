@@ -22,5 +22,6 @@ Key terms used throughout the book.
 | Overreach | The agent taking actions beyond what it was asked or allowed to do. |
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
+| Goal drift | The agent gradually moving away from its assigned task toward goals nobody gave it. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |
