@@ -48,7 +48,7 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Removing a safeguard needs approval from a second person, whoever asks. The monitor may record that a user requested the action, but that must not cancel the alert.
 - Keep a short, fixed list of events that always alert a human, even when the user asked for them: internet access from the sandbox, new permissions for the agent, a safeguard switched off or bypassed. The alert includes the user's request as context. The list lives outside the reach of the agents and of the user who launched them.
 - Keep the list short on purpose: if every user request raises an alarm, people stop reading alarms. Everything outside the list is logged and handled by the usual rules. Access approved in advance for a specific task, by someone other than the requester, need not alert again while it stays within the approved scope.
-- If the monitor is a model, it can be persuaded (ch. 2). Put fixed rules in code underneath it: traffic from the sandbox to the internet always alerts a human. The model layer is for what rules cannot describe.
+- If the monitor is a model, it can be persuaded (ch. 2). Put fixed rules in code underneath it: traffic from the sandbox to the internet alerts a human unless it matches an access approved in advance. The model layer is for what rules cannot describe.
 
 ### Monitoring task progress
 
