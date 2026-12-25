@@ -93,19 +93,24 @@ Names describe the decision. Where an established term exists for the decision o
     - The nature of a prototype is enforced, not promised: a separate environment with synthetic data, no production credentials and no connection to production systems, a closed circle of viewers, and a shutdown date after which the environment is removed automatically. Within these walls the rules may be looser, because there is nothing to damage.
     - The way to production starts with the design (ch. 12a), not with the demo. What was learned is carried over; code is carried over only through the same review as new code; rights are never carried over and are requested from zero. A review against this list is a condition for release.
     - The opposite as a way of working: security-driven development (ch. 11).
-11. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
+11. **Security as an add-on.** Developers, project managers and product owners treat security as something external: a layer over the finished product, the job of another team, or an event such as a yearly audit. The rest of the time everybody attends to their own work.
+    - The difference to deferred security: there the work is postponed, here it is done, but beside the product. The boxes are ticked and the architecture stays as it is.
+    - Leads to: protection that cannot repair the design. A filter in front of a god agent leaves a god agent; an audit describes one day (ch. 2). Every feature between two audits is decided without the question of how it can be abused.
+    - Instead, the principle: security-driven development (ch. 11). Security is a property of the design from day one and part of every decision afterwards. Specialists help and check, but the team that builds the system is responsible.
+    - This does not argue against layers. Defense in depth needs several of them; the mistake is to rely on a layer in place of a sound design.
+12. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
     - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
     - Instead: tools return only defined fields; secrets stay outside the agent's process; output is scanned for credentials.
-12. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
+13. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
     - Leads to: rug pull (ASI04), a later update that changes what they do.
     - Instead: an approved copy with version and hash; an update is a new approval.
-13. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
+14. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
     - Leads to: disabled oversight, by injection or by the agent's own misreading (cases in ch. 8).
     - Instead: the control plane is out of its reach.
-14. **Failing open** ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)). If the check times out or crashes, the action runs, so that users are not blocked.
+15. **Failing open** ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)). If the check times out or crashes, the action runs, so that users are not blocked.
     - Leads to: a bypass; an attacker only has to break the check.
     - Instead: fail closed, with an alert and a manual path for urgent cases.
-15. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
+16. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
     - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
     - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
 
