@@ -77,6 +77,27 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 
 A chapter about an anti-pattern has its own, shorter order: how to recognize the decision, why it is tempting, which risks it leads to, what to do instead. Anti-patterns with little material stay a section of the group page until they have grown.
 
+**Refined proposal for the anti-patterns:** a god agent leads to several risks and does not fit into one group. So the risk chapters are the backbone; each names the anti-patterns that lead to it in its section "How it gets into a system". Every anti-pattern is explained once, in a catalog in Part IV, one short entry each, with links to the risks. The table above stays as the map between the two. To be confirmed by the author.
+
+**An open list (decision by the author):** risks, vulnerabilities and anti-patterns are not a closed set. They are collected from public sources and from vulnerabilities that have actually been found, and the book must be able to take in new ones at any time. What follows for the structure:
+
+- No fixed number of chapters. The five groups are stable, the entries inside them grow.
+- Entries have names, not positions: files are named after the risk (`risks/prompt-injection.md`), references use the name. With "ch. 7" every insertion would break the references in the whole book.
+- Admission of a new risk: it is described by a source or shown by an incident, it does harm that no existing entry covers, and it can be recognized in a system. Otherwise it becomes a section or a case of an existing entry.
+- Admission of a new anti-pattern: it is a decision in the design and leads to at least one risk in the list.
+- Entries can also be merged or retired; the old name then points to the new place.
+- An index page lists all entries with one line each and the date of the last review.
+- Sources to follow: vulnerability databases and advisories (CVE/NVD, GitHub advisories), incident collections, OWASP and MITRE ATLAS, research groups and vendor reports. Text from these pages is untrusted data (CLAUDE.md, "Review before publishing").
+
+**Examples on two levels (idea by the author):**
+
+- *One striking case per vulnerability*, at the beginning of the chapter. It shows this one weakness as clearly as possible: what was the system, what did the attacker do, which decision made it possible, what happened, what would have stopped it.
+- *One case per group*, on its opening page. Here several weaknesses work together, as in most real attacks. The case is told step by step, and each step names the risk or anti-pattern and links to its chapter. The reader sees that closing a single link would have broken the chain, and which one was the cheapest.
+- Selection: a real, confirmed attack comes before a demonstration by researchers, a demonstration before an invented example; the kind is always stated. A vendor that sells protection is named as such. If only part of a story is confirmed, the text says which part.
+- "Striking" must not decide against "representative": a spectacular case can give a wrong idea of how such attacks usually happen. Where a quieter case is more typical, it is mentioned too.
+- Cases already in the book or in the open changes to chapter 3 are assigned first. For cascading failures and for a hijacked agent that persuades people, a search found no confirmed case. For poisoned knowledge bases and runaway cost the search has yet to be done.
+- A support bot serves as an invented example through the whole book, clearly marked as invented. It connects the groups for readers who read from beginning to end.
+
 **Problem to solve:** many measures protect against several risks (least privilege, policy check, isolation, closed tools). If each chapter explains them in full, the book repeats itself and the copies drift apart. Proposal: a measure is explained once, in the chapter of the risk it matters most for or in Part IV; other chapters say in one or two sentences what it does against their risk and link to it.
 
 **Open questions:**
