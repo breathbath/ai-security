@@ -106,6 +106,26 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 
 Repeated content can drift apart when only one place is updated. This is handled by a rule for the agent that maintains the book (CLAUDE.md, "Repeated content") and not by sending the reader elsewhere. Because an instruction can be overlooked (ch. 11b), a check in code should support it once the new structure exists: an index that lists for each measure where it appears, and a script that reports when a change touches only some of these places.
 
+**Form of publication (idea by the author):** the book is not planned for paper. There are two editions.
+
+- *The living edition* is a website, organized in a similar way to an encyclopedia: open, always growing, aiming for completeness. Length is no obstacle here, because nobody reads it as one volume. It is generated from the Markdown files in this repository, which remain the only source.
+- *The static edition* is a digest, for example as an e-book: a selection with a fixed state and date, which refers to the living edition for everything that changes.
+
+What follows for the structure:
+
+- "Like an encyclopedia" describes the breadth and the growth, not the way of reading: chapters stay self-contained, and a reader does not have to follow links in order to solve a problem.
+- Each chapter begins with a short summary of one or two paragraphs: the risk, who is affected, the most important measures. It helps readers in a hurry, and together the summaries are the raw material of the static edition.
+- Length per chapter is a guideline, not a limit. Attention is limited even where space is not, so the essential things come first and details later.
+- Names of risks become web addresses and are printed in the static edition. They must not change; if one has to, the old address leads to the new one.
+- Each chapter shows when it was last reviewed. The static edition states its date on the first page and says that attacks and measures may have changed since.
+- What belongs in the digest: the central idea, principles, architecture, anti-patterns and one case per group, because they age slowly. What stays only on the website: tool settings, versions, the full list of incidents.
+
+To clarify before publication:
+
+- License: without one, readers may read the text but have no right to reuse or adapt it. An open book needs a decision, and it affects the static edition as well, because an open license allows others to publish the text too.
+- Contributions from outside: if they are accepted, every contribution is untrusted input, for readers and for agents that read the repository. The review rules in CLAUDE.md apply to them as well.
+- Terms of the e-book store: rules on content that is also free on the web, on exclusivity, and on the disclosure of text written with AI.
+
 **Open questions:**
 
 - Is the list of risks complete, and are any two of them really one?
