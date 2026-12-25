@@ -160,6 +160,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
+- [Secure by Design](https://www.cisa.gov/securebydesign) — CISA
+- [Security Test-Driven Development – Spreading the STDD-virus](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus) — Gustav Boström, Crisp, 20 March 2017
 - [Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents](https://arxiv.org/abs/2604.11088) — Zhang et al., arXiv, April 2026
 - [Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) — OpenSSF, 1 August 2025
 - [CSS in Action - Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/) — WebAIM, 25 September 2020

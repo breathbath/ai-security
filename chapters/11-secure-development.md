@@ -11,6 +11,23 @@ part: "Part III. Defense"
 
 **Core principle: no single practice is an ultimate defense.** Each one reduces risk only partially, so they work only together, in layers (defense in depth). Deterministic code is the most predictable layer, but it isn't absolute either: it checks only what was anticipated, can contain bugs itself, and its dependencies can be swapped (a supply chain attack, like polyfill.io, where the project's new owner injected malware into more than 100,000 sites: [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
 
+### Security-driven development
+
+- Security is not an external requirement and not an addition at the end. It is part of the foundation of the system from day one and a routine of daily work. This is the opposite of deferred security (ch. 12).
+- The idea has established names. CISA calls it Secure by Design: customer security is a core business requirement and not only a technical feature, and it is applied in the design phase ([CISA](https://www.cisa.gov/securebydesign)). NIST notes that few development models address security in detail, so the practices have to be integrated into each one ([NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)).
+- The model for turning the idea into a habit is test-driven development: there the test comes before the code. In security-driven development the question "how could this be abused?" comes before the feature. A similar practice has been described for web applications as security test-driven development ([Boström, 2017](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus)).
+- The cycle for each new ability of an agent:
+  1. Write the abuse case in one sentence: "a customer's email makes the bot refund somebody else's order".
+  2. Turn it into a test that attacks the system, and see it succeed or see that nothing prevents it.
+  3. Build the control in code: rights, a closed tool, a policy check (ch. 12a).
+  4. The attack fails, and the test stays in CI for good.
+  5. Only now build the ability itself further.
+- What is different for agents: the model does not behave the same way every time. A test of a control in code ("the tool refuses a foreign order number") has to pass always. A test of the model's behavior is run several times and compared with a threshold (ch. 17). Controls that matter belong in the first group.
+- What makes it a routine and not a slogan: "abuse case written, attack test in CI" is part of the definition of done, a feature without it is not finished, and somebody on the team is responsible for it.
+- Limits:
+  - Tests show that a hole exists, not that none exists. Design review and red teaming remain necessary.
+  - "Security first" does not mean every control for every system. The effort depends on the possible harm (ch. 12a); a read-only assistant over public documents needs less than a bot that pays money. What must not be skipped is the question itself.
+
 ### Traditional security still applies
 
 Defenses against AI attacks don't replace classic application security; they work alongside it. The essentials (in detail, a topic for a separate book):

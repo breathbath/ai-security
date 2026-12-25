@@ -92,6 +92,7 @@ Names describe the decision. Where an established term exists for the decision o
     - Instead, the principle: a prototype stays a prototype. It is built, shown, and then deleted or reworked; it never becomes the product by default. "It is only a prototype" is not accepted as a reason for a missing protection in anything that real users or real data touch.
     - The nature of a prototype is enforced, not promised: a separate environment with synthetic data, no production credentials and no connection to production systems, a closed circle of viewers, and a shutdown date after which the environment is removed automatically. Within these walls the rules may be looser, because there is nothing to damage.
     - The way to production starts with the design (ch. 12a), not with the demo. What was learned is carried over; code is carried over only through the same review as new code; rights are never carried over and are requested from zero. A review against this list is a condition for release.
+    - The opposite as a way of working: security-driven development (ch. 11).
 11. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
     - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
     - Instead: tools return only defined fields; secrets stay outside the agent's process; output is scanned for credentials.
