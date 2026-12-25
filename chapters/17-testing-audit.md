@@ -48,6 +48,7 @@ Meta's "Agents Rule of Two" uses the same three properties and allows an agent a
 **Step 2, let code search for the combination.**
 
 - If a graph controls the agent (ch. 7), code walks through all paths and adds up the labels along each one. The three labels do not have to meet in a single step: text read in step one is still in the context in step five. So the whole path counts, not the single node.
+- A tool behind which another agent works is not a single node. It is entered as an agent, with all labels of its own tools (ch. 12, agent disguised as a tool).
 - If the agent chooses freely among its tools, any order is possible, so the labels of all its tools are added together.
 - Long-term memory and messages to other agents carry labels onward, across sessions and across agents.
 - A path that combines only the first and the third label, where the third means changing something, needs its own rule: a stranger's text can trigger a deletion or a refund without any private data (ch. 3). Such a path passes only if code limits the action or a human confirms it.

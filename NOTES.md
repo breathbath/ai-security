@@ -55,7 +55,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Excessive rights: god agent
 - Poisoned memory: memory shared by everyone
 - Compromised components: direct dependence on third parties
-- Infection between agents: free text between agents
+- Infection between agents: free text between agents, agent disguised as a tool
 - Leaked secrets: direct access to secrets
 - Misplaced trust of people: human rubber stamp
 - Runaway cost: agent without limits
@@ -71,7 +71,7 @@ The catalog in Part IV holds the complete list.
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, rules only in the prompt, trusted because internal, memory shared by everyone |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, agent without limits |
 | What gets out | data theft, leaked secrets | direct access to secrets |
-| Whom the agent is connected to | infection between agents, compromised components | free text between agents, direct dependence on third parties |
+| Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, agent as its own controller |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
