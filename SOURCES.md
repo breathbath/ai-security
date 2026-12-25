@@ -231,6 +231,24 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 
+## [16a. Attackers who use AI agents](chapters/16a-ai-assisted-attackers.md)
+
+- [18 U.S.C. 1030: Fraud and related activity in connection with computers](https://www.law.cornell.edu/uscode/text/18/1030) — Legal Information Institute, Cornell
+- [A Gingerbread House for LLM Agents](https://arxiv.org/abs/2611.07611) — Roh et al., November 2026
+- [AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours](https://cybersecuritynews.com/ai-agent-breach-financial-firms/) — Cyber Security News, 13 December 2026
+- [Aikido Sidequest: testing decoys against an AI attacker](https://www.aikido.dev/blog/aikido-zen-sidequest-ai-attacker-decoys-testing) — Aikido, 11 December 2026
+- [ArtexPot: the honeypots that hack Artex back](https://nebusec.ai/research/artexpot/) — NebuSec, 28 November 2026
+- [Behind the prompts: What agentic attackers' own conversations reveal](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) — Microsoft, 23 December 2026
+- [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — Microsoft, 8 December 2026
+- [Directive 2013/40/EU on attacks against information systems](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013L0040) — EUR-Lex, 2013
+- [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
+- [Hacking Back the AI-Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks](https://arxiv.org/abs/2410.20911) — Pasquini et al., 2024
+- [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — Perplexity, December 2026
+- [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](https://arxiv.org/abs/2611.12386) — Pasquini et al., November 2026
+- [Tracebit Tests Video Game Decoys Against AI Agents in AWS](https://www.esecurityplanet.com/threats/news-tracebit-ai-agent-game-decoys-aws/) — eSecurity Planet, 15 December 2026
+- [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
+- [When Is Cyber Defense a Crime? Evaluating Active Cyber Defense Measures Under the Budapest Convention](https://cjil.uchicago.edu/print-archive/when-cyber-defense-crime-evaluating-active-cyber-defense-measures-under-budapest) — Alexandra Van Dine, Chicago Journal of International Law, January 2020
+
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
 - [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — Debenedetti et al.
