@@ -73,20 +73,20 @@ Names describe the decision. Where an established term exists for the decision o
    - Leads to: goal hijack (ASI01) with direct effect, since nothing behind the model stops it; a persistent user gets there too.
    - Instead: the limit in the tool's code; the prompt only repeats it (ch. 11a).
 6. **Trusted because internal.** Text from the company's own database, ticket system or logs is treated as safe.
-   - Leads to: stored injection, because a stranger wrote it through a form, a review or a fake error report (agentjacking, ch. 13).
-   - Instead: trust depends on who could write the field, not on where it is stored (ch. 7).
-7. **Free text between agents.** Agents pass prose to each other, because models understand it so well.
-   - Leads to: an injection that travels along the chain, where each agent takes it for a colleague's request (ASI07, ASI08).
-   - Instead: a fixed schema checked by code (ch. 12a).
+   - Leads to: indirect injection that is also stored, because strangers wrote part of the content through a form, a review or a fake error report (agentjacking, ch. 13). An order record contains a customer's name, delivery address and comment.
+   - Instead, the principle: trust depends on who could write the field, not on where it is stored (ch. 7). Fields are marked by origin. What customers can fill in is treated like an email from the internet; values that only the system writes, such as status or amount, can go to the agent directly.
+7. **Free text between agents.** Agents pass prose to each other, because models understand it so well. Nobody controls what they tell each other.
+   - Leads to: an injection that travels along the chain, where each agent takes it for a colleague's request (ASI07, ASI08), and rights that add up: an agent that may not send email asks one that may. In experiments, a malicious prompt copied itself from agent to agent like a virus ([Lee and Tiwari](https://arxiv.org/abs/2410.07283)).
+   - Instead, the principle: agents exchange structure, not prose. A command from a list, an order number, an amount, checked by code (ch. 12a). The receiver treats the message as untrusted even from an agent of the same system, and carries out only what the original user is allowed to do.
 8. **Memory shared by everyone.** All agents or users write to one long-term memory, because it makes the system "learn".
-   - Leads to: memory poisoning (ASI06); one planted entry affects everybody, possibly weeks later (dormant injection, ch. 3).
-   - Instead: memory per user and per agent, origin recorded, an expiry date.
+   - Leads to: memory poisoning (ASI06). One planted entry reaches all agents at once, and it can wait: the attack may change what an agent does at a later time or once a condition is met (dormant injection, ch. 3).
+   - Instead, the principle: separate memory by default, shared only where the task requires it. Writing to memory is an action and passes the same check as any other; each entry records who wrote it and from which source; what is read from memory is untrusted input; entries expire, and poisoned ones can be found and removed by origin.
 9. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
    - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
    - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
-10. **Prototype in production.** Broad rights and a real database are connected "for now" and stay.
-    - Leads to: irreversible damage from a simple mistake, with real data.
-    - Instead: separate environments and credentials from the first day; production access is requested anew and starts at zero.
+10. **Prototype in production.** For a demo, access is widened and checks are switched off so that nothing gets in the way. The demo succeeds, and the same system goes to users; "we will tighten it later" does not happen, because nobody remembers which rights were temporary and removing them might break something.
+    - Leads to: any of the other anti-patterns, created by accident instead of by decision: a god agent, an open tool, an agent without limits. The mistake lies in the process, not in one component.
+    - Instead, the principle: a prototype does not become the product by itself. Minimal rights and the policy check from the first day, separate environments with synthetic data, temporary rights with an expiry date, and a review against this list as a condition for release. Production access is requested anew and starts at zero.
 11. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
     - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
     - Instead: tools return only defined fields; secrets stay outside the agent's process; output is scanned for credentials.
