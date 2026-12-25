@@ -40,3 +40,29 @@ The control plane is everything that determines what the agent may do and who fi
 - Close the indirect paths as well: subagents, CI pipelines, deployment scripts, migrations and any code the agent writes that later runs with broader rights.
 - When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. The running agent keeps its old configuration until then.
 - Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.
+
+### Building blocks that do not add up to a trifecta
+
+The goal is an architecture in which a new agent cannot complete the lethal trifecta (ch. 3) by accident. Checking after every change (ch. 17) finds the problem; these principles make it less likely to arise.
+
+**Principle 1, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
+
+- Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
+- A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models.
+- The gateway helps only if the format is narrow: a number, an ID, a value from a list. A single free-text field, for example "summary", carries an injection or private data through a perfectly valid message.
+- What breaks isolation unnoticed: a shared database, shared memory, a shared service account, a common log that another agent reads, a person who copies text from one agent to another. Two agents that write to and read from the same table are connected.
+- Isolation prevents a trifecta between agents, not inside one. A new agent that has all three links by itself is dangerous even with no connections, so each agent is checked on its own first.
+- Cost: more components, and more interfaces to maintain. Separate by data and purpose, not by every function.
+
+**Principle 2, at most two links per component.** Each agent declares in the inventory (ch. 17) which of the three it has. Code refuses to deploy one that declares all three. A component with two links is still able to do damage (ch. 3, operational harm).
+
+**Principle 3, labels travel with the data.** This is information-flow control, and it covers the connections that isolation has to leave open.
+
+- Every value carries where it came from and who may read it; whatever is derived from it inherits the labels. CaMeL implements this in an interpreter that tracks dependencies between values and checks a policy before each tool call ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); ch. 6). Fides from Microsoft tracks confidentiality and integrity labels and enforces policies deterministically ([Costa et al.](https://arxiv.org/abs/2505.23643)).
+- Without such an interpreter, assume the coarse version: everything a model writes inherits the labels of everything in its context, because nobody can tell which part influenced the output.
+- Two rules at the point of action: private data goes only to recipients who may read it; a consequential action does not run if untrusted data influenced it, unless a human confirms.
+- The rules sit at the exit, so they hold for an agent added later as well, provided that it has no way out except through the checkpoint.
+- Only code that enforces a narrow format may remove a label, never a model.
+- Limits named by the CaMeL authors: somebody has to write and maintain the policies, side channels remain, and attacks that only change the text of an answer are out of scope ([Debenedetti et al.](https://arxiv.org/html/2503.18813)).
+
+**How the principles fit together:** isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.

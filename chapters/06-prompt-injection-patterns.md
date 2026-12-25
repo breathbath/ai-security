@@ -52,6 +52,8 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 
 **Main takeaway:** the output of the isolated models is validated by code against a strict format (yes/no, a number, a value from a list); otherwise unvalidated data ends up in the main model's context.
 
+**Example:** a support agent should benefit from customer reviews written by strangers. An isolated model returns only a rating, a category and a sentiment from fixed lists; code checks them. A free-text field such as "short summary" would let an instruction through. If the original text must be shown, the main agent passes on a reference to the review without reading it (6.4).
+
 ### 6.4 Dual LLM
 
 **Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code. The pattern was proposed by [Simon Willison](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) and is analyzed in the [design patterns paper](https://arxiv.org/abs/2506.08837).

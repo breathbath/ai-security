@@ -19,6 +19,7 @@ Key terms used throughout the book.
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
 | Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
+| Information-flow control | Labels on data (origin, allowed readers) that are inherited by everything derived from it and checked by code before the data is used or leaves the system. |
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
 | Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |
