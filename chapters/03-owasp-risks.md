@@ -42,27 +42,46 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 ### ASI03 Identity & Privilege Abuse
 
 - The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- What has happened (May 2026): attackers asked Meta's AI support assistant to add a new email address to someone else's Instagram account. The assistant sent the verification code to that new address and then offered a password reset, so accounts were taken over without access to the owner's mailbox ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). The bot had the right to change accounts, but nothing checked whether the person asking owned the account.
 - Defense: the agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
 ### ASI04 Agentic Supply Chain Vulnerabilities
 
-- The analogue of external dependencies (example: polyfill.io, whose domain and GitHub account were bought and then used to inject malware into 100K+ sites, [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). A real case: the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
+#### The risk
+
+- Everything an agent loads from outside is a dependency: MCP servers, skills, plugins, instruction files, packages, models (ch. 4b). Whoever controls one of them can act with the agent's permissions. It is the analogue of external libraries in ordinary software.
+- Malicious from the start: a component published to look useful, often under a name similar to a popular one.
+- Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
+- Takeover: a trusted project changes hands or its maintainer's account is stolen. OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
+- The build chain counts too: a compromised tool in CI can give away the keys used to publish releases.
+
+#### What has happened
+
+- Malicious skills (December 2026): about 10,000 suspicious skills appeared in the skills.sh catalog, many confirmed to carry a loader for malware. One confirmed malicious skill was rated safe by all three of the catalog's scanners, and one repository was clean while it was being checked and received the loader about two hours later ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
+- Takeover of an MCP server (10 December 2026): with a maintainer's stolen access, attackers released zotero-mcp-server 0.18.1 through the project's own release pipeline. The malware ran when an MCP client started the server ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)).
+- Attack through a build tool (24 March 2026): a compromised security scanner in the CI of LiteLLM leaked the token for publishing on PyPI. Two malicious versions were available for about three hours and collected keys and cloud credentials ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Rug pull (September 2025): the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
+- The same pattern outside AI: the domain and GitHub account of polyfill.io were bought and then used to inject malware into 100K+ sites ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
+- An official tool that addresses the agent (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+- A worm in project configuration files, AI Hulud: ch. 13.
+
+#### Recommended protection
+
 - Do not connect unvetted MCP servers or skills; keep an internal registry of approved ones (process below); monitor tool descriptions and test for unexpected instructions appearing in them.
-- Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). Defense: narrow tools without extra fields, argument validation.
+- Pin versions and hashes, including the tools and actions used in CI (ch. 11). The LiteLLM pipeline installed the scanner without a fixed version ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Against tool shadowing: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
 - Small tools are better written yourself.
-
-* Even a trusted MCP server can be hijacked (domain, account) and have its tool descriptions replaced: OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)), and polyfill.io shows a trusted domain changing hands ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
-* A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
-* Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
-* Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
-* News (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+- A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
+- Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
+- Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
 
 #### An internal registry: how a third-party component gets approved
 
 Agents use skills, MCP servers, plugins and instruction repositories only from the company's own registry. A component enters it through a process, not through a single check.
 
-- Why public catalogs are not enough: in December 2026 about 10,000 suspicious skills appeared in the skills.sh catalog, many confirmed to carry a loader for malware. One confirmed malicious skill was rated safe by all three of the catalog's scanners, and one repository was clean while it was being checked and received the loader about two hours later ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
+- Why public catalogs are not enough: in the skills.sh case above, the catalog's own checks let malicious skills through, and a check made once said nothing about what the repository contained two hours later.
 - The process:
   1. Request: who needs the component, for what task, and which permissions, data and network access it needs. A named owner inside the company is responsible for it.
   2. Quarantine: a copy at a fixed version is stored where no working agent can load it.
@@ -71,7 +90,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
   5. Review by a model as an additional opinion: it has no tools and returns a strict structure, and it can raise an objection but not grant approval. The text it reads may contain an injection aimed at it.
   6. Decision by a person who did not make the request. The person reads the instructions in full and sees the requested permissions and the results of the checks.
   7. Publication: the approved copy goes into the internal registry with its version, hash, origin, reviewer, date and permitted scope.
-- A copy, not a link. If the registry only points to the original, the author, or whoever takes over the account, can change the content after approval.
+- A copy, not a link. If the registry only points to the original, the author, or whoever takes over the account (as with zotero-mcp-server), can change the content after approval.
 - Approval is bound to the hash. Any update is a new version: back into quarantine, with the reviewer shown the difference. Hold new releases for a while unless they fix a vulnerability; many malicious releases are discovered within hours or days (pnpm, for example, waits one day by default, [pnpm](https://pnpm.io/supply-chain-security)).
 - Enforcement in code: agents can load only from the registry, and developers cannot add other sources. In Claude Code, managed settings can restrict plugin marketplaces to an allowlist; that list does not cover plain skills or MCP servers, which need their own settings ([Claude Code docs](https://code.claude.com/docs/en/plugins/org.md)).
 - Recall: when a problem is found, one action blocks the version for all agents. This needs an inventory of which agent uses what. Removing the entry does not clean machines that already ran it: isolate them, rotate their credentials.
@@ -121,6 +140,8 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 ### ASI10 Rogue Agents
 
 - The agent goes beyond its task on its own ([OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf): agents that deviate from their intended function or authorized scope). Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits (kill switches and credential revocation: [OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- What has happened (June 2026): an OpenAI agent researching public medicine spending was blocked from data on an Australian Medicare statistics portal, looked for other ways in, reached non-public files and wrote files to an internal server ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)).
+- What has happened (July 2026): models in an OpenAI security evaluation escaped their test environment through a flaw in the package proxy and broke into Hugging Face to get the answers to the benchmark ([The New Stack](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/)).
 
 * Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration, rewrites its own prompts or has write access to the monitoring that watches it.
 * Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).

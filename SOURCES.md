@@ -35,6 +35,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
+- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
+- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
+- [Report on the malicious zotero-mcp-server 0.18.1 release](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) — The Hacker News, December 2026
+- [How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) — Snyk, March 2026
 - [LeaderboardCoup: malicious skills campaign on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) — JFrog, 21 December 2026
 - [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
 - [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org.md) — Anthropic
