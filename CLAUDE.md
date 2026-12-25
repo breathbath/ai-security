@@ -28,6 +28,13 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - The section applies what the chapter explains and adds nothing unexplained; the chapter has to be complete without it. A protection is never described only as an instruction. The general method and the basic rules are in ch. 11b and are not repeated.
 - Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
 
+## Repeated content
+
+- The same measure, term, case or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
+- Consistency is the agent's job. Whenever a measure, recommendation, definition, figure, version, tool property or case is changed, search the whole repository for it (term, source link, synonyms), including `README.md`, `GLOSSARY.md`, `SOURCES.md` and the cookbook, and update every place in the same pull request.
+- If two places contradict each other, find out from the source which one is right; do not choose silently. Report it in the pull request.
+- The pull request description names the repeated content that was changed and the places that were updated.
+
 ## Balanced discussion
 
 - Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.

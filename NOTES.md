@@ -99,12 +99,12 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 
 **Two ways through the book (decision by the author):**
 
-- *By risk* (Part II), for readers who want to understand a problem. A risk chapter shows some practices, tools and instructions, those that fit this risk best. It does not claim to be complete.
+- *By risk* (Part II), for readers who want to understand a problem. A risk chapter is self-contained (decision by the author): whoever has read it can remove or reduce this risk without turning to another chapter. The book is not an encyclopedia, and nobody likes to jump back and forth. The chapter contains every measure that this risk requires, short but sufficient to apply it. It does not claim to be a complete account of architecture, tools or prompting. Links to other chapters are an offer to go deeper, never a condition for understanding.
 - *By practice* (Part IV), for readers who know the risks but not how to apply the protection, for example a security specialist or an experienced developer. They go straight to architecture, tools or building with coding agents and find everything there, including what the risk chapters mentioned, extended and put into an overall picture. Each of these chapters can be read without Part II.
 
 **Repetition is wanted, copying is not.** Repeating helps readers to remember. A second mention always adds something: the risk chapter shows a measure against one risk, the chapter in Part IV shows the measure as a whole, with its other uses, how it works together with others, its limits, cost and order of introduction. A test for every repetition: what does the reader learn here that the other place does not say?
 
-What must exist in one place only, because copies become outdated: figures, versions, settings, tool properties and the details of a case. The other place refers to it. When a measure changes, both places are checked; the index lists for each measure where it appears.
+Repeated content can drift apart when only one place is updated. This is handled by a rule for the agent that maintains the book (CLAUDE.md, "Repeated content") and not by sending the reader elsewhere. Because an instruction can be overlooked (ch. 11b), a check in code should support it once the new structure exists: an index that lists for each measure where it appears, and a script that reports when a change touches only some of these places.
 
 **Open questions:**
 
