@@ -4,7 +4,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 ## 2026-12-25: structure of the book, one chapter per risk
 
-**Decision by the author:** the core of the book is built around risks. Each chapter covers one risk, vulnerability or problem and contains everything about it. At the end, the recommendations of all chapters are summed up as a recipe for secure AI development.
+**Decision by the author:** the core of the book is built around risks. Each chapter covers one risk, vulnerability or problem with its cases, causes and protection. At the end, the recommendations of all chapters are summed up as a recipe for secure AI development.
 
 **Sections of every risk chapter, in this order:**
 
@@ -17,32 +17,33 @@ Ideas and decisions that do not belong to a single chapter.
 **Proposed table of contents** (the assignment of existing material in brackets):
 
 - Part I. Foundations
-  - 1. Security-driven development: the central idea (README, ch. 11)
-  - 2. How agent systems differ, and how to find the risks in one's own system: threat modeling, lethal trifecta, operational harm (ch. 1, 3)
+  - Security-driven development: the central idea (README, ch. 11)
+  - How agent systems differ, and how to find the risks in one's own system: threat modeling, lethal trifecta, operational harm (ch. 1, 3)
 - Part II. Risks, one chapter each
-  - 3. Prompt injection, direct, indirect and stored (ASI01, ch. 5, 6)
-  - 4. Data theft (lethal trifecta, ch. 9)
-  - 5. Harmful actions: deleting, paying, sending (ASI02, ch. 7)
-  - 6. Excessive rights: god agent, confused deputy (ASI03)
-  - 7. Poisoned memory and dormant injection (ASI06, ch. 9)
-  - 8. Poisoned knowledge bases (ch. 15)
-  - 9. Compromised components: MCP servers, skills, models (ASI04, ch. 4b, 14)
-  - 10. Unwanted code execution (ASI05)
-  - 11. Infection between agents and cascading failures (ASI07, ASI08)
-  - 12. Leaked secrets (ch. 10)
-  - 13. The agent's own errors: overreach, goal drift, reward hacking, concealment (ASI10, ch. 4a)
-  - 14. Misplaced trust of people: false claims, sycophancy, approval fatigue (ASI09, ch. 2, 4a)
-  - 15. Runaway cost (denial of wallet, ch. 12)
-  - 16. Failures nobody notices: missing or disabled monitoring (ch. 8, 16)
+  - Prompt injection, direct, indirect and stored (ASI01, ch. 5, 6)
+  - Data theft (lethal trifecta, ch. 9)
+  - Harmful actions: deleting, paying, sending (ASI02, ch. 7)
+  - Excessive rights: god agent, confused deputy (ASI03)
+  - Poisoned memory and dormant injection (ASI06, ch. 9)
+  - Poisoned knowledge bases (ch. 15)
+  - Compromised components: MCP servers, skills, models (ASI04, ch. 4b, 14)
+  - Unwanted code execution (ASI05)
+  - Infection between agents and cascading failures (ASI07, ASI08)
+  - Leaked secrets (ch. 10)
+  - The agent's own errors: overreach, goal drift, reward hacking, concealment (ASI10, ch. 4a)
+  - Misplaced trust of people: false claims, sycophancy, approval fatigue (ASI09, ch. 2, 4a)
+  - Runaway cost (denial of wallet, ch. 12)
+  - Failures nobody notices: missing or disabled monitoring (ch. 8, 16)
 - Part III. Areas with their own rules
-  - 17. Coding agents (ch. 13)
-  - 18. Attackers who use AI agents
-- Part IV. The recipe for secure AI development
-  - 19. Architecture from scratch (ch. 12a)
-  - 20. Anti-patterns at a glance: the list for design reviews (ch. 2, 12)
-  - 21. Building with coding agents: instructions and control points (ch. 11a, 11b)
-  - 22. Testing, monitoring and response as a routine (ch. 16, 17)
-  - 23. The recipe: all recommendations by project stage (ch. 20)
+  - Coding agents (ch. 13)
+  - Attackers who use AI agents
+- Part IV. The whole picture: the recipe for secure AI development
+  - Architecture: designing an agent application from scratch (ch. 12a)
+  - Tools: the complete overview, by purpose and project stage (ch. 17, 20, sections "Tools")
+  - Building with coding agents: prompting and instructions (ch. 11a, 11b, sections "Agent")
+  - Control: review, testing, monitoring and response (ch. 16, 17, sections "Control")
+  - Catalog of anti-patterns (ch. 2, 12)
+  - The recipe: all recommendations by project stage (ch. 20)
 - Appendices: mapping to the OWASP lists, requirements and regulation (ch. 18, 19), glossary, sources
 
 **Why the OWASP chapter is split:** it treats ten risks in one chapter, although each of them has enough material of its own. Ideas, cases and measures are grouped around the risk they belong to.
@@ -61,9 +62,9 @@ Ideas and decisions that do not belong to a single chapter.
 - Failures nobody notices: agent as its own controller, failing open
 - All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
 
-An anti-pattern that leads to several risks is explained at the most important one and linked from the others. Chapter 20 keeps the complete list as a short overview for design reviews.
+The catalog in Part IV holds the complete list.
 
-**Groups of chapters:** a single chapter for all anti-patterns is too broad, just like the present OWASP chapter. The author wants the chapters grouped around the risks, with vulnerabilities and anti-patterns in each view. Proposal: Part II is divided into five groups by topic; each group holds the risk chapters and, next to them, the anti-patterns that lead to these risks as chapters of their own.
+**Groups of chapters:** a single chapter for all anti-patterns is too broad, just like the present OWASP chapter. The author wants the chapters grouped around the risks, with vulnerabilities and anti-patterns in each view. Proposal: Part II is divided into five groups by topic; each group holds the risk chapters and shows the anti-patterns that lead to them.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
@@ -73,11 +74,9 @@ An anti-pattern that leads to several risks is explained at the most important o
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, unpinned third-party components |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, agent as its own controller, failing open |
 
-Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter names its anti-patterns in a sentence and links to them, so that nothing is explained twice.
+Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
-A chapter about an anti-pattern has its own, shorter order: how to recognize the decision, why it is tempting, which risks it leads to, what to do instead. Anti-patterns with little material stay a section of the group page until they have grown.
-
-**Refined proposal for the anti-patterns:** a god agent leads to several risks and does not fit into one group. So the risk chapters are the backbone; each names the anti-patterns that lead to it in its section "How it gets into a system". Every anti-pattern is explained once, in a catalog in Part IV, one short entry each, with links to the risks. The table above stays as the map between the two. To be confirmed by the author.
+**Where the anti-patterns are described:** a god agent leads to several risks and does not fit into one group. So the risk chapters are the backbone; each describes the anti-patterns that lead to it briefly, from the point of view of this risk, in its section "How it gets into a system". The catalog in Part IV describes every anti-pattern as a whole: how to recognize it, why it is tempting, all risks it leads to, what to do instead. This follows the same principle as the other chapters of Part IV (see "Two ways through the book").
 
 **An open list (decision by the author):** risks, vulnerabilities and anti-patterns are not a closed set. They are collected from public sources and from vulnerabilities that have actually been found, and the book must be able to take in new ones at any time. What follows for the structure:
 
@@ -98,7 +97,14 @@ A chapter about an anti-pattern has its own, shorter order: how to recognize the
 - Cases already in the book or in the open changes to chapter 3 are assigned first. For cascading failures and for a hijacked agent that persuades people, a search found no confirmed case. For poisoned knowledge bases and runaway cost the search has yet to be done.
 - A support bot serves as an invented example through the whole book, clearly marked as invented. It connects the groups for readers who read from beginning to end.
 
-**Problem to solve:** many measures protect against several risks (least privilege, policy check, isolation, closed tools). If each chapter explains them in full, the book repeats itself and the copies drift apart. Proposal: a measure is explained once, in the chapter of the risk it matters most for or in Part IV; other chapters say in one or two sentences what it does against their risk and link to it.
+**Two ways through the book (decision by the author):**
+
+- *By risk* (Part II), for readers who want to understand a problem. A risk chapter shows some practices, tools and instructions, those that fit this risk best. It does not claim to be complete.
+- *By practice* (Part IV), for readers who know the risks but not how to apply the protection, for example a security specialist or an experienced developer. They go straight to architecture, tools or building with coding agents and find everything there, including what the risk chapters mentioned, extended and put into an overall picture. Each of these chapters can be read without Part II.
+
+**Repetition is wanted, copying is not.** Repeating helps readers to remember. A second mention always adds something: the risk chapter shows a measure against one risk, the chapter in Part IV shows the measure as a whole, with its other uses, how it works together with others, its limits, cost and order of introduction. A test for every repetition: what does the reader learn here that the other place does not say?
+
+What must exist in one place only, because copies become outdated: figures, versions, settings, tool properties and the details of a case. The other place refers to it. When a measure changes, both places are checked; the index lists for each measure where it appears.
 
 **Open questions:**
 
