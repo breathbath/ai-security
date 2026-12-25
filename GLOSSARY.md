@@ -16,7 +16,7 @@ Key terms used throughout the book.
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
-| God agent | An agent with more power than its task or its user requires: too many tools and data, or an identity with broader rights than the person it works for. |
+| God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
 | Anti-pattern | A tempting design decision that leads to a security risk. The decision is the anti-pattern, the risk is its consequence. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |

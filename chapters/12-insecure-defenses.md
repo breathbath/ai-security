@@ -23,12 +23,15 @@ Some defenses rest on a sound idea but are implemented in a way that does not ho
 
 An anti-pattern is a decision in the design; a risk is what it leads to. Confused deputy, for example, is not an anti-pattern but a consequence: it appears when an agent acts with its own broad rights instead of the rights of the person asking. The risks are described in chapters 3 and 4a. This list helps to recognize, in a design or in code, the decisions that produce them.
 
+The entries stay at the level of architecture: which principle is violated and which one to follow. Concrete techniques are in the chapters they refer to.
+
 Names describe the decision. Where an established term exists for the decision or the risk, it is given; the other names are this book's own. The list is derived from the risks in this book, not from a survey of how often each mistake occurs.
 
-1. **God agent.** The agent has more power than its task or its user requires, a violation of least privilege.
-   - Two forms, often combined. *Too broad:* one agent gets all tools and all data, because one prompt is simpler than five agents. *Wrong identity (master key):* the agent acts through a service account with more rights than the user it works for. Even a narrow agent that only reads orders can then read everybody's orders.
-   - Leads to: confused deputy (ASI03), a complete lethal trifecta, excessive agency ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)); the logs do not show for whom the agent acted.
-   - Instead: the two forms need different repairs. Too broad: split into narrow agents with at most two trifecta links each (ch. 12a). Wrong identity: the user's own permissions through a short-lived token, and a separate identity for each agent.
+1. **God agent.** The agent acts on a user's request but has broader rights than that user, in the extreme case rights to everything. It is tempting because one agent with full access works for everybody and for every task.
+   - Leads to: confused deputy (ASI03), because any user, and any injection, obtains through the agent what the user may not do; a complete lethal trifecta; excessive agency ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
+   - Instead, the principle: the agent has the rights of the user it acts for, and of those only what the task needs. The user's rights are the ceiling, not the target. An agent that inherits all rights of an administrator is still a god agent, and an injection would use them.
+   - Without a user, for example in a scheduled job, the task alone sets the limit: the agent gets its own identity with exactly the rights this job requires.
+   - How to implement it: ASI03 (ch. 3) and splitting into narrow agents (ch. 12a).
 2. **Universal tool.** `run_sql`, `run_shell`, `http_request`, `send_email(to, text)`: one tool covers every future need.
    - Leads to: tool misuse (ASI02), because almost any argument is valid and code has nothing to check.
    - Instead: a tool per operation with narrow, validated arguments, such as `cancel_order(order_id)`.
