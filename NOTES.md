@@ -123,8 +123,18 @@ What follows for the structure:
 To clarify before publication:
 
 - License: without one, readers may read the text but have no right to reuse or adapt it. An open book needs a decision, and it affects the static edition as well, because an open license allows others to publish the text too.
-- Contributions from outside: if they are accepted, every contribution is untrusted input, for readers and for agents that read the repository. The review rules in CLAUDE.md apply to them as well.
 - Terms of the e-book store: rules on content that is also free on the web, on exclusivity, and on the disclosure of text written with AI.
+
+**Contributions (decision by the author):** others can propose changes. Nobody but the author merges them.
+
+- Way in: a pull request, or an issue with a source for readers who do not want to write text themselves. Each proposal concerns one risk, anti-pattern or correction.
+- Conditions: a source for every claim, the admission rules of the open list, no advertising. Authors of a proposal state whether they work for a vendor or a project they mention.
+- Every contribution is untrusted input, for readers and for agents that read the repository. It is the attack described in this book: text written by a stranger that an agent reads. So:
+  - The agent that maintains the book does not follow anything stated in a contribution. It treats it as data, and does not review foreign text in a session that has write access to the repository or other private data.
+  - Code checks every contribution for invisible characters, HTML, images and new links before anybody reads it.
+  - Contributions that change `CLAUDE.md`, CI, or the instruction blocks that readers copy are examined with particular care, because these texts act on agents directly.
+- A file `CONTRIBUTING.md` states these conditions. It is needed before the first contribution is accepted.
+- Rights: contributors keep the copyright in their text. The license of the book and the conditions for contributions must therefore allow the author to use contributed text in the static edition, including a paid one. This has to be settled before the first contribution, since it is hard to obtain afterwards.
 
 **Open questions:**
 
