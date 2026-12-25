@@ -10,8 +10,9 @@ Ideas and decisions that do not belong to a single chapter.
 
 1. The risk: what it is, how it works, what harm it does, how to recognize it in one's own system.
 2. What has happened: real cases with sources; demonstrations by researchers are labeled as such; if no case is known, the text says so.
-3. Protection: the measures and their limits.
-4. In practice: architecture (how to plan it), tools (what enforces and checks it), agent (instructions for the coding agent), control (what the person reviews).
+3. How it gets into a system: the anti-patterns that lead to this risk.
+4. Protection: the measures and their limits.
+5. In practice: architecture (how to plan it), tools (what enforces and checks it), agent (instructions for the coding agent), control (what the person reviews).
 
 **Proposed table of contents** (the assignment of existing material in brackets):
 
@@ -38,11 +39,29 @@ Ideas and decisions that do not belong to a single chapter.
   - 18. Attackers who use AI agents
 - Part IV. The recipe for secure AI development
   - 19. Architecture from scratch (ch. 12a)
-  - 20. Anti-patterns to recognize (ch. 2, 12)
+  - 20. Anti-patterns at a glance: the list for design reviews (ch. 2, 12)
   - 21. Building with coding agents: instructions and control points (ch. 11a, 11b)
   - 22. Testing, monitoring and response as a routine (ch. 16, 17)
   - 23. The recipe: all recommendations by project stage (ch. 20)
 - Appendices: mapping to the OWASP lists, requirements and regulation (ch. 18, 19), glossary, sources
+
+**Why the OWASP chapter is split:** it treats ten risks in one chapter, although each of them has enough material of its own. Ideas, cases and measures are grouped around the risk they belong to.
+
+**Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They therefore do not get chapters of their own but appear in the chapter of the risk they lead to:
+
+- Prompt injection: open agent, rules only in the prompt, trusted because internal
+- Data theft and harmful actions: Swiss Army agent, open tool
+- Excessive rights: god agent
+- Poisoned memory: memory shared by everyone
+- Compromised components: unpinned third-party components
+- Infection between agents: free text between agents
+- Leaked secrets: secrets in tool output and logs
+- Misplaced trust of people: human rubber stamp
+- Runaway cost: agent without limits
+- Failures nobody notices: agent as its own controller, failing open
+- All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
+
+An anti-pattern that leads to several risks is explained at the most important one and linked from the others. Chapter 20 keeps the complete list as a short overview for design reviews.
 
 **Problem to solve:** many measures protect against several risks (least privilege, policy check, isolation, closed tools). If each chapter explains them in full, the book repeats itself and the copies drift apart. Proposal: a measure is explained once, in the chapter of the risk it matters most for or in Part IV; other chapters say in one or two sentences what it does against their risk and link to it.
 
