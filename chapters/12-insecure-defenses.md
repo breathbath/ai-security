@@ -105,6 +105,10 @@ Names describe the decision. Where an established term exists for the decision o
       - Case: in September 2025 malicious versions of the npm packages chalk and debug were online for about two hours; in that time the code reached at least 10% of the cloud environments that Wiz examined ([Wiz](https://wiz.io/blog/widespread-npm-supply-chain-attack-breaking-down-impact-scope-across-debug-chalk)).
       - The tool may propose an update automatically, it must not install it automatically. A proposal with a new hash runs through scanners and tests; then a person or a fixed rule decides.
       - Wait a few days with ordinary updates. Malicious releases are mostly found within hours, so GitHub's Dependabot has waited at least three days by default since July 2026 ([GitHub](https://github.blog/security/supply-chain-security/the-case-for-a-cooldown-why-dependabot-now-waits-before-issuing-version-updates/)).
+      - Check every version against vulnerability databases before it enters, for example with OSV-Scanner, which compares the dependencies of a project with the OSV database ([OSV-Scanner](https://google.github.io/osv-scanner/)). An entry for the proposed version is a red flag: it is not taken in. This works together with waiting, because the waiting period gives the databases time to learn about a bad release.
+      - An empty result does not mean "safe", only "nothing known". A fresh malicious release is in no database yet, and the check does not see errors that nobody has reported.
+      - Repeat the check for what is already installed, for example every night: a version that was clean when it was approved can be in the database a week later. The approval of a hash is therefore not final.
+      - A rejected update does not end the matter. If the current version is vulnerable too, look for another version or a workaround instead of staying on it unnoticed.
       - Security updates are the exception: there the vulnerability is already public, and waiting helps the attacker. Dependabot opens them at once. They still pass the scanners and tests, only faster.
       - According to GitHub, waiting does little against dormant backdoors, sabotage by maintainers and compromised build systems. Limited rights and isolation of the component remain necessary.
     - Two limits. Fixing keeps errors as well as good code, so known vulnerabilities have to be watched and updates made deliberately. And a remote MCP server cannot be fixed at all, because its operator can change it at any time: run a copy of it yourself, or treat it as untrusted for good and compare its tool descriptions with the approved ones at every start.
@@ -171,7 +175,7 @@ Decide first which class the agent belongs to, then go through its part of the l
 #### Tools: what enforces and checks it
 
 - [Semgrep](https://semgrep.dev/docs/writing-rules/overview) with rules for `eval`, `exec`, SQL built from strings and tools without an output schema.
-- [Snyk Agent Scan](https://github.com/snyk/agent-scan) for third-party MCP servers and skills.
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) for third-party MCP servers and skills; [OSV-Scanner](https://google.github.io/osv-scanner/) for known vulnerabilities in dependencies, on every update and regularly for what is installed.
 
 #### Agent: what to tell the coding agent
 

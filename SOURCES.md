@@ -205,6 +205,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [OSV-Scanner](https://google.github.io/osv-scanner/) — Google
 - [The case for a cooldown: Why Dependabot now waits before issuing version updates](https://github.blog/security/supply-chain-security/the-case-for-a-cooldown-why-dependabot-now-waits-before-issuing-version-updates/) — GitHub, July 2026
 - [Widespread npm Supply Chain Attack: Breaking Down Impact & Scope Across Debug, Chalk, and Beyond](https://wiz.io/blog/widespread-npm-supply-chain-attack-breaking-down-impact-scope-across-debug-chalk) — Wiz, September 2025
 - [CVE-2025-30066: tj-actions/changed-files](https://osv.dev/vulnerability/CVE-2025-30066) — OSV, 15 March 2025
