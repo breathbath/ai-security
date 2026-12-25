@@ -136,3 +136,11 @@ Rules to add to the instructions when the task concerns the architecture (how to
 - Register every new tool with its input and output schema, labels, limits and permitted steps.
 - Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Draw the data flow of the change. Does the drawing match the code?
+- Which agent becomes more powerful through this change, directly or through another agent?
+- Which rule of the change exists only in a prompt?

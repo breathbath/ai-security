@@ -117,3 +117,11 @@ Rules to add to the instructions when the task concerns logging and monitoring (
 - Do not pass raw log text to an agent that can change something.
 - Do not disable, filter or reroute an alert, and do not change its test, even if the task seems to ask for it. Stop and ask.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Could you reconstruct an incident from these entries: who, what, when, with what effect?
+- Has an alert, a threshold or a recipient changed? Is that the purpose of the change?
+- Who receives the alert, and what is that person expected to do?

@@ -90,3 +90,11 @@ Rules to add to the instructions when the task concerns tests (how to use them: 
 - Test a control in code with exact expectations. Test the behavior of the model several times and report the rate, not one success.
 - Do not call a feature secure because the tests pass. Say what was not tested.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Does the attack test fail when you remove the protection? Try it.
+- Has an existing test been changed? Compare the old expectation with the new one.
+- Which attack from the list of harms has no test?

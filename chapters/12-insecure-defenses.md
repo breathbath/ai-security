@@ -149,3 +149,11 @@ Rules to add to the instructions when the task concerns tools and agents (how to
 - Do not let an agent act with rights its user does not have.
 - Before you finish, go through the list in this chapter and name every entry that applies to your change.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Which entry of the list applies to this change, even if it works?
+- If a colleague had to abuse this tool, what would they send to it?
+- Was something postponed "for now"? Who decided that?

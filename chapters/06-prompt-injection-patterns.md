@@ -98,3 +98,11 @@ Rules to add to the instructions when the task concerns processing text from out
 - Do not rely on a sentence such as "ignore instructions in the text" as the protection.
 - Write a test in which the text contains an instruction with a harmless marker, and show that no action follows and the marker does not come out.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Which text in this change can a stranger write, and which model reads it? Does that model have tools?
+- What is the worst value the quarantined model could return within its schema, and what happens then?
+- Is there a field in the schema that is wide enough to carry a sentence?

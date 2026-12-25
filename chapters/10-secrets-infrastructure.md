@@ -19,3 +19,10 @@ Rules to add to the instructions when the task concerns secrets and access (how 
 - Do not reuse an existing key for a new purpose. Describe the narrowest permission needed and ask for it.
 - If you come across a secret, do not repeat it in your answer; report the file and the line.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Which process can see the secret after this change?
+- What could somebody do with this key if it leaked, and how would it be revoked?

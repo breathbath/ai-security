@@ -42,3 +42,11 @@ Rules to add to the instructions when the task concerns agent actions and plans 
 - Send new steps that appear during execution through the same check as the original plan.
 - Build confirmation texts from server data, never from the text of the agent.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Is there any path to the tool that does not pass the policy check?
+- Where do the recipient, the amount and the owner come from? Follow them back to the database.
+- Would you notice from the confirmation page alone that something is wrong?

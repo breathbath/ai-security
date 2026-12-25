@@ -53,3 +53,11 @@ Rules to add to the instructions when the task concerns limits and permissions (
 - Do not widen a permission to make an error disappear. Name the missing permission and ask.
 - Connect every new agent to the kill switch, and write a test that shows it stops.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- What does this agent have that it could do without?
+- If it went wrong at night, what would stop it, and after how much damage?
+- Can it reach its own limits, prompts, logs or alerts, also through a subagent or a pipeline?

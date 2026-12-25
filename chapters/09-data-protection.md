@@ -45,3 +45,11 @@ Rules to add to the instructions when the task concerns personal data and memory
 - Do not write personal data into logs, test data or error messages.
 - Stop and ask before you store a new kind of personal data.
 ```
+
+### For the person who reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Would the person concerned expect this data to be sent there?
+- Which fields would be missing if you left them out? If none, leave them out.
+- Who can write to the memory, and how is a wrong entry found and removed?
