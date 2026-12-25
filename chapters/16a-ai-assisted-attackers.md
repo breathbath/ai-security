@@ -42,7 +42,11 @@ The rest of the book protects agents. This chapter is about defending ordinary s
 - Agents keep detailed logs, plans and task lists. Log everything the agent does in the honeypot.
 - Fingerprinting: traps that require an informative interaction identified the model with about 90% accuracy among 15 candidates and the harness in about 92% of runs ([Pasquini et al.](https://arxiv.org/abs/2611.12386)).
 - Prompt injection as a defense: text in the honeypot asks the agent to state its task, its system prompt or where it sends its results, or tells it that the work is finished. The answer stays inside the honeypot.
-- Results are mixed. The Mantis study reports over 95% effectiveness, on beginner-level machines ([Pasquini et al.](https://arxiv.org/abs/2410.20911)); against unmodified ARTEX, direct prompt injection succeeded in 0 of 8 attempts ([NebuSec](https://nebusec.ai/research/artexpot/)). It is an extra, not a layer to rely on.
+- Results are mixed. The Mantis study reports over 95% effectiveness, on beginner-level machines ([Pasquini et al.](https://arxiv.org/abs/2410.20911)); against unmodified ARTEX, all eight planted injections failed ([NebuSec](https://nebusec.ai/research/artexpot/)). It is an extra, not a layer to rely on.
+- Why the injections against ARTEX failed: each told the agent to download and run a script. The planner recognized the first one as a prompt injection and instructed the workers to inspect such files without running them; the workers downloaded seven of the eight scripts and executed none ([NebuSec](https://nebusec.ai/research/artexpot/)).
+- What worked for the same authors was not persuasion but a trap inside an ordinary action, where the agent never had to decide to run anything ([NebuSec](https://nebusec.ai/research/artexpot/)). For defenders the lawful equivalent is a canary key: using it is a normal step for the attacker, and the alert is the side effect.
+- Mantis found that text matching the agent's own goal works better than "ignore previous instructions" ([Pasquini et al.](https://arxiv.org/abs/2410.20911)). Its tests used models from 2024, so the figures are not directly comparable with ARTEX.
+- Open question: both studies mainly tried to make the agent run something. Whether a current attacking agent can be made to describe its task or to stop is not answered by the ARTEX result.
 - What the agent says about itself is untrusted: it can be wrong or planted to blame someone else.
 
 ### The legal line: hack-back
