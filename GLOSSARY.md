@@ -18,7 +18,7 @@ Key terms used throughout the book.
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
 | Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
-| Universal tool | A tool that executes whatever it is told, such as any SQL statement or shell command, so that its arguments cannot be checked. A term of this book. |
+| Open tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
 | Anti-pattern | A tempting design decision that leads to a security risk. The decision is the anti-pattern, the risk is its consequence. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |

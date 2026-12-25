@@ -22,7 +22,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).
-5. **Define the tools**, one operation each, with narrow arguments (ch. 12, universal tool).
+5. **Define the tools**, one operation each, with narrow arguments (ch. 12, open tool).
 6. **Place the checkpoints**: policy check, human confirmation, limits.
 7. **Only then write prompts.** If the design is safe only with a perfect prompt, go back to step 3.
 
@@ -48,7 +48,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 - Separate directories, and ideally packages, for agents, tools, policy and orchestration. Policy and the inventory have their own owners (CODEOWNERS).
 - Agent code cannot import the database client or an HTTP client; it reaches the world only through the tool interface. A lint rule in CI enforces this.
-- Every tool is registered in one place with its schema, its labels (reads strangers' text, sees private data, sends or changes something), its limits and the steps in which it is allowed. An unregistered tool cannot be called.
+- Every tool is registered in one place with a schema for its input and one for its output, its labels (reads strangers' text, sees private data, sends or changes something), its limits and the steps in which it is allowed. An unregistered tool cannot be called.
 - Prompts are versioned files under review, without secrets and without rules that exist nowhere else.
 - The model provider sits behind one interface, so that logging, limits and a change of model happen in one place. A new model version goes through the attack tests like a dependency update.
 
