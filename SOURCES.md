@@ -181,6 +181,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Veracode 2026 State of Software Security Report Reveals Four Out of Five Organizations Are Drowning in Security Debt](https://www.businesswire.com/news/home/20260224526703/en/Veracode-2026-State-of-Software-Security-Report-Reveals-Four-Out-of-Five-Organizations-Are-Drowning-in-Security-Debt) — Veracode (press release), 24 February 2026
+- [Was Self-Admitted Technical Debt Removal a real Removal? An In-Depth Perspective](https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf) — Zampetti et al., MSR 2018
 - [Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems](https://arxiv.org/abs/2410.07283) — Lee and Tiwari, arXiv, October 2024
 - [Chevy Dealer's AI Chatbot Allegedly Recommended Fords, Gave Free Access To ChatGPT](https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/) — The Autopian, 18 December 2023
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
