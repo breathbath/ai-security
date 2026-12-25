@@ -34,3 +34,20 @@ A guide to agent development practices: [OWASP Securing Agentic Applications Gui
 - Honest labels can be dropped too: only the agent's copy is cleaned and the site does not change, so screen reader users are unaffected. The cost is that the agent loses some icon labels, which matters more for an agent that operates the page than for one that only reads it.
 - Rendering runs the page's own scripts, so do it in an isolated browser without the user's sessions or access to the internal network.
 - Limits: the same advertising in visible text passes the filter, and a site can serve agents a different page than it serves people. The page therefore stays an untrusted source.
+
+### The coding agent as a design reviewer
+
+- Agent applications are often built with a coding agent. Give that agent the security rules for the system it is building, so that it notices a problem while the design is still cheap to change: a lethal trifecta that is forming, a place where a stranger's text enters, an agent that can do everything.
+- What it should look for on every change that touches agents, tools, data sources, memory or permissions:
+  - which of the three trifecta links each agent has, directly and through tools, stores and other agents (ch. 3);
+  - every field a stranger can write to, and where that text ends up;
+  - tools that change something, and which code checks them;
+  - signs of the anti-patterns in ch. 12, above all the god agent.
+- Write rules as stop conditions, not as wishes. "Do not add a tool that sends data out to an agent that reads external text; stop and ask" can be followed and checked, "pay attention to security" cannot. In a study of rule files for coding agents, every rule that helped by itself was a prohibition and every rule that hurt was a positive directive ([Zhang et al.](https://arxiv.org/abs/2604.11088)). Caveat: the study measured solved programming tasks, not security.
+- Keep the file short and specific; the OpenSSF guide recommends this and advises against "act as a security expert" prompts. It does recommend asking the assistant to review its own answer and improve it ([OpenSSF](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)). The guide covers secure code in general, not the design of agents, so the rules above have to be added.
+- Ask for the review in a separate session with a neutral question ("list the paths on which a stranger's text reaches a tool that changes something"), because the session that wrote the design tends to defend it (sycophancy, ch. 4a).
+- Limits:
+  - The instruction is a request to the model, not a boundary (ch. 11a). It finds problems early; the trifecta check in CI (ch. 17) and the owner's approval decide.
+  - "No problems found" is not evidence of safety.
+  - The rule file is part of the control plane: whoever changes it switches the reviewer off. The agent does not edit it, and changes go through owner review (ch. 8).
+- A ready text to start from: cookbook, "Security rules for the agent that builds agents".

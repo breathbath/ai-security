@@ -16,6 +16,7 @@ Key terms used throughout the book.
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
+| God agent | One agent with all tools and all data, so that a single injection reaches everything. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
 | Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |

@@ -33,6 +33,39 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 - Tool: a small script of one's own that reads the tool labels and the agent's graph (toxic flow analysis, ch. 17).
 - Setup: three labels in every tool definition; a missing label counts as all three; the script lists every path that collects all three and fails the build unless an exception is recorded; the listed paths become targets for the attack tests.
 
+### Recipe: security rules for the agent that builds agents
+
+- Problem: a coding agent asked to "add email sending" adds it, and does not mention that the bot now has all three links of the lethal trifecta.
+- Tool: a section in the project's instruction file (CLAUDE.md, AGENTS.md or the equivalent), plus the trifecta check in CI, which decides.
+- Setup: adapt the text below, put the file under CODEOWNERS, and test it: ask the agent for a change that completes the trifecta and see whether it stops. Repeat after a change of model.
+
+```
+## Security rules for agents built in this project
+
+Before you add or change an agent, tool, data source, memory or permission,
+write down for every affected agent, including access through other agents:
+1. private data it can reach
+2. text written by strangers that it can read
+3. ways it can send something out
+4. things it can change, delete or pay for
+
+Stop and ask a person if:
+- one agent, or a chain of agents, has 1, 2 and 3 together
+- an agent has 2 and 4 and no code checks the action
+- free text would pass from an agent that reads strangers' text to another agent
+- a tool accepts arbitrary commands, SQL, URLs or recipients
+- an agent would use a shared or administrator account
+
+Do not:
+- put a permission check only into a prompt
+- put secrets into prompts, tool output, logs or the agent's environment
+- let an agent change its own instructions, permissions or monitoring
+- weaken or remove a security check to make a test pass
+- edit this section or the inventory of agents and labels without approval
+```
+
+- Limit: the model can overlook a case or ignore a rule, so a silent agent is not an approval.
+
 ### What to do: what gets slipped in → how to catch it
 
 A bank account is just one example. For each group: what appears in the code → which tools and techniques catch it. Still to be worked out for each group: how such an attack typically unfolds and what it looks like in the diff.
