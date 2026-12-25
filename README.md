@@ -35,7 +35,7 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part III. Defense
 
-Defense is organized by what is being protected: model behavior (chapters 5–6), actions and tools (7–8), data (9), secrets and infrastructure (10); general practices and common implementation mistakes are chapters 11–12.
+Defense is organized by what is being protected: model behavior (chapters 5–6), actions and tools (7–8), data (9), secrets and infrastructure (10); general practices and common implementation mistakes are chapters 11–12. Chapter 12a puts the pieces together: how to design an agent application from scratch.
 
 - [Ch. 5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 - [Ch. 6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
@@ -46,6 +46,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+- [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
 ### Part IV. Application areas
 

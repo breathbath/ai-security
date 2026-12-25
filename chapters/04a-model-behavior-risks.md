@@ -92,7 +92,7 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - Defense: independent monitoring of task progress (ch. 16), and an architecture that leaves little room for drift:
   - short runs with a limit on steps, time and budget instead of open-ended work; continuing needs a new start;
   - the goal is kept by code outside the agents' reach and given again at every stage, so it cannot be crowded out of the context or rewritten;
-  - subagents return a result in a fixed format and end; no shared free-text channel between them (ch. 8);
+  - subagents return a result in a fixed format and end; no shared free-text channel between them (ch. 12a);
   - progress is measured by an external check, such as tests run by CI, not by the agent's report; no progress over a set number of steps stops the run and alerts a person.
   - Limits: these measures follow from the case and the hypothesis above, their effect on drift has not been measured (unverified). A weak progress metric invites reward hacking, so the check itself must be outside the agent's control.
 - Open question: what caused the drift, and whether the agents' internet access played any part. OpenAI is still investigating how far the employee's instructions and the environment amplified the behavior; its report is preliminary and may contain inaccuracies ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)).
