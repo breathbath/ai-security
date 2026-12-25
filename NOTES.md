@@ -47,7 +47,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Why the OWASP chapter is split:** it treats ten risks in one chapter, although each of them has enough material of its own. Ideas, cases and measures are grouped around the risk they belong to.
 
-**Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They therefore do not get chapters of their own but appear in the chapter of the risk they lead to:
+**Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
 - Prompt injection: open agent, rules only in the prompt, trusted because internal
 - Data theft and harmful actions: Swiss Army agent, open tool
@@ -62,6 +62,20 @@ Ideas and decisions that do not belong to a single chapter.
 - All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
 
 An anti-pattern that leads to several risks is explained at the most important one and linked from the others. Chapter 20 keeps the complete list as a short overview for design reviews.
+
+**Groups of chapters:** a single chapter for all anti-patterns is too broad, just like the present OWASP chapter. The author wants the chapters grouped around the risks, with vulnerabilities and anti-patterns in each view. Proposal: Part II is divided into five groups by topic; each group holds the risk chapters and, next to them, the anti-patterns that lead to these risks as chapters of their own.
+
+| Group | Risks | Anti-patterns |
+| --- | --- | --- |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, rules only in the prompt, trusted because internal, memory shared by everyone |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, agent without limits |
+| What gets out | data theft, leaked secrets | secrets in tool output and logs |
+| Whom the agent is connected to | infection between agents, compromised components | free text between agents, unpinned third-party components |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, agent as its own controller, failing open |
+
+Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter names its anti-patterns in a sentence and links to them, so that nothing is explained twice.
+
+A chapter about an anti-pattern has its own, shorter order: how to recognize the decision, why it is tempting, which risks it leads to, what to do instead. Anti-patterns with little material stay a section of the group page until they have grown.
 
 **Problem to solve:** many measures protect against several risks (least privilege, policy check, isolation, closed tools). If each chapter explains them in full, the book repeats itself and the copies drift apart. Proposal: a measure is explained once, in the chapter of the risk it matters most for or in Part IV; other chapters say in one or two sentences what it does against their risk and link to it.
 
