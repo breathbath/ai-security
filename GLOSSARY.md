@@ -9,6 +9,8 @@ Key terms used throughout the book.
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
 | Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
 | Dormant injection | An injected instruction stored in memory or data that has no effect until a condition is met, for example until the agent gets a new tool. |
+| Harmful composition | Instructions, skills or steps that are harmless individually and form a vulnerability together. |
+| Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |
 | Covert channel | A way to pass data through something not meant to carry it, for example the order in which an agent opens harmless links. |
 | GEO poisoning | Content planted on web pages to skew the answers of AI systems, for example toward an advertiser. GEO stands for Generative Engine Optimization. |
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
