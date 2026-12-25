@@ -16,11 +16,19 @@ Key terms used throughout the book.
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
+| Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
+| Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |
 | Overreach | The agent taking actions beyond what it was asked or allowed to do. |
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
+| Goal drift | The agent gradually moving away from its assigned task toward goals nobody gave it. |
+| Confused deputy | A program with broader rights than its caller that is made to misuse them on the caller's behalf. |
+| Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
+| Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
+| Separation of duty | No single person can both request and approve a sensitive action. |
+| Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |

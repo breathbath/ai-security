@@ -14,6 +14,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - No progress or status markers in the text ("studied", "not started", "draft", "chapter to come", "to be discussed"). Study progress is tracked privately, outside this repository.
 - The book is written in prose. Every claim is backed by a linked source, except what follows from plain logic.
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
+- Write for security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
 ## Balanced discussion

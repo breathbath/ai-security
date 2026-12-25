@@ -101,7 +101,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 
 - The agent goes beyond its task on its own ([OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf): agents that deviate from their intended function or authorized scope). Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits (kill switches and credential revocation: [OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
-* Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration or rewrites its own prompts.
+* Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration, rewrites its own prompts or has write access to the monitoring that watches it.
 * Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).
 
 ### Defense in Depth (overall takeaway)
