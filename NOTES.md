@@ -122,7 +122,11 @@ What follows for the structure:
 
 To clarify before publication:
 
-- License: without one, readers may read the text but have no right to reuse or adapt it. An open book needs a decision, and it affects the static edition as well, because an open license allows others to publish the text too.
+- License (decision by the author): free to read and use with attribution, but nobody earns money with the book without paying the author a share. This corresponds to a non-commercial license for the public, such as Creative Commons BY-NC, together with separate paid permissions on request. Creative Commons describes this combination as dual licensing ([Creative Commons FAQ](https://creativecommons.org/faq/)). Points to settle before the license is added:
+  - It cannot be taken back: according to the same FAQ, a license once granted is not revocable for copies already in circulation.
+  - May others publish changed versions, and if so under the same conditions (BY-NC-SA)?
+  - The instruction blocks and code examples are meant to be copied into commercial projects. A non-commercial license would forbid exactly that, so they need a separate, permissive software license. Creative Commons itself advises against its licenses for software.
+  - What counts as commercial has to be explained with examples: use inside a company is meant to be allowed, selling the text or a course based on it is not.
 - Terms of the e-book store: rules on content that is also free on the web, on exclusivity, and on the disclosure of text written with AI.
 
 **Contributions (decision by the author):** others can propose changes. Nobody but the author merges them.
@@ -134,7 +138,7 @@ To clarify before publication:
   - Code checks every contribution for invisible characters, HTML, images and new links before anybody reads it.
   - Contributions that change `CLAUDE.md`, CI, or the instruction blocks that readers copy are examined with particular care, because these texts act on agents directly.
 - A file `CONTRIBUTING.md` states these conditions. It is needed before the first contribution is accepted.
-- Rights: contributors keep the copyright in their text. The license of the book and the conditions for contributions must therefore allow the author to use contributed text in the static edition, including a paid one. This has to be settled before the first contribution, since it is hard to obtain afterwards.
+- Rights: contributors keep the copyright in their text. The license of the book and the conditions for contributions must therefore allow the author to use contributed text commercially: in a paid static edition and in paid permissions for others. A contribution made only under the non-commercial license would block both. This has to be settled before the first contribution, since it is hard to obtain afterwards.
 
 **Open questions:**
 
