@@ -116,7 +116,7 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 ### The Lethal Trifecta
 
 - The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term, [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
-- Break any link (usually the outbound channel) and an injection can no longer steal data through this combination, even if an attacker calls the tool. This does not make the tool safe in general: harm that needs no outbound channel remains (see "Operational harm: a second triad" below).
+- Break any link (usually the outbound channel) and an injection can no longer steal data through this combination, even if an attacker calls the tool. This does not make the tool safe in general: harm that needs no outbound channel remains (see "Operational harm: no short recipe" below).
 - The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue.
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
@@ -128,19 +128,20 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 - Put an algorithm on the communication between agents: pass structured data with checked fields instead of free text, and let deterministic code, not a model, control the flow.
 - None of this is an absolute defense; it narrows what a single injection can reach.
 
-#### Operational harm: a second triad
+#### Operational harm: no short recipe
 
 - The lethal trifecta describes data theft ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)). It does not cover an agent that does something it should not do: deletes or encrypts data, silently alters or hides records, blocks a service, triggers payments or orders. In classic terms the trifecta covers confidentiality; operational harm affects integrity and availability. No outbound channel is required, because the harm happens on the spot.
-- Working model of this book, the operational triad. Harm becomes possible when three things meet:
+- Two conditions are enough:
   1. a wrong trigger: an injection in untrusted input, or the agent's own error, misreading of the task or overreach (ch. 4a);
-  2. the power to change something: a tool and permissions that can delete, overwrite, pay, send or reconfigure;
-  3. no independent barrier: the action takes effect without a check in code or a human that the agent cannot bypass.
-- The model regroups what OWASP calls Excessive Agency: damaging actions in response to unexpected, ambiguous or manipulated model output, whatever caused it, with excessive functionality, permissions and autonomy as root causes ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)). Functionality and permissions form the second link, autonomy the third.
-- Difference to the lethal trifecta: the first link cannot be cut completely. Removing untrusted input stops injections, but the agent can still make a mistake. So cut the second or the third link:
-  - the second: no destructive tool, narrow arguments, the user's own permissions, limits on number and amount;
-  - the third: code checks every action against policy, a human confirms irreversible ones (watch for approval fatigue, ch. 2).
-- Reversibility limits the damage when the links hold together anyway: soft delete, versions, backups the agent cannot reach. It does not help where the effect leaves the system, for example a payment or a sent email.
+  2. the power to change something: a tool and permissions that can delete, overwrite, pay, send or reconfigure.
+- This matches what OWASP calls Excessive Agency: damaging actions in response to unexpected, ambiguous or manipulated model output, whatever caused it, with excessive functionality, permissions and autonomy as root causes ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
+- Why there is no rule as short as "cut one link of the trifecta": the trigger cannot be removed completely, because without any untrusted input the agent can still make a mistake; and the power to change something is usually the reason the agent exists. An agent with read-only access is the one simple case.
+- So operational security is a combination of measures, each of which reduces the risk and none of which removes it:
+  - limit the power: least privilege and the user's own permissions (ASI03), narrow tools with validated arguments, per-step tool allowlists (ch. 7 and 8);
+  - check the action: a deterministic policy check of the plan, human confirmation of irreversible steps (ch. 7);
+  - limit the damage: quotas, circuit breakers, a kill switch (ch. 8), reversible changes such as soft delete, versions and backups the agent cannot reach. Reversibility does not help where the effect leaves the system, for example a payment or a sent email;
+  - notice it: monitoring out of the agent's reach and incident response (ch. 16);
+  - test it: attack the paths that combine a stranger's text with a state-changing tool (ch. 17).
 - An injection acts with the agent's own permissions. It amounts to remote code execution only if the agent can run code; an agent that can only send email yields emails in the user's name.
-- Check both triads for every agent: an agent can be safe against data theft and still able to wipe a database.
+- Ask both questions for every agent: can it leak data, and can it do damage? An agent can be safe against data theft and still able to wipe a database.
 - Comparison with Meta's "Agents Rule of Two": it adds "change state" next to "communicate externally" and names forced actions and system disruption as targets, but it still allows an agent two of its three properties at once ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). Objection: untrusted input plus state change is such an allowed pair and can do harm without any private data ([Simon Willison](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/)). Passing the Rule of Two is therefore not proof of safety.
-- Open question: is "no independent barrier" a property of the agent, like the other two links, or simply a missing defense? If the latter, "trigger + power to change" is the more honest pair, and the barrier belongs to the mitigations.
