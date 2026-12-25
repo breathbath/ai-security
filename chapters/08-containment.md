@@ -14,7 +14,7 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
 2. Per-step tool allowlists — the graph decides the set.
 3. Quotas and rate limits: calls, money, actions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) recommends rate limiting to limit the damage before monitoring catches it).
-4. Circuit breakers — automatic stop on anomalies.
+4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, agent without limits).
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
