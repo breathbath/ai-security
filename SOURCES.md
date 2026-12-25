@@ -60,6 +60,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [AI cyberattacks: LLM slop squatting](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting) — IEEE Spectrum
 - [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
@@ -77,7 +78,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) — npm Docs
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) — Sharma et al., 2023
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://arxiv.org/abs/2406.10279) — Spracklen et al., 2024
 
 ## [4b. Training-related model risks](chapters/04b-training-risks.md)
@@ -145,7 +146,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
@@ -209,6 +210,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [AU-5: Response to Audit Logging Process Failures (NIST SP 800-53 Rev. 5)](https://csf.tools/reference/nist-sp-800-53/r5/au/au-5/) — CSF Tools, reproducing NIST
+- [Manage emergency access admin accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) — Microsoft Learn, June 2026
 - [Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols](https://arxiv.org/abs/2510.09462) — Terekhov et al., October 2025
 - [Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors](https://arxiv.org/abs/2602.05066) — Isbarov, Kantarcioglu, February 2026
 - [CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring](https://arxiv.org/abs/2505.23575) — Arnav et al., May 2025
@@ -224,7 +227,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Separation of Duty](https://csrc.nist.gov/glossary/term/separation_of_duty) — NIST CSRC Glossary (SP 800-192)
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [True Attacks, Attack Attempts, or Benign Triggers? An Empirical Measurement of Network Alerts in a Security Operations Center](https://par.nsf.gov//servlets/purl/10530815) — Yang et al., USENIX Security 2024
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 

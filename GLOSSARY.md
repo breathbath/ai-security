@@ -28,6 +28,8 @@ Key terms used throughout the book.
 | Confused deputy | A program with broader rights than its caller that is made to misuse them on the caller's behalf. |
 | Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
 | Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
+| Break-glass access | An emergency right, held by few people, to bypass or suspend a control; every use is alerted, logged and reviewed. |
+| DNS rebinding | A web page's host name is switched to a local address, so the visitor's browser sends the page's requests to a service on the visitor's own machine. |
 | Separation of duty | No single person can both request and approve a sensitive action. |
 | Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
