@@ -17,6 +17,7 @@ Key terms used throughout the book.
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
+| Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
 | Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
