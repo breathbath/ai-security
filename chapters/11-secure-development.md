@@ -13,6 +13,8 @@ part: "Part III. Defense"
 
 ### Security-driven development
 
+- Definition used in this book: security-driven development is the practice of designing the architecture of agent systems and writing their code with the security risks taken into account from the start.
+- It works on two levels. In the architecture, the risks decide how the system is divided: which agents exist, what each may reach, where the checks stand (ch. 12a). In the code, they decide what is written first: the abuse case and its test, then the control, then the feature (the cycle below).
 - Security is not an external requirement and not an addition at the end. It is part of the foundation of the system from day one and a routine of daily work. This is the opposite of deferred security (ch. 12).
 - The idea has established names. CISA calls it Secure by Design: customer security is a core business requirement and not only a technical feature, and it is applied in the design phase ([CISA](https://www.cisa.gov/securebydesign)). NIST notes that few development models address security in detail, so the practices have to be integrated into each one ([NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)).
 - The model for turning the idea into a habit is test-driven development: there the test comes before the code. In security-driven development the question "how could this be abused?" comes before the feature. A similar practice has been described for web applications as security test-driven development ([Boström, 2017](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus)).
