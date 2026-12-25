@@ -25,7 +25,7 @@ Key terms used throughout the book.
 | Agent disguised as a tool | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
 | Self-modifying agent | An agent that can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
 | Unbounded agent | An agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
-| Security by prompt | Building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
+| Prompt-only firewall | Building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
 | A2A (Agent2Agent) | A protocol for communication between agents, as distinct from MCP, which connects an agent to tools and data. |
 | Anti-pattern | A tempting practice of architecture that leads to security problems. The practice is the anti-pattern, the risk is its consequence, and a vulnerability is the concrete weakness that is exploited. |
 | Security-driven development | A philosophy of building software: the architecture and the code of an agent system are designed with the possible attacks in mind from the first day and throughout its life. A term as used in this book. Related established term: Secure by Design. |

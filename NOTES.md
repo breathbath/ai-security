@@ -50,7 +50,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
-- Prompt injection: open agent, security by prompt, trusted because internal
+- Prompt injection: open agent, prompt-only firewall, trusted because internal
 - Data theft and harmful actions: Swiss Army agent, open tool
 - Excessive rights: god agent
 - Poisoned memory: memory shared by everyone
@@ -68,7 +68,7 @@ The catalog in Part IV holds the complete list.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
-| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, security by prompt, trusted because internal, memory shared by everyone |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, prompt-only firewall, trusted because internal, memory shared by everyone |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, unbounded agent, shared resources with critical functions |
 | What gets out | data theft, leaked secrets | direct access to secrets |
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
