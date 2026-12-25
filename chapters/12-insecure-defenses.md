@@ -138,7 +138,19 @@ When one agent changes its role, for example a coding agent that is asked to "qu
 
 Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- Closed tools and closed agents: operation, steps and results are fixed by the design.
+- Rights are derived from the user, not from the convenience of the agent.
+
+#### Tools: what enforces and checks it
+
+- [Semgrep](https://semgrep.dev/docs/writing-rules/overview) with rules for `eval`, `exec`, SQL built from strings and tools without an output schema.
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) for third-party MCP servers and skills.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns tools and agents (how to use them: ch. 11b):
 
@@ -150,7 +162,7 @@ Rules to add to the instructions when the task concerns tools and agents (how to
 - Before you finish, go through the list in this chapter and name every entry that applies to your change.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

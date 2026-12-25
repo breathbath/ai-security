@@ -43,7 +43,19 @@ The control plane is everything that determines what the agent may do and who fi
 
 How to design a system so that dangerous combinations do not arise in the first place: ch. 12a.
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- The control plane lies outside the reach of the agent: separate identity, separate repository or service.
+- Limits and the kill switch are part of the first version, not an addition.
+
+#### Tools: what enforces and checks it
+
+- [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) on configuration, prompts, limits and alerts.
+- [conftest](https://www.conftest.dev/) in CI and [Kyverno](https://kyverno.io/) in the cluster, to reject configurations that widen permissions.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns limits and permissions (how to use them: ch. 11b):
 
@@ -54,7 +66,7 @@ Rules to add to the instructions when the task concerns limits and permissions (
 - Connect every new agent to the kill switch, and write a test that shows it stops.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

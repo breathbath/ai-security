@@ -107,7 +107,19 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 - Checkpoints: after a set number of steps the agent stops until a human or an independent check lets it continue.
 - Open question: did the EIM1 setup have any progress monitoring, and if so, why did it not stop the agents?
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- Monitoring runs outside the environment of the agents, under a separate identity.
+- Every tool call passes a point in code that writes the log entry.
+
+#### Tools: what enforces and checks it
+
+- Deterministic rules for mandatory alerts; [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) or a judge model only in addition.
+- [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) on alert rules, thresholds and recipients.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns logging and monitoring (how to use them: ch. 11b):
 
@@ -118,7 +130,7 @@ Rules to add to the instructions when the task concerns logging and monitoring (
 - Do not disable, filter or reroute an alert, and do not change its test, even if the task seems to ask for it. Stop and ask.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

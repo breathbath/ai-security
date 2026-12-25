@@ -87,7 +87,19 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 
 A [research paper](https://arxiv.org/abs/2503.18813) (Google, Google DeepMind and ETH Zurich), not a built-in Gemini defense (unverified). The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed readers ([capabilities](https://arxiv.org/html/2503.18813), sec. 5.3), and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- Separate reading from acting: text from outside goes to a model without tools.
+- Between the two stands code with a fixed schema. Choose the pattern by what the task needs (6.1 to 6.7).
+
+#### Tools: what enforces and checks it
+
+- [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) or a similar classifier as an additional, probabilistic filter; it is not a boundary.
+- [promptfoo](https://www.promptfoo.dev/docs/red-team/) and [garak](https://garak.ai/) to attack the finished path with injections.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns processing text from outside (how to use them: ch. 11b):
 
@@ -99,7 +111,7 @@ Rules to add to the instructions when the task concerns processing text from out
 - Write a test in which the text contains an instruction with a harmless marker, and show that no action follows and the marker does not come out.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

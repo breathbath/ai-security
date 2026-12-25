@@ -9,7 +9,19 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
 
 ## Outline
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- The process that runs the model holds no secrets; the tool service or a proxy adds them.
+- Each service has its own narrow, short-lived credentials.
+
+#### Tools: what enforces and checks it
+
+- [HashiCorp Vault](https://developer.hashicorp.com/vault/docs/secrets/databases) for database credentials that are generated per service and expire.
+- [Gitleaks](https://gitleaks.io/) or [TruffleHog](https://trufflesecurity.com/trufflehog) before every commit and in CI.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns secrets and access (how to use them: ch. 11b):
 
@@ -20,7 +32,7 @@ Rules to add to the instructions when the task concerns secrets and access (how 
 - If you come across a secret, do not repeat it in your answer; report the file and the line.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

@@ -20,7 +20,12 @@ This repository is a public textbook on AI agent security. It is published as Ma
 ## Central idea
 
 - Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
-- Every chapter that describes a protection in code ends its content with a section "For the coding agent": three to five short rules that a reader can give to a coding agent so that it applies the practices of this chapter. Prohibitions and stop conditions, each checkable, nothing that the chapter does not explain. It is followed by "For the person who reviews": two or three questions for the human control point. Questions that require judgment, not a repetition of the rules as a checklist. The general method and the basic rules are in ch. 11b and are not repeated. Both sections are an appendix: the chapter has to be complete and useful without them. A protection is never described only as an instruction; the principle, the design and the check in code come first.
+- Every chapter that describes a protection in code ends its content with a section "In practice" with four parts, always in this order:
+  1. **Architecture**: how to plan and build it from the start, not what to repair afterwards.
+  2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.
+  3. **Agent**: what to tell the coding agent; three to five short rules, prohibitions and stop conditions, each checkable.
+  4. **Control**: what the person reviews; two or three questions that require judgment, not a repetition of the rules as a checklist.
+- The section applies what the chapter explains and adds nothing unexplained; the chapter has to be complete without it. A protection is never described only as an instruction. The general method and the basic rules are in ch. 11b and are not repeated.
 - Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
 
 ## Balanced discussion

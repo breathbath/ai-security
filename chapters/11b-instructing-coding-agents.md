@@ -86,7 +86,7 @@ The agent that writes the code never decides whether it is good enough. Three co
 | --- | --- | --- |
 | Automatic checks in CI | known patterns: static analysis, dependencies, secrets, attack tests | configuration; the build fails |
 | Reviewing agent in a new session, without the history of the author | the diff against the anti-patterns and the abuse cases | the design review rules below; it reports findings and approves nothing |
-| Person | what the first two cannot judge: intention, acceptable harm, permissions, money, authentication, data flows | the questions "For the person who reviews" in each chapter |
+| Person | what the first two cannot judge: intention, acceptable harm, permissions, money, authentication, data flows | the questions under "Control" in each chapter |
 
 - The author agent cannot merge, and it cannot change the CI configuration, the security tests or the instructions of the other two. Otherwise it is its own controller (ch. 12).
 - The person does not read everything with the same attention. Code owners (CODEOWNERS) are assigned to the sensitive areas; elsewhere CI and the reviewing agent carry most of the work. A person who has to approve everything becomes a rubber stamp (ch. 12).
@@ -103,7 +103,7 @@ General instruction for the person:
 
 ### Rules for a single topic
 
-- The rules for a topic stand in the chapter that explains it, in the section "For the coding agent"; the questions for the reviewer follow directly after it. There the reader sees the reason next to the instruction, and can judge whether it fits the project.
+- The rules for a topic stand in the chapter that explains it, in the section "In practice", which has the same four parts everywhere: architecture (how to plan it), tools (what enforces and checks it), agent (what to tell the coding agent) and control (what the person reviews). The order is deliberate: what the design excludes, nobody has to catch later. There the reader sees the reason next to the instruction, and can judge whether it fits the project.
 - Do not copy all of them into one file. Permanently loaded are only the basic rules above; the rules of a chapter are added when the task touches its topic, as a linked document or in the task itself.
 - A rule without understanding on the part of the person who gives it is of limited use, because somebody has to recognize whether the agent has followed it. Read the chapter first.
 

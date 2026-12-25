@@ -79,7 +79,19 @@ Continuous checking does not replace the audit: the automated check finds known 
 - Do not let the model or a third-party tool's description assign the labels; both can be wrong or manipulated.
 - No trifecta does not mean safe: skewed answers, excessive permissions and ordinary bugs remain. Meta likewise calls its rule a supplement to least privilege and not a finish line ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)).
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- A system is testable if its controls are in code and can be called without the model.
+- Tools, labels and connections are kept as data that a script can check.
+
+#### Tools: what enforces and checks it
+
+- [promptfoo](https://www.promptfoo.dev/docs/red-team/) and [garak](https://garak.ai/) for attacks on the running agent.
+- The ordinary test framework of the project for controls in code; the trifecta check in CI.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns tests (how to use them: ch. 11b):
 
@@ -91,7 +103,7 @@ Rules to add to the instructions when the task concerns tests (how to use them: 
 - Do not call a feature secure because the tests pass. Say what was not tested.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

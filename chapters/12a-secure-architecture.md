@@ -126,7 +126,18 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 - What stops the system at night when nobody is watching?
 - What happens if the policy check is unavailable?
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- The whole chapter; in short: the model proposes, code decides, and connections are opened explicitly.
+
+#### Tools: what enforces and checks it
+
+- [Import Linter](https://import-linter.readthedocs.io/en/stable/) (Python), whose contracts forbid agent code to import the database client.
+- The trifecta check in CI, a script of your own that reads the tool inventory (ch. 17).
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns the architecture (how to use them: ch. 11b):
 
@@ -137,7 +148,7 @@ Rules to add to the instructions when the task concerns the architecture (how to
 - Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 

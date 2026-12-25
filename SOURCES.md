@@ -133,6 +133,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
 - [Safe Links in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about) — Microsoft Learn
 - [The Dual LLM pattern for building AI assistants that can resist prompt injection](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — Simon Willison, 25 April 2023
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [LLM red teaming guide](https://www.promptfoo.dev/docs/red-team/) — Promptfoo
+- [garak: LLM vulnerability scanner](https://garak.ai/) — garak
 
 ## [7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
 
@@ -144,6 +147,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Want an AI agent to do something it refused? Put the request in its plan](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/) — Help Net Security
 - [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) — Anthropic
+- [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
@@ -151,12 +156,22 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
+- [Conftest](https://www.conftest.dev/) — Open Policy Agent
+- [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
+
+## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
+
+- [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
@@ -199,6 +214,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
 - [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
@@ -206,6 +223,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Securing AI Agents with Information-Flow Control](https://arxiv.org/abs/2505.23643) — Costa et al. (Fides), arXiv, May 2025
+- [Import Linter](https://import-linter.readthedocs.io/en/stable/) — Import Linter documentation
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
@@ -257,6 +275,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 

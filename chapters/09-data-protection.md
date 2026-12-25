@@ -34,7 +34,19 @@ A common assumption: "I'll move everything local and the data is protected." A l
 - Developers: write to memory only what the user said, never text from pages, files or tools; show the user every new entry and its origin; keep memory out of steps that read untrusted content.
 - None of this makes a leak impossible. Provider-side protection is probabilistic (ch. 5), so the reliable measure is that sensitive data is not in the context at all.
 
-### For the coding agent
+### In practice
+
+#### Architecture: how to plan it
+
+- Decide per field whether it may leave the system; what is not needed is not loaded into the context.
+- Memory is separate per user and absent from steps that read text from outside.
+
+#### Tools: what enforces and checks it
+
+- [Semgrep](https://semgrep.dev/docs/writing-rules/overview) with rules for fields that must not appear in model calls and logs.
+- A mock of the model provider in the tests, which fails when a synthetic personal record appears in the request.
+
+#### Agent: what to tell the coding agent
 
 Rules to add to the instructions when the task concerns personal data and memory (how to use them: ch. 11b):
 
@@ -46,7 +58,7 @@ Rules to add to the instructions when the task concerns personal data and memory
 - Stop and ask before you store a new kind of personal data.
 ```
 
-### For the person who reviews
+#### Control: what the person reviews
 
 Questions for the control point (who checks what: ch. 11b):
 
