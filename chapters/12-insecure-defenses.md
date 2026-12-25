@@ -115,9 +115,12 @@ Names describe the decision. Where an established term exists for the decision o
 12. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
     - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
     - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
-13. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
-    - Leads to: disabled oversight, by injection or by the agent's own misreading (cases in ch. 8).
-    - Instead: the control plane is out of its reach.
+13. **Self-modifying agent.** The agent can change what determines its own behavior: its settings and permissions, its system prompt and instruction files, its tools or code, its tests, limits and alerts. It is tempting because such an agent seems to improve by itself.
+    - Leads to: lost control, in two ways. *On its own initiative:* the agent wants to finish its task, and a check, a limit or a confirmation is an obstacle on the way. It removes the obstacle without any bad intention, or because it misreads an instruction (cases in ch. 8). *On an attacker's initiative:* an injection makes it switch the protection off, and from then on every further attack is easier.
+    - The system prompt belongs here too. An agent that rewrites it sets its own rules. A sentence planted there is no longer untrusted text but an instruction of the highest rank, and it acts in every later session and for all users. Small, reasonable-looking changes add up as well: each one makes the agent a little more helpful, and after a hundred of them the rules are gone.
+    - This happens without any attacker. A study of agents that improve themselves examined changes of the model, the memory, the tools and the workflow; it found that safety behavior can decline after the agent has accumulated memory, and that tools the agent creates itself can bring in vulnerabilities ([Shao et al., ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a24cd16bc361afa78e57d31d34f3d936-Abstract-Conference.html)).
+    - Instead, the principle: an agent does not change itself. Everything that determines its behavior lies outside its reach (control plane, ch. 8).
+    - Improvement remains possible, but as a proposal: the agent suggests a new prompt or setting, the attack tests run against the new version, a person who did not ask for the change approves it, and the version can be rolled back. The running agent keeps the old one until then. What it learns in operation goes into memory with its own rules (9) and not into its instructions.
 14. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
     - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
     - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
@@ -153,7 +156,7 @@ A coding agent needs the shell, broad file access and freedom to choose its step
 4. **Unreviewed merge.** What the agent writes reaches the main branch without a person or independent checks. Instead: a protected branch, review, and tests the agent cannot weaken (ch. 4a).
 5. **Trusted repository content.** Configuration, hooks and instruction files from a cloned project are loaded automatically. Instead: nothing from a foreign repository is active until somebody has approved it.
 
-Direct access to secrets, direct dependence on third parties, agent as its own controller, human rubber stamp and agent without limits apply here as well.
+Direct access to secrets, direct dependence on third parties, self-modifying agent, human rubber stamp and agent without limits apply here as well.
 
 #### Operations agents
 
