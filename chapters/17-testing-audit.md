@@ -64,7 +64,8 @@ The idea is known as toxic flow analysis: a graph of possible tool sequences, wi
 - an input changes: a new data source, a new field, or an existing source that strangers can now write to;
 - access to private data changes, for the agent itself or for anything it can reach;
 - an agent joins or leaves, or gets a new connection. The check then covers the whole graph, not only the new agent: it may supply exactly the missing link for agents that were safe before;
-- long-term memory is introduced or shared (dormant injection, ch. 3).
+- long-term memory is introduced or shared (dormant injection, ch. 3);
+- any part of the prompt changes, including skills and tool descriptions. The attack tests then run against every variant of the assembled prompt (ch. 11a).
 
 How to make this happen without relying on memory or discipline:
 
