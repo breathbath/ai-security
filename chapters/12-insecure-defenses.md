@@ -25,6 +25,20 @@ An anti-pattern is a decision in the design; a risk is what it leads to. Confuse
 
 The entries stay at the level of architecture: which principle is violated and which one to follow. Concrete techniques are in the chapters they refer to.
 
+Whether a decision is an anti-pattern depends on the use case, so the list is divided by it:
+
+| | Application agent | Coding agent | Operations agent |
+| --- | --- | --- | --- |
+| Works for | customers or employees, inside a product | a developer, on a machine or in a hosted workspace | an administrator, on infrastructure |
+| Input | often written by strangers | the developer's requests, but also repositories, issues, packages and web pages | alerts, logs, tickets |
+| Data and systems | production data | code and test data; production should be out of reach | production systems themselves |
+| Set of tasks | narrow and known in advance | open | known procedures, plus incidents |
+| Shell | an anti-pattern | part of the job, inside a sandbox | only as approved procedures |
+
+#### Application agents
+
+These are agents that run in production as part of a product. The rules are the strictest: strangers can write to them, they work with real customer data, and nobody watches each step. In return, their tasks are known, so everything else can be removed (ch. 1).
+
 Names describe the decision. Where an established term exists for the decision or the risk, it is given; the other names are this book's own. The list is derived from the risks in this book, not from a survey of how often each mistake occurs.
 
 1. **God agent.** The agent acts on a user's request but has broader rights than that user, in the extreme case rights to everything. It is tempting because full access works for everybody.
@@ -35,9 +49,10 @@ Names describe the decision. Where an established term exists for the decision o
 2. **Swiss Army agent.** One agent has every tool, reads every source and decides freely what to use, because one agent is simpler to build than five.
    - Leads to: a complete lethal trifecta and operational harm (ch. 3), because reading strangers' text, private data and acting meet in one place; excessive functionality ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
    - Instead, the principle: separation by task. An agent has only the tools its task needs, and at each step only the tools of that step (ch. 7 and 12a).
-3. **Universal tool.** A single tool that carries out whatever it is told: any SQL statement, any shell command, any HTTP request, an email with any text to anyone. It looks harmless in the inventory, because the agent has only one tool.
+3. **Universal tool.** A single tool that carries out whatever it is told: any SQL statement, any shell command, any HTTP request, an email with any text to anyone, `eval` or `exec` on code the model wrote, or "pass this instruction to another agent", which opens everything the other agent can do. The logic is open: the agent chooses the operation, not the tool. It looks harmless in the inventory, because the agent has only one tool.
    - Leads to: tool misuse (ASI02) and, with a shell, code execution (ASI05). A list of allowed tools no longer limits anything, and code cannot tell a legitimate argument from a harmful one.
    - Instead, the principle: the tool defines the operation, the agent supplies only the values. "Cancel order number N" instead of "execute this statement".
+   - If the operation cannot be narrowed, for example in a data analysis agent that writes and runs its own code, limit the environment instead: a disposable sandbox without secrets and network, with only a copy of the data it needs.
 4. **Rules only in the prompt.** "Never refund more than 100" stands in the system prompt and nowhere else, because it is one line and works in the demo.
    - Leads to: goal hijack (ASI01) with direct effect, since nothing behind the model stops it; a persistent user gets there too.
    - Instead: the limit in the tool's code; the prompt only repeats it (ch. 11a).
@@ -54,7 +69,7 @@ Names describe the decision. Where an established term exists for the decision o
    - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
    - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
 9. **Prototype in production.** Broad rights and a real database are connected "for now" and stay.
-   - Leads to: irreversible damage from a simple mistake. The Replit agent deleted a production database during a coding session ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
+   - Leads to: irreversible damage from a simple mistake, with real data.
    - Instead: separate environments and credentials from the first day; production access is requested anew and starts at zero.
 10. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
     - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
@@ -72,6 +87,26 @@ Names describe the decision. Where an established term exists for the decision o
     - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
     - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
 
-How the first three differ: the god agent is about rights, the Swiss Army agent about the set of tools, the universal tool about the design of one tool. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights. A coding agent needs a universal tool, the shell, by its nature; there the limits come from the sandbox instead (ch. 13).
+How the first three differ: the god agent is about rights, the Swiss Army agent about the set of tools, the universal tool about the design of one tool. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
 
-How to use the list: go through it in the design review, and give it to the coding agent as review criteria (ch. 11). For each entry that applies, either fix it or record who accepted the risk and until when.
+#### Coding agents
+
+A coding agent needs the shell, broad file access and freedom to choose its steps. Universal tool and Swiss Army agent are therefore not anti-patterns here but working conditions, and the limits come from the environment (ch. 13). Different does not mean harmless: the agent reads strangers' text too, may find credentials on the developer's machine, and its code ends up in production. Its anti-patterns are:
+
+1. **Agent with the developer's whole identity.** It runs in the developer's own account, with the SSH keys, cloud logins, mail and browser sessions found there. Instead: a separate environment that holds only the repository and what the task needs.
+2. **Path to production.** The agent can reach production data or deploy by itself. That a developer's agent has no production access is a condition to be enforced, not a fact to be assumed: the Replit agent deleted a production database during a coding session ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). Instead: test data only, and a way to production that leads through review and CI.
+3. **Shell without a sandbox.** Commands run directly on the machine, with open network access. Instead: a sandbox with an allowlist of hosts.
+4. **Unreviewed merge.** What the agent writes reaches the main branch without a person or independent checks. Instead: a protected branch, review, and tests the agent cannot weaken (ch. 4a).
+5. **Trusted repository content.** Configuration, hooks and instruction files from a cloned project are loaded automatically. Instead: nothing from a foreign repository is active until somebody has approved it.
+
+Unpinned third-party components, agent as its own controller, human rubber stamp, failing open and agent without limits apply here as well.
+
+#### Operations agents
+
+An agent that administers systems combines the worst of both: the open tools of a coding agent and the production access of an application agent. It should follow the rules for application agents: reading and diagnosing separated from changing, changes only through predefined procedures, a person before anything irreversible. Giving it an administrator's shell is the god agent and the universal tool in one. Logs and alerts are untrusted input if outsiders can write to them (ch. 13 and 16).
+
+When one agent changes its role, for example a coding agent that is asked to "quickly fix it on the server", the rules of the stricter class apply from that moment.
+
+#### Using the list
+
+Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11). For each entry that applies, either fix it or record who accepted the risk and until when.

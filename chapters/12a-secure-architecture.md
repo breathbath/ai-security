@@ -12,6 +12,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 ### Starting point
 
 - Assume that the model will at some point do what an attacker wants, or make a serious mistake by itself. The architecture decides what happens then. General-purpose agents are unlikely to give reliable guarantees with current models, while application-specific ones can be secured through system design ([Beurer-Kellner et al.](https://arxiv.org/html/2506.08837)).
+- Scope: agents that run in production as part of an application. Coding agents have different working conditions and their own chapter (ch. 13); how the classes differ: ch. 12.
 - The model proposes, code decides. Everything below follows from this sentence.
 - Trade-off: the design costs flexibility and development time. How strict it has to be depends on what the agent can damage; a read-only assistant over public documents does not need all of it.
 
