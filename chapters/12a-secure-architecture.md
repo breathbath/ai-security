@@ -21,7 +21,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).
-5. **Define the tools**, one operation each, with narrow arguments (ch. 12, Swiss Army tool).
+5. **Define the tools**, one operation each, with narrow arguments (ch. 12, universal tool).
 6. **Place the checkpoints**: policy check, human confirmation, limits.
 7. **Only then write prompts.** If the design is safe only with a perfect prompt, go back to step 3.
 
