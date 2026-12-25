@@ -43,7 +43,7 @@ The control plane is everything that determines what the agent may do and who fi
 
 ### Missing limits: the runaway agent
 
-- The vulnerability: nothing bounds the number of steps, retries, calls or the cost of a run. No attacker is needed; an agent that is stuck in a loop calls the same tool again and again. The architectural cause is usually an open agent, which decides by itself when it is finished (ch. 12).
+- The vulnerability: a limit is missing, for the number of steps, retries or calls or for the cost of a run. If limits were never planned at all, the anti-pattern "agent without limits" is behind it (ch. 12). No attacker is needed; an agent that is stuck in a loop calls the same tool again and again.
 - What happens:
   - *Consumed resources:* tokens, memory, computing time and money run out, and no useful work is done. An attacker can cause the loop on purpose (denial of wallet).
   - *Repeated effects:* if the tool changes something, every call is real. The customer gets the same email a hundred times, or the refund is paid five times.
