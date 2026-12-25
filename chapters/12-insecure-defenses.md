@@ -60,41 +60,48 @@ Names describe the decision. Where an established term exists for the decision o
    - Where free text is the task itself, for example reading a customer's email or searching documents, it cannot be removed, only contained. In the input it is stored or displayed as data and never interpreted. In the output it carries the untrusted label and goes to a quarantined reader without tools, not to the agent that acts (ch. 6 and 7).
    - A model inside a tool is acceptable if it has no tools of its own and code validates its result against the fixed structure.
    - If the operation cannot be narrowed, for example in a data analysis agent that writes and runs its own code, limit the environment: a disposable sandbox without secrets and network, with only a copy of the data it needs.
-4. **Rules only in the prompt.** "Never refund more than 100" stands in the system prompt and nowhere else, because it is one line and works in the demo.
+4. **Open agent.** The same three properties, applied to the agent itself. It is built as a general assistant with a company logo: anyone can ask it anything, it takes on any task, and it can answer with anything. An agent made to rate reviews should not be able to deliver program code, and a support agent should not discuss philosophy.
+   - *Open input:* it takes in any text from anyone as a possible instruction. *Open scope:* nothing in the design says what its task is. *Open output:* whatever the model produces leaves the agent.
+   - Leads to: goal hijack (ASI01) that nobody notices, because no answer counts as wrong; statements in the company's name that it never intended; the company pays for other people's use of the model. Reported case (December 2023): screenshots showed a car dealer's website chatbot answering a question about Python code and agreeing to sell a car for one dollar; the author of the report could not fully verify them ([The Autopian](https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/)).
+   - Instead, the principle: a closed agent. The design defines one task, the inputs that belong to it and the possible results, and code enforces the last two. The review agent returns a rating from 1 to 5 and a category from a list; anything else is rejected. It then cannot deliver code, whatever the model was talked into.
+   - The model inside stays unpredictable; the design closes what surrounds it. An instruction such as "talk only about orders" helps, but it is a request to the model (see 5).
+   - In a conversation the output cannot be closed completely. Reduce it: the model selects the customer's concern from a list, and code answers standard cases with prepared text; prices, promises and deadlines come only from the database; code removes program code, links and overlong answers. A check for off-topic requests is useful but probabilistic.
+   - Closing one property is not enough. With a closed output, an injection can still trigger a tool; with a closed input, the model can still make a mistake.
+5. **Rules only in the prompt.** "Never refund more than 100" stands in the system prompt and nowhere else, because it is one line and works in the demo.
    - Leads to: goal hijack (ASI01) with direct effect, since nothing behind the model stops it; a persistent user gets there too.
    - Instead: the limit in the tool's code; the prompt only repeats it (ch. 11a).
-5. **Trusted because internal.** Text from the company's own database, ticket system or logs is treated as safe.
+6. **Trusted because internal.** Text from the company's own database, ticket system or logs is treated as safe.
    - Leads to: stored injection, because a stranger wrote it through a form, a review or a fake error report (agentjacking, ch. 13).
    - Instead: trust depends on who could write the field, not on where it is stored (ch. 7).
-6. **Free text between agents.** Agents pass prose to each other, because models understand it so well.
+7. **Free text between agents.** Agents pass prose to each other, because models understand it so well.
    - Leads to: an injection that travels along the chain, where each agent takes it for a colleague's request (ASI07, ASI08).
    - Instead: a fixed schema checked by code (ch. 12a).
-7. **Memory shared by everyone.** All agents or users write to one long-term memory, because it makes the system "learn".
+8. **Memory shared by everyone.** All agents or users write to one long-term memory, because it makes the system "learn".
    - Leads to: memory poisoning (ASI06); one planted entry affects everybody, possibly weeks later (dormant injection, ch. 3).
    - Instead: memory per user and per agent, origin recorded, an expiry date.
-8. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
+9. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
    - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
    - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
-9. **Prototype in production.** Broad rights and a real database are connected "for now" and stay.
-   - Leads to: irreversible damage from a simple mistake, with real data.
-   - Instead: separate environments and credentials from the first day; production access is requested anew and starts at zero.
-10. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
+10. **Prototype in production.** Broad rights and a real database are connected "for now" and stay.
+    - Leads to: irreversible damage from a simple mistake, with real data.
+    - Instead: separate environments and credentials from the first day; production access is requested anew and starts at zero.
+11. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
     - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
     - Instead: tools return only defined fields; secrets stay outside the agent's process; output is scanned for credentials.
-11. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
+12. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
     - Leads to: rug pull (ASI04), a later update that changes what they do.
     - Instead: an approved copy with version and hash; an update is a new approval.
-12. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
+13. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
     - Leads to: disabled oversight, by injection or by the agent's own misreading (cases in ch. 8).
     - Instead: the control plane is out of its reach.
-13. **Failing open** ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)). If the check times out or crashes, the action runs, so that users are not blocked.
+14. **Failing open** ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)). If the check times out or crashes, the action runs, so that users are not blocked.
     - Leads to: a bypass; an attacker only has to break the check.
     - Instead: fail closed, with an alert and a manual path for urgent cases.
-14. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
+15. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
     - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
     - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
 
-How the first three differ: the god agent is about rights, the Swiss Army agent about the set of tools, the open tool about the design of one tool. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
+How the first four differ: the god agent is about rights, the Swiss Army agent about the set of tools, the open tool about the design of one tool, the open agent about the task and the answers. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
 
 #### Coding agents
 
