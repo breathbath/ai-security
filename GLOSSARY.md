@@ -17,6 +17,8 @@ Key terms used throughout the book.
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
+| Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
+| Universal tool | A tool that executes whatever it is told, such as any SQL statement or shell command, so that its arguments cannot be checked. A term of this book. |
 | Anti-pattern | A tempting design decision that leads to a security risk. The decision is the anti-pattern, the risk is its consequence. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
