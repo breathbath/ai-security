@@ -9,6 +9,13 @@ Coding agents make protection cheap to write, but they do not add it by themselv
 
 ## Outline
 
+### What instructions can and cannot replace
+
+- An instruction is the last and weakest link of a chain: a person understands the risk, the design excludes it where possible, building blocks and checks in code enforce the rest, and only then does an instruction help the agent to use all this correctly.
+- Without the first links it has little value. "Do not build open tools" is of no use in a project in which every existing tool is open and nobody on the team knows why that matters.
+- A test for a rule: if the agent ignored it, what would happen? If the answer is "harm", the protection is missing in the design or in a check, and the instruction only hides the gap.
+- So the other chapters explain risks, principles and architecture; the instructions at their end are an aid for applying them, not a summary.
+
 ### Why instructions are needed
 
 - Code that works is not automatically secure: in Veracode's tests of many models, about 44% of the tasks produced code with a known vulnerability ([Veracode, July 2026](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk); a vendor of security testing).
