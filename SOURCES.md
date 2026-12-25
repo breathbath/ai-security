@@ -192,6 +192,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11a. Secure Prompting](chapters/11a-secure-prompting.md)
 
+- [An AI agent hacked McKinsey's internal AI platform in two hours using a decades-old technique](https://the-decoder.com/an-ai-agent-hacked-mckinseys-internal-ai-platform-in-two-hours-using-a-decades-old-technique/) — The Decoder, 11 March 2026
+- [InceptionRAG: Stealthy Poisoning Attack Against Retrieval-Augmented Generation](https://arxiv.org/pdf/2609.16818) — Zhang et al., arXiv, September 2026
+- [McKinsey AI agent hacked: Lilli](https://www.thestack.technology/mckinsey-ai-agent-hacked-lilli/) — The Stack, 12 March 2026
 - [Benign in Isolation, Harmful in Composition: Security Risks in Agent Skill Ecosystems](https://arxiv.org/html/2606.15242) — Xie et al., arXiv, June 2026
 - [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024

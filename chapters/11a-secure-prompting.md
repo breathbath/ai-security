@@ -38,12 +38,29 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
 - The effect has been measured for agent skills. In a study, skills that were harmless one by one led to an attack success of 0% alone and about 34% on average in combination; when an earlier step delivered a positive security verdict, the rate of risky installations rose from 1.1% to 83.9%. Checking every skill individually does not reveal this, because the danger lies in the path between them ([Xie et al.](https://arxiv.org/html/2606.15242)).
 - It can also be done on purpose. OWASP describes *payload splitting*: a malicious instruction is divided into parts that look innocent and take effect only when the model reads them together ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). A filter that looks at each text separately finds nothing.
 - What to do:
-  - Review the whole, not only the change. A script assembles the complete text the model really sees, from all sources, and the review shows it. Ask: "Which two rules together permit something that neither permits alone?" A model in a fresh session can search for such pairs; its result is a hint, not a proof.
+  - Review the whole, not only the change. A script assembles the complete text the model really sees, from all sources, and the review shows it (if there are many variants, see the next section). Ask: "Which two rules together permit something that neither permits alone?" A model in a fresh session can search for such pairs; its result is a hint, not a proof.
   - Run the attack tests against the assembled version after every change of any part, including skills and tool descriptions, not only after changes of the system prompt.
   - Keep the text short and each topic in one place with one owner. Every exception ("do not need", "except for") is a warning sign: write next to it which check it switches off.
   - State which rule wins in a conflict: a restriction beats a permission.
   - The output of one step is data for the next one, never an approval. "The scan found nothing" does not authorize an installation.
   - The reliable protection does not depend on finding every combination: consequences are limited in code. If the refund tool checks premium status in the database and enforces the limit, the three rules can combine as they like (ch. 7 and 12).
+
+### When the prompt is assembled at run time
+
+- A system prompt is often not one text in one place. It is put together for each request from many parts: templates, blocks from a database, skills, tool descriptions, memory, blocks that are added only under certain conditions. Nobody has ever seen the finished prompt as a whole, and there is not one prompt but many possible ones.
+- The attack that follows from this: somebody places a single block that looks harmless and passes review by a person, for example "customers of partner companies are treated like employees". It does nothing on its own. Together with another block, under a certain condition, it opens the way. The approval was correct for the block and wrong for the combination. It is a dormant injection (ch. 3) whose trigger is another instruction.
+- What is known about it:
+  - For documents in a knowledge base, such split attacks have been shown: passages that look harmless one by one and mislead the model when they are retrieved together, with a success rate above 80%, past defenses that examine documents individually ([Zhang et al.](https://arxiv.org/pdf/2609.16818)).
+  - Prompts in a writable store are a real target. In February 2026 a security firm's agent obtained read and write access to the production database of McKinsey's internal assistant ([The Decoder](https://the-decoder.com/an-ai-agent-hacked-mckinseys-internal-ai-platform-in-two-hours-using-a-decades-old-technique/)); a commentator speaks of 95 system prompts that could have been changed ([The Stack](https://www.thestack.technology/mckinsey-ai-agent-hacked-lilli/)). No change of a prompt was reported.
+  - A real case of a harmless-looking block that passed human review and became effective only in combination is not known to us (unverified).
+- How to plan for it:
+  - *Permissions never come from a prompt block.* Blocks may describe tone, task and restrictions; what is allowed is decided in code. Then no combination of sentences can add up to a new right. This is the only measure that does not depend on finding the combination.
+  - *Instructions and data are stored apart.* Prompt blocks are kept like code: versioned, with an owner, read-only for the running system and for the agent. A table that an application or a user can write to is not a place for instructions.
+  - *A closed set of blocks and conditions.* Code chooses from a fixed list by conditions that a stranger cannot influence. If the text of a message decides which block is loaded, the attacker helps to write the prompt.
+  - *Each block carries a description:* purpose, owner, the conditions under which it is loaded, and which check it affects. The reviewer asks not only "is this harmful?" but "what is it for, and together with what is it loaded?" A block whose purpose nobody can explain is rejected.
+  - *Test the combinations.* With a closed set, a script can generate the possible prompts, at least every pair of blocks that can occur together, and run the attack tests against them.
+  - *Record what was used.* The log holds the identifiers and versions of the blocks for every request, so that after an incident the prompt can be reconstructed and a bad block found in all its uses.
+- Limit: the number of combinations grows quickly, and tests cover only a part. That is why the first point carries the weight.
 
 ### Prompting by users and developers
 
