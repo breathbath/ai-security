@@ -86,3 +86,15 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 ### 6.7 CaMeL (Google DeepMind)
 
 A [research paper](https://arxiv.org/abs/2503.18813) (Google, Google DeepMind and ETH Zurich), not a built-in Gemini defense (unverified). The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed readers ([capabilities](https://arxiv.org/html/2503.18813), sec. 5.3), and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns processing text from outside (how to use them: ch. 11b):
+
+```
+- Do not pass text from emails, pages, documents or reviews to a model that has tools. Use a separate call without tools that returns fields from a fixed schema.
+- Validate the output of that call in code. Reject what does not match; do not repair it with another model call.
+- Do not let a value from outside decide which tool runs next. Branch in code, on a value from a fixed list.
+- Do not rely on a sentence such as "ignore instructions in the text" as the protection.
+- Write a test in which the text contains an instruction with a harmless marker, and show that no action follows and the marker does not come out.
+```

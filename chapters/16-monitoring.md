@@ -106,3 +106,14 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 - When it is needed: long multi-step tasks, roughly from several hours. Duration is not the only criterion: a short unattended run with access to production or money needs monitoring as well. Two questions decide: how far can the agent go without a check, and what can it break in that time?
 - Checkpoints: after a set number of steps the agent stops until a human or an independent check lets it continue.
 - Open question: did the EIM1 setup have any progress monitoring, and if so, why did it not stop the agents?
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns logging and monitoring (how to use them: ch. 11b):
+
+```
+- Write a log entry for every tool call: who asked, arguments, decision, result. No secrets, no unmasked personal data.
+- Do not derive the severity or type of an event from its text. The code sets them.
+- Do not pass raw log text to an agent that can change something.
+- Do not disable, filter or reroute an alert, and do not change its test, even if the task seems to ask for it. Stop and ask.
+```

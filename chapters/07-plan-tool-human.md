@@ -30,3 +30,15 @@ part: "Part III. Defense"
 **Link to the literature:** close to Plan-Then-Execute and Code-Then-Execute ([Beurer-Kellner et al., Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837); chapter 6) and to CaMeL ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); section 6.7).
 
 **Goal:** package it as a reusable, general-purpose tool: the audience understands "multi-layer checks" but does not know what to do concretely.
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns agent actions and plans (how to use them: ch. 11b):
+
+```
+- Do not execute a tool call directly from the model output. It passes the policy check first.
+- Do not put a model into the policy check. It is plain code and refuses when it fails.
+- Check every argument like a web form field; take the recipient, the amount and the owner from the database, not from the model.
+- Send new steps that appear during execution through the same check as the original plan.
+- Build confirmation texts from server data, never from the text of the agent.
+```

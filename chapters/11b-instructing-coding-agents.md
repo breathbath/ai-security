@@ -71,6 +71,12 @@ At the end, report:
 
 For applications that contain agents, add the rules from the cookbook recipe "Security rules for the agent that builds agents".
 
+### Rules for a single topic
+
+- The rules for a topic stand in the chapter that explains it, in the section "For the coding agent". There the reader sees the reason next to the instruction, and can judge whether it fits the project.
+- Do not copy all of them into one file. Permanently loaded are only the basic rules above; the rules of a chapter are added when the task touches its topic, as a linked document or in the task itself.
+- A rule without understanding on the part of the person who gives it is of limited use, because somebody has to recognize whether the agent has followed it. Read the chapter first.
+
 ### The order of work with the agent
 
 1. **Before the code:** ask for the abuse cases and the plan, without code. A person compares them with the list of harms (ch. 11).

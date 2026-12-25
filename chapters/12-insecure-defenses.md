@@ -137,3 +137,15 @@ When one agent changes its role, for example a coding agent that is asked to "qu
 #### Using the list
 
 Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns tools and agents (how to use them: ch. 11b):
+
+```
+- Do not create a tool that accepts SQL, a command, code, any URL or an instruction for another agent.
+- Do not return raw pages, exception texts or free text from a tool. Define an output schema; use error codes.
+- Do not give a tool a free-text field without marking it as untrusted and naming who reads it.
+- Do not let an agent act with rights its user does not have.
+- Before you finish, go through the list in this chapter and name every entry that applies to your change.
+```

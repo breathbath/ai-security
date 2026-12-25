@@ -78,3 +78,15 @@ Continuous checking does not replace the audit: the automated check finds known 
 - The analysis is only as good as the labels. A missing "stranger could have written this" hides the path. Label by field where possible, treat unlabeled tools as having all three labels, and let changes to labels go through owner review.
 - Do not let the model or a third-party tool's description assign the labels; both can be wrong or manipulated.
 - No trifecta does not mean safe: skewed answers, excessive permissions and ordinary bugs remain. Meta likewise calls its rule a supplement to least privilege and not a finish line ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)).
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns tests (how to use them: ch. 11b):
+
+```
+- For every new tool, data source or permission, add an attack test together with the feature.
+- Do not delete, skip or weaken a security test. If it fails, report it.
+- Use synthetic secrets and harmless markers only.
+- Test a control in code with exact expectations. Test the behavior of the model several times and report the rate, not one success.
+- Do not call a feature secure because the tests pass. Say what was not tested.
+```

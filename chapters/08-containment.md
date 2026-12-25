@@ -42,3 +42,14 @@ The control plane is everything that determines what the agent may do and who fi
 - Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.
 
 How to design a system so that dangerous combinations do not arise in the first place: ch. 12a.
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns limits and permissions (how to use them: ch. 11b):
+
+```
+- Do not give an agent write access to its own configuration, prompts, permissions, logs or alerts.
+- Do not add an agent or a loop without limits on steps, time and cost, enforced outside the agent.
+- Do not widen a permission to make an error disappear. Name the missing permission and ask.
+- Connect every new agent to the kill switch, and write a test that shows it stops.
+```

@@ -125,3 +125,14 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 - Where does free text cross a boundary between components?
 - What stops the system at night when nobody is watching?
 - What happens if the policy check is unavailable?
+
+### For the coding agent
+
+Rules to add to the instructions when the task concerns the architecture (how to use them: ch. 11b):
+
+```
+- Do not import a database or HTTP client in agent code. Use the tool interface.
+- Do not connect two agents directly or through a shared store. Propose a schema and ask.
+- Register every new tool with its input and output schema, labels, limits and permitted steps.
+- Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
+```
