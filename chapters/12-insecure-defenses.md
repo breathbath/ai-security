@@ -98,9 +98,10 @@ Names describe the decision. Where an established term exists for the decision o
     - Leads to: protection that cannot repair the design. A filter in front of a god agent leaves a god agent; an audit describes one day (ch. 2). Every feature between two audits is decided without the question of how it can be abused.
     - Instead, the principle: security-driven development (ch. 11). Security is a property of the design from day one and part of every decision afterwards. Specialists help and check, but the team that builds the system is responsible.
     - This does not argue against layers. Defense in depth needs several of them; the mistake is to rely on a layer in place of a sound design.
-12. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context.
-    - Leads to: leaked credentials. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
-    - Instead: tools return only defined fields; secrets stay outside the agent's process; output is scanned for credentials.
+12. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context. It is tempting because the log is "internal" and nobody looks at it.
+    - Leads to: leaked secrets in two ways. *Through the agent:* the key is in its context, and any injection can send it out. In the monitoring this looks like an ordinary answer, so nobody notices. *Through the log itself:* logs are kept for a long time and copied to collectors, dashboards, backups and service providers. Stolen logs are often considered harmless; with a key in them they are not. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
+    - Instead, the principle: a secret never reaches a place that prints. It stays outside the agent's process, where a proxy or the tool service adds it (ch. 10); then there is nothing to log. As a second layer, code masks secrets before the entry is written, not when somebody reads it, and tools return only defined fields.
+    - Masking recognizes only known patterns. A secret that was found in a log counts as leaked and is replaced, even if there is no sign of misuse.
 13. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
     - Leads to: rug pull (ASI04), a later update that changes what they do.
     - Instead: an approved copy with version and hash; an update is a new approval.

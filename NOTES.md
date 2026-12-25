@@ -125,7 +125,7 @@ To clarify before publication:
 - License (decision by the author): free to read and use with attribution, but nobody earns money with the book without paying the author a share. This corresponds to a non-commercial license for the public, such as Creative Commons BY-NC, together with separate paid permissions on request. Creative Commons describes this combination as dual licensing ([Creative Commons FAQ](https://creativecommons.org/faq/)). Points to settle before the license is added:
   - It cannot be taken back: according to the same FAQ, a license once granted is not revocable for copies already in circulation.
   - May others publish changed versions, and if so under the same conditions (BY-NC-SA)?
-  - The instruction blocks and code examples are meant to be copied into commercial projects. A non-commercial license would forbid exactly that, so they need a separate, permissive software license. Creative Commons itself advises against its licenses for software.
+  - The instruction blocks and code examples are meant to be copied into commercial projects. A non-commercial license would forbid exactly that. Decision by the author: they may be copied freely, also into commercial projects, under a separate, permissive software license (to be chosen, for example MIT or Apache 2.0). Creative Commons itself advises against its licenses for software.
   - What counts as commercial has to be explained with examples: use inside a company is meant to be allowed, selling the text or a course based on it is not.
 - Terms of the e-book store: rules on content that is also free on the web, on exclusivity, and on the disclosure of text written with AI.
 

@@ -15,6 +15,7 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
 
 - The process that runs the model holds no secrets; the tool service or a proxy adds them.
 - Each service has its own narrow, short-lived credentials.
+- Logs are treated as a place that will leak at some point: code masks secrets before an entry is written, and a secret found in a log is replaced.
 
 #### Tools: what enforces and checks it
 
