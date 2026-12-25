@@ -20,7 +20,7 @@ Key terms used throughout the book.
 | Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
 | Open tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
 | Open agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
-| Anti-pattern | A tempting design decision that leads to a security risk. The decision is the anti-pattern, the risk is its consequence. |
+| Anti-pattern | A tempting practice of architecture that leads to security problems. The practice is the anti-pattern, the risk is its consequence, and a vulnerability is the concrete weakness that is exploited. |
 | Security-driven development | A philosophy of building software: the architecture and the code of an agent system are designed with the possible attacks in mind from the first day and throughout its life. A term as used in this book. Related established term: Secure by Design. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |

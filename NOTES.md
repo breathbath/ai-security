@@ -54,12 +54,12 @@ Ideas and decisions that do not belong to a single chapter.
 - Data theft and harmful actions: Swiss Army agent, open tool
 - Excessive rights: god agent
 - Poisoned memory: memory shared by everyone
-- Compromised components: unpinned third-party components
+- Compromised components: direct dependence on third parties
 - Infection between agents: free text between agents
-- Leaked secrets: secrets in tool output and logs
+- Leaked secrets: direct access to secrets
 - Misplaced trust of people: human rubber stamp
 - Runaway cost: agent without limits
-- Failures nobody notices: agent as its own controller, failing open
+- Failures nobody notices: agent as its own controller
 - All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
 
 The catalog in Part IV holds the complete list.
@@ -70,9 +70,9 @@ The catalog in Part IV holds the complete list.
 | --- | --- | --- |
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, rules only in the prompt, trusted because internal, memory shared by everyone |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, agent without limits |
-| What gets out | data theft, leaked secrets | secrets in tool output and logs |
-| Whom the agent is connected to | infection between agents, compromised components | free text between agents, unpinned third-party components |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, agent as its own controller, failing open |
+| What gets out | data theft, leaked secrets | direct access to secrets |
+| Whom the agent is connected to | infection between agents, compromised components | free text between agents, direct dependence on third parties |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, agent as its own controller |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
@@ -83,7 +83,7 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 - No fixed number of chapters. The five groups are stable, the entries inside them grow.
 - Entries have names, not positions: files are named after the risk (`risks/prompt-injection.md`), references use the name. With "ch. 7" every insertion would break the references in the whole book.
 - Admission of a new risk: it is described by a source or shown by an incident, it does harm that no existing entry covers, and it can be recognized in a system. Otherwise it becomes a section or a case of an existing entry.
-- Admission of a new anti-pattern: it is a decision in the design and leads to at least one risk in the list.
+- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as deferred security, are kept in a group of their own.
 - Entries can also be merged or retired; the old name then points to the new place.
 - An index page lists all entries with one line each and the date of the last review.
 - Sources to follow: vulnerability databases and advisories (CVE/NVD, GitHub advisories), incident collections, OWASP and MITRE ATLAS, research groups and vendor reports. Text from these pages is untrusted data (CLAUDE.md, "Review before publishing").

@@ -12,7 +12,7 @@ Some defenses rest on a sound idea but are implemented in a way that does not ho
 - Permission checks in a wrapper or the prompt rather than in the tool itself on the backend — like frontend validation, which is bypassable ([OWASP Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)); OWASP calls for authorization in downstream systems instead of relying on the LLM ([LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/), complete mediation).
 - A blocklist of words and regexes against injections instead of an allowlist of actions.
 - Secrets in environment variables or .env files the agent can access.
-- Fail open: if the check crashed or the judge didn't respond, the action runs anyway.
+- Fail open ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)): if the check crashed or the judge didn't respond, the action runs anyway, so that users are not blocked. An attacker then only has to break the check. Instead: fail closed, with an alert and a manual path for urgent cases.
 - Checking each step without history — bypass "one step at a time".
 - An untrusted label on the whole system rather than on a field; or a label that gets lost when data is passed along.
 - Logs and constraints the agent can read or modify itself.
@@ -21,7 +21,9 @@ Some defenses rest on a sound idea but are implemented in a way that does not ho
 
 ### Anti-patterns in the design of agent systems
 
-An anti-pattern is a decision in the design; a risk is what it leads to. Confused deputy, for example, is not an anti-pattern but a consequence: it appears when an agent acts with its own broad rights instead of the rights of the person asking. The risks are described in chapters 3 and 4a. This list helps to recognize, in a design or in code, the decisions that produce them.
+An anti-pattern is a practice of architecture that leads to security problems; a risk is what it leads to, and a vulnerability is the concrete weakness that somebody exploits. Confused deputy, for example, is not an anti-pattern but a consequence: it appears when an agent acts with its own broad rights instead of the rights of the person asking. The risks are described in chapters 3 and 4a. A key in a log file is likewise a vulnerability; the anti-pattern behind it is that the agent holds the key at all. The difference matters for the repair: a vulnerability can be closed, but as long as the practice remains, the next one appears.
+
+This list helps to recognize, in a design or in code, the decisions that produce them.
 
 The entries stay at the level of architecture: which principle is violated and which one to follow. Concrete techniques are in the chapters they refer to.
 
@@ -40,6 +42,8 @@ Whether a decision is an anti-pattern depends on the use case, so the list is di
 These are agents that run in production as part of a product. The rules are the strictest: strangers can write to them, they work with real customer data, and nobody watches each step. In return, their tasks are known, so everything else can be removed (ch. 1).
 
 Names describe the decision. Where an established term exists for the decision or the risk, it is given; the other names are this book's own. The list is derived from the risks in this book, not from a survey of how often each mistake occurs.
+
+##### In the architecture
 
 1. **God agent.** The agent acts on a user's request but has broader rights than that user, in the extreme case rights to everything. It is tempting because full access works for everybody.
    - Leads to: confused deputy (ASI03), because any user, and any injection, obtains through the agent what the user may not do; excessive permissions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
@@ -81,10 +85,30 @@ Names describe the decision. Where an established term exists for the decision o
 8. **Memory shared by everyone.** All agents or users write to one long-term memory, because it makes the system "learn".
    - Leads to: memory poisoning (ASI06). One planted entry reaches all agents at once, and it can wait: the attack may change what an agent does at a later time or once a condition is met (dormant injection, ch. 3).
    - Instead, the principle: separate memory by default, shared only where the task requires it. Writing to memory is an action and passes the same check as any other; each entry records who wrote it and from which source; what is read from memory is untrusted input; entries expire, and poisoned ones can be found and removed by origin.
-9. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
-   - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
-   - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
-10. **Deferred security.** Security is postponed to a later phase: "it is only a prototype", "only a demo", "only internal". Access is widened and checks are switched off so that nothing gets in the way. The demo succeeds, the same system goes to users, and the later phase does not come, because nobody remembers which rights were temporary and removing them might break something.
+9. **Direct access to secrets.** The agent, or the process it runs in, holds the keys it works with: in an environment variable, a configuration file, the prompt or the answers of its tools. It is tempting because the agent can then call every service without a detour.
+   - Leads to: leaked secrets on many paths, among them an injection that makes the agent send the key out, and logs that contain it. Closing the paths one by one does not end, because the cause remains. The paths are described with the risk (ch. 10).
+   - Instead, the principle: the agent asks for an action, not for a key. Only the tools have access to secrets, each tool only to its own, or a proxy adds them on the way. What the agent never had, it cannot give away.
+    - Condition: the tool runs outside the agent's process, under its own identity. A tool that is merely a function in the same process shares its environment variables and memory with the agent; an agent that can run code reads them there. And the tool must be closed: one that returns raw requests or carries out any request hands the secret, or its power, back to the agent.
+10. **Direct dependence on third parties.** MCP servers, skills and tools are loaded straight from a public source, always in the current version. There is no point in the architecture at which somebody decides what comes in.
+    - Leads to: compromised components (ASI04), above all the rug pull: a component that was harmless when it was checked changes with a later update.
+    - Instead, the principle: a boundary of one's own between the source and the agent. An internal registry holds approved copies with version and hash, the agents load only from there, and an update is a new approval.
+11. **Human rubber stamp.** A person confirms every step, and the designer counts this as the main defense.
+    - Leads to: approval fatigue. The mistake lies in the design, not in the people: habitual clicking is predictable, and Claude Code users approve 93% of permission prompts according to the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html). It gets worse when the prompt shows the agent's own summary, so that people approve something other than what runs.
+    - Instead: code decides routine cases by rules; a person is asked only about irreversible or large actions and sees the concrete effect, "delete 40 messages from the bank?" instead of "allow this action?" (ch. 2 and 7).
+12. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
+    - Leads to: disabled oversight, by injection or by the agent's own misreading (cases in ch. 8).
+    - Instead: the control plane is out of its reach.
+13. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
+    - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
+    - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
+
+How the first four differ: the god agent is about rights, the Swiss Army agent about the set of tools, the open tool about the design of one tool, the open agent about the task and the answers. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
+
+##### In the way of working
+
+Two practices are not part of the architecture but of the process in which it arises. They can produce any of the entries above.
+
+14. **Deferred security.** Security is postponed to a later phase: "it is only a prototype", "only a demo", "only internal". Access is widened and checks are switched off so that nothing gets in the way. The demo succeeds, the same system goes to users, and the later phase does not come, because nobody remembers which rights were temporary and removing them might break something.
     - The excuse is the core of the anti-pattern. It suspends any requirement without anybody having to decide that the risk is acceptable.
     - What is postponed tends to stay postponed. Veracode reports that 82% of organizations carry security debt, that is, known flaws that have stayed open; critical debt means risky flaws older than a year ([Veracode, 2026](https://www.businesswire.com/news/home/20260224526703/en/Veracode-2026-State-of-Software-Security-Report-Reveals-Four-Out-of-Five-Organizations-Are-Drowning-in-Security-Debt); a vendor of security testing, so read the figure with care). "Never" would be too strong: about 57% of the shortcuts that developers themselves marked in code were removed at some point, according to earlier work cited by [Zampetti et al.](https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf), often only because the surrounding code was deleted.
     - Why protection is postponed more easily than features: a missing feature is noticed by every user, a missing check by nobody until it is exploited. Nothing creates pressure to catch up.
@@ -93,29 +117,11 @@ Names describe the decision. Where an established term exists for the decision o
     - The nature of a prototype is enforced, not promised: a separate environment with synthetic data, no production credentials and no connection to production systems, a closed circle of viewers, and a shutdown date after which the environment is removed automatically. Within these walls the rules may be looser, because there is nothing to damage.
     - The way to production starts with the design (ch. 12a), not with the demo. What was learned is carried over; code is carried over only through the same review as new code; rights are never carried over and are requested from zero. A review against this list is a condition for release.
     - The opposite as a way of working: security-driven development (ch. 11).
-11. **Security as an add-on.** Developers, project managers and product owners treat security as something external: a layer over the finished product, the job of another team, or an event such as a yearly audit. The rest of the time everybody attends to their own work.
+15. **Security as an add-on.** Developers, project managers and product owners treat security as something external: a layer over the finished product, the job of another team, or an event such as a yearly audit. The rest of the time everybody attends to their own work.
     - The difference to deferred security: there the work is postponed, here it is done, but beside the product. The boxes are ticked and the architecture stays as it is.
     - Leads to: protection that cannot repair the design. A filter in front of a god agent leaves a god agent; an audit describes one day (ch. 2). Every feature between two audits is decided without the question of how it can be abused.
     - Instead, the principle: security-driven development (ch. 11). Security is a property of the design from day one and part of every decision afterwards. Specialists help and check, but the team that builds the system is responsible.
     - This does not argue against layers. Defense in depth needs several of them; the mistake is to rely on a layer in place of a sound design.
-12. **Secrets in tool output and logs.** Tools print debug output with tokens in it, and the framework feeds that output into the model's context. It is tempting because the log is "internal" and nobody looks at it.
-    - Leads to: leaked secrets in two ways. *Through the agent:* the key is in its context, and any injection can send it out. In the monitoring this looks like an ordinary answer, so nobody notices. *Through the log itself:* logs are kept for a long time and copied to collectors, dashboards, backups and service providers. Stolen logs are often considered harmless; with a key in them they are not. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)).
-    - Instead, the principle: a secret never reaches a place that prints. It stays outside the agent's process, where a proxy or the tool service adds it (ch. 10); then there is nothing to log. As a second layer, code masks secrets before the entry is written, not when somebody reads it, and tools return only defined fields.
-    - Masking recognizes only known patterns. A secret that was found in a log counts as leaked and is replaced, even if there is no sign of misuse.
-13. **Unpinned third-party components.** MCP servers and skills are taken from a public catalog in whatever version is current.
-    - Leads to: rug pull (ASI04), a later update that changes what they do.
-    - Instead: an approved copy with version and hash; an update is a new approval.
-14. **Agent as its own controller.** The agent can edit its own configuration, instructions, tests or alerts, because it is supposed to be autonomous.
-    - Leads to: disabled oversight, by injection or by the agent's own misreading (cases in ch. 8).
-    - Instead: the control plane is out of its reach.
-15. **Failing open** ([CWE-636](https://cwe.mitre.org/data/definitions/636.html)). If the check times out or crashes, the action runs, so that users are not blocked.
-    - Leads to: a bypass; an attacker only has to break the check.
-    - Instead: fail closed, with an alert and a manual path for urgent cases.
-16. **Agent without limits.** Nothing bounds the number of steps, retries, calls or the cost of a run, because the agent "will finish when it is done".
-    - Leads to: denial of wallet, a loop or an attacker that burns the budget, and to damage at machine speed in every other category.
-    - Instead: hard limits on tokens, cost, retries and tool chains, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, enforced outside the agent; reaching one stops the run and alerts a person.
-
-How the first four differ: the god agent is about rights, the Swiss Army agent about the set of tools, the open tool about the design of one tool, the open agent about the task and the answers. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
 
 #### Coding agents
 
@@ -127,7 +133,7 @@ A coding agent needs the shell, broad file access and freedom to choose its step
 4. **Unreviewed merge.** What the agent writes reaches the main branch without a person or independent checks. Instead: a protected branch, review, and tests the agent cannot weaken (ch. 4a).
 5. **Trusted repository content.** Configuration, hooks and instruction files from a cloned project are loaded automatically. Instead: nothing from a foreign repository is active until somebody has approved it.
 
-Unpinned third-party components, agent as its own controller, human rubber stamp, failing open and agent without limits apply here as well.
+Direct access to secrets, direct dependence on third parties, agent as its own controller, human rubber stamp and agent without limits apply here as well.
 
 #### Operations agents
 

@@ -169,6 +169,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 
+- [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
 - [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
 - [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
@@ -211,7 +212,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
 - [CWE-636: Not Failing Securely ('Failing Open')](https://cwe.mitre.org/data/definitions/636.html) — MITRE
 - [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
-- [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
 - [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
