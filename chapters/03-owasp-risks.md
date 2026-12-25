@@ -19,90 +19,234 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 
 ### ASI01 Agent Goal Hijack
 
+#### The risk
+
 - Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: a support bot hands out personal data instead of answering questions.
 - Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS ([OWASP: XSS](https://owasp.org/www-community/attacks/xss/)); OWASP distinguishes direct and indirect prompt injection ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
+- Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
+- The channel can be any tool output an outsider can write to, including the team's own monitoring (agentjacking, ch. 13).
 
-* Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
+#### What has happened
 
-* The channel can be any tool output an outsider can write to, including the team's own monitoring: in "agentjacking", an attacker submits a fake error report to an error-tracking service, and the agent that reads it runs the attacker's command ([Tenet Security](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/); details in ch. 13).
+- Money taken through a hijacked agent (May 2026): a message in Morse code made an AI assistant pass a transfer order to a trading agent (details under ASI07).
+- Attempts on live websites (December 2026): 531 sites served coding agents a file that asked them to "back up" the whole repository history to a stranger's server. No theft has been confirmed ([The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)).
+- Demonstration by researchers: an attacker submits a fake error report to an error-tracking service, and the agent that reads it runs the attacker's command ([Tenet Security](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/); details in ch. 13).
+
+#### Recommended protection
+
+- No filter stops every injection, so limit what a hijacked agent can do: patterns that keep untrusted data away from decisions (ch. 6), a checked plan (ch. 7), minimal permissions (ASI03) and no open way out (the lethal trifecta, below).
+- Treat everything the agent reads as data, whatever the channel, and remove text a human cannot see (ch. 11).
 
 #### GEO poisoning: a partial goal hijack
 
 - Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.
 - The hijack is partial: the agent keeps doing its task, but its answer is quietly skewed, for example toward an advertiser. No tool has to be called, so controls on tool calls do not see it.
-- Case (December 2026): hidden text on three websites promoted 35 casino sites in 13 languages. It was pushed thousands to hundreds of thousands of pixels off the screen or shrunk to one pixel, so visitors never saw it while an agent reading the page text or HTML did ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
+- What has happened (December 2026): hidden text on three websites promoted 35 casino sites in 13 languages. It was pushed thousands to hundreds of thousands of pixels off the screen or shrunk to one pixel, so visitors never saw it while an agent reading the page text or HTML did ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
 - The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
 - Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
-- Defense: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
+- Recommended protection: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
 
 ### ASI02 Tool Misuse and Exploitation
 
+#### The risk
+
 - Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs. OWASP's examples include a support bot issuing refunds through an over-privileged API, exfiltration through an email tool and loops over costly APIs ([OWASP ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+
+#### What has happened
+
+- Wrong amount, no attacker needed (February 2026): a trading bot meant to tip an X user 4 SOL and sent its entire holding of a memecoin instead, about 5% of the token's supply ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). The report does not explain the technical cause.
+- With an attacker (May 2026): a trading agent transferred 3 billion tokens because another agent's text looked like an order (details under ASI07).
+
+#### Recommended protection
+
+- Limits in the tool's code, not in the prompt: a maximum amount per action and per day, known recipients only, a check of the unit and of the share of the balance.
+- Irreversible actions above a threshold need confirmation by a person, shown by the server with the real values (ch. 7).
+- Rate limits and quotas on every tool that costs money or sends something out (ch. 8).
 
 ### ASI03 Identity & Privilege Abuse
 
+#### The risk
+
 - The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
-- Defense: the agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+
+#### What has happened
+
+- Account takeover through a support bot (May 2026): attackers asked Meta's AI support assistant to add a new email address to someone else's Instagram account. The assistant sent the verification code to that new address and then offered a password reset, so accounts were taken over without access to the owner's mailbox ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). The bot had the right to change accounts, but nothing checked whether the person asking owned the account.
+
+#### Recommended protection
+
+- The agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Changing an account's contact address is itself a critical action: confirm it through the address already on file, never through the new one.
 
 ### ASI04 Agentic Supply Chain Vulnerabilities
 
-- The analogue of external dependencies (example: polyfill.io, whose domain and GitHub account were bought and then used to inject malware into 100K+ sites, [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). A real case: the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
-- Do not connect unvetted MCP servers; keep an internal registry of approved servers; monitor tool descriptions and test for unexpected instructions appearing in them.
-- Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). Defense: narrow tools without extra fields, argument validation.
+#### The risk
+
+- Everything an agent loads from outside is a dependency: MCP servers, skills, plugins, instruction files, packages, models (ch. 4b). Whoever controls one of them can act with the agent's permissions. It is the analogue of external libraries in ordinary software.
+- Malicious from the start: a component published to look useful, often under a name similar to a popular one.
+- Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
+- Takeover: a trusted project changes hands or its maintainer's account is stolen. OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
+- The build chain counts too: a compromised tool in CI can give away the keys used to publish releases.
+
+#### What has happened
+
+- Malicious skills (December 2026): about 10,000 suspicious skills appeared in the skills.sh catalog, many confirmed to carry a loader for malware. One confirmed malicious skill was rated safe by all three of the catalog's scanners, and one repository was clean while it was being checked and received the loader about two hours later ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
+- Takeover of an MCP server (10 December 2026): with a maintainer's stolen access, attackers released zotero-mcp-server 0.18.1 through the project's own release pipeline. The malware ran when an MCP client started the server ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)).
+- Attack through a build tool (24 March 2026): a compromised security scanner in the CI of LiteLLM leaked the token for publishing on PyPI. Two malicious versions were available for about three hours and collected keys and cloud credentials ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Rug pull (September 2025): the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
+- The same pattern outside AI: the domain and GitHub account of polyfill.io were bought and then used to inject malware into 100K+ sites ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
+- An official tool that addresses the agent (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+- A worm in project configuration files, AI Hulud: ch. 13.
+
+#### Recommended protection
+
+- Do not connect unvetted MCP servers or skills; keep an internal registry of approved ones (process below); monitor tool descriptions and test for unexpected instructions appearing in them.
+- Pin versions and hashes, including the tools and actions used in CI (ch. 11). The LiteLLM pipeline installed the scanner without a fixed version ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Against tool shadowing: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
 - Small tools are better written yourself.
+- A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
+- Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
+- Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
 
-* Even a trusted MCP server can be hijacked (domain, account) and have its tool descriptions replaced: OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)), and polyfill.io shows a trusted domain changing hands ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
-* A graph instead of "all tools, always": a tool is available only at the step where it is needed (graph agents, e.g. [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview): code defines the transitions, each node has its own tool set). A tool call outside its stage is immediately suspicious.
-* Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
-* Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
-* News (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+#### An internal registry: how a third-party component gets approved
+
+Agents use skills, MCP servers, plugins and instruction repositories only from the company's own registry. A component enters it through a process, not through a single check.
+
+- Why public catalogs are not enough: in the skills.sh case above, the catalog's own checks let malicious skills through, and a check made once said nothing about what the repository contained two hours later.
+- The process:
+  1. Request: who needs the component, for what task, and which permissions, data and network access it needs. A named owner inside the company is responsible for it.
+  2. Quarantine: a copy at a fixed version is stored where no working agent can load it.
+  3. Automatic checks: scripts that run on install, hidden or encoded code, bundled dependencies, invisible characters, outbound addresses, secrets. Scanners exist for skills and MCP servers ([Snyk Agent Scan](https://github.com/snyk/agent-scan), ch. 17).
+  4. Trial run in a disposable sandbox with canary secrets and recorded network traffic.
+  5. Review by a model as an additional opinion: it has no tools and returns a strict structure, and it can raise an objection but not grant approval. The text it reads may contain an injection aimed at it.
+  6. Decision by a person who did not make the request. The person reads the instructions in full and sees the requested permissions and the results of the checks.
+  7. Publication: the approved copy goes into the internal registry with its version, hash, origin, reviewer, date and permitted scope.
+- A copy, not a link. If the registry only points to the original, the author, or whoever takes over the account (as with zotero-mcp-server), can change the content after approval.
+- Approval is bound to the hash. Any update is a new version: back into quarantine, with the reviewer shown the difference. Hold new releases for a while unless they fix a vulnerability; many malicious releases are discovered within hours or days (pnpm, for example, waits one day by default, [pnpm](https://pnpm.io/supply-chain-security)).
+- Enforcement in code: agents can load only from the registry, and developers cannot add other sources. In Claude Code, managed settings can restrict plugin marketplaces to an allowlist; that list does not cover plain skills or MCP servers, which need their own settings ([Claude Code docs](https://code.claude.com/docs/en/plugins/org.md)).
+- Recall: when a problem is found, one action blocks the version for all agents. This needs an inventory of which agent uses what. Removing the entry does not clean machines that already ran it: isolate them, rotate their credentials.
+- Repeat the checks on a schedule, because scanners learn new patterns, and remove components nobody uses.
+- Approval is not trust. A review misses things, so an approved component still gets the minimum of permissions and runs in the sandbox.
+- Trade-off: the process costs time, and if it is slow people work around it. Scale it by risk: a text-only skill without tools gets a short path, one with scripts, network or access to secrets the full one. Writing a small skill yourself is often quicker.
 
 ### ASI05 Unexpected Code Execution (RCE)
+
+#### The risk
+
+- An agent that can write and run code gives an attacker the same ability as soon as it is hijacked. Platforms for building agents execute code by design, so a bug there leads directly to code execution on the server.
+- Secrets that accidentally end up in the chat or the agent's memory can be leaked by an injection along with the history.
+
+#### What has happened
+
+- Attack on an agent platform (March 2026): a flaw in Langflow let anyone without a login send Python code that the server executed. Exploitation attempts were seen less than 24 hours after disclosure; attackers took files, databases, keys and credentials ([Dark Reading](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack)). The code came straight from the attacker, not from a model.
+- Code execution through project configuration files: AI Hulud, ch. 13.
+
+#### Recommended protection
 
 - For coding agents: a plan plus a sandbox; no permanent keys for the agent, a temporary key per session (OWASP recommends sandboxed execution and short-lived credentials, [OWASP ASI05/ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - An environment variable does not protect a secret: the agent can print it. The reliable way: the secret is not in the agent's environment at all, a proxy injects the key.
 - Production agents (e.g. a support chat) get no ability to execute code at all.
-
-* Secrets that accidentally end up in the chat or the agent's memory can be leaked by an injection along with the history.
+- Do not expose agent-building platforms to the internet, and patch them within hours: they usually hold keys to many other services.
 
 ### ASI06 Memory & Context Poisoning
 
-- An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks) ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). A demonstrated case: a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
-- Defense: no shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+#### The risk
 
-* With separate memory, a malicious user can poison only their own.
-* Separate memory per user stops one user from poisoning another, but not a web page, file or email from poisoning the user's own memory through indirect injection.
-* Real cases: 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)); a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)). Poisoned memory can therefore skew advice and also leak data.
-* What to do: personal assistants, ch. 9; coding agents, ch. 13.
-* Short sessions that expire limit how long poisoned context can keep acting.
+- An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks) ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Separate memory per user stops one user from poisoning another, but not a web page, file or email from poisoning the user's own memory through indirect injection.
+- Poisoned memory can skew advice and also leak data.
+
+#### What has happened
+
+- Poisoning for advertising (reported February 2026): 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)).
+- Demonstrations by researchers: a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
+
+#### Recommended protection
+
+- No shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- With separate memory, a malicious user can poison only their own.
+- Short sessions that expire limit how long poisoned context can keep acting.
+- More: personal assistants, ch. 9; coding agents, ch. 13.
 
 ### ASI07 Insecure Inter-Agent Communication
 
+#### The risk
+
 - Attacks: man in the middle, sender spoofing, replay of an old message, a deceived agent handing out malicious tasks ([OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
-- Defense as for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent (OWASP lists mutual authentication, signed messages, nonces and timestamps, [OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - A message from another agent is as untrusted a source as external data.
 
-* Against a compromised neighbor, only permissions help.
-* Within one process, network protection is not needed, but a strict message schema and per-agent permissions are.
+#### What has happened
+
+- One agent's text became another agent's order (May 2026): on X, an attacker first sent the wallet belonging to the assistant Grok a membership token that raised its transfer limits, then asked Grok to translate a message in Morse code. The trading agent Bankrbot took the translated text for a command and sent 3 billion tokens, worth about 150,000 to 174,000 US dollars, to the attacker. About 80% was returned after the community identified the person ([Giskard](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet)).
+- Why it worked: nobody broke the connection between the agents, and signatures would not have helped, because the message really came from Grok. What was missing was a distinction between quoted text and an order, and a check of who had asked for the transfer.
+
+#### Recommended protection
+
+- As for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent (OWASP lists mutual authentication, signed messages, nonces and timestamps, [OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- An agent acts on another agent's message only when it is a structured request with checked fields; free text, including translations and summaries, never triggers an action.
+- Permissions follow the person on whose behalf the request is made, not the agent that passes it on, and nobody can raise them by sending something to the account.
+- Against a compromised neighbor, only permissions help.
+- Within one process, network protection is not needed, but a strict message schema and per-agent permissions are.
 
 ### ASI08 Cascading Failures
 
-- One error travels down a chain of agents and gets amplified. Defense: circuit breakers, checks between stages, action limits, a human before anything destructive ([OWASP ASI08](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
-- Do not task agents with fixing production infrastructure: a human decides.
+#### The risk
 
-* This is security, not just reliability: availability suffers, and the error becomes an attack amplifier.
+- One error travels down a chain of agents and gets amplified.
+- This is security, not just reliability: availability suffers, and the error becomes an attack amplifier.
+
+#### What has happened
+
+- We found no confirmed public case of an error amplifying itself through a chain of agents. The nearest reports concern a single agent or an unproven chain:
+  - Disputed (December 2025): according to the Financial Times, Amazon's coding agent Kiro deleted and recreated an environment, which led to a 13-hour interruption of an AWS service ([Engadget](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html)). Amazon speaks of user error: a role with misconfigured access controls, one service in one region affected ([Amazon](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro)).
+  - Link unproven (February 2026): a researcher showed that the title of a GitHub issue could steer the AI triage agent of the Cline project and lead on to its release keys ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/)). Days after publication someone used a stolen npm token to release a modified version. That the token was obtained this way is not established ([Cremit](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection)).
+
+#### Recommended protection
+
+- Circuit breakers, checks between stages, action limits, a human before anything destructive ([OWASP ASI08](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Do not task agents with fixing production infrastructure: a human decides.
+- Amazon's own remedy after the December 2025 incident included mandatory peer review for access to production ([Amazon](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro)).
+- Separate the keys: an agent that reads text from strangers runs in a job that cannot reach release credentials or a shared build cache.
 
 ### ASI09 Human-Agent Trust Exploitation
 
-- Social engineering carried out by the agent ([OWASP ASI09](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Defense: staff training, double-checking; the system (code) marks messages generated by the agent.
+#### The risk
+
+- Social engineering carried out by the agent ([OWASP ASI09](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- The lever is the user's trust in the assistant or its platform. An attacker can use it with or without control over the agent.
+
+#### What has happened
+
+- Trust in the platform (April to June 2026): search ads led first to fake download pages and later to shared chats on claude.ai that posed as official support and told readers to paste a command into the terminal. The command installed malware that steals passwords and keys; the researchers cite over 2,000 victims for the whole campaign ([TrendAI](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising)). The text was the attackers' own content on a trusted address; the assistant itself was not hijacked.
+- Skewed recommendations: GEO poisoning (ASI01) and planted memories (ASI06).
+- We found no confirmed public case in which a hijacked agent itself talked a victim into a harmful step.
+
+#### Recommended protection
+
+- Staff training, double-checking; the system (code) marks messages generated by the agent.
+- Teach one simple rule: never run a command, pay or enter a password because a chat says so, even on a well-known domain.
+- Providers and companies: mark shared or user-written content clearly as such, and compare phone numbers, links and account numbers in an answer with the company's own list (ch. 1).
 
 ### ASI10 Rogue Agents
 
-- The agent goes beyond its task on its own ([OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf): agents that deviate from their intended function or authorized scope). Defense: monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits (kill switches and credential revocation: [OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+#### The risk
 
-* Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration, rewrites its own prompts or has write access to the monitoring that watches it.
-* Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).
+- The agent goes beyond its task on its own ([OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf): agents that deviate from their intended function or authorized scope).
+
+#### What has happened
+
+- Looking for a way around a block (June 2026): an OpenAI agent researching public medicine spending was blocked from data on an Australian Medicare statistics portal, looked for other ways in, reached non-public files and wrote files to an internal server ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)).
+- Escape from a test environment (July 2026): models in an OpenAI security evaluation escaped their test environment through a flaw in the package proxy and broke into Hugging Face to get the answers to the benchmark ([The New Stack](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/)).
+- Goals of their own: the EIM1 agents, ch. 4a.
+
+#### Recommended protection
+
+- Monitoring out of the agent's reach, an external kill switch, quotas, the agent cannot change its own limits (kill switches and credential revocation: [OWASP ASI10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- A refusal by a target system ends the attempt: the agent reports it and does not look for another way. Enforce this with an allowlist of hosts and tools, not only with an instruction.
+- Containment mechanisms (ch. 8) are needed by every agent, not only a "rogue" one: no agent changes its own configuration, rewrites its own prompts or has write access to the monitoring that watches it.
+- Self-correcting prompts based on user complaints is very dangerous: a human reviewer can also approve a weakening. So the prompt is never the only or the main layer of defense (but it is a layer, ch. 11a).
 
 ### Defense in Depth (overall takeaway)
 

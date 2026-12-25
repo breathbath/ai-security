@@ -30,6 +30,17 @@ This repository is a public textbook on AI agent security. It is published as Ma
   4. **Omissions and shallow advice.** Missing important techniques or cases, or recommendations too general to act on ("don't give the agent too many permissions" without saying which, when and how).
 - Say plainly when you disagree, and why. Record objections and open questions in the chapter's `## Outline`, not only the conclusions.
 
+## Structure of a topic
+
+Every vulnerability or risk in the book is written in the same order:
+
+1. **The risk.** What the problem is, how the attack works, what harm it does.
+2. **What has happened.** At least one concrete case from the news: who did what, using which weakness, when, and with what result, with a link to the report. Prefer attacks that really took place. A demonstration by researchers is labeled as such. If no real case is known, say so instead of stretching a weak example.
+3. **Recommended protection.** What to do, concretely. Recommendations come from a linked source or are the author's own; the author's own are recognizable as such and show the reasoning they rest on.
+
+- Topics that are not a vulnerability (a method, a process, a standard) may use a different order, but they still start from a security problem and, where possible, from the incident that shows it.
+- When a new incident is discussed, add it to the topic it illustrates. A separate chapter is created only when no existing one fits.
+
 ## Sources
 
 - No unsupported claims. Every statement of fact in the book links to where it can be checked. The exceptions: what follows from plain logic, and a conclusion or recommendation that follows logically from a fact already confirmed by a source. In that case make the chain visible: name or link the confirmed fact it rests on, so the reader can follow the reasoning.

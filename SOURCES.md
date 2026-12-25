@@ -35,6 +35,24 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
+- [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
+- [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
+- [Critical Flaw in Langflow AI Platform Under Attack](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack) — Dark Reading, 26 March 2026
+- [claude.ai shared chat abused in malvertising](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising) — TrendAI, 17 June 2026
+- [Correcting the Financial Times report about AWS, Kiro, and AI](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro) — Amazon, 20 February 2026
+- [13-hour AWS outage reportedly caused by Amazon's own AI tools](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html) — Engadget, February 2026
+- [Clinejection: what Cline confirmed about the CLI](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection) — Cremit, 2026
+- [How "Clinejection" Turned an AI Bot into a Supply Chain Attack](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/) — Snyk, February 2026
+- [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
+- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
+- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
+- [Report on the malicious zotero-mcp-server 0.18.1 release](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) — The Hacker News, December 2026
+- [How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) — Snyk, March 2026
+- [LeaderboardCoup: malicious skills campaign on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) — JFrog, 21 December 2026
+- [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
+- [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org.md) — Anthropic
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 - [About OWASP](https://owasp.org/about/) — OWASP Foundation
 - [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
 - [Developer Alleges Alibaba Cloud's Official CLI Returned a Phishing Prompt Injection](https://vonng.com/en/ai/aliyun-cli/) — Ruohang Feng, 2 December 2026
@@ -60,6 +78,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [AI cyberattacks: LLM slop squatting](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting) — IEEE Spectrum
 - [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
@@ -77,7 +96,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [scripts](https://docs.npmjs.com/cli/v10/using-npm/scripts) — npm Docs
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [Towards Understanding Sycophancy in Language Models](https://arxiv.org/abs/2310.13548) — Sharma et al., 2023
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://arxiv.org/abs/2406.10279) — Spracklen et al., 2024
 
 ## [4b. Training-related model risks](chapters/04b-training-risks.md)
@@ -145,7 +164,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
@@ -179,6 +198,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
+- [AI Hulud: A Live Malicious Campaign Targeting AI Agents](https://www.air.security/blog-posts/ai-hulud) — AIR Security, 10 December 2026
+- [Preparing for npm v12: install scripts and non-registry sources become opt-in](https://github.com/orgs/community/discussions/198547) — GitHub community discussion, 9 June 2026
+- [npm 12 Disables Install Scripts by Default to Reduce Supply Chain Risk](https://thehackernews.com/2026/07/npm-12-disables-install-scripts-by.html) — The Hacker News, 9 July 2026
+- [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
+- [Tuning Out Security Warnings: A Longitudinal Examination of Habituation Through fMRI, Eye Tracking, and Field Experiments](https://aisel.aisnet.org/misq/vol42/iss2/3) — Vance et al., MIS Quarterly, 2018
+- [Configure permissions — Claude Code Docs](https://code.claude.com/docs/en/permissions) — Anthropic
 - [A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex](https://thenewstack.io/agentjacking-sentry-mcp-attack/) — Janakiram MSV (The New Stack), 21 June 2026
 - [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
@@ -209,6 +234,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [AU-5: Response to Audit Logging Process Failures (NIST SP 800-53 Rev. 5)](https://csf.tools/reference/nist-sp-800-53/r5/au/au-5/) — CSF Tools, reproducing NIST
+- [Manage emergency access admin accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) — Microsoft Learn, June 2026
 - [Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols](https://arxiv.org/abs/2510.09462) — Terekhov et al., October 2025
 - [Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors](https://arxiv.org/abs/2602.05066) — Isbarov, Kantarcioglu, February 2026
 - [CoT Red-Handed: Stress Testing Chain-of-Thought Monitoring](https://arxiv.org/abs/2505.23575) — Arnav et al., May 2025
@@ -224,9 +251,27 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Separation of Duty](https://csrc.nist.gov/glossary/term/separation_of_duty) — NIST CSRC Glossary (SP 800-192)
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [True Attacks, Attack Attempts, or Benign Triggers? An Empirical Measurement of Network Alerts in a Security Operations Center](https://par.nsf.gov//servlets/purl/10530815) — Yang et al., USENIX Security 2024
-- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
+
+## [16a. Attackers who use AI agents](chapters/16a-ai-assisted-attackers.md)
+
+- [18 U.S.C. 1030: Fraud and related activity in connection with computers](https://www.law.cornell.edu/uscode/text/18/1030) — Legal Information Institute, Cornell
+- [A Gingerbread House for LLM Agents](https://arxiv.org/abs/2611.07611) — Roh et al., November 2026
+- [AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours](https://cybersecuritynews.com/ai-agent-breach-financial-firms/) — Cyber Security News, 13 December 2026
+- [Aikido Sidequest: testing decoys against an AI attacker](https://www.aikido.dev/blog/aikido-zen-sidequest-ai-attacker-decoys-testing) — Aikido, 11 December 2026
+- [ArtexPot: the honeypots that hack Artex back](https://nebusec.ai/research/artexpot/) — NebuSec, 28 November 2026
+- [Behind the prompts: What agentic attackers' own conversations reveal](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/) — Microsoft, 23 December 2026
+- [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — Microsoft, 8 December 2026
+- [Directive 2013/40/EU on attacks against information systems](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013L0040) — EUR-Lex, 2013
+- [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
+- [Hacking Back the AI-Hacker: Prompt Injection as a Defense Against LLM-driven Cyberattacks](https://arxiv.org/abs/2410.20911) — Pasquini et al., 2024
+- [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — Perplexity, December 2026
+- [Say Shibboleth: Fingerprinting the LLMs and Harnesses Behind Agentic Attacks](https://arxiv.org/abs/2611.12386) — Pasquini et al., November 2026
+- [Tracebit Tests Video Game Decoys Against AI Agents in AWS](https://www.esecurityplanet.com/threats/news-tracebit-ai-agent-game-decoys-aws/) — eSecurity Planet, 15 December 2026
+- [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
+- [When Is Cyber Defense a Crime? Evaluating Active Cyber Defense Measures Under the Budapest Convention](https://cjil.uchicago.edu/print-archive/when-cyber-defense-crime-evaluating-active-cyber-defense-measures-under-budapest) — Alexandra Van Dine, Chicago Journal of International Law, January 2020
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
@@ -257,6 +302,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
 
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Conftest](https://www.conftest.dev/) — Open Policy Agent
