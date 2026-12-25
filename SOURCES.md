@@ -52,6 +52,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project
 - [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
+- [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
+- [New prompt injection papers: Agents Rule of Two and The Attacker Moves Second](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) — Simon Willison, 2 November 2025
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
 
 ## [4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)

@@ -116,7 +116,8 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 ### The Lethal Trifecta
 
 - The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term, [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
-- Break any link (usually the outbound channel) and the tool is safe, even if an attacker calls it.
+- Break any link (usually the outbound channel) and an injection can no longer steal data through this combination, even if an attacker calls the tool. This does not make the tool safe in general: harm that needs no outbound channel remains (see "Operational harm" below).
+- The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue.
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
 - Avoid the "god agent" that can do everything. Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.
@@ -126,3 +127,12 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 - The trifecta can reassemble across agents: one agent reads untrusted content, another holds private data, and the link between them closes the circle. Analyze combinations of agents in the architecture, not only each agent on its own.
 - Put an algorithm on the communication between agents: pass structured data with checked fields instead of free text, and let deterministic code, not a model, control the flow.
 - None of this is an absolute defense; it narrows what a single injection can reach.
+
+#### Operational harm: two links are enough
+
+- The trifecta describes data theft ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)). An attack on operations needs only a pair: untrusted input + a tool that can change something. The harm happens on the spot, so no outbound channel is required.
+- What the attacker can achieve with that pair: delete or encrypt data, silently alter or hide records, block a service, trigger payments or orders. In classic terms the trifecta covers confidentiality; the pair threatens integrity and availability.
+- An injection acts with the agent's own permissions. It amounts to remote code execution only if the agent can run code; an agent that can only send email yields emails in the user's name.
+- Meta's "Agents Rule of Two" adds "change state" next to "communicate externally" and names forced actions and system disruption as targets, but it still allows an agent two of its three properties at once ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). Objection: untrusted input plus state change is such an allowed pair and can do harm without any private data ([Simon Willison](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/)). Passing the Rule of Two is therefore not proof of safety.
+- Which link to cut: remove the untrusted input, or remove the state-changing tool. If the task needs both, code checks the arguments and limits, a human confirms irreversible actions, and changes are reversible (soft delete, versions, backups the agent cannot reach).
+- Cutting the untrusted input stops injections, not the agent's own mistakes or overreach (ch. 4a), so limits on destructive tools are needed even then.
