@@ -19,6 +19,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
+- [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
 - [Detecting Exposed LLM Servers: Shodan Case Study on Ollama](https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama) — Cisco
@@ -32,6 +33,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
+- [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
@@ -41,6 +43,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Hacking Gemini's Memory with Prompt Injection and Delayed Tool Invocation](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/) — Johann Rehberger (Embrace The Red), 10 February 2025
 - [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
 - [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
+- [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project
 - [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
@@ -52,6 +55,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project
 - [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
+- [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
+- [Hidden in Memory: Sleeper Memory Poisoning in LLM Agents](https://arxiv.org/abs/2605.15338) — Pulipaka et al., arXiv, May 2026
+- [New prompt injection papers: Agents Rule of Two and The Attacker Moves Second](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) — Simon Willison, 2 November 2025
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
 
 ## [4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
@@ -128,6 +134,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
 - [Safe Links in Microsoft Defender for Office 365](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about) — Microsoft Learn
 - [The Dual LLM pattern for building AI assistants that can resist prompt injection](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — Simon Willison, 25 April 2023
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [LLM red teaming guide](https://www.promptfoo.dev/docs/red-team/) — Promptfoo
+- [garak: LLM vulnerability scanner](https://garak.ai/) — garak
 
 ## [7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
 
@@ -139,22 +148,41 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Want an AI agent to do something it refused? Put the request in its plan](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/) — Help Net Security
 - [Web search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) — Anthropic
+- [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
+- [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
+- [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — Stripe documentation
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
+- [Conftest](https://www.conftest.dev/) — Open Policy Agent
+- [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
+
+## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
+
+- [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
+- [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
+- [2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn’t Caught Up](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk) — Veracode, 28 July 2026
+- [Security Paved Roads](https://www.oreilly.com/library/view/97-things-every/9781098152161/ch31.html) — Nielet D'mello, in: 97 Things Every Application Security Professional Should Know, O'Reilly, 2024
+- [Secure by Design](https://www.cisa.gov/securebydesign) — CISA
+- [Security Test-Driven Development – Spreading the STDD-virus](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus) — Gustav Boström, Crisp, 20 March 2017
 - [CSS in Action - Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/) — WebAIM, 25 September 2020
 - [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — OWASP Foundation
@@ -167,15 +195,58 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11a. Secure Prompting](chapters/11a-secure-prompting.md)
 
+- [An AI agent hacked McKinsey's internal AI platform in two hours using a decades-old technique](https://the-decoder.com/an-ai-agent-hacked-mckinseys-internal-ai-platform-in-two-hours-using-a-decades-old-technique/) — The Decoder, 11 March 2026
+- [InceptionRAG: Stealthy Poisoning Attack Against Retrieval-Augmented Generation](https://arxiv.org/pdf/2609.16818) — Zhang et al., arXiv, September 2026
+- [McKinsey AI agent hacked: Lilli](https://www.thestack.technology/mckinsey-ai-agent-hacked-lilli/) — The Stack, 12 March 2026
+- [Benign in Isolation, Harmful in Composition: Security Risks in Agent Skill Ecosystems](https://arxiv.org/html/2606.15242) — Xie et al., arXiv, June 2026
+- [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
 - [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
 - [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project, 2025
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
 
+## [11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
+
+- [2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn’t Caught Up](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk) — Veracode, 28 July 2026
+- [Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents](https://arxiv.org/abs/2604.11088) — Zhang et al., arXiv, April 2026
+- [Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) — OpenSSF, 1 August 2025
+
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
+- [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
+- [Exploring automation bias in human–AI collaboration: a review and implications for explainable AI](https://link.springer.com/article/10.1007/s00146-025-02422-7) — Romeo and Conti, AI & Society
+- [SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) — NIST, August 2020
+- [Amazon SES Sending review process FAQs](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/faqs-enforcement.html) — AWS documentation
+- [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) — Baker et al., March 2025
+- [Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a24cd16bc361afa78e57d31d34f3d936-Abstract-Conference.html) — Shao et al., ICLR 2026
+- [OSV-Scanner](https://google.github.io/osv-scanner/) — Google
+- [The case for a cooldown: Why Dependabot now waits before issuing version updates](https://github.blog/security/supply-chain-security/the-case-for-a-cooldown-why-dependabot-now-waits-before-issuing-version-updates/) — GitHub, July 2026
+- [Widespread npm Supply Chain Attack: Breaking Down Impact & Scope Across Debug, Chalk, and Beyond](https://wiz.io/blog/widespread-npm-supply-chain-attack-breaking-down-impact-scope-across-debug-chalk) — Wiz, September 2025
+- [CVE-2025-30066: tj-actions/changed-files](https://osv.dev/vulnerability/CVE-2025-30066) — OSV, 15 March 2025
+- [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/) — A2A Protocol documentation
+- [A2ABreak: Systematic Security Analysis of the A2A Protocol](https://arxiv.org/abs/2609.10871) — Lotfi et al., arXiv, September 2026
+- [A Security Engineer's Guide to the A2A Protocol](https://semgrep.dev/blog/2025/a-security-engineers-guide-to-the-a2a-protocol) — Semgrep, 2025
+- [Agents as Tools](https://learn.microsoft.com/agent-framework/journey/agents-as-tools) — Microsoft Agent Framework documentation
+- [Veracode 2026 State of Software Security Report Reveals Four Out of Five Organizations Are Drowning in Security Debt](https://www.businesswire.com/news/home/20260224526703/en/Veracode-2026-State-of-Software-Security-Report-Reveals-Four-Out-of-Five-Organizations-Are-Drowning-in-Security-Debt) — Veracode (press release), 24 February 2026
+- [Was Self-Admitted Technical Debt Removal a real Removal? An In-Depth Perspective](https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf) — Zampetti et al., MSR 2018
+- [Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems](https://arxiv.org/abs/2410.07283) — Lee and Tiwari, arXiv, October 2024
+- [Chevy Dealer's AI Chatbot Allegedly Recommended Fords, Gave Free Access To ChatGPT](https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/) — The Autopian, 18 December 2023
+- [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
+- [CWE-636: Not Failing Securely ('Failing Open')](https://cwe.mitre.org/data/definitions/636.html) — MITRE
+- [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
 - [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+- [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
+
+## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
+
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (CaMeL), arXiv, March 2025
+- [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
+- [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
+- [Securing AI Agents with Information-Flow Control](https://arxiv.org/abs/2505.23643) — Costa et al. (Fides), arXiv, May 2025
+- [Import Linter](https://import-linter.readthedocs.io/en/stable/) — Import Linter documentation
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
@@ -227,6 +298,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, preliminary report, 20 December 2026
 - [When AIOps Become "AI Oops" (full text, v2)](https://arxiv.org/html/2508.06394v2) — Pasquini et al., 27 August 2025
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
+- [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 

@@ -17,6 +17,24 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - Write for security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
+## Central idea
+
+- Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
+- Every chapter that describes a protection in code ends its content with a section "In practice" with four parts, always in this order:
+  1. **Architecture**: how to plan and build it from the start, not what to repair afterwards.
+  2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.
+  3. **Agent**: what to tell the coding agent; three to five short rules, prohibitions and stop conditions, each checkable.
+  4. **Control**: what the person reviews; two or three questions that require judgment, not a repetition of the rules as a checklist.
+- The section applies what the chapter explains and adds nothing unexplained; the chapter has to be complete without it. A protection is never described only as an instruction. The general method and the basic rules are in ch. 11b and are not repeated.
+- Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
+
+## Repeated content
+
+- The same measure, term, case or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
+- Consistency is the agent's job. Whenever a measure, recommendation, definition, figure, version, tool property or case is changed, search the whole repository for it (term, source link, synonyms), including `README.md`, `GLOSSARY.md`, `SOURCES.md` and the cookbook, and update every place in the same pull request.
+- If two places contradict each other, find out from the source which one is right; do not choose silently. Report it in the pull request.
+- The pull request description names the repeated content that was changed and the places that were updated.
+
 ## Balanced discussion
 
 - Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.

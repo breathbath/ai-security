@@ -8,16 +8,36 @@ Key terms used throughout the book.
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
 | Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
+| Dormant injection | An injected instruction stored in memory or data that has no effect until a condition is met, for example until the agent gets a new tool. |
+| Harmful composition | Instructions, skills or steps that are harmless individually and form a vulnerability together. |
+| Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |
 | Covert channel | A way to pass data through something not meant to carry it, for example the order in which an agent opens harmless links. |
 | GEO poisoning | Content planted on web pages to skew the answers of AI systems, for example toward an advertiser. GEO stands for Generative Engine Optimization. |
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
+| Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
+| Full trust inside | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
+| AI security superbrain | Relying on the agent to recognize what is safe, as if ability were a protection. A term of this book. |
+| Automation bias | The tendency to prefer an automated recommendation to one's own judgment, even when better information is available. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
+| God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
+| Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
+| Open tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
+| Open agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
+| Agent disguised as a tool | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
+| Self-modifying agent | An agent that can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
+| Unbounded agent | An agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
+| Prompt-only security | Building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
+| A2A (Agent2Agent) | A protocol for communication between agents, as distinct from MCP, which connects an agent to tools and data. |
+| Anti-pattern | A tempting practice of architecture that leads to security problems. The practice is the anti-pattern, the risk is its consequence, and a vulnerability is the concrete weakness that is exploited. |
+| Security-driven development | A philosophy of building software: the architecture and the code of an agent system are designed with the possible attacks in mind from the first day and throughout its life. A term as used in this book. Related established term: Secure by Design. |
+| Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
 | Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
+| Information-flow control | Labels on data (origin, allowed readers) that are inherited by everything derived from it and checked by code before the data is used or leaves the system. |
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
 | Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |

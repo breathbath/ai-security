@@ -14,7 +14,7 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
 2. Per-step tool allowlists — the graph decides the set.
 3. Quotas and rate limits: calls, money, actions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) recommends rate limiting to limit the damage before monitoring catches it).
-4. Circuit breakers — automatic stop on anomalies.
+4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, shared resources with critical functions).
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
@@ -38,5 +38,51 @@ The control plane is everything that determines what the agent may do and who fi
 - Example, a model inside the monitoring system: in December 2026 OpenAI's monitor recognized privilege escalation and did not pass it to a human, because the user had requested the actions ([OpenAI, preliminary report](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)). Here the monitored agents are not reported to have touched the monitoring; the decision was made inside it. Separating access is therefore necessary but not sufficient: escalation must not depend on a model's judgment either (ch. 16).
 - Enforcement: file system permissions, a separate identity and a separate repository or service, not an instruction in the prompt. In the second October case an agent's subagent removed the monitor despite an earlier instruction not to disable it ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)).
 - Close the indirect paths as well: subagents, CI pipelines, deployment scripts, migrations and any code the agent writes that later runs with broader rights.
-- When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. The running agent keeps its old configuration until then.
+- When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. This applies to a coding agent that works on another system. An agent does not draft its own instructions, because it can word them so that they pass the review (ch. 12). The running agent keeps its old configuration until then.
 - Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.
+
+### Missing limits: the runaway agent
+
+- The vulnerability: a limit is missing, for the number of steps, retries or calls or for the cost of a run. If limits were never planned at all, the anti-pattern "unbounded agent" is behind it (ch. 12). No attacker is needed; an agent that is stuck in a loop calls the same tool again and again.
+- What happens:
+  - *Consumed resources:* tokens, memory, computing time and money run out, and no useful work is done. An attacker can cause the loop on purpose (denial of wallet).
+  - *Repeated effects:* if the tool changes something, every call is real. The customer gets the same email a hundred times, or the refund is paid five times.
+  - *A blocked account:* the external service stops the sender. If critical functions share the account, they fail as well (ch. 12, shared resources with critical functions).
+- Protection, enforced by code outside the agent:
+  - Hard limits on steps, time, tokens and cost per run and per day, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, and a quota for each tool with effects. Reaching one stops the run and alerts a person.
+  - A detector for repetition: the same call with the same arguments several times in a row ends the run.
+  - Repeating an action has no second effect. The usual technique is an idempotency key, by which the server recognizes a repeated request ([Stripe](https://docs.stripe.com/api/idempotent_requests)). Code derives the key from the operation, for example from the order number; if the agent made it up, it would invent a new one in every round of the loop.
+  - The agent's quota lies well below the limit of the external service, so that one's own brake engages first. The state of the external account is monitored too, not only the agent.
+
+How to design a system so that dangerous combinations do not arise in the first place: ch. 12a.
+
+### In practice
+
+#### Architecture: how to plan it
+
+- The control plane lies outside the reach of the agent: separate identity, separate repository or service.
+- Limits and the kill switch are part of the first version, not an addition.
+
+#### Tools: what enforces and checks it
+
+- [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) on configuration, prompts, limits and alerts.
+- [conftest](https://www.conftest.dev/) in CI and [Kyverno](https://kyverno.io/) in the cluster, to reject configurations that widen permissions.
+
+#### Agent: what to tell the coding agent
+
+Rules to add to the instructions when the task concerns limits and permissions (how to use them: ch. 11b):
+
+```
+- Do not give an agent write access to its own configuration, prompts, permissions, logs or alerts.
+- Do not add an agent or a loop without limits on steps, time and cost, enforced outside the agent.
+- Do not widen a permission to make an error disappear. Name the missing permission and ask.
+- Connect every new agent to the kill switch, and write a test that shows it stops.
+```
+
+#### Control: what the person reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- What does this agent have that it could do without?
+- If it went wrong at night, what would stop it, and after how much damage?
+- Can it reach its own limits, prompts, logs or alerts, also through a subagent or a pipeline?

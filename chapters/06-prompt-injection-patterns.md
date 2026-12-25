@@ -52,6 +52,8 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 
 **Main takeaway:** the output of the isolated models is validated by code against a strict format (yes/no, a number, a value from a list); otherwise unvalidated data ends up in the main model's context.
 
+**Example:** a support agent should benefit from customer reviews written by strangers. An isolated model returns only a rating, a category and a sentiment from fixed lists; code checks them. A free-text field such as "short summary" would let an instruction through. If the original text must be shown, the main agent passes on a reference to the review without reading it (6.4).
+
 ### 6.4 Dual LLM
 
 **Idea:** a privileged model calls tools but never sees untrusted data; an isolated (quarantined) model reads untrusted data but has no tools. Values are passed as symbolic variables ($VAR1), stored by code. The pattern was proposed by [Simon Willison](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) and is analyzed in the [design patterns paper](https://arxiv.org/abs/2506.08837).
@@ -84,3 +86,35 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 ### 6.7 CaMeL (Google DeepMind)
 
 A [research paper](https://arxiv.org/abs/2503.18813) (Google, Google DeepMind and ETH Zurich), not a built-in Gemini defense (unverified). The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed readers ([capabilities](https://arxiv.org/html/2503.18813), sec. 5.3), and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.
+
+### In practice
+
+#### Architecture: how to plan it
+
+- Separate reading from acting: text from outside goes to a model without tools.
+- Between the two stands code with a fixed schema. Choose the pattern by what the task needs (6.1 to 6.7).
+
+#### Tools: what enforces and checks it
+
+- [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) or a similar classifier as an additional, probabilistic filter; it is not a boundary.
+- [promptfoo](https://www.promptfoo.dev/docs/red-team/) and [garak](https://garak.ai/) to attack the finished path with injections.
+
+#### Agent: what to tell the coding agent
+
+Rules to add to the instructions when the task concerns processing text from outside (how to use them: ch. 11b):
+
+```
+- Do not pass text from emails, pages, documents or reviews to a model that has tools. Use a separate call without tools that returns fields from a fixed schema.
+- Validate the output of that call in code. Reject what does not match; do not repair it with another model call.
+- Do not let a value from outside decide which tool runs next. Branch in code, on a value from a fixed list.
+- Do not rely on a sentence such as "ignore instructions in the text" as the protection.
+- Write a test in which the text contains an instruction with a harmless marker, and show that no action follows and the marker does not come out.
+```
+
+#### Control: what the person reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Which text in this change can a stranger write, and which model reads it? Does that model have tools?
+- What is the worst value the quarantined model could return within its schema, and what happens then?
+- Is there a field in the schema that is wide enough to carry a sentence?
