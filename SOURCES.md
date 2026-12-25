@@ -35,6 +35,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [LeaderboardCoup: malicious skills campaign on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) — JFrog, 21 December 2026
+- [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
+- [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org.md) — Anthropic
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 - [About OWASP](https://owasp.org/about/) — OWASP Foundation
 - [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
 - [Developer Alleges Alibaba Cloud's Official CLI Returned a Phishing Prompt Injection](https://vonng.com/en/ai/aliyun-cli/) — Ruohang Feng, 2 December 2026
@@ -180,6 +184,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
+- [AI Hulud: A Live Malicious Campaign Targeting AI Agents](https://www.air.security/blog-posts/ai-hulud) — AIR Security, 10 December 2026
+- [Preparing for npm v12: install scripts and non-registry sources become opt-in](https://github.com/orgs/community/discussions/198547) — GitHub community discussion, 9 June 2026
+- [npm 12 Disables Install Scripts by Default to Reduce Supply Chain Risk](https://thehackernews.com/2026/07/npm-12-disables-install-scripts-by.html) — The Hacker News, 9 July 2026
+- [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
+- [Tuning Out Security Warnings: A Longitudinal Examination of Habituation Through fMRI, Eye Tracking, and Field Experiments](https://aisel.aisnet.org/misq/vol42/iss2/3) — Vance et al., MIS Quarterly, 2018
+- [Configure permissions — Claude Code Docs](https://code.claude.com/docs/en/permissions) — Anthropic
 - [A public Sentry key is all it takes to hijack Claude Code, Cursor, and Codex](https://thenewstack.io/agentjacking-sentry-mcp-attack/) — Janakiram MSV (The New Stack), 21 June 2026
 - [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Bash sandboxing overview — Claude Code Docs](https://code.claude.com/docs/en/sandboxing) — Anthropic
@@ -278,6 +288,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
 
+- [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [About protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) — GitHub Docs
 - [Conftest](https://www.conftest.dev/) — Open Policy Agent

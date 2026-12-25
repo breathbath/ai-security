@@ -47,7 +47,7 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 ### ASI04 Agentic Supply Chain Vulnerabilities
 
 - The analogue of external dependencies (example: polyfill.io, whose domain and GitHub account were bought and then used to inject malware into 100K+ sites, [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). A real case: the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
-- Do not connect unvetted MCP servers; keep an internal registry of approved servers; monitor tool descriptions and test for unexpected instructions appearing in them.
+- Do not connect unvetted MCP servers or skills; keep an internal registry of approved ones (process below); monitor tool descriptions and test for unexpected instructions appearing in them.
 - Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). Defense: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
 - Small tools are better written yourself.
@@ -57,6 +57,27 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 * Architecture: free conversation (recommendations) has no tools; an action (cancellation, refund) moves into a separate graph with its own checks and prompts to the user. The graph sets how strict things are.
 * Two levels of checks: the tool checks business invariants (the order is the user's, not shipped, the amount), the graph checks the process (steps, confirmation). A confirmation code from the previous step only for the 2–3 most critical actions, otherwise the code drifts too far from the business specification.
 * News (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+
+#### An internal registry: how a third-party component gets approved
+
+Agents use skills, MCP servers, plugins and instruction repositories only from the company's own registry. A component enters it through a process, not through a single check.
+
+- Why public catalogs are not enough: in December 2026 about 10,000 suspicious skills appeared in the skills.sh catalog, many confirmed to carry a loader for malware. One confirmed malicious skill was rated safe by all three of the catalog's scanners, and one repository was clean while it was being checked and received the loader about two hours later ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
+- The process:
+  1. Request: who needs the component, for what task, and which permissions, data and network access it needs. A named owner inside the company is responsible for it.
+  2. Quarantine: a copy at a fixed version is stored where no working agent can load it.
+  3. Automatic checks: scripts that run on install, hidden or encoded code, bundled dependencies, invisible characters, outbound addresses, secrets. Scanners exist for skills and MCP servers ([Snyk Agent Scan](https://github.com/snyk/agent-scan), ch. 17).
+  4. Trial run in a disposable sandbox with canary secrets and recorded network traffic.
+  5. Review by a model as an additional opinion: it has no tools and returns a strict structure, and it can raise an objection but not grant approval. The text it reads may contain an injection aimed at it.
+  6. Decision by a person who did not make the request. The person reads the instructions in full and sees the requested permissions and the results of the checks.
+  7. Publication: the approved copy goes into the internal registry with its version, hash, origin, reviewer, date and permitted scope.
+- A copy, not a link. If the registry only points to the original, the author, or whoever takes over the account, can change the content after approval.
+- Approval is bound to the hash. Any update is a new version: back into quarantine, with the reviewer shown the difference. Hold new releases for a while unless they fix a vulnerability; many malicious releases are discovered within hours or days (pnpm, for example, waits one day by default, [pnpm](https://pnpm.io/supply-chain-security)).
+- Enforcement in code: agents can load only from the registry, and developers cannot add other sources. In Claude Code, managed settings can restrict plugin marketplaces to an allowlist; that list does not cover plain skills or MCP servers, which need their own settings ([Claude Code docs](https://code.claude.com/docs/en/plugins/org.md)).
+- Recall: when a problem is found, one action blocks the version for all agents. This needs an inventory of which agent uses what. Removing the entry does not clean machines that already ran it: isolate them, rotate their credentials.
+- Repeat the checks on a schedule, because scanners learn new patterns, and remove components nobody uses.
+- Approval is not trust. A review misses things, so an approved component still gets the minimum of permissions and runs in the sandbox.
+- Trade-off: the process costs time, and if it is slow people work around it. Scale it by risk: a text-only skill without tools gets a short path, one with scripts, network or access to secrets the full one. Writing a small skill yourself is often quicker.
 
 ### ASI05 Unexpected Code Execution (RCE)
 
