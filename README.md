@@ -14,7 +14,11 @@ The third goal, and the main focus, is practical defense. Much of today's discus
 
 ## The central idea: security-driven development
 
-One idea runs through the whole book: an agent system is designed from the first day with the possible attacks on it in mind, and this never stops. Security is not a layer over a finished product, not the job of another team and not something for later. It is a property of how the system is built. Next to the question "what should this do?" there is always a second one: "what can somebody make it do?"
+People build software for what it does. On the first day a team thinks about the business logic and the features, and rightly so: that is why the product exists. Security usually appears as something the logic does not need and that at some point makes it more complicated.
+
+This book does not ask to put security above the product. It suggests one additional question from the first day on. Next to "what should this do?" stands "what can somebody make it do?" Asked early, the question costs little and shapes the design; asked after the launch, it can mean rebuilding the system. We call this way of working security-driven development, and it runs through the whole book.
+
+It serves the business logic instead of competing with it. "A refund goes only to the customer who paid" is a business rule and a security rule at the same time. An agent that breaks it does not work correctly, whether an attacker or its own mistake was the cause.
 
 The parts of the book follow from it:
 

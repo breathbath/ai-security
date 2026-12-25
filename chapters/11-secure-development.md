@@ -15,6 +15,11 @@ part: "Part III. Defense"
 
 - Security-driven development is first of all a philosophy of building software, and only then a set of techniques: an application is designed from the first day with the possible attacks on it in mind, and this never stops. In this book the term means the practice of designing the architecture of agent systems and writing their code on this basis.
 - Security is not something external and not one more layer on top of a finished product. It is a property of how the product is built, in the same way as correctness. Developers, project managers and product owners all decide about it, with every feature, deadline and integration, whether they notice it or not. The opposite attitude is an anti-pattern: "security as an add-on" (ch. 12).
+- Features come first in everybody's mind, and that is legitimate: nobody builds a product in order to secure it. Security-driven development does not reverse this order. It adds a question to the work on the feature, at the moment when the answer is still cheap.
+- The objection that security only complicates the logic is partly right, and the book should not hide it: confirmations, checks and separate agents cost time, money and convenience. On the other side:
+  - Many of the measures are also good engineering. A narrow agent, a tool with a fixed input and output and a limit on steps are easier to test, to debug and to predict.
+  - Many security rules are business rules that nobody has written down, such as who may receive a refund and how much an agent may spend.
+  - Where a measure really costs something, the possible harm decides whether it is worth it, and the product owner takes part in that decision.
 - What changes in the thinking: next to "what should this do?" stands the question "what can somebody make it do?". It is asked for every feature, not once per project.
 - What follows for the architecture: the risks decide how the system is divided, which design patterns are used (ch. 6 and 12a), and that input, logic and output of every agent and tool are controlled (closed agent and closed tool, ch. 12).
 - What follows for daily work: it starts on day one and continues in operation, because the system, its tools and the attacks keep changing (ch. 16 and 17).

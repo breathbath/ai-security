@@ -20,6 +20,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 ## Central idea
 
 - Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
+- Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
 
 ## Balanced discussion
 
