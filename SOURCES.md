@@ -152,6 +152,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
+- [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
+- [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — Stripe documentation
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Suppressing misalignment monitoring alerts and disabling misalignment monitoring](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) — OpenAI, 20 October 2026
@@ -211,7 +213,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
 - [Amazon SES Sending review process FAQs](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/faqs-enforcement.html) — AWS documentation
-- [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — Stripe documentation
 - [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) — Baker et al., March 2025
 - [Your Agent May Misevolve: Emergent Risks in Self-evolving LLM Agents](https://proceedings.iclr.cc/paper_files/paper/2026/hash/a24cd16bc361afa78e57d31d34f3d936-Abstract-Conference.html) — Shao et al., ICLR 2026
 - [OSV-Scanner](https://google.github.io/osv-scanner/) — Google

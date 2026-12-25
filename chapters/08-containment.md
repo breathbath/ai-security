@@ -14,7 +14,7 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
 2. Per-step tool allowlists — the graph decides the set.
 3. Quotas and rate limits: calls, money, actions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) recommends rate limiting to limit the damage before monitoring catches it).
-4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, agent without limits).
+4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, shared resources with critical functions).
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
@@ -40,6 +40,19 @@ The control plane is everything that determines what the agent may do and who fi
 - Close the indirect paths as well: subagents, CI pipelines, deployment scripts, migrations and any code the agent writes that later runs with broader rights.
 - When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. This applies to a coding agent that works on another system. An agent does not draft its own instructions, because it can word them so that they pass the review (ch. 12). The running agent keeps its old configuration until then.
 - Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.
+
+### Missing limits: the runaway agent
+
+- The vulnerability: nothing bounds the number of steps, retries, calls or the cost of a run. No attacker is needed; an agent that is stuck in a loop calls the same tool again and again. The architectural cause is usually an open agent, which decides by itself when it is finished (ch. 12).
+- What happens:
+  - *Consumed resources:* tokens, memory, computing time and money run out, and no useful work is done. An attacker can cause the loop on purpose (denial of wallet).
+  - *Repeated effects:* if the tool changes something, every call is real. The customer gets the same email a hundred times, or the refund is paid five times.
+  - *A blocked account:* the external service stops the sender. If critical functions share the account, they fail as well (ch. 12, shared resources with critical functions).
+- Protection, enforced by code outside the agent:
+  - Hard limits on steps, time, tokens and cost per run and per day, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, and a quota for each tool with effects. Reaching one stops the run and alerts a person.
+  - A detector for repetition: the same call with the same arguments several times in a row ends the run.
+  - Repeating an action has no second effect. The usual technique is an idempotency key, by which the server recognizes a repeated request ([Stripe](https://docs.stripe.com/api/idempotent_requests)). Code derives the key from the operation, for example from the order number; if the agent made it up, it would invent a new one in every round of the loop.
+  - The agent's quota lies well below the limit of the external service, so that one's own brake engages first. The state of the external account is monitored too, not only the agent.
 
 How to design a system so that dangerous combinations do not arise in the first place: ch. 12a.
 

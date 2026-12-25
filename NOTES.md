@@ -32,7 +32,7 @@ Ideas and decisions that do not belong to a single chapter.
   - Leaked secrets (ch. 10)
   - The agent's own errors: overreach, goal drift, reward hacking, concealment (ASI10, ch. 4a)
   - Misplaced trust of people: false claims, sycophancy, approval fatigue (ASI09, ch. 2, 4a)
-  - Runaway cost (denial of wallet, ch. 12)
+  - Runaway cost and loops (denial of wallet, ch. 8)
   - Failures nobody notices: missing or disabled monitoring (ch. 8, 16)
 - Part III. Areas with their own rules
   - Coding agents (ch. 13)
@@ -58,7 +58,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Infection between agents: free text between agents, agent disguised as a tool
 - Leaked secrets: direct access to secrets
 - Misplaced trust of people: human rubber stamp
-- Runaway cost: agent without limits
+- Runaway cost: open agent; for the damage to other functions: shared resources with critical functions
 - Failures nobody notices: self-modifying agent
 - All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
 
@@ -69,7 +69,7 @@ The catalog in Part IV holds the complete list.
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, rules only in the prompt, trusted because internal, memory shared by everyone |
-| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, agent without limits |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, shared resources with critical functions |
 | What gets out | data theft, leaked secrets | direct access to secrets |
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, self-modifying agent |
