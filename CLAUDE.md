@@ -17,6 +17,10 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - Write for security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
+## Central idea
+
+- Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
+
 ## Balanced discussion
 
 - Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.

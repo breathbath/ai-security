@@ -12,6 +12,19 @@ The second goal is to draw attention to the risks. Many people adopt agents with
 
 The third goal, and the main focus, is practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
+## The central idea: security-driven development
+
+One idea runs through the whole book: an agent system is designed from the first day with the possible attacks on it in mind, and this never stops. Security is not a layer over a finished product, not the job of another team and not something for later. It is a property of how the system is built. Next to the question "what should this do?" there is always a second one: "what can somebody make it do?"
+
+The parts of the book follow from it:
+
+- **Threats** show what somebody can make an agent do.
+- **Defense and architecture** show how to design the system so that it cannot be made to do it, or so that little happens if it is.
+- **Operations and testing** show how to keep asking the question while the system, its tools and the attacks change.
+- **The cookbook** turns the answers into steps for daily work.
+
+The practice itself is described in [chapter 11](chapters/11-secure-development.md), its opposites, "deferred security" and "security as an add-on", in [chapter 12](chapters/12-insecure-defenses.md).
+
 ## What makes this book different
 
 - **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.

@@ -18,6 +18,18 @@ part: "Part III. Defense"
 - What changes in the thinking: next to "what should this do?" stands the question "what can somebody make it do?". It is asked for every feature, not once per project.
 - What follows for the architecture: the risks decide how the system is divided, which design patterns are used (ch. 6 and 12a), and that input, logic and output of every agent and tool are controlled (closed agent and closed tool, ch. 12).
 - What follows for daily work: it starts on day one and continues in operation, because the system, its tools and the attacks keep changing (ch. 16 and 17).
+- What it means in practice, by stage:
+
+  | Stage | Question | Result |
+  | --- | --- | --- |
+  | Idea | What must never happen? | a list of harms, agreed with the product owner |
+  | Design | How could each of them be brought about? | data flows, narrow agents, places for the checks (ch. 12a) |
+  | Each feature | How can this feature be abused? | an abuse case and an attack test before the code |
+  | Review | Which anti-pattern is this? | a finding is fixed or the feature is not merged (ch. 12) |
+  | Release | What can go wrong on the first day? | low limits, monitoring, a tested kill switch (ch. 8 and 16) |
+  | Operation | What has changed since the last check? | a new check on every change, incidents turned into tests (ch. 16 and 17) |
+
+  Each stage has a product, so that the philosophy can be verified and does not remain a statement of intent.
 - The idea has established names. CISA calls it Secure by Design: customer security is a core business requirement and not only a technical feature, and it is applied in the design phase ([CISA](https://www.cisa.gov/securebydesign)). NIST notes that few development models address security in detail, so the practices have to be integrated into each one ([NIST SSDF](https://csrc.nist.gov/pubs/sp/800/218/final)).
 - One technique that turns the philosophy into a habit is borrowed from test-driven development: there the test comes before the code. In security-driven development the question "how could this be abused?" comes before the feature. A similar practice has been described for web applications as security test-driven development ([Boström, 2017](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus)).
 - The cycle for each new ability of an agent:
