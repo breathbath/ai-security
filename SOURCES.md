@@ -35,6 +35,15 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
+- [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
+- [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
+- [Critical Flaw in Langflow AI Platform Under Attack](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack) — Dark Reading, 26 March 2026
+- [claude.ai shared chat abused in malvertising](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising) — TrendAI, 17 June 2026
+- [Correcting the Financial Times report about AWS, Kiro, and AI](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro) — Amazon, 20 February 2026
+- [13-hour AWS outage reportedly caused by Amazon's own AI tools](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html) — Engadget, February 2026
+- [Clinejection: what Cline confirmed about the CLI](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection) — Cremit, 2026
+- [How "Clinejection" Turned an AI Bot into a Supply Chain Attack](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/) — Snyk, February 2026
 - [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
 - [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
 - [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
