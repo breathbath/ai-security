@@ -18,6 +18,7 @@ Key terms used throughout the book.
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
+| Full trust inside | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
 | Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
