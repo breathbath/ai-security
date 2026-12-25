@@ -60,6 +60,7 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
   - *Each block carries a description:* purpose, owner, the conditions under which it is loaded, and which check it affects. The reviewer asks not only "is this harmful?" but "what is it for, and together with what is it loaded?" A block whose purpose nobody can explain is rejected.
   - *Test the combinations.* With a closed set, a script can generate the possible prompts, at least every pair of blocks that can occur together, and run the attack tests against them.
   - *Record what was used.* The log holds the identifiers and versions of the blocks for every request, so that after an incident the prompt can be reconstructed and a bad block found in all its uses.
+- The author of the block can be the agent itself. An agent that may propose parts of its own system prompt can put them together so that each one passes the security check and the review, and only the assembled prompt loosens a rule. It has no need of an attacker, only of a goal that a rule stands in the way of; an injection can use the same path. So an agent does not write its own instructions, not even as a proposal that a person approves (ch. 12, self-modifying agent).
 - Limit: the number of combinations grows quickly, and tests cover only a part. That is why the first point carries the weight.
 
 ### Prompting by users and developers
