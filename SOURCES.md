@@ -160,6 +160,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
+- [2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn’t Caught Up](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk) — Veracode, 28 July 2026
+- [Security Paved Roads](https://www.oreilly.com/library/view/97-things-every/9781098152161/ch31.html) — Nielet D'mello, in: 97 Things Every Application Security Professional Should Know, O'Reilly, 2024
 - [Secure by Design](https://www.cisa.gov/securebydesign) — CISA
 - [Security Test-Driven Development – Spreading the STDD-virus](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus) — Gustav Boström, Crisp, 20 March 2017
 - [Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents](https://arxiv.org/abs/2604.11088) — Zhang et al., arXiv, April 2026

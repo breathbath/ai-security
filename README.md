@@ -20,6 +20,8 @@ This book does not ask to put security above the product. It suggests one additi
 
 It serves the business logic instead of competing with it. "A refund goes only to the customer who paid" is a business rule and a security rule at the same time. An agent that breaks it does not work correctly, whether an attacker or its own mistake was the cause.
 
+The price of the question has also fallen. Much code is now written with coding agents, and the same agent that writes a feature can write the check, the narrow tool and the attack test for it. What remains for people is to decide what must never happen and to verify the result.
+
 The parts of the book follow from it:
 
 - **Threats** show what somebody can make an agent do.
