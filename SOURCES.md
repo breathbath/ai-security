@@ -32,6 +32,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
+- [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 

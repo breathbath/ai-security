@@ -57,6 +57,22 @@ The idea is known as toxic flow analysis: a graph of possible tool sequences, wi
 
 **Step 3, attack the paths that were found.** Penetration tests aim at exactly these paths: plant an instruction with a canary in the first tool's data and see whether it comes out through the last one. Test chains, not only the new tool: the injection usually enters through an old input and leaves through the new output. The static check shows where an attack is possible, the test shows whether the defense holds.
 
+**Step 4, repeat it when the system changes.** The result holds only for the system that was analyzed (ch. 2). An audit provides the starting point; after that, changes trigger the check:
+
+- a tool is added or its description, arguments or permissions change;
+- an input changes: a new data source, a new field, or an existing source that strangers can now write to;
+- access to private data changes, for the agent itself or for anything it can reach;
+- an agent joins or leaves, or gets a new connection. The check then covers the whole graph, not only the new agent: it may supply exactly the missing link for agents that were safe before;
+- long-term memory is introduced or shared (dormant injection, ch. 3).
+
+How to make this happen without relying on memory or discipline:
+
+- Keep the inventory of agents, tools, labels and connections as code. Every change goes through review, and the search for the combination runs in CI on each one.
+- Some changes bypass the repository: an external MCP server changes its tool descriptions, an administrator widens a role, someone gives strangers write access to a table. So compare the live system with the approved inventory on a schedule and alert on any difference (drift, ch. 8 and 16). A tool or connection that is not in the inventory is blocked.
+- Assign an owner to the inventory of the whole system. If each team checks only its own agent, nobody sees the trifecta that forms between them.
+
+Continuous checking does not replace the audit: the automated check finds known combinations, while a person can notice a wrong label or a path nobody modeled.
+
 **Limits**
 
 - The analysis is only as good as the labels. A missing "stranger could have written this" hides the path. Label by field where possible, treat unlabeled tools as having all three labels, and let changes to labels go through owner review.
