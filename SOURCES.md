@@ -19,6 +19,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
+- [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
 - [Detecting Exposed LLM Servers: Shodan Case Study on Ollama](https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama) — Cisco
@@ -212,6 +213,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
+- [Exploring automation bias in human–AI collaboration: a review and implications for explainable AI](https://link.springer.com/article/10.1007/s00146-025-02422-7) — Romeo and Conti, AI & Society
 - [SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) — NIST, August 2020
 - [Amazon SES Sending review process FAQs](https://docs.aws.amazon.com/ses/latest/DeveloperGuide/faqs-enforcement.html) — AWS documentation
 - [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) — Baker et al., March 2025

@@ -57,7 +57,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Compromised components: direct dependence on third parties
 - Infection between agents: free text between agents, agent disguised as a tool
 - Leaked secrets: direct access to secrets
-- Misplaced trust of people: human rubber stamp
+- Misplaced trust of people: human rubber stamp, full trust in the agent
 - Runaway cost: unbounded agent; for the damage to other functions: shared resources with critical functions
 - Failures nobody notices: self-modifying agent
 - All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
@@ -72,7 +72,7 @@ The catalog in Part IV holds the complete list.
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, unbounded agent, shared resources with critical functions |
 | What gets out | data theft, leaked secrets | direct access to secrets |
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, self-modifying agent |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, full trust in the agent, self-modifying agent |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
