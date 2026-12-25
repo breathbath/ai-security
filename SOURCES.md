@@ -205,6 +205,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [A2A and MCP](https://a2a-protocol.org/latest/topics/a2a-and-mcp/) — A2A Protocol documentation
+- [A2ABreak: Systematic Security Analysis of the A2A Protocol](https://arxiv.org/abs/2609.10871) — Lotfi et al., arXiv, September 2026
+- [A Security Engineer's Guide to the A2A Protocol](https://semgrep.dev/blog/2025/a-security-engineers-guide-to-the-a2a-protocol) — Semgrep, 2025
 - [Agents as Tools](https://learn.microsoft.com/agent-framework/journey/agents-as-tools) — Microsoft Agent Framework documentation
 - [Veracode 2026 State of Software Security Report Reveals Four Out of Five Organizations Are Drowning in Security Debt](https://www.businesswire.com/news/home/20260224526703/en/Veracode-2026-State-of-Software-Security-Report-Reveals-Four-Out-of-Five-Organizations-Are-Drowning-in-Security-Debt) — Veracode (press release), 24 February 2026
 - [Was Self-Admitted Technical Debt Removal a real Removal? An In-Depth Perspective](https://aserebre.win.tue.nl/MSR2018-Fiorella.pdf) — Zampetti et al., MSR 2018
