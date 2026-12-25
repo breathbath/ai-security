@@ -164,8 +164,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Security Paved Roads](https://www.oreilly.com/library/view/97-things-every/9781098152161/ch31.html) — Nielet D'mello, in: 97 Things Every Application Security Professional Should Know, O'Reilly, 2024
 - [Secure by Design](https://www.cisa.gov/securebydesign) — CISA
 - [Security Test-Driven Development – Spreading the STDD-virus](https://blog.crisp.se/2017/03/20/gustavbostrom/security-test-driven-development-spreading-the-std-virus) — Gustav Boström, Crisp, 20 March 2017
-- [Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents](https://arxiv.org/abs/2604.11088) — Zhang et al., arXiv, April 2026
-- [Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) — OpenSSF, 1 August 2025
 - [CSS in Action - Invisible Content Just for Screen Reader Users](https://webaim.org/techniques/css/invisiblecontent/) — WebAIM, 25 September 2020
 - [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [OWASP Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/) — OWASP Foundation
@@ -182,6 +180,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
 - [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project, 2025
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
+
+## [11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
+
+- [2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn’t Caught Up](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk) — Veracode, 28 July 2026
+- [Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents](https://arxiv.org/abs/2604.11088) — Zhang et al., arXiv, April 2026
+- [Security-Focused Guide for AI Code Assistant Instructions](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions) — OpenSSF, 1 August 2025
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 

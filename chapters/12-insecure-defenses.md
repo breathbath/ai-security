@@ -136,4 +136,4 @@ When one agent changes its role, for example a coding agent that is asked to "qu
 
 #### Using the list
 
-Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11). For each entry that applies, either fix it or record who accepted the risk and until when.
+Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.

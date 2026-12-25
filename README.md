@@ -64,6 +64,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 - [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
+- [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
