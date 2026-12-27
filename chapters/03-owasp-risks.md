@@ -405,7 +405,7 @@ The scanners for packages do not help here by themselves. The server is usually 
 
 So the mechanism is old, but the protection that has grown up around packages in many years is missing here, while the circle of people and the frequency have grown. This also shows the way out: the same protection is brought back, that is, a recorded version, a review, a scanner, an approved source.
 
-**An MCP server is a program.** Adding one line to the configuration downloads foreign code and runs it on your computer, with your rights, at every start. Treat it like a program that a stranger has sent you, not like a setting.
+*An MCP server is a program. Adding one line to the configuration downloads foreign code and runs it on your computer, with your rights, at every start. Treat it like a program that a stranger has sent you, not like a setting.*
 
 For those who build assistants the MCP documentation demands the barrier back: the exact command is shown in full, marked as dangerous, and executed only after consent; in addition, a sandbox with few rights is recommended ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). In a company the line belongs under the same control as any other software: only from the internal registry (below), with a fixed version, and with an alarm when the configuration changes.
 
