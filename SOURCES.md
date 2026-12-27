@@ -45,6 +45,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
+- [Schema Reference (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/schema) — Model Context Protocol
+- [Exfiltration via AI Agent Tool Invocation (AML.T0086)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/) — MITRE ATLAS, via MITRE D3FEND
+- [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
 - [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
 - [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023

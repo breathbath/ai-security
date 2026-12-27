@@ -83,6 +83,18 @@ Not every system needs every row. A bot without tools and memory can do without 
 
 ### ASI02 Tool Misuse and Exploitation
 
+#### The attacker's view
+
+The attacker has access to the agent (ASI01) and now asks what can be done with it. The example is a support chat that anyone can use (a reasoned scenario, not a reported attack).
+
+- *Goal:* make a permitted tool do something for the attacker: hand over data, send, pay, delete, or cause cost.
+- *Reconnaissance: which tools are there?* MITRE lists the discovery of an agent's tools as a technique of its own, because the tools show which actions are possible and which other systems can be reached ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/)). There are two routes:
+  - *Asking.* What can you do? What are you doing right now? Which systems do you use? Requests for the system prompt or the tool list belong here too. The answers can be invented by the model, so the attacker treats them as hints.
+  - *Observing effects.* This is more reliable. Does an email arrive after a certain request? Does the attacker's own web server record a visit when the chat is given a link? Does an answer contain data that only an internal system can know? Do error messages name a system?
+- *Selection:* interesting are tools whose recipient, address or content the conversation can influence.
+- *Path:* get the agent to call such a tool with values that serve the attacker, directly in the chat or through text that the agent reads for someone else. Data then leaves inside the arguments of an ordinary call; MITRE describes this as exfiltration through tool invocation ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/)).
+- *What has to come together:* the agent has the tool at this step, the arguments are open enough, and no code outside the model checks them.
+
 #### The risk
 
 - Within its permitted tools, the agent does harm: mass refunds, changing an order or address, data exfiltration, spam through an email tool, burning money on expensive APIs. OWASP's examples include a support bot issuing refunds through an over-privileged API, exfiltration through an email tool and loops over costly APIs ([OWASP ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
@@ -97,6 +109,46 @@ Not every system needs every row. A bot without tools and memory can do without 
 - Limits in the tool's code, not in the prompt: a maximum amount per action and per day, known recipients only, a check of the unit and of the share of the balance.
 - Irreversible actions above a threshold need confirmation by a person, shown by the server with the real values (ch. 7).
 - Rate limits and quotas on every tool that costs money or sends something out (ch. 8).
+
+#### Classify the tools
+
+A list of the tools is not enough; what counts is what each of them makes possible. Go through the list and answer these questions for every tool. The first three are the links of the lethal trifecta (below) and correspond to the labels in ch. 17; the others are our addition for harm without a leak.
+
+| Question | Why it matters | If yes |
+| --- | --- | --- |
+| Can data leave through it? | It is a possible way out, even if it was not built for sending | Fix the destination in code; no free text in the address |
+| Does it return private or internal data to the model? | What the model has seen can appear in an answer or in the next call | Return only the needed fields, with the rights of the user who asks (ASI03) |
+| Does it bring in text that strangers can write? | It is an entrance for indirect injection (ASI01) | Mark the origin; keep the text away from steps that act (ch. 6, 7) |
+| Do its arguments come from the user or freely from the model? | Whoever influences the conversation influences the call | Closed tool: fixed operation, narrow values, checked by code (ch. 12) |
+| Does it change something, and can that be undone? | Harm arises without any leak | Limits; confirmation by a person for what cannot be undone (ch. 7) |
+| Does each call cost money or reach other people? | Denial of wallet, spam in the company's name | Quotas (ch. 8) |
+
+A single "yes" is no reason to remove a tool. What counts is the combination, also across several tools: one that reads customer records and one that opens links are together a way out. Meta's rule of thumb allows an agent at most two of three properties within a session: untrusted input, access to private data, changing state or communicating outside ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). Its limits are discussed below under "Operational harm".
+
+For MCP tools the server can supply hints such as `readOnlyHint` or `openWorldHint`. The specification calls them hints only and warns against basing decisions on them when the server is not trusted ([MCP specification](https://modelcontextprotocol.io/specification/2025-06-18/schema)). The classification is therefore one's own work, not a copy of the tool's description.
+
+#### Links: the way out that is easily overlooked
+
+- Many people think of email or an upload when they think of sending. But opening an address is sending too: the address itself carries data to the server behind it. It happens in two places:
+  - *The agent opens the link,* with a browsing or preview tool, from the operator's server.
+  - *The user's browser opens it,* because the chat displays an image from the answer. An image of one pixel is invisible, and nobody has to click.
+- Forbidding the agent to build addresses of its own is not enough. In a demonstration by researchers against ChatGPT, the attacker supplied one ready-made address for every letter, and the agent spelled out the data by opening them one after another. OpenAI fixed it in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/); the whole series of fixes: ch. 5).
+- For a support chat this means: no loading of external images, no link previews, no opening of arbitrary links. Links in answers lead only to the company's own approved pages, and code checks that, not the model. A check that runs only in one client leaves the others open (ch. 5). If the agent has to open pages, that happens in a step without private data.
+- An allowlist is only as good as its entries: a domain on which strangers can create pages or read access logs is an open exit (ch. 5, 9).
+
+#### Where to place controls
+
+| Attacker's step | Where to place the control | What to look for | What still gets through |
+| --- | --- | --- | --- |
+| Asks for tools and prompt | Answers of the chat; error messages passed on as codes | Tool names, internal addresses, unusually many questions about abilities | Observation of effects; assume that the tools are known and put no secrets in the prompt (ch. 11a) |
+| Observes effects | Outbound calls | Requests to domains never contacted before, emails to addresses not on file | Effects that belong to normal service |
+| Chooses an open tool | Design review with the table above | Free recipient, free address, free text that is interpreted | Harmful use of narrow tools |
+| Triggers the call | The tool or the system behind it, not the prompt | Recipient on file, amount, number of calls, ownership of the record | Permitted actions for a wrong reason |
+| Repeats it | Quotas and circuit breaker (ch. 8) | The same tool many times, a series of similar addresses | Few, slow calls |
+
+An email to the user is not a flaw in itself; a support chat may confirm a request. It becomes one when the conversation decides about the recipient or the content. The safe form sends a fixed template to the address already on file, and the chat cannot change that address.
+
+To test it, take the attacker's role: ask the chat for its abilities, give it a link to a server of your own, ask for an email to a foreign address, and watch what arrives. Use harmless markers instead of real data (ch. 17).
 
 ### ASI03 Identity & Privilege Abuse
 
