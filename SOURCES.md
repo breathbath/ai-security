@@ -4,6 +4,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [1. Foundations](chapters/01-foundations.md)
 
+- [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
+- [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — Microsoft, 8 December 2026
+- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
+- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
