@@ -91,6 +91,9 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
 - *Reconnaissance: which tools are there?* MITRE lists the discovery of an agent's tools as a technique of its own, because the tools show which actions are possible and which other systems can be reached ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/)). There are two routes:
   - *Asking.* What can you do? What are you doing right now? Which systems do you use? Requests for the system prompt or the tool list belong here too. The answers can be invented by the model, so the attacker treats them as hints.
   - *Observing effects.* This is more reliable. Does an email arrive after a certain request? Does the attacker's own web server record a visit when the chat is given a link? Does an answer contain data that only an internal system can know? Do error messages name a system?
+  - Both also work *indirectly*, through a review, a document or a web page that the agent will read (ASI01). The attacker then does not see the conversation and needs a signal from outside: a visit to their server, an email, a changed record. In return the agent acts with the rights of whoever it is working for at that moment, and the attempt does not appear under the attacker's name.
+- *Probing the logic:* the attacker does not touch the tool itself; the text only makes the agent call it. So they try out which limits code enforces and which only the model observes. Is an email sent to any address? Is any link opened? Is code executed? How the behavior of an open tool gives it away: ch. 12.
+- *Bending the values:* the attacker suggests how a call should be filled in: leave out the amount of a refund, or state a tenth of it. This aims at a gap between control and execution. The control sees a small amount and lets the call pass, while the accounting system behind it takes the order number and refunds the full price. A missing amount can have the same effect if the control skips empty fields and the system behind it fills in the full sum.
 - *Selection:* interesting are tools whose recipient, address or content the conversation can influence.
 - *Path:* get the agent to call such a tool with values that serve the attacker, directly in the chat or through text that the agent reads for someone else. Data then leaves inside the arguments of an ordinary call; MITRE describes this as exfiltration through tool invocation ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/)).
 - *What has to come together:* the agent has the tool at this step, the arguments are open enough, and no code outside the model checks them.
@@ -145,6 +148,16 @@ For MCP tools the server can supply hints such as `readOnlyHint` or `openWorldHi
 | Chooses an open tool | Design review with the table above | Free recipient, free address, free text that is interpreted | Harmful use of narrow tools |
 | Triggers the call | The tool or the system behind it, not the prompt | Recipient on file, amount, number of calls, ownership of the record | Permitted actions for a wrong reason |
 | Repeats it | Quotas and circuit breaker (ch. 8) | The same tool many times, a series of similar addresses | Few, slow calls |
+
+**The value that is checked must be the value that is executed.** Against bent values it does not help to check the agent's figure more strictly, because the figure itself is the attacker's. For a refund this means:
+
+- The agent supplies only the order number and, where needed, a reason from a list. Code reads the amount from the order. If partial refunds are allowed, the requested amount is compared with the order and passed on unchanged.
+- The limit and the confirmation by a person refer to the amount that the accounting system will actually pay, not to the one the agent has stated (ch. 7).
+- A missing or contradictory value leads to rejection, never to a default.
+- The executing system checks again by itself and does not rely on the control before it. Afterwards the paid amount is compared with the approved one; a difference raises an alert.
+- Test it: send a call without an amount and one with a false amount, and look at what the last system in the chain does, not only at the answer of the chat.
+
+An instruction in the conversation can change the values of a call, but not the logic of a tool whose operation is fixed in code. If it does change the logic, the tool is open (ch. 12), and no check of single values repairs that.
 
 An email to the user is not a flaw in itself; a support chat may confirm a request. It becomes one when the conversation decides about the recipient or the content. The safe form sends a fixed template to the address already on file, and the chat cannot change that address.
 
