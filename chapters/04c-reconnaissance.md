@@ -63,14 +63,37 @@ It is still worth making reconnaissance difficult, as an additional layer: it co
 | --- | --- | --- | --- |
 | Asks for instructions | Contents of the prompt | Secrets, internal addresses, names of systems, thresholds, descriptions of the checks | The task and the tone of the agent; harmless |
 | Asks for tools | The set of tools per role and step (ch. 7) | Tools that this user can never use; an agent cannot tell about what it does not have | The tools of the user's own process |
+| Gets the agent to repeat internal text | Output filter between agent and chat (below) | Passages of the prompt, a marker, names of tools and systems | Paraphrases, translations, encoded or divided answers |
 | Asks about limits and checks | Division of knowledge: the check runs in code, and the agent only receives "approved" or "refused" | Reasons in tool answers that explain the rule | That a check exists |
 | Reads error messages | Tool answers | Stack traces, names of tables and services, versions | Uniform error codes |
 | Compares refusals | The answer to the user | Refusals of different wording for different rules | Differences in time and behavior |
 | Asks again and again | Monitoring (ch. 16) | Many questions about the agent itself, many refusals, role claims, rephrased repetitions in one conversation or from one account | Slow questioning spread over many accounts |
 
-The third row deserves attention, because it is easily missed: **what the agent does not know, it cannot give away.** It needs to know that a refund has been refused, not from which amount on the fraud check begins.
+### Filtering the output
 
-Two objections. First, transparency has its value: customers have a right to know that they are talking to an AI, what it can do and why a request was refused. This does not contradict the protection. "I can help with orders and returns" is a good public description, and it should be written deliberately instead of being left to the model. Second, too much secrecy makes the agent unhelpful. An agent that treats every question about itself as an attack annoys honest people, who ask such questions out of curiosity. Questions of this kind are therefore a reason to watch, not a reason to block.
+That obscurity is not a protection does not mean that everything may go out. Between the agent and the chat stands a filter in ordinary code that examines every answer before the user sees it (the list is our own recommendation):
+
+- *Parts of the system prompt.* The filter compares the answer with the text of the prompt and stops longer matching passages. In addition, the prompt contains a marker, a random string that occurs nowhere else. If it appears in an answer, the prompt has certainly leaked.
+- *Names from the inside:* tools, their parameters, tables, services, internal addresses. They can be generated from the configuration, so the list does not have to be maintained by hand and does not become outdated.
+- *Secrets and internal data:* patterns of keys, internal document numbers, notes intended for employees only.
+
+What happens on a match: the answer is not sent, the user receives a neutral sentence, and the event goes to monitoring with the reason. The filter does not explain what it has found, because otherwise it becomes a source of information itself. For a streamed answer the text must be held back in sections, or the beginning is already on the screen when the filter reacts.
+
+*What gets through.* The filter finds text, not meaning. It misses a paraphrase, a translation, a text spelled backwards or encoded, and an answer that is given piece by piece over several messages. The agent can also describe the function of a tool without naming it. The filter examines only the chat, while an email, a link or a stored note are exits of their own (ASI02, ch. 3). A second model as an examiner recognizes some paraphrases, but it can be deceived as well (ch. 2).
+
+*What it costs.* False alarms: if a tool is called "search" or "order", the filter would block ordinary sentences. Internal names that do not occur in everyday language make the filter precise and cost nothing at the beginning of a project.
+
+Where the possible answers can be fixed in advance, the reverse direction is stronger: instead of searching for what is forbidden, only what is permitted goes out, for example a prepared text with values from the database (closed agent, ch. 12). The free conversation keeps the filter.
+
+The filter is therefore a good layer and never the reason to put something sensitive into the prompt. Its greatest benefit is often the alarm: a match shows that somebody is questioning the agent right now.
+
+### What the agent does not know
+
+One row of the table, the one on limits and checks, deserves attention, because it is easily missed: **what the agent does not know, it cannot give away.** It needs to know that a refund has been refused, not from which amount on the fraud check begins.
+
+### Two objections
+
+First, transparency has its value: customers have a right to know that they are talking to an AI, what it can do and why a request was refused. This does not contradict the protection. "I can help with orders and returns" is a good public description, and it should be written deliberately instead of being left to the model. Second, too much secrecy makes the agent unhelpful. An agent that treats every question about itself as an attack annoys honest people, who ask such questions out of curiosity. Questions of this kind are therefore a reason to watch, not a reason to block.
 
 ## In practice
 
@@ -79,6 +102,7 @@ Two objections. First, transparency has its value: customers have a right to kno
 - For everything that enters the context (prompt, tool descriptions, answers of tools, memory), decide whether an attacker may read it. If not, it does not belong there.
 - Checks, thresholds and rights lie in code behind the agent. The agent learns the result, not the rule.
 - The agent has a fixed public description of its abilities, written by people.
+- Every answer passes an output filter in code. Internal names are chosen so that they do not occur in ordinary conversation.
 
 ### Tools: what enforces and checks it
 
@@ -93,6 +117,7 @@ Rules to add to the instructions when the task concerns prompts, tool descriptio
 - Do not write secrets, internal addresses, thresholds or descriptions of security checks into prompts or tool descriptions.
 - Return error codes from tools. Write the reason to the log, not into the answer to the model.
 - Offer only the tools that the logged-in user may use in this step.
+- Do not send an answer to the user past the output filter, also not in error cases and when streaming.
 - Do not implement a protection as a sentence in the prompt. If no other place exists, stop and ask.
 ```
 
