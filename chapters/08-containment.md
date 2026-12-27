@@ -9,7 +9,7 @@ Containment mechanisms limit what an agent can do and reach, so that the damage 
 
 ## Outline
 
-A basic set to start from, for any potentially unsafe agent and not only for one that has "gone rogue". Which of these limits an agent needs, how strict they are and what has to be added depends on its task and its access:
+A flexible basic set to start from, for any potentially unsafe agent and not only for one that has "gone rogue". Which of these limits an agent needs, how strict they are and what has to be added depends on its task and its access:
 
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
 2. Per-step tool allowlists — the graph decides the set.
