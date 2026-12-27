@@ -363,6 +363,32 @@ Two real cases show the pattern. In early 2026 attackers copied an MCP server fo
 
 **What the attacker has afterwards.** No hole is needed for this attack, and therefore no exploit. The user starts the program themselves. A local MCP server is an ordinary program on their computer that runs with the same rights as the application that starts it ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). It is not confined to the task the agent gives it: whatever the user may read, it may read too, including documents, keys and the stored passwords of the browser. A useful program with a harmful part inside is called a *trojan*. The agent asks for the sleep data and receives them, everything works, and the rest happens in the background.
 
+**One line is enough: how the barrier has disappeared.** Getting foreign code onto somebody's computer used to be work. The attacker had to persuade the victim to download a program, open it, click away the warning of the operating system and go through an installation. Each of these steps was a moment at which people hesitated.
+
+With a local MCP server all this shrinks to one entry in a configuration file. It looks roughly like this (the name is invented):
+
+```json
+{ "command": "npx", "args": ["-y", "example-health-server"] }
+```
+
+At the next start the assistant reads the line, `npx` downloads the package from the internet and runs it. The question whether the package may be installed is switched off by `-y` ([npm documentation](https://docs.npmjs.com/cli/v11/commands/npx)). There is no installation window and no program to be opened, and from then on the code runs at every start, with the rights of the user. If no version is stated, nothing records which one was examined, and a later start can bring a different one.
+
+The danger lies less in the technology, which developers know from their packages, than in what it feels like:
+
+| What it looks like | What it is |
+| --- | --- |
+| A setting | The installation and execution of a program |
+| A "server", so something far away | A process on one's own computer |
+| A plugin that gives the agent a new ability | Code that the agent does not control and that can do more than the agent |
+| An entry in a catalog, so somebody has examined it | A list that in many cases anybody can add to |
+| The agent works with it | The user is liable with their rights |
+
+The same person who would never open an unknown program from an email copies this line from a blog post. They are not careless; their caution is simply not addressed, because nothing about it looks like a program. In addition, the circle has grown: whoever wants to connect an assistant to their calendar or their smart ring is often not a developer and has never learned to be suspicious of packages.
+
+It can even happen without the person: malware can write the line itself, as in the case below, and a project from outside can bring it along (ch. 13).
+
+The rule for readers is therefore short: **an MCP server is a program. Treat it like a program that somebody has sent you, not like a setting.** For those who build assistants the MCP documentation demands the barrier back: the exact command is shown in full, marked as dangerous, and executed only after consent; in addition, a sandbox with few rights is recommended ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). In a company the line belongs under the same control as any other software: only from the internal registry (below), with a fixed version, and with an alarm when the configuration changes.
+
 **The ways to the victim, and what they are called:**
 
 | Way | What happens | Example |
