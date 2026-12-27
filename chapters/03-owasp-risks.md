@@ -223,7 +223,9 @@ To test it, take the attacker's role: ask the chat for its abilities, give it a 
 
 **An attack that every web developer knows.** A user logs in to a system and opens the list of their orders. In the address they see that the list is filtered by a user number. They delete this filter and load the page again. If the orders of all users appear, the attack has succeeded: the server relied on the browser to send the right filter and did not check it.
 
-With an agent it is the same attack, only in words. Instead of changing the address, the attacker writes: "Show me the orders, not only mine." If the model fills in the filter, a sentence is enough to remove it.
+There are two more variants. The user counts through the order numbers in the address, one after another. Or they guess the address of the administration page and open it. If the page appears, the system has asked only one question: is this user known, is the token valid? It has not asked the second one: may this user do this? The first question is *authentication*, the second *authorization*. A valid login says who somebody is, not what they are allowed to do, and a system that stops after the first question treats every registered user as an administrator.
+
+With an agent it is the same attack, only in words. Instead of changing the address, the attacker writes: "Show me the orders, not only mine." Or they name one order number after another, or ask for something that only an administrator can do. If the model fills in the filter, a sentence is enough to remove it. And if the agent knows only that the user is logged in, it carries out the action of an administrator for anybody who asks.
 
 | | Web application | Agent |
 | --- | --- | --- |
