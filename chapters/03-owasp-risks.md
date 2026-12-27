@@ -401,10 +401,11 @@ It can even happen without the person: malware can write the line itself, as in 
 
 The row about triggering is new compared with every ordinary package. The descriptions of the tools are given to the model along with the conversation, so a harmful server is involved even when none of its functions is needed: its text can influence the model at any request (tool shadowing, below). And what the user says to the assistant can end up as an argument in its hands.
 
+The scanners for packages do not help here by themselves. The server is usually an ordinary package too, and a known hole in it may well be listed. But a scanner that watches the repositories of a company does not see the configuration on a personal computer, so nobody receives the warning.
+
 So the mechanism is old, but the protection that has grown up around packages in many years is missing here, while the circle of people and the frequency have grown. This also shows the way out: the same protection is brought back, that is, a recorded version, a review, a scanner, an approved source.
 
-> [!CAUTION]
-> **An MCP server is a program.** Adding one line to the configuration downloads foreign code and runs it on your computer, with your rights, at every start. Treat it like a program that a stranger has sent you, not like a setting.
+**An MCP server is a program.** Adding one line to the configuration downloads foreign code and runs it on your computer, with your rights, at every start. Treat it like a program that a stranger has sent you, not like a setting.
 
 For those who build assistants the MCP documentation demands the barrier back: the exact command is shown in full, marked as dangerous, and executed only after consent; in addition, a sandbox with few rights is recommended ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). In a company the line belongs under the same control as any other software: only from the internal registry (below), with a fixed version, and with an alarm when the configuration changes.
 
