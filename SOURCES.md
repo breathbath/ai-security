@@ -27,6 +27,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
+- [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
 - [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
@@ -149,6 +150,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 
+- [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
+- [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
 - [Discover LLM System Information (AML.T0069)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0069/) — MITRE ATLAS, via MITRE D3FEND
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
 - [LLM08:2026 Hidden Context Exposure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md) — OWASP GenAI Security Project, 2026

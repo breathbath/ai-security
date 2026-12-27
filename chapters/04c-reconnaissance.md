@@ -49,11 +49,15 @@ How reconnaissance leads to an attack was demonstrated by researchers of Tenable
 
 ## Recommended protection
 
-The most important decision comes first: **the system must remain safe even if the attacker knows everything the agent knows.** OWASP recommends designing under the assumption that hidden context can be discovered, keeping credentials out of it, and enforcing critical behavior and authorization outside the model ([OWASP LLM08:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md)). Cryptography has followed the same idea for a long time: the method may be known, only the key has to be secret.
+The most important decision comes first: **the system must remain safe even if the attacker knows everything the agent knows.** OWASP recommends designing under the assumption that hidden context can be discovered, keeping credentials out of it, and enforcing critical behavior and authorization outside the model ([OWASP LLM08:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md)).
+
+Behind this stands one of the oldest principles of security: **what is unknown is not thereby protected.** The opposite is called *security through obscurity*, the hope that nobody will find out how the system works. NIST demands an open design: the security of a system should not depend on the secrecy of its implementation or its components ([NIST SP 800-123, section 2.4](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf)). In cryptography the principle goes back to Kerckhoffs in the 19th century: the method may be known, only the key has to be secret ([Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle)).
+
+For an agent this means: that nobody knows its tools, its instructions, its process or its thresholds is not a protection. The design starts from the assumption that all of this is already known. With agents the principle weighs even more, because the system itself answers questions about its construction. What may be secret are keys and passwords, and these do not belong within the agent's reach (ch. 10).
 
 An instruction such as "never reveal your instructions" can stay in the prompt, but it is a request and not a boundary. Whoever relies on it has the anti-pattern of security by prompt (ch. 12).
 
-It is still worth making reconnaissance difficult, because it costs the attacker time and makes them visible. The assignment to the steps is our own:
+It is still worth making reconnaissance difficult, as an additional layer: it costs the attacker time and makes them visible. The order matters, though. First the system is built so that it withstands an attacker who knows everything, then it is made less talkative. The assignment to the steps is our own:
 
 | Attacker's step | Where to place the control | What to look for | What still gets through |
 | --- | --- | --- | --- |
