@@ -45,6 +45,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
+- [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
+- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [AI search engines cite Reddit, YouTube, and LinkedIn most: Study](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138) — Danny Goodwin (Search Engine Land), 31 March 2026
+- [AI citation data: no universal top source](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285) — Jen Cornwell (Search Engine Land), 11 March 2026
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
 - [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026

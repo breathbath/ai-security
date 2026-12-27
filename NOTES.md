@@ -2,6 +2,18 @@
 
 Ideas and decisions that do not belong to a single chapter.
 
+## 2026-12-27: the attacker's view in every risk
+
+**Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
+
+- In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
+- Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
+- Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
+- Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
+- Limit: an invented scenario is labeled as such and does not replace the real case.
+- Examples: prompt injection (ch. 3), zero-click exfiltration (ch. 9), indexed sources (ch. 15) and the hostile repository (ch. 14).
+- The rule is part of "Structure of a topic" in `CLAUDE.md`. Risks written before it get the opening one by one, preferably together with the restructuring into one chapter per risk.
+
 ## 2026-12-25: structure of the book, one chapter per risk
 
 **Decision by the author:** the core of the book is built around risks. Each chapter covers one risk, vulnerability or problem with its cases, causes and protection. At the end, the recommendations of all chapters are summed up as a recipe for secure AI development.
@@ -154,52 +166,3 @@ To clarify before publication:
 - Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1 (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
 - Position of the author: anti-patterns are not part of the foundations and deserve a place of their own. Today ch. 2 (wrong beliefs) stands in Part I and ch. 12 (insecure implementations and design mistakes) in Part III. Open: a part of its own for both chapters, or the catalog already planned for Part IV above. Moving ch. 2 changes the part names or numbers in the README and in the front matter of the chapters, so it belongs to the restructuring pull request, not to a content change.
 - Objection to weigh: a reader who starts with Part I meets the wrong beliefs ("a good system prompt protects me") early, before they shape the design. If ch. 2 moves to the back, the foundations should still name them in a sentence and link to the catalog.
-
-## 2026-12-27: the attacker's view in every risk
-
-**Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
-
-- In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
-- Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
-- Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
-- Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
-- Limit: an invented scenario is labeled as such and does not replace the real case.
-- Examples: the hostile repository (ch. 14) and zero-click exfiltration (ch. 9).
-- The rule is part of "Structure of a topic" in `CLAUDE.md`. Risks written before it get the opening one by one, preferably together with the restructuring into one chapter per risk.
-
-## 2026-12-27: plan for the prompt injection chapter
-
-**Proposal by the author:** describe prompt injection as the attacker sees it: as access to the agent. The chapter opens Part II. Injection is the way in, the changed goal is the result, and the harm depends on what the agent can reach.
-
-**Two ways in:**
-
-- *Direct:* the attacker writes into the chat. Every application that takes free text from outsiders and passes it to a model offers this entrance.
-- *Indirect:* the attacker does not talk to the agent but leaves text where the agent will read it. The paper that named the attack describes exactly this: placing prompts in data that is likely to be retrieved ([Greshake et al.](https://arxiv.org/abs/2302.12173)).
-
-**The indirect path, step by step:**
-
-1. *Reconnaissance: where does the system get its information?* The attacker asks the chatbot, looks at the sources it cites, and reads the official documentation, help and support pages. MITRE ATLAS lists this as a technique of its own, "Gather RAG-Indexed Targets", with the same two routes: public documentation and interaction with the system ([MITRE](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/)).
-2. *Selection: which of these sources can an outsider change?* The attractive ones are open to contributions and not moderated, or moderated only afterwards: reviews, comments, forum posts, user names and profile fields, tickets, public wikis, uploaded files.
-3. *Poisoning:* useful content that matches likely questions, with an instruction or a skewed statement inside. For knowledge bases MITRE calls this "RAG Poisoning" ([MITRE](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/)).
-4. *Waiting:* the text takes effect when the agent retrieves it for another user.
-
-**Where general assistants look:** an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source; the shares differ strongly by assistant and topic ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything the assistant has read. Several of the leading sources consist of content written by users.
-
-**What the attacker wants, each with a link to its own chapter:** steal data; trigger an action (pay, delete, send); run code; persist in the agent's memory; skew the answer (GEO poisoning, ch. 3).
-
-**What follows for the defense, one measure per step:**
-
-- Reconnaissance can hardly be prevented, and hiding the sources is not a protection: users need them to check an answer. Assume that the attacker knows them. Internal addresses and system details still do not belong in answers or help pages.
-- Selection: keep a list of all sources and note for each who can write to it and who checks the content. This is the most useful question for a design review.
-- Poisoning: admit unmoderated content only where it is needed, mark its origin, and keep it away from steps that decide or act (ch. 6).
-- Effect: minimal rights and no open exit (ch. 3, 8).
-
-**Objections and limits:**
-
-- "Every chat application is vulnerable" holds for the entrance, not for the damage. If a chatbot has no tools, no private data and no memory, a user who injects directly mostly influences their own conversation; what remains is misuse at the operator's expense and embarrassing statements in its name. The risk grows with data, tools and other people's content.
-- Moderation lowers the risk and does not remove it: a skewed recommendation can consist of harmless sentences without any command (the casino case, ch. 3).
-
-**Open questions:**
-
-- Which sources do typical support bots and internal assistants use? The figures above cover only public assistants.
-- A real case in which the attacker demonstrably researched the sources first.

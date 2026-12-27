@@ -19,6 +19,23 @@ Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://
 
 ### ASI01 Agent Goal Hijack
 
+#### The attacker's view
+
+For the attacker, prompt injection is access to the agent: a way to put instructions in front of it without breaking into anything (a reasoned scenario, not a reported attack). The changed goal is the result, and the harm depends on what the agent can reach.
+
+- *Goal:* steal data; trigger an action such as a payment, a deletion or a message; run code (ASI05); persist in the agent's memory (ASI06); or skew the answer (GEO poisoning, below).
+- *Direct way in:* the chat. Every application that passes free text from outsiders to a model offers this entrance. The damage differs, however: without tools, private data and memory, a user who injects mostly influences their own conversation, and what remains is misuse at the operator's expense and embarrassing statements in its name.
+- *Indirect way in:* text that the agent will read by itself. The paper that named the attack describes placing prompts in data that is likely to be retrieved ([Greshake et al.](https://arxiv.org/abs/2302.12173)). It is the more dangerous way, because it works against other users. The path has four steps:
+  1. *Reconnaissance.* Where does the system get its information? The attacker asks the chatbot, looks at the sources it cites and reads its documentation and help pages. MITRE lists this as a technique of its own and names the same two routes, public documentation and interaction with the system ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/)).
+  2. *Selection.* Which of these sources can an outsider change? Attractive are those that nobody moderates, or only afterwards: reviews, comments, forum posts, names in user profiles, tickets, public wikis.
+  3. *Poisoning.* The attacker adds useful text that matches a likely question and carries an instruction or a skewed statement. For knowledge bases MITRE calls this RAG poisoning ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/); ch. 15).
+  4. *Waiting.* The text takes effect when the agent retrieves it for someone else.
+- *A shortcut:* the attacker sends the text to the victim, who brings it to the agent as an email, a PDF or a link, or whose assistant finds it in the mailbox (ReLeak, ch. 9). No reconnaissance of sources is needed.
+- *Where public assistants look:* an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything that was read. Much of the content on these sites is written by users.
+- *What has to come together:* an outsider can write to a source, the agent retrieves the text, the model follows it, and the agent has rights or an open exit that make it worthwhile.
+- *What this means for the design:* keep a list of all sources and note for each who can write to it and who checks the content. Hiding the sources is not a protection, because users need them to check an answer; assume that the attacker knows them. Moderation helps but does not catch a skewed recommendation that contains no command. The last condition, rights and exits, is the one the operator controls most reliably.
+- Open: a real case in which the attacker demonstrably researched the sources first; which sources support bots and internal assistants typically use.
+
 #### The risk
 
 - Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: a support bot hands out personal data instead of answering questions.
