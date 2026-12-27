@@ -130,7 +130,7 @@ The information about the controls has to exist somewhere, of course: developers
 - *Index by permission, not by exception.* The list names the sources that may be indexed; everything else stays out. A list of forbidden folders misses the next new one.
 - *Encrypt them* as an additional layer. This helps if the storage is stolen or somebody copies a file to the wrong place, and an indexer without the key cannot read them. It does not replace the access rights: a program that may open the document sees the plain text.
 - *Look for copies:* attachments, meeting notes, tickets, chat histories, comments in the code. The original is protected, and the summary lies in the wiki.
-- *Test it:* put a marker into the security documents and search for it through the agent; also ask it in ordinary words how it is checked. If something was indexed by mistake, deleting the document is not enough: the entries in the index, the memory and the stored conversations have to go as well.
+- *Test it:* put a marker into the security documents and search for it through the agent; also ask it in ordinary words how it is checked. Memory entries have an end date (ASI06, ch. 3), so internal knowledge that got into the memory by accident disappears after a while even if nobody finds it. An index does not forget by itself. If something was indexed by mistake, deleting the document is not enough: the entries in the index, the memory and the stored conversations have to go as well.
 
 An assistant for the security team itself is the exception. It may need these documents and is then an agent of its own, with its own knowledge base and only for these people.
 
