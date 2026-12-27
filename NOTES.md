@@ -12,7 +12,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
 - Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
 - Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
-- Limit: an invented scenario is labeled as such and does not replace the real case.
+- An invented scenario is introduced simply as an example. Where no real case is known, the text does not comment on it (decision by the author): the book points out what designers have to consider and does not have to justify every weakness with an incident.
 - Examples: prompt injection (ch. 3), zero-click exfiltration (ch. 9), indexed sources (ch. 15) and the hostile repository (ch. 14).
 - The rule is part of "Structure of a topic" in `CLAUDE.md`. Risks written before it get the opening one by one, preferably together with the restructuring into one chapter per risk.
 
@@ -24,7 +24,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 1. The attacker's view: goal, what they see and control, the path, the conditions (added on 27 December 2026, see below).
 2. The risk: what it is, how it works, what harm it does, how to recognize it in one's own system.
-3. What has happened: real cases with sources; demonstrations by researchers are labeled as such; if no case is known, the text says so.
+3. What has happened: real cases with sources; demonstrations by researchers are labeled as such; if no case is known, the part is left out without comment (changed on 27 December 2026).
 4. How it gets into a system: the anti-patterns that lead to this risk.
 5. Protection: the measures and their limits.
 6. In practice: architecture (how to plan it), tools (what enforces and checks it), agent (instructions for the coding agent), control (what the person reviews).

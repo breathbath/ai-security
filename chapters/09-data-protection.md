@@ -36,7 +36,7 @@ A common assumption: "I'll move everything local and the data is protected." A l
 
 ### Zero-click exfiltration: the assistant reads the attacker's mail
 
-- The attacker's view (a reasoned scenario, built on the chains described below):
+- The attacker's view:
   - *Goal:* confidential company data, without access to an account and without anyone having to fall for a trick.
   - *What the attacker sees:* an assistant that reads the mailbox and the documents with the user's rights and does not reliably distinguish a message from an instruction. Anyone can put text in front of it by sending an email.
   - *What the attacker controls:* the text of one message and a server that records requests.
