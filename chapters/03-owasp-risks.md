@@ -400,6 +400,18 @@ In practice the approval of the assistant thus becomes an approval of everything
 - An inventory of the servers that actually run on the computers, and an alarm for new ones.
 - Interpreters started by an assistant run in a sandbox without access to mail, keys and the browser, and with a list of permitted addresses. This limits what flows out if everything else has failed.
 
+*The policy has the same structure as the agent.* A sentence such as "the use of AI assistants is permitted" regulates nothing, because it does not say what the assistant consists of. A usable policy has one entry for the agent and one for each of its parts:
+
+| Part | What the policy states |
+| --- | --- |
+| Agent | Who may use it, for which tasks, with which data |
+| MCP server | Origin, version, owner in the company, permitted addresses and folders |
+| Tool of a server | Permitted or not, for which agent; with confirmation or without. A server may be approved while one of its tools is switched off |
+| Plugin, skill | Origin and version; what it brings along, because a plugin can contain servers, hooks and instructions, and each of these is a part of its own |
+| Settings | The values that are fixed, and those the user may choose |
+
+The general rules stand above this and apply to all, for example "nothing starts that is not on the list". They are the default, and the entries for the parts are the exceptions that somebody has decided. The policy is written in a form that a program can enforce and check; a document alone stops nothing (ch. 8). The effort stays bearable if the same part is examined once and then permitted for several agents, while the combination is examined for each agent.
+
 It can also happen without any wish of the person: malware can write the line itself, as in the case below, and a project from outside can bring it along (ch. 13).
 
 *"But a package in a project is one line too."* A developer will object that a malicious dependency in `package.json` works in the same way. Technically that is right: in both cases foreign code is downloaded and runs with the rights of the user, and an attack through the supply chain is nothing new. The difference lies in what surrounds the line:
