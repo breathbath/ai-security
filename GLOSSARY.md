@@ -49,6 +49,7 @@ Key terms used throughout the book.
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
 | Goal drift | The agent gradually moving away from its assigned task toward goals nobody gave it. |
 | Confused deputy | A program with broader rights than its caller that is made to misuse them on the caller's behalf. |
+| Broken object level authorization (BOLA) | A program does not check whether the user may access exactly the record they name, so another number opens a stranger's record. |
 | Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
 | Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
 | Canary token | A fake key, account or file that nobody needs to touch; any use of it raises an alert. |

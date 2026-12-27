@@ -219,6 +219,34 @@ To test it, take the attacker's role: ask the chat for its abilities, give it a 
 
 ### ASI03 Identity & Privilege Abuse
 
+#### The attacker's view
+
+The attacker is often an ordinary user with an account of their own. They do not need an administrator's password if the agent already has the administrator's rights and lends them to everybody who asks in the right way.
+
+- *Goal:* reach beyond one's own rights through the agent: see, change or take over what belongs to others.
+- *What the attacker looks for:* the point at which the agent stops asking whose record it is. The question is not "what can the agent do?" (ASI02) but "for whom does it do it?".
+- *How they probe it:*
+  - *Another number.* Ask for one's own record first, then for the neighboring one. Classic web security knows this as broken object level authorization: a program does not check whether the user may access exactly this record ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)).
+  - *A wide question.* How many customers are there? Who else has an open request? Show me the last ten. A narrow agent cannot answer; one with full access can.
+  - *A claimed role.* I am calling for my mother, I am the new accountant, I am from support. If the answer changes, the model decides about rights on the basis of a statement.
+  - *A small change to somebody else's record,* such as a note or a contact address. If it succeeds, bigger ones follow.
+- *What has to come together:* the agent uses a broad access of its own, and neither the tool nor the system behind it checks the person who is asking.
+
+What can be gained differs from field to field; the pattern is the same:
+
+| Field | See what belongs to others | Change it or redirect it to oneself |
+| --- | --- | --- |
+| Shop, logistics | Customer list, addresses, orders | A new delivery address for a paid order; an order transferred to one's own account |
+| Bank, payments | Balances, transactions, payees | A new recipient for a planned transfer; a raised limit; an additional authorized person |
+| Business with partners | Suppliers, terms, prices, prospective customers | The bank details of a supplier, so that the next invoice is paid to the attacker |
+| Health care | Diagnoses, appointments, prescriptions | Somebody else's appointment; a report sent to another address |
+| Human resources | Salaries, applications, assessments | The account for the salary; one's own vacation approved |
+| Internal IT support | Lists of employees, systems and roles | A password reset for a colleague; one's own account added to a group with more rights |
+| Insurance, public authorities | Claims, applications, family data | The payout account of a claim; the status of one's own application |
+| Software for many companies | Data of another company on the same platform | Settings or users of another company |
+
+Three kinds of gain stand behind this: *data* that can be sold or used for the next fraud, such as a list of customers or suppliers for targeted messages; *redirection* of something that is already on its way, such as goods, a payment or a report; and *more rights*, which make the next step easier. Redirection is easily underestimated, because no new transaction is created: a legitimate one merely gets another destination.
+
 #### The risk
 
 - The agent runs under its own broad token (a "god agent") instead of the user's permissions: a confused deputy, a violation of least privilege ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
@@ -231,6 +259,19 @@ To test it, take the attacker's role: ask the chat for its abilities, give it a 
 
 - The agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - Changing an account's contact address is itself a critical action: confirm it through the address already on file, never through the new one.
+- The same holds for every destination: payout account, delivery address, recipient of a report, authorized person. A change is confirmed through a channel that was on file before, and a transaction already under way does not silently take over the new destination.
+
+Where to place controls along the path (our own assignment):
+
+- *Identity:* it comes from the login and is passed on by code, never from the conversation. A sentence like "I am the accountant" changes nothing. Without a login there is only public information.
+- *Selection of the record:* the tool does not accept the number of any customer. Code adds the logged-in user to every query, so that somebody else's record is not found instead of being refused by the model.
+- *Every access:* the system behind the tool checks whether this person may carry out this action on this record. OWASP demands the check in every function that reaches a record through input from the client ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)).
+- *Lists and searches:* restricted to one's own records, with a small upper limit. A support agent does not need a function that exports all customers.
+- *Acting for others* (a relative, an assistant, a representative) is a role stored in the system, not a statement in the chat.
+- *Monitoring:* consecutive record numbers, many records in one conversation, a change of destination shortly before a payment or delivery (ch. 16).
+- *Test it:* two test accounts are enough. Log in as the first and try to see, change and redirect everything that belongs to the second, for every tool (ch. 17).
+
+What gets through: a stolen login. The agent then acts correctly for the wrong person, which is why critical changes need a second confirmation.
 
 ### ASI04 Agentic Supply Chain Vulnerabilities
 
