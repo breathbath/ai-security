@@ -54,6 +54,24 @@ For the attacker, prompt injection is access to the agent: a way to put instruct
 - No filter stops every injection, so limit what a hijacked agent can do: patterns that keep untrusted data away from decisions (ch. 6), a checked plan (ch. 7), minimal permissions (ASI03) and no open way out (the lethal trifecta, below).
 - Treat everything the agent reads as data, whatever the channel, and remove text a human cannot see (ch. 11).
 
+#### Where to place controls
+
+There is no complete protection against prompt injection: OWASP considers it unclear whether fool-proof prevention exists ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). The design therefore assumes that some injection will succeed. The first controls make it rarer and visible, the later ones decide how much damage it does. The assignment to the attacker's steps is our own:
+
+| Attacker's step | Where to place the control | What to look for | What still gets through |
+| --- | --- | --- | --- |
+| Finds out the sources | Answers, documentation, help pages | Internal addresses and system details that no user needs | The public sources; assume they are known |
+| Chooses a source that can be changed | Design review: the list of sources | Who can write to it, who checks it, whether the agent needs it at all | Trusted sources whose account or author is compromised |
+| Plants the text | Where content enters the system: review form, upload, mailbox, import into the knowledge base | Invisible characters, hidden text, links, command phrases (ch. 11, 16); origin stored with every entry | Ordinary sentences without a command, text in images |
+| Reaches the model | Between retrieval and model | Whether text from outside enters a step that decides or acts; separate the two (ch. 6) | Skewed content in the answer itself |
+| Makes the agent act | Tool calls, checked by code outside the model | Deviation from the plan, new recipients, unusual amounts (ch. 7); minimal rights (ASI03) | Harmful actions within the permitted limits |
+| Takes data out or persists | Outbound connections, links and images in the answer, writes to memory | Unknown destinations, data inside addresses, memory entries that come from outside text (ch. 9) | Permitted destinations that pass data on (ReLeak, ch. 9) |
+| Remains unnoticed | Monitoring outside the agent's reach (ch. 16) | Canary values that appear where they do not belong, repeated or unusual calls | Slow, inconspicuous attacks |
+
+To apply the table to a specific system, take one source after another and follow a planted sentence from there: where does it enter, which step reads it, what can that step trigger, and which control would notice it first? If the answer is "none before the damage", that is the place for the next control. Then test it with a harmless marker (ch. 17).
+
+Not every system needs every row. A bot without tools and memory can do without the controls for actions and persistence; an agent that sends mail or pays cannot.
+
 #### GEO poisoning: a partial goal hijack
 
 - Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.

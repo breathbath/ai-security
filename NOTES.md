@@ -6,6 +6,8 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
 
+- The attacker's view is only the first half. The second follows the same path from the defender's side: what has to be considered so that the attack does not get through, where controls are placed and what to look for there. The aim is that readers can apply the path to their own system. Where there is no ultimate protection, the text says so and assumes that the attack has succeeded; the further measures then reduce the damage.
+- The model for this form is the section on prompt injection (ASI01, ch. 3).
 - In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
 - Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
 - Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
