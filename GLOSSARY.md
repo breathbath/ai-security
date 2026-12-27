@@ -31,7 +31,7 @@ Key terms used throughout the book.
 | "Open-ended tool" | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
 | "Open-ended agent" | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
 | "Agent telegraph" | Agents exchanging free text without a defined structure and without a check, so that an injected instruction can travel from one to the next. A term of this book. |
-| "Agent disguised as a tool" | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
+| "Undercover agent" | An agent disguised as a tool: it is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
 | "Self-modifying agent" | An agent that can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
 | "Unbounded agent" | An agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
 | "Ultimate prompt security" | Ironic name of this book for prompt-only security: building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
