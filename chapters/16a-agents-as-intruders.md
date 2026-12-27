@@ -86,6 +86,15 @@ What both have in common is persistence. Protection that relies on an intruder g
 - Coding agents on developers' computers belong to the inventory of agents. Whoever controls the computer controls them too, so they run in a sandbox and without the developer's whole set of keys ("developer's twin", ch. 12).
 - Prepare the emergency: who may stop the agent, how its credentials are revoked, what is done with its memory (ch. 16).
 
+### Protection against all kinds: a model as defender
+
+- The ability to observe and adapt cuts both ways. A model can be trained or instructed to break in, and another to notice intruders. The defender has an advantage: he knows his own system and its normal state, while the intruder has to explore it first.
+- What such a model is good for: connecting many weak signs that look harmless one by one, such as a search for passwords, a new right and a login on a neighboring machine. The goals of intruders stay the same even if their steps differ, so it watches for behavior and not for known malicious code.
+- What it does not replace: in the intrusion at Hugging Face an AI-based analysis did connect the signs into an attack, but the alert was not rated as critical and nobody on call was woken, which cost time ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). Detection is worth only as much as the reaction that follows.
+- The defending model can be deceived too. It reads logs, file names and messages, and an intruder can write text into them that is addressed to it. So it reports and does not decide alone ("AI security superbrain", ch. 12): fixed rules in code trigger what is urgent, such as suspending a session, and a person decides on the rest.
+- It gets few rights: read access to the records, no access to secrets, no ability to switch off protection. Otherwise it becomes the most rewarding target in the system.
+- It comes in addition to the limits that do not depend on any model, not in their place.
+
 ### The external intruder: the classic controls, faster
 
 - Traditional security (ch. 11) remains the base: patching, MFA, least privilege, no secrets in public code. In the attack on Perplexity, ordinary checks of outbound addresses and of authorization did most of the work and the agent got nothing ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
