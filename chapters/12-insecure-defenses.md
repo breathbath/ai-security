@@ -46,6 +46,7 @@ Names describe the decision. Where an established term exists for the decision o
 ##### In the architecture
 
 1. **God agent.** The agent acts on a user's request but has broader rights than that user, in the extreme case rights to everything. It is tempting because full access works for everybody.
+   - The name: the agent is almighty through its rights, not through its functions. Object-oriented programming knows a similar name, the *god object*, for an object that has too many unrelated methods and on which much of the program depends ([Wikipedia](https://en.wikipedia.org/wiki/God_object)). That is a question of functionality, and its counterpart here is the Swiss Army agent (2). A god agent can have a single tool: if this tool may change every customer's order, the agent is almighty enough.
    - Leads to: confused deputy (ASI03), because any user, and any injection, obtains through the agent what the user may not do; excessive permissions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
    - Instead, the principle: the agent has the rights of the user it acts for, and of those only what the task needs. The user's rights are the ceiling, not the target. An agent that inherits all rights of an administrator is still a god agent, and an injection would use them.
    - Without a user, for example in a scheduled job, the task alone sets the limit: the agent gets its own identity with exactly the rights this job requires.
