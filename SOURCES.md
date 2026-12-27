@@ -388,6 +388,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
 
+- [GTIG AI Threat Tracker: Advances in Threat Actor Usage of AI Tools](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools) — Google Threat Intelligence Group, 5 November 2025
+- [Living off the Local Model: Abusing Browser-Embedded Language Models for Post-Exploitation](https://arxiv.org/abs/2611.25086v2) — Fleshman and Lucas, November 2026
+- [PromptLock PoC Ransomware: Lessons and Key Takeaways](https://www.splunk.com/en_us/blog/artificial-intelligence/promptlock-llm-ransomware-security-analysis.html) — Splunk, 26 November 2025
 - [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
 - [Misalignment Reports and Notices](https://alignment.openai.com/misalignment-reports/) — OpenAI, 2026

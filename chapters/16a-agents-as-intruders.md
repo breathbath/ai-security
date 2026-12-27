@@ -56,9 +56,23 @@ What both have in common is persistence. Protection that relies on an intruder g
 
 - This has happened (reported in December 2026): a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
 - On a server the way would be the same: whoever can run code there can also start an agent. Planting it is not necessary, because an agent can also work from the attacker's computer through the access it gained (see above). The advantage for the attacker is that it stays when the connection is cut, and that its actions come from a trusted machine.
-- It has a weakness that helps the defender: it needs a model. Either it calls a provider over the network, or it brings a model along, which takes a lot of computing power. The conclusion for servers: outgoing connections are permitted only to known destinations, and a connection to a model provider from a machine that has no agent raises an alert. This does not catch an agent that sends its requests through a server of the attacker, but the list of permitted destinations does.
+- It has a weakness that helps the defender: it needs a model. It calls a provider over the network, brings a model along, or uses one that is already on the machine. The first way is the easiest to notice: outgoing connections from servers are permitted only to known destinations, and a connection to a model provider from a machine that has no agent raises an alert. For the other two ways see the next section.
 - An inventory of one's own agents (which one runs where, under which account) is the precondition for noticing a foreign one.
 - The foothold comes first. Everything that prevents the running of foreign code also prevents the planted agent: updates, permitted programs only, few rights for service accounts.
+
+### An intruder without the internet: small models on the machine
+
+- The question: can an agent work inside without any connection to the outside, with a small model running on the machine itself? Then the network shows nothing.
+- What has been observed in real operations so far uses remote models: malware that asks a model for commands calls a provider's interface ([Google, November 2025](https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools)).
+- What has been demonstrated with a local model: PromptLock, a proof of concept from research, used a freely available model of about 13 GB. Splunk considers a model of this size impractical as part of a payload; in its test the answers were slow or timed out, and the generated code had to be corrected by hand ([Splunk](https://www.splunk.com/en_us/blog/artificial-intelligence/promptlock-llm-ransomware-security-analysis.html)).
+- What changes this assessment: the attacker does not have to bring a model if one is already there. Researchers showed in November 2026, in a simulation, that the small model delivered with the Chrome browser can be misused for work after a break-in, such as searching for credentials. It is signed by the vendor and invisible to network monitoring ([Fleshman and Lucas](https://arxiv.org/abs/2611.25086v2); only the summary was read, which gives no success rates).
+- Assessment (the book's own, December 2026): possible, but limited. A small model can sort, search and recognize what is valuable; long chains of decisions, in which an agent finds its way around obstacles, need the larger models that are hard to hide. Small models are getting better, so this limit moves. No case from a real attack is known to this book.
+- Without a connection the intruder cannot send anything out either. It can search, wait and destroy, but to steal it needs a channel at some point, and there it can be noticed.
+- Consequences for the design:
+  - Do not rely on the network alone. What an intruder does on the machine stays visible: reading many files in a short time, access to stores of passwords, mass deletion or encryption.
+  - Treat models and the programs that run them as software that needs approval. They belong in the inventory, and where nobody needs them, for example on servers, they are not installed or are switched off.
+  - Notice unusual load on processor, graphics card and memory, and large new files. Both have harmless causes too, so they are a hint and not proof.
+  - The best protection does not depend on where the model runs: few rights, no secrets lying around, separated networks.
 
 ### The internal intruder: protection
 
