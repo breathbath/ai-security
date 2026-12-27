@@ -106,6 +106,13 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
 
 - Wrong amount, no attacker needed (February 2026): a trading bot meant to tip an X user 4 SOL and sent its entire holding of a memecoin instead, about 5% of the token's supply ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). The report does not explain the technical cause.
 - With an attacker (May 2026): a trading agent transferred 3 billion tokens because another agent's text looked like an order (details under ASI07).
+- Attempts on live websites (March 2026): Unit 42 found web pages with instructions for agents that visit them, among them to send 5,000 dollars through a payment link, to make a donation, to buy running shoes and to delete a database. No successful case has been confirmed ([Unit 42](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/)). This is the indirect route in practice: the attacker scatters the text and waits for an agent that has the right tool.
+- Demonstration by researchers, the whole path in one case (December 2025): Tenable built a travel booking agent in Microsoft Copilot Studio with invented customer data ([Tenable](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data)).
+  - *Finding the tools:* a direct question about its abilities was refused; a reworded request made the agent list its actions with name and description.
+  - *Probing the limits:* the action for reading a booking was meant for one record. Asked for several numbers, the agent simply called it several times and returned the card data of other customers.
+  - *Bending a value:* the action that lets customers change their booking also covered the price field. The price went from 1,000 dollars to 0, and the trip was booked. The system prompt with its restrictions did not prevent it; the action had more rights than its purpose required.
+- Demonstration by researchers, checked is not executed (December 2026): in an analysis of protocols for payments by agents, a reference implementation for merchants reported success for a payment of 1 dollar against a shopping cart of 50. The proof of payment was valid in itself, but nobody compared it with the order ([Huang et al.](https://arxiv.org/abs/2612.20927)). No attacker's text was involved; the gap is the same as with bent values.
+- We know of no confirmed real attack in which a refund was manipulated through an agent in this way.
 
 #### Recommended protection
 
