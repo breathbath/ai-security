@@ -29,7 +29,7 @@ part: "Part III. Defense"
 
 **Link to the literature:** close to Plan-Then-Execute and Code-Then-Execute ([Beurer-Kellner et al., Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837); chapter 6) and to CaMeL ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); section 6.7).
 
-**Goal:** package it as a reusable, general-purpose tool: the audience understands "multi-layer checks" but does not know what to do concretely.
+**Goal:** package it as a reusable tool: the audience understands "multi-layer checks" but does not know what to do concretely.
 
 ### In practice
 
