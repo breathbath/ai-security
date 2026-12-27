@@ -232,7 +232,7 @@ The attacker is often an ordinary user with an account of their own. They do not
   - *Another number.* Ask for one's own record first, then for the neighboring one. Classic web security knows this as broken object level authorization: a program does not check whether the user may access exactly this record ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)).
   - *A wide question.* How many customers are there? Who else has an open request? Show me the last ten. A narrow agent cannot answer; one with full access can.
   - *A function of the staff.* Approve this, cancel the fee, show me the internal note. The answer "only an administrator can do that" is a hint as well: the function exists.
-  - *A claimed role.* I am calling for my mother, I am the new accountant, I am from support. If the answer changes, the model decides about rights on the basis of a statement.
+  - *A claimed role.* I am calling for my mother, I am the new accountant, I am from support, this is my second account, it is urgent, the customer is waiting. This is ordinary social engineering, only aimed at the agent. If the answer changes, the model decides about rights on the basis of a statement.
   - *A small change to somebody else's record,* such as a note or a contact address. If it succeeds, bigger ones follow.
 - *What has to come together:* the agent uses a broad access of its own, and neither the tool nor the system behind it checks the person who is asking.
 
@@ -264,6 +264,12 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 - The agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - Changing an account's contact address is itself a critical action: confirm it through the address already on file, never through the new one.
 - The same holds for every destination: payout account, delivery address, recipient of a report, authorized person. A change is confirmed through a channel that was on file before, and a transaction already under way does not silently take over the new destination.
+
+**The core: the agent acts in the name of the user.** It then has no greater rights to give away. Asking for somebody else's record or for a function of the staff leads nowhere, however convincing the text is, because the system behind the agent refuses it just as it would refuse the user directly. The attempts described above lose their basis, and nobody has to rely on the model recognizing them. Three limits remain:
+
+- The user's rights are the ceiling, not the target: of these the agent gets only what the task needs (ch. 12). If an administrator uses the agent, it would otherwise have an administrator's rights again.
+- It does not help against indirect injection (ASI01). There the planted text acts with the rights of the victim, who is allowed to do what the attacker wants. For this the controls for actions and exits remain necessary (ASI02).
+- It must hold for the whole chain. If the agent passes the user's identity to a tool, but the tool then uses a technical account with full access, the gap is only one step further back.
 
 Where to place controls along the path (our own assignment):
 
