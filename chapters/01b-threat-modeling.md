@@ -13,13 +13,13 @@ Asking this question systematically is called threat modeling. The previous chap
 
 How well an agent can be protected depends first on what it is for.
 
-A general-purpose assistant or a coding agent has to handle anything: read any page, run commands, open links, use private files. Access to private data, exposure to untrusted content and the ability to communicate externally are the three parts of the lethal trifecta ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/); ch. 3), and in such an agent all three belong to the product. Defenses reduce the risk without removing it. The authors of a paper on design patterns against prompt injection state it directly: as long as agents and their defenses rely on the current class of language models, they consider it unlikely that general-purpose agents can provide meaningful and reliable safety guarantees, and they propose patterns that constrain what an agent can do instead ([Beurer-Kellner et al.](https://arxiv.org/html/2506.08837)).
+A flexible agent, such as a general assistant or a coding agent, has to handle many kinds of tasks (the literature speaks of general-purpose agents): read any page, run commands, open links, use private files. Access to private data, exposure to untrusted content and the ability to communicate externally are the three parts of the lethal trifecta ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/); ch. 3), and in such an agent all three belong to the product. Defenses reduce the risk without removing it. The authors of a paper on design patterns against prompt injection state it directly: as long as agents and their defenses rely on the current class of language models, they consider it unlikely that general-purpose agents can provide meaningful and reliable safety guarantees, and they propose patterns that constrain what an agent can do instead ([Beurer-Kellner et al.](https://arxiv.org/html/2506.08837)).
 
 A narrow agent has a known task, so it is known in advance which data and which ways out it needs. Everything else can be removed. User expectations help here: someone who writes to a support bot does not expect it to browse websites, open links or send data elsewhere, so removing these abilities costs almost nothing in convenience. The support bot of the online shop would have no web access and no code execution; its tools reach only the orders of the current user; links in its answers lead only to the company's own pages and are inserted by code; it shows no external images; and critical actions are confirmed by the user on a page that the server generates.
 
 Narrow does not mean safe by itself. The support bot still sees private data and still reads text written by strangers, such as reviews, emails and order notes. It becomes defensible because its limits can be strict, not because it is small.
 
-From this follows a rule for the order of work, which is the author's own conclusion from the points above. Do not take a general-purpose agent and forbid things one by one. Start from the task with no abilities at all, and add only what the task needs. Where one agent would need everything, split it into several narrow ones (ch. 3). Where a general-purpose agent is unavoidable, separate by session: private data in one, unknown content in another (ch. 9 and 13).
+From this follows a rule for the order of work, which is the author's own conclusion from the points above. Do not take a flexible agent and forbid things one by one. Start from the task with no abilities at all, and add only what the task needs. Where one agent would need everything, split it into several narrow ones (ch. 3). Where a flexible agent is unavoidable, separate by session: private data in one, unknown content in another (ch. 9 and 13).
 
 The cost should be named honestly. A narrow design means saying no to features, and each addition needs a decision instead of a configuration switch. What it gives the team is a short and known list of things to defend, and far fewer urgent fixes after release. For the stricter, provable kind of protection there is one measurement: CaMeL solves 77% of the tasks of a benchmark with provable security, against 84% for an undefended system ([Debenedetti et al.](https://arxiv.org/abs/2503.18813)). The gap is smaller than the common argument "secure means useless" suggests, although a benchmark is not everyday use.
 
@@ -27,7 +27,7 @@ The cost should be named honestly. A narrow design means saying no to features, 
 
 Every restriction in the table is enforced by code around the model, not by the prompt.
 
-| Way out or in | Narrow agent (support bot) | General-purpose or coding agent |
+| Way out or in | Narrow agent (support bot) | Flexible agent (assistant, coding agent) |
 | --- | --- | --- |
 | Web access | None; only internal sources | Needed for the work; allowlist and confirmations reduce the risk |
 | Tools | A fixed set of the company's own tools, checked arguments | Shell, third-party tools, new ones added at any time |
@@ -36,7 +36,7 @@ Every restriction in the table is enforced by code around the model, not by the 
 | Private data | Only the current user's records | Files, mail, code, memory |
 | Text from strangers | Known fields, can be labeled and quarantined | Anything: pages, repositories, documents |
 
-A general-purpose agent is not unprotected. It has the provider's layers, a sandbox and confirmations. These remain partial, because the ways out are part of its job.
+A flexible agent is not unprotected. It has the provider's layers, a sandbox and confirmations. These remain partial, because the ways out are part of its job.
 
 Closing the ways out of a narrow agent leaves gaps, and each needs a check of its own.
 
@@ -50,13 +50,13 @@ The fourth is other users' data. If a tool returns too much, the agent will show
 
 The fifth is text that the agent passes on. A ticket or a summary written by the bot is read by employees and by other agents, and an injection can travel inside it. Whoever receives it treats it as untrusted as well.
 
-The difference to a general-purpose agent is that this list is short and known, so each gap can get its own check in code. The result is still a reduction of risk and not a guarantee.
+The difference to a flexible agent is that this list is short and known, so each gap can get its own check in code. The result is still a reduction of risk and not a guarantee.
 
 ### Endless patching or a closed design
 
 The two types of agent differ in what maintenance looks like.
 
-A general-purpose agent can do everything, and what turns out to be dangerous is forbidden afterwards. That is a blocklist: someone finds a way around, a fix follows, then the next way around. The ChatGPT channel described in chapter 1a went through four such rounds in two years. There is no last patch, which is why this type of agent carries more risk.
+A flexible agent can do a great deal, and what turns out to be dangerous is forbidden afterwards. That is a blocklist: someone finds a way around, a fix follows, then the next way around. The ChatGPT channel described in chapter 1a went through four such rounds in two years. There is no last patch, which is why this type of agent carries more risk.
 
 A narrow agent starts with nothing and receives only what it needs. That is an allowlist: an attack that requires a missing ability fails, even if nobody has thought of that attack yet. A narrow agent needs maintenance too, but mostly of a familiar kind: a bug in a tool, a gap in argument validation, a vulnerable library, a mistake in permissions. This is classic application security, with known methods and tools (ch. 11).
 
@@ -133,5 +133,5 @@ Questions for the control point (who checks what: ch. 11b):
 - Other threat modeling sources to assess: MITRE ATLAS, OWASP "Agentic AI – Threats and Mitigations" (ch. 4), the OWASP threat modelling guidance for multi-agent systems (unverified: not yet opened).
 - Beurer-Kellner et al. are reported to conclude that application-specific agents can be secured through principled system design (unverified: the sentence was not found in the abstract, and the full text could not be read to the end). Until confirmed, the chapter cites only the statement about general-purpose agents.
 - Open question: how much convenience does principled protection really cost in everyday use, beyond the one benchmark figure from CaMeL?
-- Open question: the book uses "narrow / general-purpose agent" here and "closed / open-ended agent" in ch. 12 and the glossary. Are these the same distinction, and should one pair of terms be used throughout?
+- Open question: the book uses "narrow / flexible agent" here and "closed / open-ended agent" in ch. 12 and the glossary. Are these the same distinction, and should one pair of terms be used throughout?
 - The principle of "least agency" is attributed to the OWASP agentic list (unverified: not found on the announcement or the resource page; check the full text).

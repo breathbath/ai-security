@@ -413,6 +413,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
+- [Fuzzing](https://community.owasp.org/Fuzzing) — OWASP Foundation
+- [GPTFUZZER: Red Teaming Large Language Models with Auto-Generated Jailbreak Prompts](https://arxiv.org/abs/2309.10253) — Yu et al., September 2023
 - [Agentic AI vs. human pentesters: benchmarking](https://www.hackerone.com/blog/agentic-ai-vs-human-pentesters-benchmarking) — HackerOne, 17 December 2025
 - [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [Comparing AI Agents to Cybersecurity Professionals in Real-World Penetration Testing](https://arxiv.org/abs/2512.09882) — Lin et al., December 2025

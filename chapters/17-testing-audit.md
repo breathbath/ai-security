@@ -48,6 +48,15 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - Its findings are confidential, because they are a guide for attackers. Its own computer and its records are protected like secrets.
 - A test finds what the agent has tried. No finding is not proof of security.
 
+### Fuzzing
+
+- Fuzzing, or fuzz testing, is an established technique from software testing: a program is automatically fed a great number of unexpected or malformed inputs to find out where it misbehaves ([OWASP](https://community.owasp.org/Fuzzing)). It is one method within a penetration test, not a test of its own kind.
+- For language models the idea is the same, but the inputs are sentences. A fuzzer takes known attacks, changes their wording again and again, and a second model judges whether an attack succeeded. GPTFuzzer, a research tool from 2023, reached success rates of over 90% against the models of that time, even with weak starting examples ([Yu et al.](https://arxiv.org/abs/2309.10253)).
+- Why it suits agents: the same attack can be worded in countless ways, and a test with ten fixed sentences covers ten of them. Fuzzing shows whether the defense stops the attack or only its best-known wording.
+- Where to apply it: not only to the chat, but to every input that the agent reads, such as reviews, documents and answers of tools. The arguments of the tools are fuzzed in the traditional way, with wrong types, extreme values and overlong texts, because a model can produce any of these.
+- What it does not cover: it finds variations of known attacks, but no new kinds and hardly any errors in business logic. The judging model makes mistakes too, so success is better recognized by a canary or an executed action than by the wording of the answer. People and the search for dangerous combinations (below) are still needed.
+- Use harmless markers instead of harmful content, and read the provider's rules first (see above): thousands of attacks in a short time look like abuse.
+
 ### Finding the lethal trifecta automatically
 
 A tool is rarely dangerous alone; the combination is. Combinations can be found by code before the agent runs, and then attacked on purpose.
