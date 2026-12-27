@@ -53,7 +53,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Prompt injection: "open-ended agent", "ultimate prompt security", "bomb in the safe"
 - Data theft and harmful actions: "Swiss Army knife", "open-ended tool"
 - Excessive rights: "god agent"
-- Poisoned memory: memory shared by everyone
+- Poisoned memory: "poisoned well"
 - Compromised components: "direct dependence on third parties"
 - Infection between agents: "agent telegraph", "undercover agent"
 - Leaked secrets: "direct access to secrets"
@@ -68,7 +68,7 @@ The catalog in Part IV holds the complete list.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
-| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "memory shared by everyone" |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "poisoned well" |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
 | What gets out | data theft, leaked secrets | "direct access to secrets" |
 | Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "direct dependence on third parties" |
@@ -168,7 +168,8 @@ To clarify before publication:
   - "AI security superbrain" stays (decision by the author): the irony is audible and the word "security" says what it is about.
   - "Free text between agents" becomes "agent telegraph" (idea and decision by the author). The image criticizes the unstructured and unchecked text, not communication between agents as such. Rejected: "agent gossip" (suggests that the agents do not talk about their work), "telephone game", "postcards", "freestyle".
   - "Agent disguised as a tool" becomes "undercover agent" (decision by the author): a play on the two meanings of "agent". "Agent as a tool" was rejected, because this is the usual name of a legitimate technique; the mistake is that nobody knows or remembers that there is an agent inside.
-  - "Memory shared by everyone" is next; proposal by the agent: "poisoned well".
+  - "Memory shared by everyone" becomes "poisoned well" (decision by the author).
+  - "Direct access to secrets" is next; proposal by the agent: "key under the doormat".
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
