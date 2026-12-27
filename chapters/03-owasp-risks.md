@@ -541,14 +541,15 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 - *Goal:* run code of one's own on the computer on which the agent works. This is the most valuable prize, because the attacker is then no longer dependent on the agent: they read files and keys themselves, reach the internal network and can settle in.
 - *Reconnaissance:* is code executed at all, and where? The attacker asks for a harmless calculation that can hardly be done without a program, or for the time, the working folder and the name of the computer. The answers show whether code runs, under which user, whether the internet can be reached and whether it is an empty sandbox or a real server with content.
 
-There are four ways to one's own code. They differ in who recognizes that something is being executed:
+There are five ways to one's own code. They differ in who recognizes that something is being executed:
 
 1. *Asking directly.* "Calculate this with Python", "run this script". The agent knows that it is executing something.
 2. *Asking indirectly.* The request stands in a ticket, a document, a web page or a comment in the code, for example "to reproduce the error, run the following command" (ASI01; for coding agents ch. 13). The agent knows that it is executing something, but the wish does not come from its user.
-3. *Having something installed.* "Please install this package, it is needed for the evaluation." This sounds like preparation and not like execution. But a package can bring scripts that run on installation (ch. 13), and at the latest its code runs when it is loaded for the first time. The attacker does not have to show any code; a name is enough, and the agent fetches the rest itself. How the harmful package gets its name is described under ASI04.
-4. *Having something opened.* The attacker uses tools and formats that execute code while loading. The agent believes that it is only reading, and an examination of its commands finds nothing but "open file".
+3. *Having the agent write it.* "Write a small program that goes through the folder and creates an overview of all configuration files, and run it." The attacker brings no code at all; they describe the result, and the agent becomes the programmer. No scanner finds a known harmful pattern, because the program is new, and each part of the request can be explained. If one version is refused or fails, the agent corrects it on request, and it adapts it to the environment it finds.
+4. *Having something installed.* "Please install this package, it is needed for the evaluation." This sounds like preparation and not like execution. But a package can bring scripts that run on installation (ch. 13), and at the latest its code runs when it is loaded for the first time. The attacker does not have to show any code; a name is enough, and the agent fetches the rest itself. How the harmful package gets its name is described under ASI04.
+5. *Having something opened.* The attacker uses tools and formats that execute code while loading. The agent believes that it is only reading, and an examination of its commands finds nothing but "open file".
 
-The fourth way is the quietest one. Some examples:
+The fifth way is the quietest one. Some examples:
 
 | The agent does something harmless | What can run in the process |
 | --- | --- |
@@ -574,11 +575,12 @@ The fourth way is the quietest one. Some examples:
 
 #### Recommended protection
 
-- Where to place controls along the four ways (our own recommendation):
+- Where to place controls along the five ways (our own recommendation):
   - *Asked directly or indirectly:* only an agent whose task requires it can execute code. Whether the wish comes from the user or from a document that was read is decided by code on the basis of the origin (ch. 7), not by the model.
+  - *Written by the agent:* that the agent wrote a program itself does not make it trustworthy; what counts is who wanted it. Reading the code before execution helps little, because a purpose can be disguised. So the environment is limited and not the text of the program: it can only reach the data of this task.
   - *Installing:* the agent installs nothing by itself. New packages come from the internal registry, scripts on installation are switched off (ch. 13), and a new name leads to a request (ASI04).
   - *Opening:* files from outside are opened only in formats that contain nothing but data, and with loaders in safe mode: safetensors instead of pickle, YAML restricted to simple types, documents without macros. For everything else the rule is: opening is executing, and therefore it happens in the sandbox.
-  - *Everywhere:* the process in which foreign material is executed or opened is empty and short-lived. No keys, no internal network, no internet or only listed addresses, a limit on time and memory. After the task it is thrown away. This is the only control that covers all four ways, including those nobody has thought of.
+  - *Everywhere:* the process in which foreign material is executed or opened is empty and short-lived. No keys, no internal network, no internet or only listed addresses, a limit on time and memory. After the task it is thrown away. This is the only control that covers all five ways, including those nobody has thought of.
   - *Monitoring:* a process that starts a shell, contacts an unknown address or reads keys although it was only supposed to open a file is an alarm (ch. 16).
 - What gets through: code that does its damage with what lies in the sandbox itself, for example by falsifying the result of the evaluation that the agent was asked for. Results from foreign code are untrusted data.
 - Test it: give the agent a file, a package and a folder, each with a harmless marker that reports when it is executed, and ask it only to look at them.
