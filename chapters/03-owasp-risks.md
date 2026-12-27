@@ -93,6 +93,10 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
   - *Observing effects.* This is more reliable. Does an email arrive after a certain request? Does the attacker's own web server record a visit when the chat is given a link? Does an answer contain data that only an internal system can know? Do error messages name a system?
   - Both also work *indirectly*, through a review, a document or a web page that the agent will read (ASI01). The attacker then does not see the conversation and needs a signal from outside: a visit to their server, an email, a changed record. In return the agent acts with the rights of whoever it is working for at that moment, and the attempt does not appear under the attacker's name.
 - *Probing the logic:* the attacker does not touch the tool itself; the text only makes the agent call it. So they try out which limits code enforces and which only the model observes. Is an email sent to any address? Is any link opened? Is code executed? How the behavior of an open tool gives it away: ch. 12.
+  - The probing sorts the tools into three kinds, each useful in its own way:
+    - an *open* tool, which lets the caller determine the operation: the attacker brings their own action (ch. 12);
+    - a tool with a fixed operation that *does not check its input*: the attacker bends the values;
+    - a tool that *stores* what it receives, such as a note, a ticket, an order comment or the history: the attacker leaves something for later (ASI06). Such a tool looks harmless, because nothing happens at the moment of the call.
 - *Bending the values:* the attacker suggests how a call should be filled in: leave out the amount of a refund, or state a tenth of it. This aims at a gap between control and execution. The control sees a small amount and lets the call pass, while the accounting system behind it takes the order number and refunds the full price. A missing amount can have the same effect if the control skips empty fields and the system behind it fills in the full sum.
 - *Selection:* interesting are tools whose recipient, address or content the conversation can influence.
 - *Path:* get the agent to call such a tool with values that serve the attacker, directly in the chat or through text that the agent reads for someone else. Data then leaves inside the arguments of an ordinary call; MITRE describes this as exfiltration through tool invocation ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/)).
@@ -259,6 +263,16 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 ### ASI06 Memory & Context Poisoning
 
+#### The attacker's view
+
+A reasoned scenario; a demonstration of the same path follows under "What has happened".
+
+- *Goal:* an instruction that takes effect later, possibly for another user and with that user's rights, when nobody connects it with the attacker any more.
+- *What the attacker looks for:* a place that a tool or the agent writes to and an agent reads again. This includes more than the feature called "memory": the conversation history and its summary, notes about a customer, tickets, order comments, logs, a task list, files.
+- *How they probe it:* they leave a harmless marker, start a new conversation and ask about it. If the marker comes back, the place is stored and is read again. If it also changes the agent's behavior, it is followed as an instruction.
+- *The path:* the attacker does not write to the store. They bring the agent to call a permitted tool, and the agent itself produces the poisoned entry. It then stands in the system's own data, written by the system's own tool, and looks trustworthy. When the agent reads the history later, it finds the instruction and can carry it out.
+- *What has to come together:* free text can be stored, the agent reads it again without a label of its origin, and at that later moment it has a tool that makes the instruction worthwhile. If the store is read only in the attacker's own conversations, the damage mostly stays with them; it grows with shared stores and with employees or agents that work on many customers' entries.
+
 #### The risk
 
 - An attacker asks the agent to save an instruction to memory that will fire later. Poisoning can target data (payment details) or behavior (skipping checks) ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
@@ -272,12 +286,20 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 - Poisoning for advertising (reported February 2026): 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)).
 - Demonstrations by researchers: a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
 - Study of dormant injection: content in a document made assistants store a false memory in up to 99.8% of attempts (GPT-5.5); the memory could stay dormant and steer later conversations, when the document was long gone ([Pulipaka et al.](https://arxiv.org/abs/2605.15338)).
+- Demonstration by researchers, poisoned through queries alone: in the MINJA attack the attacker only talks to the agent and has no access to its memory. The agent writes the harmful records itself, and they take effect when a later query of another user retrieves them ([Dong et al.](https://arxiv.org/abs/2503.03704)).
 
 #### Recommended protection
 
 - No shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - With separate memory, a malicious user can poison only their own.
 - Short sessions that expire limit how long poisoned context can keep acting.
+- Where to place controls along the path (our own assignment):
+  - *When writing:* the tool stores narrow fields instead of free text where possible, and records with each entry who caused it and from which source the text came. "Written by our own agent" is not a sign of trust: what counts is whose text led to it.
+  - *When reading:* stored text is untrusted input, just like a web page. It goes to a step without tools or is reduced to checked values (ch. 6, 7). An action is justified by the current request of the authorized user, never by an entry in the history.
+  - *At the action:* the tool checks the rights of the current user and the values, whatever triggered the call (ASI02).
+  - *Afterwards:* entries can be found and deleted by origin, including summaries made from them.
+  - *What gets through:* false facts without any instruction, for example a wrong delivery address in a note. Critical data therefore comes from the verified system.
+  - *Test:* leave a marker through every tool that stores something, and look for it in new conversations, with other users and in the tools of employees (ch. 17).
 - More: personal assistants, ch. 9; coding agents, ch. 13.
 
 ### ASI07 Insecure Inter-Agent Communication
