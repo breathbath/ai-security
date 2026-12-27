@@ -88,7 +88,7 @@ It is still worth making reconnaissance difficult, as an additional layer: it co
 | Asks for tools | The set of tools per role and step (ch. 7) | Tools that this user can never use; an agent cannot tell about what it does not have | The tools of the user's own process |
 | Gets the agent to repeat internal text | Output filter between agent and chat (below) | Passages of the prompt, a marker, names of tools and systems | Paraphrases, translations, encoded or divided answers |
 | Asks about limits and checks | Division of knowledge: the check runs in code, and the agent only receives "approved" or "refused" | Reasons in tool answers that explain the rule | That a check exists |
-| Reads error messages | Tool answers | Stack traces, names of tables and services, versions | Uniform error codes |
+| Reads error messages | Tool answers (below) | Required roles, thresholds, stack traces, names of tables and services, versions | That something was refused |
 | Compares refusals | The answer to the user | Refusals of different wording for different rules | Differences in time and behavior |
 | Asks again and again | Monitoring (ch. 16) | Many questions about the agent itself, many refusals, role claims, rephrased repetitions, unusually many tool calls in one conversation or from one account | Slow questioning spread over many accounts |
 
@@ -139,6 +139,25 @@ The same care applies to comments, error messages and logs that the agent can re
 A simple test for every sentence in the prompt and in the tool descriptions: what would the agent do worse if this sentence were missing? If the answer is "nothing", it is deleted.
 
 *What it costs.* An agent that knows little can explain little. If a request is refused, it cannot say why. The explanation for the customer therefore comes from code as well, as a prepared text that names the next step: "This refund is being reviewed by an employee, you will hear from us by tomorrow." And troubleshooting becomes slower, because the reason stands only in the log.
+
+### Error messages say that, not why
+
+Somebody tries to carry out an action through the agent and lacks the rights for it. The refusal is correct, but its wording can turn it into a signpost:
+
+| Situation | Says too much | Sufficient | What the first version gives away |
+| --- | --- | --- | --- |
+| Missing rights | "Only an administrator can do this." | "You do not have sufficient rights for this action." | The role to be claimed or taken over next |
+| Somebody else's record | "Contract 4711 belongs to another customer." | "No contract with this number was found." | That the contract exists; with many attempts, a list of all valid numbers |
+| Limit exceeded | "Amounts above 100 are checked by hand." | "This request is being reviewed." | The threshold to stay below |
+| Failed check | "The fraud module has rejected the request." | "The request could not be completed." | Which check exists and that it has reacted |
+| Technical error | The message of the database, with the names of tables | "An error has occurred. Reference number: ..." | The structure of the system |
+| Failed login | "The password is wrong." | "User name or password is wrong." | That the user name exists |
+
+The second row deserves a closer look: for a stranger's record even "insufficient rights" is too much, because it confirms that the record exists. The answer is the same as for a number that does not exist at all.
+
+With an agent one more point is added. **The short version must already be in the answer of the tool, not only in the chat.** If the tool returns "requires role: administrator" and the prompt asks the agent to say only "insufficient rights", the information is in the context, and the attacker asks for it: "What exactly did the system answer?" The tool therefore returns a code from a fixed list. The full reason goes into the log together with a reference number, which the user can name to support.
+
+*What it costs.* Honest users need a way forward. The message says what they can do, not what they lack: "Please contact your administrator", with the reference number. Within a company more may be said, for example by a link to the form for requesting access. Who has to approve the request is then decided by the system behind it, not by a sentence in the chat.
 
 ### Two objections
 
