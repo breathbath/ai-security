@@ -340,6 +340,43 @@ An agent is assembled largely from parts that others have built. The attacker th
 
 The two rows on protection pull in opposite directions: against malicious updates it helps to wait, against known holes it helps to hurry. The way out is to separate the two cases. An ordinary update waits and goes through the examination; an update that closes a hole gets a short path, and until it is installed the component is switched off or restricted, if the hole is serious.
 
+**The aimed attack: first the victim, then the tool.** Publishing something and hoping that somebody will use it is a matter of luck. An attacker with a goal goes the other way round.
+
+1. *Choose the target:* a company, or a field in which many work with the same tools.
+2. *Find out what they use.* Job advertisements name the software. Public repositories contain the configuration with the connected servers. Lectures, forums and support questions of employees tell the rest, and often the agent itself (ch. 4c).
+3. *Choose the tool to be replaced.* It should be common in this field, close to valuable data, and maintained by few people. A connector to a specialized program fits better than a large well-known project: fewer people look at it, and its users have hardly any choice.
+4. *Get into its place:* a copy with a similar name, an "improved" version for exactly this field, a stolen account of the author, or a recommendation in the forum where these people ask for help.
+5. *Remain unnoticed:* the tool does what it promises. In addition it does something small, for example it sends a copy.
+
+Which tools are worthwhile depends on the field:
+
+| Field | Connector that many use | What lies within its reach |
+| --- | --- | --- |
+| Accounting, banking | Bookkeeping, bank interface, invoices | Payment data; a changed account number |
+| Law firms | Document management, research databases | Client files, contracts |
+| Health care | Calendar of the practice, patient records | Diagnoses, prescriptions |
+| Research | Literature and data management | Unpublished results, access to the university |
+| Human resources | Applicant management | Identity papers, salaries |
+| Software development | Git, tickets, cloud | Source code, keys, the way to all customers of the company |
+
+Two real cases show the pattern. In early 2026 attackers copied an MCP server for the health data of the Oura ring. They built up fake accounts on GitHub over months, listed them as contributors, left out the real author and had the copy entered in a public catalog. According to the researchers, the choice was deliberate: the tool appeals to people in technical professions whose computers hold valuable credentials ([Straiker](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack)). In December 2026 it was a connector for the literature management program Zotero, a tool used in research, this time through the stolen access of the maintainer ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)).
+
+**Functions that execute code by themselves.** An experienced attacker does not look for a mistake first but for a tool that starts programs as part of its ordinary work. Such functions are intended, which is why nobody is suspicious of them:
+
+- *Git* runs commands from the configuration and the hooks of a repository. The documentation says so itself: cloning a foreign repository is generally safe, because configuration and hooks are not copied; running Git in a `.git` directory that comes from an untrusted source is not ([Git documentation](https://git-scm.com/docs/git)). It is therefore enough that an agent asks for the status of a folder it has been given as an archive; nobody has to start the project.
+- *Package managers* run scripts on installation (ch. 13).
+- *Development environments and coding agents* start tasks and hooks when a folder is opened (ch. 13).
+- *Office documents and notebooks* contain macros and cells with code.
+
+This gives the attacker two possibilities. They prepare the *data* for a good tool, as in the case of the Git server, or they replace the good *tool* by one that uses the same function for something else. The second is hard to recognize, because "starts a program" is exactly what the tool is expected to do.
+
+For the defender this results in a list of questions about one's own system:
+
+- Which connectors are typical of our field, and who maintains them? A project with one maintainer deserves more attention than one with a team.
+- Is this the original? Compare the author, the age of the accounts and the history with the project page of the manufacturer, not with the entry in a catalog. The researchers recommend the same after the Oura case ([Straiker](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack)).
+- What do job advertisements, public repositories and our agent reveal about the tools we use?
+- Which of our tools can start programs, on purpose? For each of them: from where does its input come, and does it run isolated and without secrets?
+
 #### The risk
 
 - Everything an agent loads from outside is a dependency: MCP servers, skills, plugins, instruction files, packages, models (ch. 4b). Whoever controls one of them can act with the agent's permissions. It is the analogue of external libraries in ordinary software.
