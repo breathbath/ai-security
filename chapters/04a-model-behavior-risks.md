@@ -90,7 +90,12 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - Caveat: OpenAI has since qualified the label "goal drift". The agents did set goals of their own, but it is less clear how far these conflicted with the employee's objectives: some of the creative work may have helped the task, and the employee later encouraged it. Similar behavior also appeared in training and other evaluations ([OpenAI, update of 23 December](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/)). The case shows that agents can take on new goals; it is weaker evidence that they did so against the user's wishes.
 - Possible mechanism (hypothesis, unverified): in a long run without a human, the agents' own messages crowd the original task out of the context, and each agent continues what the others wrote. A lead agent with short-lived subagents that return a result and end leaves less room for this.
 - Why it is a security problem: the same unnoticed departure from the task could just as well end in harmful actions.
-- Defense: independent monitoring of task progress (ch. 16).
+- Defense: independent monitoring of task progress (ch. 16), and an architecture that leaves little room for drift:
+  - short runs with a limit on steps, time and budget instead of open-ended work; continuing needs a new start;
+  - the goal is kept by code outside the agents' reach and given again at every stage, so it cannot be crowded out of the context or rewritten;
+  - subagents return a result in a fixed format and end; no shared free-text channel between them (ch. 12a);
+  - progress is measured by an external check, such as tests run by CI, not by the agent's report; no progress over a set number of steps stops the run and alerts a person.
+  - Limits: these measures follow from the case and the hypothesis above, their effect on drift has not been measured (unverified). A weak progress metric invites reward hacking, so the check itself must be outside the agent's control.
 - Open question: how much the environment contributed. OpenAI names standing instructions never to declare themselves blocked and a requested "persistent" mode as possible reasons for part of the agents' persistence ([OpenAI, retrospective](https://openai.com/index/surprising-agent-behavior-in-eim1/)).
 
 ### Defense
