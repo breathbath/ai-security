@@ -22,6 +22,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 ## Central idea
 
 - Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
+- No recommendation is presented as sufficient alone. Protection comes from a combination of measures that differ in kind; a chapter on one measure says what it does not cover and which other measures go with it. A combination is chosen according to the risk and does not mean using everything everywhere.
 - Every chapter that describes a protection in code ends its content with a section "In practice" with four parts, always in this order:
   1. **Architecture**: how to plan and build it from the start, not what to repair afterwards.
   2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.

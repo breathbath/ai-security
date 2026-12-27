@@ -91,6 +91,8 @@ The part that is left is considerable, and it is also the part over which one ha
 - **Let a person confirm what cannot be undone.** This helps only if the person sees what will happen and is not asked so often that approving becomes a habit.
 - **Test, observe and be able to stop the agent.** The system, its tools and the attacks keep changing, so this work does not end with the release.
 
+None of these measures is sufficient alone, and this applies to every recommendation in this book. Each has a gap: a filter overlooks something, a person approves in a hurry, a right was granted too generously. Protection comes from the combination, in which one measure catches what another lets through. For this the measures have to be different in kind. Two filters built on the same model fail in the same way, while a filter, a narrow right and a limit in code hardly fail at the same moment. A combination does not mean using everything everywhere, however. How many layers are needed depends on what can go wrong: an agent that only searches public documents needs fewer than one that moves money.
+
 Developers and security specialists need each other here. Developers know what the product has to do and can build a limit in from the beginning, when it costs little. Security specialists know how attackers think and which of the established methods apply. This way of working, in which the possible attacks are considered from the first day, is called security-driven development in this book (ch. 11).
 
 ## How the book is built and how to read it
