@@ -8,14 +8,22 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Confused deputy problem](https://en.wikipedia.org/wiki/Confused_deputy_problem) — Wikipedia (after Hardy, 1988)
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
 - [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
+- [Exfiltrating Your ChatGPT Chat History and Memories With Prompt Injection](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration) — Johann Rehberger (Embrace The Red), 1 August 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) — OWASP GenAI Security Project
 - [Polyfill supply chain attack hits 100K+ sites](https://sansec.io/research/polyfill-supply-chain-attack) — Sansec, 25 June 2024
-- [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, December 2025
+- [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+- [Snyk Agent Scan: issue codes](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md) — Snyk
+- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) — OWASP
+- [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Threats — Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn
+- [Toxic Flow Analysis](https://invariantlabs.ai/blog/toxic-flow-analysis) — Beurer-Kellner et al. (Invariant Labs), 29 July 2025
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 

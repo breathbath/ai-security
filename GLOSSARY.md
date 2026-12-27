@@ -50,5 +50,14 @@ Key terms used throughout the book.
 | Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
 | Separation of duty | No single person can both request and approve a sensitive action. |
 | Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
+| Threat modeling | Describing a system, its trust boundaries and what can go wrong at each of them, before and while it is built. |
+| Trust boundary | A place where data or control passes between parts of a system that are trusted to different degrees, for example from a web page into the agent's context. |
+| Attack surface | Everything through which a system can be reached or influenced: for an agent, its inputs, tools, data sources, outputs and connected agents. |
+| STRIDE | A threat classification by Microsoft: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. |
+| MAESTRO | A threat modeling framework for agentic AI that examines a system in seven layers, from foundation models to the agent ecosystem. Published through the Cloud Security Alliance. |
+| General-purpose agent | An agent meant to handle any task, such as a general assistant or a coding agent; its broad inputs and ways out are part of the product. |
+| Narrow agent | An agent built for one defined task, with only the data, tools and ways out that this task needs. |
+| Allowlist / blocklist | Permitting only what is listed and refusing the rest / refusing only what is listed and permitting the rest. |
+| Rug pull | A tool server changing a tool's description or behavior after the client has approved it. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |
