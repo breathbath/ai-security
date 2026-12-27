@@ -88,7 +88,7 @@ The agent that writes the code never decides whether it is good enough. Three co
 | Reviewing agent in a new session, without the history of the author | the diff against the anti-patterns and the abuse cases | the design review rules below; it reports findings and approves nothing |
 | Person | what the first two cannot judge: intention, acceptable harm, permissions, money, authentication, data flows | the questions under "Control" in each chapter |
 
-- The author agent cannot merge, and it cannot change the CI configuration, the security tests or the instructions of the other two. Otherwise it controls itself (ch. 12, self-modifying agent).
+- The author agent cannot merge, and it cannot change the CI configuration, the security tests or the instructions of the other two. Otherwise it controls itself (ch. 12, "self-modifying agent").
 - The person does not read everything with the same attention. Code owners (CODEOWNERS) are assigned to the sensitive areas; elsewhere CI and the reviewing agent carry most of the work. A person who has to approve everything becomes a rubber stamp (ch. 12).
 - Two instructions, two purposes. The agent gets rules, because it needs clear limits. The person gets questions, because judgment is the reason for asking a person at all; a checklist to tick off would lead back to the rubber stamp.
 
@@ -123,7 +123,7 @@ General instruction for the person:
   - which of the three trifecta links each agent has, directly and through tools, stores and other agents (ch. 3);
   - every field a stranger can write to, and where that text ends up;
   - tools that change something, and which code checks them;
-  - signs of the anti-patterns in ch. 12, above all the god agent.
+  - signs of the anti-patterns in ch. 12, above all the "god agent".
 - Write rules as stop conditions, not as wishes. "Do not add a tool that sends data out to an agent that reads external text; stop and ask" can be followed and checked, "pay attention to security" cannot. In a study of rule files for coding agents, every rule that helped by itself was a prohibition and every rule that hurt was a positive directive ([Zhang et al.](https://arxiv.org/abs/2604.11088)). Caveat: the study measured solved programming tasks, not security.
 - Keep the file short and specific; the OpenSSF guide recommends this and advises against "act as a security expert" prompts. It does recommend asking the assistant to review its own answer and improve it ([OpenSSF](https://best.openssf.org/Security-Focused-Guide-for-AI-Code-Assistant-Instructions)). The guide covers secure code in general, not the design of agents, so the rules above have to be added.
 - Ask for the review in a separate session with a neutral question ("list the paths on which a stranger's text reaches a tool that changes something"), because the session that wrote the design tends to defend it (sycophancy, ch. 4a).

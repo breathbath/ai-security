@@ -77,6 +77,8 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
 - [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Full trust inside", "AI security superbrain", "Free text between agents", "Agent disguised as a tool", "Memory shared by everyone", "Direct access to secrets", "Direct dependence on third parties", "Human rubber stamp", "Self-modifying agent", "Unbounded agent", "Shared resources with critical functions", "Deferred security", "Security as an add-on"
+  - Anti-patterns of coding agents: "Agent with the developer's whole identity", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
 ### Part IV. Application areas

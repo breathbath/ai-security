@@ -16,6 +16,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - The book is friendly to readers who are not security experts (README). Every chapter opens with what it is about, in plain words and with an example; no catalogs of risks, codes or unexplained names in the introduction. A term, organization or identifier is explained before it is used.
 - The content has to stand up to security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
+- Names of anti-patterns always stand in quotation marks ("god agent"), in headings, lists and tables of contents too, so that nobody takes them for a recommendation.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
 ## Central idea

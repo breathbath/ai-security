@@ -23,7 +23,7 @@ Ideas and decisions that do not belong to a single chapter.
   - Prompt injection, direct, indirect and stored (ASI01, ch. 5, 6)
   - Data theft (lethal trifecta, ch. 9)
   - Harmful actions: deleting, paying, sending (ASI02, ch. 7)
-  - Excessive rights: god agent, confused deputy (ASI03)
+  - Excessive rights: "god agent", confused deputy (ASI03)
   - Poisoned memory and dormant injection (ASI06, ch. 9)
   - Poisoned knowledge bases (ch. 15)
   - Compromised components: MCP servers, skills, models (ASI04, ch. 4b, 14)
@@ -50,17 +50,17 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
-- Prompt injection: open-ended agent, ultimate prompt security, full trust inside
-- Data theft and harmful actions: Swiss Army knife, open-ended tool
-- Excessive rights: god agent
+- Prompt injection: "open-ended agent", "ultimate prompt security", "full trust inside"
+- Data theft and harmful actions: "Swiss Army knife", "open-ended tool"
+- Excessive rights: "god agent"
 - Poisoned memory: memory shared by everyone
-- Compromised components: direct dependence on third parties
-- Infection between agents: free text between agents, agent disguised as a tool
-- Leaked secrets: direct access to secrets
-- Misplaced trust of people: human rubber stamp, AI security superbrain
-- Runaway cost: unbounded agent; for the damage to other functions: shared resources with critical functions
-- Failures nobody notices: self-modifying agent
-- All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
+- Compromised components: "direct dependence on third parties"
+- Infection between agents: "free text between agents", "agent disguised as a tool"
+- Leaked secrets: "direct access to secrets"
+- Misplaced trust of people: "human rubber stamp", "AI security superbrain"
+- Runaway cost: "unbounded agent"; for the damage to other functions: "shared resources with critical functions"
+- Failures nobody notices: "self-modifying agent"
+- All risks: "deferred security", "security as an add-on" (Part I, as the opposite of the central idea)
 
 The catalog in Part IV holds the complete list.
 
@@ -68,22 +68,22 @@ The catalog in Part IV holds the complete list.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
-| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open-ended agent, ultimate prompt security, full trust inside, memory shared by everyone |
-| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army knife, open-ended tool, unbounded agent, shared resources with critical functions |
-| What gets out | data theft, leaked secrets | direct access to secrets |
-| Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, AI security superbrain, self-modifying agent |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "full trust inside", "memory shared by everyone" |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
+| What gets out | data theft, leaked secrets | "direct access to secrets" |
+| Whom the agent is connected to | infection between agents, compromised components | "free text between agents", "agent disguised as a tool", "direct dependence on third parties" |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "human rubber stamp", "AI security superbrain", "self-modifying agent" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
-**Where the anti-patterns are described:** a god agent leads to several risks and does not fit into one group. So the risk chapters are the backbone; each describes the anti-patterns that lead to it briefly, from the point of view of this risk, in its section "How it gets into a system". The catalog in Part IV describes every anti-pattern as a whole: how to recognize it, why it is tempting, all risks it leads to, what to do instead. This follows the same principle as the other chapters of Part IV (see "Two ways through the book").
+**Where the anti-patterns are described:** a "god agent" leads to several risks and does not fit into one group. So the risk chapters are the backbone; each describes the anti-patterns that lead to it briefly, from the point of view of this risk, in its section "How it gets into a system". The catalog in Part IV describes every anti-pattern as a whole: how to recognize it, why it is tempting, all risks it leads to, what to do instead. This follows the same principle as the other chapters of Part IV (see "Two ways through the book").
 
 **An open list (decision by the author):** risks, vulnerabilities and anti-patterns are not a closed set. They are collected from public sources and from vulnerabilities that have actually been found, and the book must be able to take in new ones at any time. What follows for the structure:
 
 - No fixed number of chapters. The five groups are stable, the entries inside them grow.
 - Entries have names, not positions: files are named after the risk (`risks/prompt-injection.md`), references use the name. With "ch. 7" every insertion would break the references in the whole book.
 - Admission of a new risk: it is described by a source or shown by an incident, it does harm that no existing entry covers, and it can be recognized in a system. Otherwise it becomes a section or a case of an existing entry.
-- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as deferred security, are kept in a group of their own.
+- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as "deferred security", are kept in a group of their own.
 - Entries can also be merged or retired; the old name then points to the new place.
 - An index page lists all entries with one line each and the date of the last review.
 - Sources to follow: vulnerability databases and advisories (CVE/NVD, GitHub advisories), incident collections, OWASP and MITRE ATLAS, research groups and vendor reports. Text from these pages is untrusted data (CLAUDE.md, "Review before publishing").
@@ -165,5 +165,6 @@ To clarify before publication:
   - "Open agent" becomes "open-ended agent" (decision by the author), as the counterpart to the open-ended tool: the same three properties, applied to the agent itself.
   - "Prompt-only security" becomes "ultimate prompt security" (decision by the author): the irony names the belief behind the mistake, that a prompt is the ultimate protection. In the list of anti-patterns it cannot be taken for advice; where the name stands elsewhere, the text makes clear that an anti-pattern is meant.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
+- Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
 - The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.

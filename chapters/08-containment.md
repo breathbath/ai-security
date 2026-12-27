@@ -14,7 +14,7 @@ A universal set for any potentially unsafe agent, not only one that has "gone ro
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
 2. Per-step tool allowlists — the graph decides the set.
 3. Quotas and rate limits: calls, money, actions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) recommends rate limiting to limit the damage before monitoring catches it).
-4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, shared resources with critical functions).
+4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, "shared resources with critical functions").
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
@@ -47,7 +47,7 @@ The control plane is everything that determines what the agent may do and who fi
 - What happens:
   - *Consumed resources:* tokens, memory, computing time and money run out, and no useful work is done. An attacker can cause the loop on purpose (denial of wallet).
   - *Repeated effects:* if the tool changes something, every call is real. The customer gets the same email a hundred times, or the refund is paid five times.
-  - *A blocked account:* the external service stops the sender. If critical functions share the account, they fail as well (ch. 12, shared resources with critical functions).
+  - *A blocked account:* the external service stops the sender. If critical functions share the account, they fail as well (ch. 12, "shared resources with critical functions").
 - Protection, enforced by code outside the agent:
   - Hard limits on steps, time, tokens and cost per run and per day, as the [OWASP AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) recommends, and a quota for each tool with effects. Reaching one stops the run and alerts a person.
   - A detector for repetition: the same call with the same arguments several times in a row ends the run.
