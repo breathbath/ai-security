@@ -15,13 +15,13 @@ A model can be compromised before it is ever used: through poisoned training dat
 ### How
 
 - Pre-training poisoning: models learn from the internet, and anyone can write to it ([UK AISI](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale); poisoning web-scale datasets is practical: [Carlini et al.](https://arxiv.org/abs/2302.10149)).
-- Fine-tuning and embedding poisoning ([OWASP LLM04](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
-- Backdoor: normal behavior until a trigger; a "sleeper agent" that ordinary tests don't catch ([OWASP LLM04](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/); backdoors persisted through safety training in [Sleeper Agents, Hubinger et al.](https://arxiv.org/abs/2401.05566)).
+- Fine-tuning and embedding poisoning ([OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
+- Backdoor: normal behavior until a trigger; a "sleeper agent" that ordinary tests don't catch ([OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/); backdoors persisted through safety training in [Sleeper Agents, Hubinger et al.](https://arxiv.org/abs/2401.05566)).
 - A swapped model in a public repository; the file can execute code on load (pickle: [Hugging Face](https://huggingface.co/docs/hub/security-pickle)).
 
 ### Model substitution (model supply chain)
 
-- The developer swaps the model for an unvetted one (cheaper, faster, "someone's quantized version") and pulls a third-party artifact into the system. The same supply chain as ASI04 ([OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)) / [OWASP LLM03](https://genai.owasp.org/llmrisk/llm032025-supply-chain/), only for models.
+- The developer swaps the model for an unvetted one (cheaper, faster, "someone's quantized version") and pulls a third-party artifact into the system. The same supply chain as ASI04 ([OWASP Top 10 for Agentic Applications](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)) / [OWASP LLM03:2025](https://genai.owasp.org/llmrisk/llm032025-supply-chain/), only for models.
 - Pickle: loading a model file executes code on the machine ([Hugging Face](https://huggingface.co/docs/hub/security-pickle)). Models with malicious code have already been found on Hugging Face ([JFrog](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/)).
 - Lookalike names: a copy of a well-known model under almost the same name (like package typosquatting): [a study of typosquatting on Hugging Face](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem); a fake "OpenAI" repository with malware reached 244K downloads ([InfoWorld](https://www.infoworld.com/article/4169418/malicious-hugging-face-model-masquerading-as-openai-release-hits-244k-downloads-2.html)).
 - `trust_remote_code`: allows running code from the model's repository ([Hugging Face Transformers](https://huggingface.co/docs/transformers/main/en/models)).
@@ -40,7 +40,7 @@ A model can be compromised before it is ever used: through poisoned training dat
 - We don't control training → the model is not a security boundary.
 - Permissions, code checks, plan + human: the backdoor fires, but there is nothing to act with.
 - Models from trusted sources; safetensors instead of pickle ([Hugging Face](https://huggingface.co/docs/hub/security-pickle)).
-- Your own fine-tuning: data provenance and versioning ([CycloneDX ML-BOM](https://cyclonedx.org/capabilities/mlbom/); recommended in [OWASP LLM04](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
-- Red teaming, anomaly monitoring ([OWASP LLM04](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
+- Your own fine-tuning: data provenance and versioning ([CycloneDX ML-BOM](https://cyclonedx.org/capabilities/mlbom/); recommended in [OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
+- Red teaming, anomaly monitoring ([OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
 
-Sources: [Anthropic](https://www.anthropic.com/research/small-samples-poison) · [UK AISI](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale) · [OWASP LLM04](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)
+Sources: [Anthropic](https://www.anthropic.com/research/small-samples-poison) · [UK AISI](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale) · [OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)

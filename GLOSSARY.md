@@ -45,6 +45,8 @@ Key terms used throughout the book.
 | Anti-pattern | A tempting practice of architecture that leads to security problems. The practice is the anti-pattern, the risk is its consequence, and a vulnerability is the concrete weakness that is exploited. |
 | Security-driven development | A philosophy of building software: the architecture and the code of an agent system are designed with the possible attacks in mind from the first day and throughout its life. A term as used in this book. Related established term: Secure by Design. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
+| Embedding | A text or image converted into numbers, so that similar content can be found. Much of the original can be recovered from it, so it needs the same protection. |
+| Slopsquatting | Registering a package under a name that language models tend to invent, so that whoever follows the model's advice installs the attacker's code. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
 | Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |

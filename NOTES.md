@@ -186,3 +186,9 @@ To clarify before publication:
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
 - Way of working (author): thoughts that come up while the names of the anti-patterns are discussed are only recorded, in the outline of the chapter concerned. Each chapter is worked out in detail later, one at a time. To work out then: examples of irreversible and large actions (ch. 7 and 12).
 - The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.
+
+## 27 December 2026: one list of risks
+
+- Decision by the author: the book has one list of risks for applications with a language model and for agents. With two lists, a team that has worked through the first one forgets the second when its application becomes an agent. The OWASP lists are two sources of it, and parallel entries are collected under one risk. The risks largely overlap; what differs is how the application is built. Done in ch. 3 as a table and as the order of the outline; it is a possible table of contents for Part II in the restructuring above.
+- The OWASP list for LLM applications exists in a new edition of August 2026 with a different order. The table in ch. 3 and the overview in ch. 1b use it. Open: many references in the chapters still point to entries of 2025 (marked with the year); they have to be compared with the text of 2026 one by one before the identifiers are changed.
+- The OWASP texts are under the license CC BY-SA 4.0. Names and short summaries are no problem, but copying passages could oblige the book to use the same license, which does not fit the plan of a non-commercial license. So: summarize, do not copy. To be confirmed when the license is chosen.
