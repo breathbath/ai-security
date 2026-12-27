@@ -4,6 +4,7 @@ Key terms used throughout the book.
 
 | English | Meaning |
 |---|---|
+| OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |

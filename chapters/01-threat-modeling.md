@@ -5,13 +5,13 @@ part: "Part I. Foundations"
 ---
 # 1. Foundations and threat modeling
 
-An AI agent can be attacked through the text it reads, and no fix exists that removes this weakness from the model. What can be decided is how much an attack is able to reach. This chapter gives the vocabulary for that decision: where agent security continues traditional security and where it breaks with it, which OWASP lists the rest of the book refers to, why an agent with a defined task can be protected far better than one that does everything, and which questions to ask of a design and of every later addition to it.
+An AI agent can be attacked through the text it reads, and no fix exists that removes this weakness from the model. What can be decided is how much an attack is able to reach. This chapter gives the vocabulary for that decision: where agent security continues traditional security and where it breaks with it, what the common risks are called, why an agent with a defined task can be protected far better than one that does everything, and which questions to ask of a design and of every later addition to it.
 
 The measures with the largest effect are taken before any code is written: which task the agent has, which data it sees, and which ways out of the system it is given.
 
 ## The risk: no boundary between commands and data
 
-Most of what protects an agent is an adaptation of a technique that application security already knows. The root of the problem is new. In a SQL query, a parameterized query keeps the data from changing the syntax of the statement, which is why it is the preferred defense against SQL injection ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)). A language model has no equivalent: inside a prompt it enforces no security boundary between instructions and data, and the UK National Cyber Security Centre expects that prompt injection may never be mitigated the way SQL injection was ([UK NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)). The same post draws the consequence for the design: since the model stays confusable, the work goes into reducing the likelihood and the impact of an injection around it.
+Most of what protects an agent is an adaptation of a technique that application security already knows. The root of the problem is new. In a SQL query, a parameterized query keeps the data from changing the syntax of the statement, which is why it is the preferred defense against SQL injection ([SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)). A language model has no equivalent: inside a prompt it enforces no security boundary between instructions and data, and the UK National Cyber Security Centre expects that prompt injection may never be mitigated the way SQL injection was ([UK NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)). The same post draws the consequence for the design: since the model stays confusable, the work goes into reducing the likelihood and the impact of an injection around it.
 
 The attacker does not need access to the conversation. Instructions can be placed in data that the agent is likely to retrieve later, such as a web page, an email or a document. The paper that named this indirect prompt injection observes that applications built on language models blur the line between data and instructions, and that processing retrieved text can have the effect of arbitrary code execution ([Greshake et al.](https://arxiv.org/abs/2302.12173)).
 
@@ -20,23 +20,25 @@ For the design this means that the model is treated as a component that can be m
 | Traditional security | AI agents |
 | --- | --- |
 | SQL injection, XSS | Prompt injection; [indirect injection](https://arxiv.org/abs/2302.12173) corresponds to stored XSS |
-| [Confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem), least privilege | An agent with a broad token ([ASI03](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)); the answer is the user's own permissions and short-lived tokens |
+| [Confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem), least privilege | An agent with a broad token ([identity and privilege abuse](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)); the answer is the user's own permissions and short-lived tokens |
 | "Never trust the client", backend validation | The agent is a client; permissions are checked by the tools, not by the prompt |
 | Supply chain attack ([polyfill.io](https://sansec.io/research/polyfill-supply-chain-attack)) | Swapped MCP servers, [rug pull](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), [backdoor in model weights](https://arxiv.org/abs/2401.05566) |
 | CSP, output escaping | Domain allowlist for links and images in model output |
 | Taint tracking | Data provenance labels ([CaMeL](https://arxiv.org/abs/2503.18813), or a scheme of one's own) |
 | Fail closed | The plan check rejects the action when the check itself fails |
 | Sandboxes, containers | Sandbox for coding agents |
-| mTLS, signing, nonces between microservices | Securing inter-agent communication ([ASI07](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)) |
+| mTLS, signing, nonces between microservices | [Securing communication between agents](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
 | Circuit breaker, kill switch | Agent containment mechanisms |
-| Social engineering | Deceiving people through an agent ([ASI09](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)) |
+| Social engineering | [Deceiving people through an agent](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
 | Web form field validation | Strict validation of tool arguments |
 
 Three rows need a word. A confused deputy is a program that is tricked by a less privileged one into misusing its own authority ([Wikipedia](https://en.wikipedia.org/wiki/Confused_deputy_problem)); an agent that acts for a user with a token broader than that user's rights is exactly such a deputy. The polyfill.io case of 2024 shows the supply chain pattern that returns with tool servers: the domain and the project's account were bought by a new owner, and the script that more than 100,000 sites embedded began to deliver malware ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Its counterpart for agents is the rug pull, where a tool server changes a tool description after the client has approved it ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). The backdoor in model weights is so far a construction by researchers: models trained to insert exploitable code when the prompt states a particular year kept this behavior through standard safety training ([Hubinger et al.](https://arxiv.org/abs/2401.05566)).
 
 ## A shared vocabulary: the OWASP lists
 
-Two lists of the OWASP GenAI Security Project give the field its common names, and the book uses their identifiers throughout.
+The risks of the previous section need names that everybody understands in the same way. For these risks the book uses the names given by OWASP, the Open Worldwide Application Security Project: a nonprofit foundation and open community that works to improve the security of software and makes its material available free of charge ([OWASP Foundation](https://owasp.org/about/)). Among its publications are "Top 10" lists, each of which names ten important risks for one kind of system.
+
+Two of these lists, both from the OWASP GenAI Security Project, concern this book. Each entry has a short identifier: LLM01 is the first entry of the list for applications built on language models, ASI01 the first entry of the list for agents. The book uses these identifiers throughout, so that a risk can be looked up in the original list.
 
 The [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) covers any application built on a language model, agent or not. Its entries run from LLM01:2025 Prompt Injection through Sensitive Information Disclosure, Supply Chain, Data and Model Poisoning, Improper Output Handling, Excessive Agency, System Prompt Leakage, Vector and Embedding Weaknesses and Misinformation to LLM10:2025 Unbounded Consumption.
 

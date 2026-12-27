@@ -4,6 +4,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [1. Foundations and threat modeling](chapters/01-threat-modeling.md)
 
+- [About OWASP](https://owasp.org/about/) — OWASP Foundation
 - [Agentic AI Threat Modeling Framework: MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) — Cloud Security Alliance (Ken Huang), February 2025
 - [Confused deputy problem](https://en.wikipedia.org/wiki/Confused_deputy_problem) — Wikipedia (after Hardy, 1988)
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
