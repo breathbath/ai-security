@@ -147,6 +147,16 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
 
+## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
+
+- [Discover LLM System Information (AML.T0069)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0069/) — MITRE ATLAS, via MITRE D3FEND
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [LLM08:2026 Hidden Context Exposure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md) — OWASP GenAI Security Project, 2026
+- [LLM red teaming](https://www.promptfoo.dev/docs/red-team/) — promptfoo documentation
+- [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
+- [Sydney (Microsoft)](https://en.wikipedia.org/wiki/Sydney_(Microsoft)) — Wikipedia
+- [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — arXiv

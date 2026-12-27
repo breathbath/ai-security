@@ -37,6 +37,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Part II. Risks, one chapter each
   - Prompt injection, direct, indirect and stored (ASI01, ch. 5, 6)
   - Data theft (lethal trifecta, ch. 9)
+  - Reconnaissance through the agent: questioning it about prompt, tools, limits and checks (LLM08:2026, ch. 4c)
   - Harmful actions: deleting, paying, sending (ASI02, ch. 7)
   - Excessive rights: god agent, confused deputy (ASI03)
   - Poisoned memory and dormant injection (ASI06, ch. 9)
