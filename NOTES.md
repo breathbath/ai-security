@@ -58,7 +58,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Infection between agents: "agent telegraph", "undercover agent"
 - Leaked secrets: "agent keymaster"
 - Misplaced trust of people: "approval avalanche", "AI security superbrain"
-- Runaway cost: "unbounded agent"; for the damage to other functions: "shared resources with critical functions"
+- Runaway cost: "sky's the limit"; for the damage to other functions: "shared resources with critical functions"
 - Failures nobody notices: "self-surgeon"
 - All risks: "deferred security", "security as an add-on" (Part I, as the opposite of the central idea)
 
@@ -69,7 +69,7 @@ The catalog in Part IV holds the complete list.
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "poisoned well" |
-| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "sky's the limit", "shared resources with critical functions" |
 | What gets out | data theft, leaked secrets | "agent keymaster" |
 | Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "gift horse" |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "approval avalanche", "AI security superbrain", "self-surgeon" |
@@ -174,7 +174,8 @@ To clarify before publication:
   - "Direct dependence on third parties" becomes "gift horse" (decision by the author). It covers everything from outside that becomes part of the agent, not only tools; installing such components is not criticized, only installing them unexamined. Content that the agent merely reads is kept apart, because it belongs to prompt injection.
   - "Human rubber stamp" becomes "approval avalanche" (decision by the author). An anti-pattern has to name a decision in the design, not the behavior of people: too many requests are the mistake, thoughtless approval is the consequence. Rejected: "human firewall", because a person who confirms critical actions is a recommended measure.
   - "Self-modifying agent" becomes "self-surgeon" (idea and decision by the author). Rejected: images with a dog or a leash (an agent is a tool and not an animal, and the relation to people should not be drawn like this), "self-signed pass" (self-signed certificates have legitimate uses), "self-healing doctor" (self-healing is a good word in engineering).
-  - "Unbounded agent" is next; proposal by the agent: "open bar".
+  - "Unbounded agent" becomes "sky's the limit" (decision by the author): the usual praise turns ironic in the list. Rejected: images that not everybody knows, such as "sorcerer's apprentice" and "Autobahn".
+  - "Shared resources with critical functions" is next; proposal by the agent: "all eggs in one basket".
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
