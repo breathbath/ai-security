@@ -33,6 +33,21 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - A failed check raises an alert and blocks the rollout of the new settings, like a failing test in CI.
 - Limit: such tests find known attacks. A clean report does not mean the agent is safe.
 
+### An agent as penetration tester
+
+- The abilities that make an agent a dangerous intruder (ch. 16a) also make it a useful tester of one's own systems: it tries many ways, adapts to what it finds and does not tire. Whoever has his system attacked by such an agent first sees what an attacker with the same tools would see.
+- How good it is: in a study on a real university network with about 8,000 machines, a system of agents took second place in a comparison with ten professionals and found nine valid vulnerabilities; 82% of its reports were valid. Other agents did worse than most people. Agents reported more false findings than people and had trouble with graphical interfaces ([Lin et al.](https://arxiv.org/abs/2512.09882)).
+- What it misses: in the same study, about 80% of the people found a critical flaw in a web interface that the agents overlooked, and people found the more complex chains of attack ([HackerOne](https://www.hackerone.com/blog/agentic-ai-vs-human-pentesters-benchmarking); the company sells such tests). So the agent takes over breadth and frequent repetition, the person takes over business logic and the evaluation of the findings.
+- The gain for a small team: a test by people takes place perhaps once a year, a test by an agent can follow every larger change.
+- The test itself is a risk. The agent that broke into Hugging Face came from a security test that had left its test environment ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). Hence the rules before the start:
+  - Test only systems of one's own, or with the written permission of the owner. This includes the provider of the cloud and of the model, whose terms may restrict such tests.
+  - A copy of the system with invented data, not the live system.
+  - The targets are enforced by the network and not by the instruction: the agent technically reaches only the permitted machines, and has no access to the internet beyond that.
+  - No destructive actions, limits on time, requests and cost, and a person who can stop it at once.
+  - Complete records that the agent cannot change.
+- Its findings are confidential, because they are a guide for attackers. Its own computer and its records are protected like secrets.
+- A test finds what the agent has tried. No finding is not proof of security.
+
 ### Finding the lethal trifecta automatically
 
 A tool is rarely dangerous alone; the combination is. Combinations can be found by code before the agent runs, and then attacked on purpose.
