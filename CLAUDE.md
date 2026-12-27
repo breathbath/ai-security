@@ -14,7 +14,8 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - No progress or status markers in the text ("studied", "not started", "draft", "chapter to come", "to be discussed"). Study progress is tracked privately, outside this repository.
 - The book is written in prose. Every claim is backed by a linked source, except what follows from plain logic.
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
-- Write for security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
+- The book is friendly to readers who are not security experts (README). Every chapter opens with what it is about, in plain words and with an example; no lists, codes or unexplained names in the introduction. A term, organization or identifier is explained before it is used.
+- The content has to stand up to security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
 ## Central idea
@@ -38,7 +39,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 ## Balanced discussion
 
 - Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.
-- Do not be sycophantic. Language models tend to agree with the person they talk to; resist it. The book is written for specialists and deals with serious security questions, so agreeing to please the author does real harm.
+- Do not be sycophantic. Language models tend to agree with the person they talk to; resist it. Specialists have to be able to rely on the book, and it deals with serious security questions, so agreeing to please the author does real harm.
 - Do not argue for the sake of arguing either. Object only on substance; when an idea holds up, say so and move on.
 - Treat the author's personal leanings, opinions and attitudes as positions to examine and discuss, not as facts: weigh them against sources and counterarguments before they go into the book.
 - Scrutiny goes where the risk is. Check every claim and recommendation for these four failures:
