@@ -4,6 +4,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [1. Foundations](chapters/01-foundations.md)
 
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
+- [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection) — OpenAI
 - [Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth) — NIST Computer Security Resource Center, glossary

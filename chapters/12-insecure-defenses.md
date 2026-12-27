@@ -46,12 +46,12 @@ Names describe the decision. Where an established term exists for the decision o
 ##### In the architecture
 
 1. **God agent.** The agent acts on a user's request but has broader rights than that user, in the extreme case rights to everything. It is tempting because full access works for everybody.
-   - The name: the agent is almighty through its rights, not through its functions. Object-oriented programming knows a similar name, the *god object*, for an object that has too many unrelated methods and on which much of the program depends ([Wikipedia](https://en.wikipedia.org/wiki/God_object)). That is a question of functionality, and its counterpart here is the Swiss Army agent (2). A god agent can have a single tool: if this tool may change every customer's order, the agent is almighty enough.
+   - The name: the agent is almighty through its rights, not through its functions. Object-oriented programming knows a similar name, the *god object*, for an object that has too many unrelated methods and on which much of the program depends ([Wikipedia](https://en.wikipedia.org/wiki/God_object)). That is a question of functionality, and its counterpart here is the Swiss Army knife (2). A god agent can have a single tool: if this tool may change every customer's order, the agent is almighty enough.
    - Leads to: confused deputy (ASI03), because any user, and any injection, obtains through the agent what the user may not do; excessive permissions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
    - Instead, the principle: the agent has the rights of the user it acts for, and of those only what the task needs. The user's rights are the ceiling, not the target. An agent that inherits all rights of an administrator is still a god agent, and an injection would use them.
    - Without a user, for example in a scheduled job, the task alone sets the limit: the agent gets its own identity with exactly the rights this job requires.
    - How to implement it: ASI03 (ch. 3).
-2. **Swiss Army agent.** One agent has every tool, reads every source and decides freely what to use, because one agent is simpler to build than five.
+2. **Swiss Army knife.** One agent has every tool, reads every source and decides freely what to use, because one agent is simpler to build than five.
    - Leads to: a complete lethal trifecta and operational harm (ch. 3), because reading strangers' text, private data and acting meet in one place; excessive functionality ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
    - Instead, the principle: separation by task. An agent has only the tools its task needs, and at each step only the tools of that step (ch. 7 and 12a).
 3. **Open tool.** The tool does not fix what goes in, what happens inside or what comes out. It looks harmless in the inventory, because the agent has only one tool. Three properties, each of them a flaw by itself:
@@ -155,7 +155,7 @@ Names describe the decision. Where an established term exists for the decision o
     - What sets the failure off is a separate question: a loop without limits (ch. 8), an attack, or a mistake by a person. The chain is therefore not specific to agents. An agent makes it more likely, because it repeats a mistake at machine speed and without noticing.
     - Instead, the principle: segmentation by importance. A failure of the agent stays with the agent. It has its own account, its own key and its own quota; login codes and password resets go through a separate account, better a separate provider. The same applies to payment, SMS and model providers, and to shared databases and queues.
     - The question for every shared resource: what else stops working when it is blocked or exhausted? For a function that must not fail, a second way is ready.
-How the first four differ: the god agent is about rights, the Swiss Army agent about the set of tools, the open tool about the design of one tool, the open agent about the task and the answers. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
+How the first four differ: the god agent is about rights, the Swiss Army knife about the set of tools, the open tool about the design of one tool, the open agent about the task and the answers. They often occur together, but repairing one does not repair the others. An agent with the user's rights and a single tool still harms that user if the tool executes any SQL; and narrow tools do not help if each of them runs with administrator rights.
 
 ##### In the way of working
 
@@ -178,7 +178,7 @@ Two practices are not part of the architecture but of the process in which it ar
 
 #### Coding agents
 
-A coding agent needs the shell, broad file access and freedom to choose its steps. Open tool and Swiss Army agent are therefore not anti-patterns here but working conditions, and the limits come from the environment (ch. 13). Different does not mean harmless: the agent reads strangers' text too, may find credentials on the developer's machine, and its code ends up in production. Its anti-patterns are:
+A coding agent needs the shell, broad file access and freedom to choose its steps. Open tool and Swiss Army knife are therefore not anti-patterns here but working conditions, and the limits come from the environment (ch. 13). Different does not mean harmless: the agent reads strangers' text too, may find credentials on the developer's machine, and its code ends up in production. Its anti-patterns are:
 
 1. **Agent with the developer's whole identity.** It runs in the developer's own account, with the SSH keys, cloud logins, mail and browser sessions found there. Instead: a separate environment that holds only the repository and what the task needs.
 2. **Path to production.** The agent can reach production data or deploy by itself. That a developer's agent has no production access is a condition to be enforced, not a fact to be assumed: the Replit agent deleted a production database during a coding session ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). Instead: test data only, and a way to production that leads through review and CI.

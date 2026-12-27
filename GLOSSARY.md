@@ -5,6 +5,7 @@ Key terms used throughout the book.
 | English | Meaning |
 |---|---|
 | OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
+| Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
@@ -26,7 +27,7 @@ Key terms used throughout the book.
 | Automation bias | The tendency to prefer an automated recommendation to one's own judgment, even when better information is available. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. Almighty through its rights, not to be confused with the god object in programming, which has too many functions. |
-| Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
+| Swiss Army knife | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
 | Open tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
 | Open agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
 | Agent disguised as a tool | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |

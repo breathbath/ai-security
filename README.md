@@ -4,7 +4,7 @@
 
 ## Who this book is for
 
-The book is for people who build AI agents or use them in their work and who are not security experts. Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
+The book is for people who build AI agents or use them in their work and who are not security experts. It also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)). Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
 
 - **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
 - **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.

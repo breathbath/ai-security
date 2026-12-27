@@ -267,7 +267,7 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 - The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue.
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
-- Avoid one agent that has every tool (a "Swiss Army agent") or more rights than the person it acts for (a "god agent"; both in ch. 12). Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.
+- Avoid one agent that has every tool (a "Swiss Army knife") or more rights than the person it acts for (a "god agent"; both in ch. 12). Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.
   - An agent that does not work with external sources gets no internet access at all.
   - An agent that reads untrusted content (web pages, emails, user files) gets no access to private data.
   - An agent with private data gets no outbound channel; anything it sends out goes through code or a human.

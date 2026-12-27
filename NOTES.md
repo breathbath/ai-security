@@ -51,7 +51,7 @@ Ideas and decisions that do not belong to a single chapter.
 **Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
 - Prompt injection: open agent, prompt-only security, full trust inside
-- Data theft and harmful actions: Swiss Army agent, open tool
+- Data theft and harmful actions: Swiss Army knife, open tool
 - Excessive rights: god agent
 - Poisoned memory: memory shared by everyone
 - Compromised components: direct dependence on third parties
@@ -69,7 +69,7 @@ The catalog in Part IV holds the complete list.
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, prompt-only security, full trust inside, memory shared by everyone |
-| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, unbounded agent, shared resources with critical functions |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army knife, open tool, unbounded agent, shared resources with critical functions |
 | What gets out | data theft, leaked secrets | direct access to secrets |
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, AI security superbrain, self-modifying agent |
@@ -160,5 +160,6 @@ To clarify before publication:
 - Decision by the author: Part I shows that there are threats and what causes them; the practices come later. The introduction says repeatedly that the book offers solutions that remove or reduce the risks, and never leaves the impression that nothing can be done. Following this, the comparison table with traditional security moved from ch. 1a to ch. 11. Open: it has twelve rows, of which the text explains only a few.
 - Names of the anti-patterns (ch. 12): the author wants to go through them one by one and revise the names.
   - "God agent" stays (decision by the author): a god is almighty, and here this refers to rights. The difference to the god object of programming, which is about functions, is explained in the entry.
-  - "Swiss Army agent": proposal by the agent to write "Swiss Army knife agent", because without the knife the name can be read as an agent of an army.
+  - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
+- Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
 - The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.
