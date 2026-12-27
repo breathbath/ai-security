@@ -55,7 +55,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Excessive rights: "god agent"
 - Poisoned memory: memory shared by everyone
 - Compromised components: "direct dependence on third parties"
-- Infection between agents: "free text between agents", "agent disguised as a tool"
+- Infection between agents: "agent telegraph", "agent disguised as a tool"
 - Leaked secrets: "direct access to secrets"
 - Misplaced trust of people: "human rubber stamp", "AI security superbrain"
 - Runaway cost: "unbounded agent"; for the damage to other functions: "shared resources with critical functions"
@@ -71,7 +71,7 @@ The catalog in Part IV holds the complete list.
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "memory shared by everyone" |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
 | What gets out | data theft, leaked secrets | "direct access to secrets" |
-| Whom the agent is connected to | infection between agents, compromised components | "free text between agents", "agent disguised as a tool", "direct dependence on third parties" |
+| Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "agent disguised as a tool", "direct dependence on third parties" |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "human rubber stamp", "AI security superbrain", "self-modifying agent" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
@@ -166,7 +166,8 @@ To clarify before publication:
   - "Prompt-only security" becomes "ultimate prompt security" (decision by the author): the irony names the belief behind the mistake, that a prompt is the ultimate protection. In the list of anti-patterns it cannot be taken for advice; where the name stands elsewhere, the text makes clear that an anti-pattern is meant.
   - "Full trust inside" becomes "bomb in the safe" (idea and decision by the author). "Safe" has a double meaning here: the strongbox and "not dangerous". "Vault" was rejected, because it suggests a tool for storing secrets.
   - "AI security superbrain" stays (decision by the author): the irony is audible and the word "security" says what it is about.
-  - "Free text between agents" is next; proposal by the agent: "agent gossip".
+  - "Free text between agents" becomes "agent telegraph" (idea and decision by the author). The image criticizes the unstructured and unchecked text, not communication between agents as such. Rejected: "agent gossip" (suggests that the agents do not talk about their work), "telephone game", "postcards", "freestyle".
+  - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
