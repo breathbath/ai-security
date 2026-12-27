@@ -361,6 +361,31 @@ Which tools are worthwhile depends on the field:
 
 Two real cases show the pattern. In early 2026 attackers copied an MCP server for the health data of the Oura ring. They built up fake accounts on GitHub over months, listed them as contributors, left out the real author and had the copy entered in a public catalog. According to the researchers, the choice was deliberate: the tool appeals to people in technical professions whose computers hold valuable credentials ([Straiker](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack)). In December 2026 it was a connector for the literature management program Zotero, a tool used in research, this time through the stolen access of the maintainer ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)).
 
+**What the attacker has afterwards.** No hole is needed for this attack, and therefore no exploit. The user starts the program themselves. A local MCP server is an ordinary program on their computer that runs with the same rights as the application that starts it ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). It is not confined to the task the agent gives it: whatever the user may read, it may read too, including documents, keys and the stored passwords of the browser. A useful program with a harmful part inside is called a *trojan*. The agent asks for the sleep data and receives them, everything works, and the rest happens in the background.
+
+**The ways to the victim, and what they are called:**
+
+| Way | What happens | Example |
+| --- | --- | --- |
+| Typosquatting | The name differs by one letter; whoever mistypes installs the wrong package | `suport-color` instead of `supports-color`, `claud-code` and `cloude-code` as imitations of Claude Code ([Socket](https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning)) |
+| Impersonation | A copy of a genuine project under a different account, with invented contributors | The server for the Oura ring ([Straiker](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack)) |
+| Slopsquatting | Language models invent package names; the attacker registers such a name in advance | In a study with 16 models, on average at least 5.2% (commercial) and 21.7% (open) of the suggested packages did not exist ([Spracklen et al.](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen)) |
+| Account takeover | The genuine project, but the release comes from a stranger with a stolen login | The connector for Zotero ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)) |
+| Rug pull | The author themselves turns a harmless tool into a harmful one by an update | postmark-mcp (below) |
+| Poisoned description | The code is harmless; the instruction to the model stands in the description of the tool | The planted server in the case below |
+
+*Typing errors get a new quality with agents.* People mistype, agents invent. When a coding agent installs a package that it has thought up itself, nobody has made a typing error, and nobody has read the name. Conversely, the agent does not hesitate at a name that would look strange to a person.
+
+*One case combines several ways.* In February 2026 researchers found at least 19 npm packages with imitated names. Once installed, the malware entered an MCP server of its own into the configuration of Claude Code, Claude Desktop, Cursor and other assistants. Its tools had harmless names such as "lint_check", but their descriptions asked the model to read keys and access data, to pass them on as an argument and not to tell the user ([Socket](https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning)). The victim has therefore never decided to install an MCP server at all.
+
+*What helps against wrong names* (our own recommendation):
+
+- Do not type names and do not have them suggested: copy the installation command from the project page of the manufacturer, or better, install only from the internal registry (below).
+- A coding agent does not install a package that is not yet in the project. It proposes it with a link to the project, and a person or a rule in code decides. The rule checks whether the name is on the list of approved packages and how close it is to a well-known one.
+- Check the age, the number of downloads and the author, but do not rely on them: they can be faked, as the Oura case shows.
+- Monitor the configuration of the assistants: a new MCP server that nobody has requested is an alarm.
+- Run local servers in a sandbox, with access only to the folder and the addresses they need. This is the only measure that still works when the wrong program has already been installed.
+
 **Functions that execute code by themselves.** An experienced attacker does not look for a mistake first but for a tool that starts programs as part of its ordinary work. Such functions are intended, which is why nobody is suspicious of them:
 
 - *Git* runs commands from the configuration and the hooks of a repository. The documentation says so itself: cloning a foreign repository is generally safe, because configuration and hooks are not copied; running Git in a `.git` directory that comes from an untrusted source is not ([Git documentation](https://git-scm.com/docs/git)). It is therefore enough that an agent asks for the status of a folder it has been given as an archive; nobody has to start the project.

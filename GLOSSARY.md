@@ -73,5 +73,8 @@ Key terms used throughout the book.
 | Narrow agent | An agent built for one defined task, with only the data, tools and ways out that this task needs. |
 | Allowlist / blocklist | Permitting only what is listed and refusing the rest / refusing only what is listed and permitting the rest. |
 | Rug pull | A tool server changing a tool's description or behavior after the client has approved it. |
+| Trojan | A program that does something useful and contains a harmful part. The user starts it themselves; no vulnerability is needed. |
+| Exploit | Code or input that takes advantage of a vulnerability in a program. Not to be confused with a trojan, which does not need a vulnerability. |
+| Typosquatting | Registering a name that differs only slightly from a well-known one, so that a typing error leads to the attacker's component. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |

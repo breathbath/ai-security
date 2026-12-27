@@ -46,6 +46,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains](https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning) — Socket, 20 February 2026
+- [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
+- [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) — Spracklen et al., USENIX Security 2025
 - [git, section SECURITY](https://git-scm.com/docs/git) — Git documentation
 - [SmartLoader Clones Oura Ring MCP to Deploy Supply Chain Attack](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack) — Straiker, 5 February 2026
 - [MCP servers: releases (v2.7.0, 2026.12.5)](https://github.com/modelcontextprotocol/servers/releases) — Model Context Protocol, GitHub, 5 December 2026
