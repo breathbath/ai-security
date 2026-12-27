@@ -46,6 +46,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [MCP servers: releases (v2.7.0, 2026.12.5)](https://github.com/modelcontextprotocol/servers/releases) — Model Context Protocol, GitHub, 5 December 2026
 - [API5:2023 Broken Function Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/) — OWASP API Security Top 10, 2023
 - [API1:2023 Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) — OWASP API Security Top 10, 2023
 - [Testing for the Circumvention of Work Flows (WSTG-BUSL-06)](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/06-Testing_for_the_Circumvention_of_Work_Flows/) — OWASP Web Security Testing Guide 4.2

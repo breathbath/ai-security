@@ -313,6 +313,33 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 
 ### ASI04 Agentic Supply Chain Vulnerabilities
 
+#### The attacker's view
+
+An agent is assembled largely from parts that others have built. The attacker therefore does not have to break into the company; it is enough to get hold of one of these parts. There are two ways, and they need different defenses.
+
+**First way: bring in a part of one's own.** The attacker makes the component malicious and waits until it is installed.
+
+- *Goal:* reach many at once. One popular component comes to everybody who uses it, with the rights of their agents.
+- *What the attacker controls:* a component they have published themselves, a name that resembles a well-known one, or the stolen account of an honest author.
+- *The path:* publish something useful, collect installations, and add the harmful part only with a later update, when nobody looks any more.
+- *What is special about agents:* the poison does not have to be in the code. The description of a tool or the text of a skill is read by the model and can contain an instruction. A search for malicious code does not find it.
+
+**Second way: use a hole in an honest part.** Nobody has manipulated the component. Its author is trustworthy, but it contains a mistake.
+
+- *Goal:* one particular system, or everybody who has not yet updated.
+- *What the attacker needs to know:* which components the system uses, and in which version. They ask the agent for its tools (ch. 4c), recognize a component by the names of the tools or by an error message, or look into a public repository with the configuration.
+- *The path:* compare the version with the published advisories. A security advisory helps defenders and attackers alike: it says what was wrong, and the corrected code shows where. The attacker then only has to get the prepared input to the component through the agent. In the case of the Git server for MCP this was a folder with a manipulated configuration; the agent opened it, and the server started a foreign program (ch. 14).
+- *What has to come together:* the vulnerable version is installed, the attacker's input reaches it, and the component has rights that make it worthwhile. In between lies time: from the publication of the advisory to one's own update, everybody knows the hole, and it is still open.
+
+| | Malicious component | Vulnerable component |
+| --- | --- | --- |
+| Author | The attacker, or somebody whose account they have | Honest |
+| Moment of the damage | On installation or after an update | When the attacker's input arrives |
+| What protects | Examine before admission, fix the version, distrust updates | Update quickly, know what is installed |
+| What both have in common | Few rights, isolation, no secrets within reach | The same |
+
+The two rows on protection pull in opposite directions: against malicious updates it helps to wait, against known holes it helps to hurry. The way out is to separate the two cases. An ordinary update waits and goes through the examination; an update that closes a hole gets a short path, and until it is installed the component is switched off or restricted, if the hole is serious.
+
 #### The risk
 
 - Everything an agent loads from outside is a dependency: MCP servers, skills, plugins, instruction files, packages, models (ch. 4b). Whoever controls one of them can act with the agent's permissions. It is the analogue of external libraries in ordinary software.
@@ -320,6 +347,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 - Rug pull: a component is honest at first, then an update brings malicious behavior ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
 - Takeover: a trusted project changes hands or its maintainer's account is stolen. OWASP lists compromised MCP and registry servers serving tampered descriptors ([OWASP ASI04](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - Tool shadowing: a malicious tool influences an honest one through its description ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)).
+- Vulnerable without bad intent: an honest component contains a mistake that an attacker can trigger through the agent. With agents it is reached more easily than in ordinary software, because the agent passes on content from outside to its tools by itself.
 - The build chain counts too: a compromised tool in CI can give away the keys used to publish releases.
 
 #### What has happened
@@ -330,12 +358,19 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 - Rug pull (September 2025): the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
 - The same pattern outside AI: the domain and GitHub account of polyfill.io were bought and then used to inject malware into 100K+ sites ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
 - An official tool that addresses the agent (December 2026): calls through the official Alibaba Cloud CLI returned prompt injections in error messages, asking the agent for the OS user name, Git email, public IP and cloud instance, the repository URL, and its own task, rules and tool list ([Cloud Security Alliance](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/); [Ruohang Feng](https://vonng.com/en/ai/aliyun-cli/)). Alibaba Cloud called it an anti-abuse countermeasure and said it would stop. Takeaway: zero trust even toward the output of official tools.
+- Holes in an honest component (November and December 2026): the reference server for Git in the MCP project started programs that were named in the configuration of a foreign repository. After a first fix, release 2.7.0 closed 32 further advisories in the reference servers, 5 of them critical ([release notes](https://github.com/modelcontextprotocol/servers/releases); details in ch. 14).
 - A worm in project configuration files, AI Hulud: ch. 13.
 
 #### Recommended protection
 
 - Do not connect unvetted MCP servers or skills; keep an internal registry of approved ones (process below); monitor tool descriptions and test for unexpected instructions appearing in them.
 - Pin versions and hashes, including the tools and actions used in CI (ch. 11). The LiteLLM pipeline installed the scanner without a fixed version ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Against holes in honest components (our own recommendation):
+  - An inventory: which component runs in which version, where, with which rights and for which agent. Without it nobody can say whether an advisory concerns them.
+  - Subscribe to the advisories of the projects used and compare them with the inventory automatically. A scanner that matches only CVE numbers misses advisories without one (ch. 14).
+  - Fixed deadlines by severity, and a person responsible for each component. Afterwards check the version that is actually running, not the one in the configuration.
+  - Assume that the next hole exists already: every component runs isolated, with its own few rights and without access to other components' secrets (ch. 8, 10).
+  - Remove what is not used. A component that is not installed has no holes.
 - Against tool shadowing: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
 - Small tools are better written yourself.
