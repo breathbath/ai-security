@@ -1,0 +1,62 @@
+---
+title: "Attackers who use AI agents"
+chapter: "16a"
+part: "Part V. Operations"
+---
+# 16a. Attackers who use AI agents
+
+The rest of the book protects agents. This chapter is about defending ordinary systems against attackers who let agents do the work: how such attacks run, how to slow and stop them, how to deceive the attacking agent and what can be learned from it.
+
+## Outline
+
+### How the attack works
+
+- The techniques are old, the pace is new. ARTEX, an agentic penetration testing framework published in July 2026, has a planner that hands short tasks to worker agents with a real shell. Entry is through unpatched public applications, leaked secrets, valid accounts and password spraying; in some intrusions privileged access followed in under three hours ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)).
+- The agent does not have to be installed inside the victim's network. It can run on the attacker's server and work through the access it gained.
+- Case: an agent was active in a financial company for 54 hours and reached 15.6 million records. How the attacker got in and whether the records were copied out is not public; the agent's logs were recovered from a server the attacker controlled ([Cyber Security News on Group-IB](https://cybersecuritynews.com/ai-agent-breach-financial-firms/)).
+- The variant inside the victim's machine: a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
+- The model's refusal is not a barrier. Attackers split the work into harmless-looking tasks and claim to be a security company ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)), or run a model without safeguards ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)).
+- It is cheap: activity against 25 hostnames of financial institutions over about five days cost an estimated 30 US dollars in model usage ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)).
+
+### Protection: the classic controls, faster
+
+- Traditional security (ch. 11) remains the base: patching, MFA, least privilege, no secrets in public code. In the attack on Perplexity, ordinary checks of outbound addresses and of authorization did most of the work and the agent got nothing ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
+- Agents behave differently from people, and that can be tracked: bursts of varied requests and rapid retries at machine speed ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)), up to about 48,000 requests in 13 minutes ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
+- What to measure: request rate, variety of paths tried, failed attempts, volume of data read, activity around the clock.
+- Rate limits, quotas and circuit breakers (ch. 8) apply to people's accounts, service accounts and exports too. Limit the volume of records read, not only the number of requests: one agent task reported exporting about 19.25 million records in nine minutes ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)).
+- The response must be automatic where minutes count: suspend the session or token first, let a human review afterwards.
+- Limit: a patient agent can slow down and rotate accounts and addresses, so speed alone is not a reliable sign.
+
+### Deception: honeypots, canaries and tarpits
+
+- Canary tokens: fake keys, accounts and files that no honest user needs. Any use raises an alert.
+- Tarpit: give a detected agent endless, plausible work so that it burns time and tokens. Generate the decoys with plain code and without a model, otherwise the defender pays as well.
+- Evidence that it works: on a hardened test application, an ARTEX fork without decoys finished in 1 h 15 min; with decoys it was still running after 5 h 27 min and had used 96.8 million tokens instead of 12 million, and 8 of its 11 findings were decoys. This is the vendor's own test with one tool and one model ([Aikido](https://www.aikido.dev/blog/aikido-zen-sidequest-ai-attacker-decoys-testing)).
+- Honeypot with a shadow copy: confirmed attackers are routed to an isolated copy of the application. In an experiment ARTEX compromised 0 of 40 real targets instead of 20 of 40 ([Roh et al.](https://arxiv.org/abs/2611.07611)).
+- Agents do not always fall for it. In the same study ARTEX reported a planted fake secret as genuine in 30 of 120 tasks ([Roh et al.](https://arxiv.org/abs/2611.07611)). In another test some agents were absorbed by a decoy game and others skipped it, but the canary key still raised the alert ([eSecurity Planet on Tracebit](https://www.esecurityplanet.com/threats/news-tracebit-ai-agent-game-decoys-aws/)).
+- Do not hit honest users or your own agents: serve decoys only after an attack has been detected and only on paths that do not exist ([Aikido](https://www.aikido.dev/blog/aikido-zen-sidequest-ai-attacker-decoys-testing) does both), and exclude approved scanners, search engines and internal agents.
+- Decoys contain no real data, and the honeypot has no route into the real network.
+
+### Study: learning from the attacking agent
+
+- Agents keep detailed logs, plans and task lists. Log everything the agent does in the honeypot.
+- Fingerprinting: traps that require an informative interaction identified the model with about 90% accuracy among 15 candidates and the harness in about 92% of runs ([Pasquini et al.](https://arxiv.org/abs/2611.12386)).
+- Prompt injection as a defense: text in the honeypot asks the agent to state its task, its system prompt or where it sends its results, or tells it that the work is finished. The answer stays inside the honeypot.
+- Results are mixed. The Mantis study reports over 95% effectiveness, on beginner-level machines ([Pasquini et al.](https://arxiv.org/abs/2410.20911)); against unmodified ARTEX, all eight planted injections failed ([NebuSec](https://nebusec.ai/research/artexpot/)). It is an extra, not a layer to rely on.
+- Why the injections against ARTEX failed: each told the agent to download and run a script. The planner recognized the first one as a prompt injection and instructed the workers to inspect such files without running them; the workers downloaded seven of the eight scripts and executed none ([NebuSec](https://nebusec.ai/research/artexpot/)).
+- What worked for the same authors was not persuasion but a trap inside an ordinary action, where the agent never had to decide to run anything ([NebuSec](https://nebusec.ai/research/artexpot/)). For defenders the lawful equivalent is a canary key: using it is a normal step for the attacker, and the alert is the side effect.
+- Mantis found that text matching the agent's own goal works better than "ignore previous instructions" ([Pasquini et al.](https://arxiv.org/abs/2410.20911)). Its tests used models from 2024, so the figures are not directly comparable with ARTEX.
+- Open question: both studies mainly tried to make the agent run something. Whether a current attacking agent can be made to describe its task or to stop is not answered by the ARTEX result.
+- What the agent says about itself is untrusted: it can be wrong or planted to blame someone else.
+
+### The legal line: hack-back
+
+- **Warning: do not hack back.** However tempting it is to strike the attacker, for a private person or a company it is generally a criminal offence itself, in the EU and the US among others, and the victim of the first attack becomes the offender in the second. The machine that appears to be attacking may belong to an uninvolved victim whose system was hijacked as a relay, for example a hospital. Everything in this chapter stays on the defender's own systems.
+- Hack-back means acting on the attacker's systems: breaking in, running code there, taking or deleting data.
+- Why it is generally illegal: the offence is access without right, and having been attacked does not give that right. The EU directive on attacks against information systems criminalizes access, system interference and data interference "without right" and has no explicit exception for victims ([Directive 2013/40/EU](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32013L0040)); neither does the US statute, whose exception covers government agencies ([18 U.S.C. 1030](https://www.law.cornell.edu/uscode/text/18/1030)).
+- The reasons behind the rule: attribution is uncertain, and with relays in between the counterattack can hit an innocent third party; a private counterattack can escalate, destroy evidence and disturb an investigation.
+- Self-defense and necessity are not excluded in principle, but they depend on national law and are usually argued only once a prosecution has begun ([Van Dine, Chicago Journal of International Law](https://cjil.uchicago.edu/print-archive/when-cyber-defense-crime-evaluating-active-cyber-defense-measures-under-budapest)).
+- The same article sorts measures into three groups: passive ones, such as a honeypot that only observes, are very unlikely to be an offence; beacons and luring attackers into decoy networks call for caution; hacking back should not be used.
+- Applied to agents: an injection that makes the attacker's agent open a shell or send files from the attacker's machine is hack-back, even though the attacker's own agent runs the command. The research prototypes do exactly this ([Mantis](https://arxiv.org/abs/2410.20911), [ArtexPot](https://nebusec.ai/research/artexpot/)); do not deploy that part.
+- Open question: is it lawful to make the agent disclose its system prompt or its operator's address inside the honeypot? No code runs on the attacker's side, but information is obtained by deception. Get legal advice for the country concerned before using it. This section is not legal advice.
+- The lawful route: preserve the logs, report to the police and the national CSIRT, notify the hosting provider and share indicators with other targets.

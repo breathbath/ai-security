@@ -21,6 +21,12 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 - Tool: a shared settings file plus an instruction file; [agent-jackstop](https://github.com/tenet-security/agent-jackstop) is a starting point for Claude Code and Cursor.
 - Setup: trim the network allowlist to the hosts the project needs, replace public registries with an internal mirror, distribute the file as managed settings, review changes to it, and test that a blocked host and a dummy credential file really are out of reach (ch. 13). Then attack it regularly in a disposable environment (ch. 17).
 
+### Recipe: an internal registry for skills and MCP servers
+
+- Problem: developers install skills and MCP servers from public catalogs, and nobody knows what the agents have loaded.
+- Tool: an internal repository or registry that holds approved copies, a scanner such as [Snyk Agent Scan](https://github.com/snyk/agent-scan), and managed settings that block other sources.
+- Setup: a request form, quarantine, automatic checks, a sandbox run and a second person's approval; publish the copy with version and hash; send every update through the same path; test the recall once before it is needed (ASI04, ch. 3).
+
 ### Recipe: security check for every new agent feature
 
 - Problem: an agent that was safe at launch grows, and each addition is reviewed only for whether it works.
