@@ -44,6 +44,7 @@ Key terms used throughout the book.
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
 | Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |
+| Hallucination | A plausible but false statement produced by a language model. In an agent it can turn into a wrong action. |
 | Overreach | The agent taking actions beyond what it was asked or allowed to do. |
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |

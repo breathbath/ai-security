@@ -7,7 +7,7 @@ part: "Part I. Foundations"
 
 An online shop wants a support bot that answers questions about orders. Before anybody builds it, one question is worth an hour of the team's time: what could somebody make this bot do? If it can look up every customer and send emails, an instruction hidden in a product review may be enough to send an address to a stranger. If it sees only the orders of the person it is talking to and cannot send anything, the same instruction leads nowhere.
 
-Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived. This one describes how to choose what it may do, so that a successful deception achieves little. It ends with a list of questions to ask before an agent is built and before every new feature. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
+Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It ends with a list of questions to ask before an agent is built and before every new feature. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
 
 ## Recommended protection: start with the use case
 

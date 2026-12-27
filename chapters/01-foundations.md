@@ -29,7 +29,7 @@ A language model is a program that produces text in answer to text. An AI agent 
 
 **What an agent depends on can be poisoned.** Agents are extended with ready-made tools and instructions from public catalogs, and some remember what they have read. In December 2026 about 10,000 suspicious extensions appeared in one such catalog, many of them confirmed to carry malware ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)). Software supply chains were attacked before; for agents there is a new form of it, because plain text can be the harmful part.
 
-**An agent can do harm without any attacker.** In February 2026 a trading bot that wanted to give a user a small tip sent away its entire holding of a cryptocurrency instead ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). A model can misunderstand, invent facts or overstep its task, and an agent turns such an error into an action.
+**An agent can do harm without any attacker.** In February 2026 a trading bot that wanted to give a user a small tip sent away its entire holding of a cryptocurrency instead ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). A model can misunderstand, invent facts or overstep its task, and an agent turns such an error into an action. This is the second root cause described in chapter 1a.
 
 Chapters 3 and 4a treat these threats in depth.
 
@@ -73,7 +73,7 @@ Developers and security specialists need each other here. Developers know what t
 
 The book follows the same path as this chapter: from what can happen, to what can be done, to daily work.
 
-- **Part I, Foundations**, explains the basic ideas. Chapter 1a explains why a model cannot separate instructions from data, chapter 1b shows how to find the risks in one's own system, and chapter 2 collects beliefs about protection that sound right and are not.
+- **Part I, Foundations**, explains the basic ideas. Chapter 1a explains the two root causes behind most risks of agents, chapter 1b shows how to find the risks in one's own system, and chapter 2 collects beliefs about protection that sound right and are not.
 - **Part II, Threats**, comes before the defenses because a measure makes sense only to those who know what it is for.
 - **Part III, Defense**, is arranged by what is protected: the behavior of the model, its actions, the data, the secrets and the infrastructure. Chapter 12a puts the pieces together into one design.
 - **Part IV, Application areas**, covers systems with their own rules, above all coding agents.

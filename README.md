@@ -52,7 +52,7 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 ### Part I. Foundations
 
 - [Ch. 1. Foundations](chapters/01-foundations.md)
-- [Ch. 1a. No boundary between commands and data](chapters/01a-commands-and-data.md)
+- [Ch. 1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
 - [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 - [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
