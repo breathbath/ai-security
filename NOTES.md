@@ -50,7 +50,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
-- Prompt injection: open-ended agent, prompt-only security, full trust inside
+- Prompt injection: open-ended agent, ultimate prompt security, full trust inside
 - Data theft and harmful actions: Swiss Army knife, open-ended tool
 - Excessive rights: god agent
 - Poisoned memory: memory shared by everyone
@@ -68,7 +68,7 @@ The catalog in Part IV holds the complete list.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
-| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open-ended agent, prompt-only security, full trust inside, memory shared by everyone |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open-ended agent, ultimate prompt security, full trust inside, memory shared by everyone |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army knife, open-ended tool, unbounded agent, shared resources with critical functions |
 | What gets out | data theft, leaked secrets | direct access to secrets |
 | Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
@@ -163,6 +163,7 @@ To clarify before publication:
   - God agent: the same mistake occurs in applications with a language model that are not agents; the entry says so. "God AI" was rejected because it suggests a superintelligence.
   - "Open tool" becomes "open-ended tool" (decision by the author), because "open" was easily read as open source. The three properties keep the short names open input, open logic and open output; the counterpart stays the closed tool.
   - "Open agent" becomes "open-ended agent" (decision by the author), as the counterpart to the open-ended tool: the same three properties, applied to the agent itself.
+  - "Prompt-only security" becomes "ultimate prompt security" (decision by the author): the irony names the belief behind the mistake, that a prompt is the ultimate protection. In the list of anti-patterns it cannot be taken for advice; where the name stands elsewhere, the text makes clear that an anti-pattern is meant.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
 - The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.
