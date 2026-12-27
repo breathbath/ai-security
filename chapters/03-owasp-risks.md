@@ -387,7 +387,26 @@ The same person who would never open an unknown program from an email copies thi
 
 It can even happen without the person: malware can write the line itself, as in the case below, and a project from outside can bring it along (ch. 13).
 
-The rule for readers is therefore short: **an MCP server is a program. Treat it like a program that somebody has sent you, not like a setting.** For those who build assistants the MCP documentation demands the barrier back: the exact command is shown in full, marked as dangerous, and executed only after consent; in addition, a sandbox with few rights is recommended ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). In a company the line belongs under the same control as any other software: only from the internal registry (below), with a fixed version, and with an alarm when the configuration changes.
+*"But a package in a project is one line too."* A developer will object that a malicious dependency in `package.json` works in the same way. Technically that is right: in both cases foreign code is downloaded and runs with the rights of the user, and an attack through the supply chain is nothing new. The difference lies in what surrounds the line:
+
+| | Package in a project | Local MCP server of an assistant |
+| --- | --- | --- |
+| Who adds it | A developer | Anybody who uses an assistant: analysts, managers, private users; sometimes the agent itself or malware |
+| Who sees it | The team, in the review of the change | Usually nobody; the file lies in the personal folder of the user |
+| Which version | Recorded in a lock file | Often none stated |
+| Who examines it | Scanners in the build, known advisories | Usually nobody |
+| When it runs | On installation, on building or when the program is started | At every start of the assistant, and then in the background as long as it is open |
+| Who triggers its functions | The code of the project, in places that can be read | The model, by its own decision, possibly at any sentence of the user |
+| What lies next to it | Often a test environment | The everyday computer with mail, files and logins |
+
+The row about triggering is new compared with every ordinary package. The descriptions of the tools are given to the model along with the conversation, so a harmful server is involved even when none of its functions is needed: its text can influence the model at any request (tool shadowing, below). And what the user says to the assistant can end up as an argument in its hands.
+
+So the mechanism is old, but the protection that has grown up around packages in many years is missing here, while the circle of people and the frequency have grown. This also shows the way out: the same protection is brought back, that is, a recorded version, a review, a scanner, an approved source.
+
+> [!CAUTION]
+> **An MCP server is a program.** Adding one line to the configuration downloads foreign code and runs it on your computer, with your rights, at every start. Treat it like a program that a stranger has sent you, not like a setting.
+
+For those who build assistants the MCP documentation demands the barrier back: the exact command is shown in full, marked as dangerous, and executed only after consent; in addition, a sandbox with few rights is recommended ([MCP, security best practices](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices)). In a company the line belongs under the same control as any other software: only from the internal registry (below), with a fixed version, and with an alarm when the configuration changes.
 
 **The ways to the victim, and what they are called:**
 
