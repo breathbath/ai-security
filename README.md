@@ -1,8 +1,17 @@
 # AI Agent Security — a Textbook
 
-**Who it is for:** developers and users of AI agents who are not security experts. Every term is explained, and examples come from practice (a support bot, a coding agent), without academic tone or needless complexity.
-
 **Approach:** claims rest on sources (OWASP, papers, provider documentation).
+
+## Who this book is for
+
+The book is for people who build AI agents or use them in their work and who are not security experts. Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
+
+- **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
+- **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
+- **People who decide about agents or use them**, such as product owners and team leads, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
+- **Security specialists** who are new to AI find out which of their methods carry over to agents and where agents are different.
+
+Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required.
 
 ## Why this book
 

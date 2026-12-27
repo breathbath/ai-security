@@ -17,6 +17,8 @@ This is where the security of AI agents parts from traditional software security
 
 Traditional security does not become superfluous. An agent is also software, with accounts, databases and servers that have to be protected as before, and most measures in this book are known techniques applied in a new place. What changes is the starting point: the model at the center of the system cannot be trusted to keep to its instructions, so the limits have to be set around it.
 
+This book is written for the people who set these limits: those who build agents and those who decide what an agent may be used for. No knowledge of security is required ([who this book is for](../README.md#who-this-book-is-for)).
+
 Nobody has yet found a way to remove the weakness from the model itself, but the people who build an agent decide how far an attack can reach. This chapter explains where the weakness comes from, compares agents with traditional systems in detail, shows a real product in which it had to be repaired again and again, and describes how to choose what an agent may do. It ends with a list of questions to ask before an agent is built and before every new feature. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
 
 ## The risk: no boundary between commands and data
