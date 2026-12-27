@@ -122,7 +122,19 @@ Three kinds of knowledge are to be examined:
 
 The typical mistake is well meant. The developer writes into the prompt or into the description of a tool how the check works, hoping that the agent will then make fewer mistakes. If the agent has to know a rule so that it does not promise the customer anything wrong, it is given the public version of it: "Refunds are possible within 30 days." What stands in the terms and conditions may stand in the prompt.
 
-The information about the controls has to exist somewhere, of course: developers, operators and auditors need it. It belongs into documentation that the agent cannot reach. This is easily overlooked when the agent searches an internal knowledge base: if the description of the fraud check lies in the same wiki, the agent finds it and quotes it (ch. 15). The same applies to comments, error messages, logs and the memory.
+The information about the controls has to exist somewhere, of course: developers, operators and auditors need it. It belongs into documentation that the agent cannot reach.
+
+**Security documents do not belong in the knowledge base of the agent.** This is easily overlooked, because nobody decides it. A team connects the company wiki or a shared drive to the search (RAG, ch. 15), and with it come the threat model, the description of the fraud check, the report of the last penetration test and the emergency plan. From then on the agent finds them and quotes them, politely and with a reference to the source. The same documents can get into the long-term memory if somebody discusses them with the agent. What to do:
+
+- *Store them separately,* in a place of its own with its own access rights, not in a folder of the shared drive. The account with which the search builds its index has no access there. The separation then does not depend on a filter or a label.
+- *Index by permission, not by exception.* The list names the sources that may be indexed; everything else stays out. A list of forbidden folders misses the next new one.
+- *Encrypt them* as an additional layer. This helps if the storage is stolen or somebody copies a file to the wrong place, and an indexer without the key cannot read them. It does not replace the access rights: a program that may open the document sees the plain text.
+- *Look for copies:* attachments, meeting notes, tickets, chat histories, comments in the code. The original is protected, and the summary lies in the wiki.
+- *Test it:* put a marker into the security documents and search for it through the agent; also ask it in ordinary words how it is checked. If something was indexed by mistake, deleting the document is not enough: the entries in the index, the memory and the stored conversations have to go as well.
+
+An assistant for the security team itself is the exception. It may need these documents and is then an agent of its own, with its own knowledge base and only for these people.
+
+The same care applies to comments, error messages and logs that the agent can read.
 
 A simple test for every sentence in the prompt and in the tool descriptions: what would the agent do worse if this sentence were missing? If the answer is "nothing", it is deleted.
 
@@ -140,6 +152,7 @@ First, transparency has its value: customers have a right to know that they are 
 - For everything that enters the context (prompt, tool descriptions, answers of tools, memory), decide whether an attacker may read it. If not, it does not belong there.
 - Checks, thresholds and rights lie in code behind the agent. The agent learns the result, not the rule.
 - The agent has a fixed public description of its abilities, written by people.
+- Documents about the protection are stored where neither the search of the agent nor its memory can reach them.
 - Every answer passes an output filter in code. Internal names are chosen so that they do not occur in ordinary conversation.
 
 ### Tools: what enforces and checks it
