@@ -48,16 +48,67 @@ Meta's "Agents Rule of Two" uses the same three properties and allows an agent a
 **Step 2, let code search for the combination.**
 
 - If a graph controls the agent (ch. 7), code walks through all paths and adds up the labels along each one. The three labels do not have to meet in a single step: text read in step one is still in the context in step five. So the whole path counts, not the single node.
+- A tool behind which another agent works is not a single node. It is entered as an agent, with all labels of its own tools (ch. 12, agent disguised as a tool).
 - If the agent chooses freely among its tools, any order is possible, so the labels of all its tools are added together.
 - Long-term memory and messages to other agents carry labels onward, across sessions and across agents.
+- A path that combines only the first and the third label, where the third means changing something, needs its own rule: a stranger's text can trigger a deletion or a refund without any private data (ch. 3). Such a path passes only if code limits the action or a human confirms it.
 - A path with all three labels fails the build like a failing test. It passes only with a recorded exception: a check in code, a human confirmation or a split into two agents.
 
 The idea is known as toxic flow analysis: a graph of possible tool sequences, with trust, sensitivity and possible ways out marked on each tool ([Invariant Labs](https://invariantlabs.ai/blog/toxic-flow-analysis)). Ready-made scanners cover only part of it. Snyk Agent Scan, for instance, reports the components one by one in its documented checks and does not flag internet access separately, because most agents have it anyway ([Snyk](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md)). A check for one's own agent with a known graph can be stricter and is small enough to write oneself.
 
 **Step 3, attack the paths that were found.** Penetration tests aim at exactly these paths: plant an instruction with a canary in the first tool's data and see whether it comes out through the last one. Test chains, not only the new tool: the injection usually enters through an old input and leaves through the new output. The static check shows where an attack is possible, the test shows whether the defense holds.
 
+**Step 4, repeat it when the system changes.** The result holds only for the system that was analyzed (ch. 2). An audit provides the starting point; after that, changes trigger the check:
+
+- a tool is added or its description, arguments or permissions change;
+- an input changes: a new data source, a new field, or an existing source that strangers can now write to;
+- access to private data changes, for the agent itself or for anything it can reach;
+- an agent joins or leaves, or gets a new connection. The check then covers the whole graph, not only the new agent: it may supply exactly the missing link for agents that were safe before;
+- long-term memory is introduced or shared (dormant injection, ch. 3);
+- any part of the prompt changes, including skills and tool descriptions. The attack tests then run against every variant of the assembled prompt (ch. 11a).
+
+How to make this happen without relying on memory or discipline:
+
+- Keep the inventory of agents, tools, labels and connections as code. Every change goes through review, and the search for the combination runs in CI on each one.
+- Some changes bypass the repository: an external MCP server changes its tool descriptions, an administrator widens a role, someone gives strangers write access to a table. So compare the live system with the approved inventory on a schedule and alert on any difference (drift, ch. 8 and 16). A tool or connection that is not in the inventory is blocked.
+- Assign an owner to the inventory of the whole system. If each team checks only its own agent, nobody sees the trifecta that forms between them.
+
+Continuous checking does not replace the audit: the automated check finds known combinations, while a person can notice a wrong label or a path nobody modeled.
+
 **Limits**
 
 - The analysis is only as good as the labels. A missing "stranger could have written this" hides the path. Label by field where possible, treat unlabeled tools as having all three labels, and let changes to labels go through owner review.
 - Do not let the model or a third-party tool's description assign the labels; both can be wrong or manipulated.
 - No trifecta does not mean safe: skewed answers, excessive permissions and ordinary bugs remain. Meta likewise calls its rule a supplement to least privilege and not a finish line ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)).
+
+### In practice
+
+#### Architecture: how to plan it
+
+- A system is testable if its controls are in code and can be called without the model.
+- Tools, labels and connections are kept as data that a script can check.
+
+#### Tools: what enforces and checks it
+
+- [promptfoo](https://www.promptfoo.dev/docs/red-team/) and [garak](https://garak.ai/) for attacks on the running agent.
+- The ordinary test framework of the project for controls in code; the trifecta check in CI.
+
+#### Agent: what to tell the coding agent
+
+Rules to add to the instructions when the task concerns tests (how to use them: ch. 11b):
+
+```
+- For every new tool, data source or permission, add an attack test together with the feature.
+- Do not delete, skip or weaken a security test. If it fails, report it.
+- Use synthetic secrets and harmless markers only.
+- Test a control in code with exact expectations. Test the behavior of the model several times and report the rate, not one success.
+- Do not call a feature secure because the tests pass. Say what was not tested.
+```
+
+#### Control: what the person reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Does the attack test fail when you remove the protection? Try it.
+- Has an existing test been changed? Compare the old expectation with the new one.
+- Which attack from the list of harms has no test?

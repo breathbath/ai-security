@@ -12,6 +12,25 @@ The second goal is to draw attention to the risks. Many people adopt agents with
 
 The third goal, and the main focus, is practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
+## The central idea: security-driven development
+
+People build software for what it does. On the first day a team thinks about the business logic and the features, and rightly so: that is why the product exists. Security usually appears as something the logic does not need and that at some point makes it more complicated.
+
+This book does not ask to put security above the product. It suggests one additional question from the first day on. Next to "what should this do?" stands "what can somebody make it do?" Asked early, the question costs little and shapes the design; asked after the launch, it can mean rebuilding the system. We call this way of working security-driven development, and it runs through the whole book.
+
+It serves the business logic instead of competing with it. "A refund goes only to the customer who paid" is a business rule and a security rule at the same time. An agent that breaks it does not work correctly, whether an attacker or its own mistake was the cause.
+
+The price of the question has also fallen. Much code is now written with coding agents, and the same agent that writes a feature can write the check, the narrow tool and the attack test for it. What remains for people is to decide what must never happen and to verify the result.
+
+The parts of the book follow from it:
+
+- **Threats** show what somebody can make an agent do.
+- **Defense and architecture** show how to design the system so that it cannot be made to do it, or so that little happens if it is.
+- **Operations and testing** show how to keep asking the question while the system, its tools and the attacks change.
+- **The cookbook** turns the answers into steps for daily work.
+
+The practice itself is described in [chapter 11](chapters/11-secure-development.md), its opposites, "deferred security" and "security as an add-on", in [chapter 12](chapters/12-insecure-defenses.md).
+
 ## What makes this book different
 
 - **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.
@@ -35,7 +54,7 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part III. Defense
 
-Defense is organized by what is being protected: model behavior (chapters 5–6), actions and tools (7–8), data (9), secrets and infrastructure (10); general practices and common implementation mistakes are chapters 11–12.
+Defense is organized by what is being protected: model behavior (chapters 5–6), actions and tools (7–8), data (9), secrets and infrastructure (10); general practices and common implementation mistakes are chapters 11–12. Chapter 12a puts the pieces together: how to design an agent application from scratch.
 
 - [Ch. 5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 - [Ch. 6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
@@ -45,7 +64,9 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 - [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
+- [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+- [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
 ### Part IV. Application areas
 

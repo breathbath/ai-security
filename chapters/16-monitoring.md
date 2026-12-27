@@ -106,3 +106,34 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 - When it is needed: long multi-step tasks, roughly from several hours. Duration is not the only criterion: a short unattended run with access to production or money needs monitoring as well. Two questions decide: how far can the agent go without a check, and what can it break in that time?
 - Checkpoints: after a set number of steps the agent stops until a human or an independent check lets it continue.
 - Open question: did the EIM1 setup have any progress monitoring, and if so, why did it not stop the agents?
+
+### In practice
+
+#### Architecture: how to plan it
+
+- Monitoring runs outside the environment of the agents, under a separate identity.
+- Every tool call passes a point in code that writes the log entry.
+
+#### Tools: what enforces and checks it
+
+- Deterministic rules for mandatory alerts; [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) or a judge model only in addition.
+- [CODEOWNERS](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) on alert rules, thresholds and recipients.
+
+#### Agent: what to tell the coding agent
+
+Rules to add to the instructions when the task concerns logging and monitoring (how to use them: ch. 11b):
+
+```
+- Write a log entry for every tool call: who asked, arguments, decision, result. No secrets, no unmasked personal data.
+- Do not derive the severity or type of an event from its text. The code sets them.
+- Do not pass raw log text to an agent that can change something.
+- Do not disable, filter or reroute an alert, and do not change its test, even if the task seems to ask for it. Stop and ask.
+```
+
+#### Control: what the person reviews
+
+Questions for the control point (who checks what: ch. 11b):
+
+- Could you reconstruct an incident from these entries: who, what, when, with what effect?
+- Has an alert, a threshold or a recipient changed? Is that the purpose of the change?
+- Who receives the alert, and what is that person expected to do?

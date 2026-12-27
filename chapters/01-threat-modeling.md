@@ -80,7 +80,8 @@ Questions to answer before each new feature of an agent:
 2. What new private data does it see?
 3. What new way out appears, including emails, tickets, links and messages to other agents?
 4. Together with what the agent can already do, is the trifecta now complete? Code can check this automatically (ch. 17).
-5. Which code checks the new arguments and outputs, and who confirms critical actions?
-6. Do the existing attack tests still pass, and is there a new test for this feature (ch. 17)?
+5. What is already stored that the agent will read with its new ability (memory, databases, notes, queued tasks), and could a stranger have written to it? A dormant instruction may be waiting for exactly this ability (ch. 3).
+6. Which code checks the new arguments and outputs, and who confirms critical actions?
+7. Do the existing attack tests still pass, and is there a new test for this feature (ch. 17)?
 
 If question 4 is answered with yes, do not add the feature to this agent: give it to a separate narrow agent or put a check in code and a human in between. Remove abilities that are no longer used.
