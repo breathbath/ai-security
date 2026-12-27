@@ -180,6 +180,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
+- [As Meta bets big on Muse AI agent, early safety mishaps surface](https://ca.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-4966410) — Reuters via Investing.com, 18 November 2026
+- [Meta Muse AI Read Signal Chats Through Android and Mac Permissions](https://www.esecurityplanet.com/news/news-meta-muse-ai-signal-chats-android-mac/) — eSecurity Planet, 20 November 2026
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
 - [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — Stripe documentation
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
@@ -192,6 +194,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
+- [ReLeak: Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot, One Year After EchoLeak](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/) — Cato AI Labs, 3 December 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
@@ -302,6 +305,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [14. MCP security](chapters/14-mcp.md)
 
+- [mcp-server-git: arbitrary command execution via a repository's own Git configuration (GHSA-6hqx-gqrx-c5r2)](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2) — Model Context Protocol, GitHub, 11 November 2026
+- [MCP servers: releases (v2.7.0, 2026.12.5)](https://github.com/modelcontextprotocol/servers/releases) — Model Context Protocol, GitHub, 5 December 2026
+- [MCP Servers v2.7.0 Fixes 32 Repository and Filesystem Advisories](https://www.deepinspect.ai/blog/mcp-servers-v270-2026-12-5-security-release-repository-trust-boundary) — DeepInspect, 10 December 2026
 - [Authorization — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) — Model Context Protocol
 - [Model Context Protocol Specification (2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18) — Model Context Protocol
 - [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol

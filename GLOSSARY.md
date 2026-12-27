@@ -18,6 +18,7 @@ Key terms used throughout the book.
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
+| Zero-click attack | An attack that needs no action by the victim on the malicious content: no opening, no click. With an AI assistant, it is enough that the assistant retrieves the content while working on an ordinary request. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
 | Full trust inside | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |

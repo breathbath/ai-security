@@ -41,6 +41,16 @@ The control plane is everything that determines what the agent may do and who fi
 - When the agent's task is to change such files, for example a coding agent working on an agent product, it proposes the change and an authorized person who did not request it approves it. This applies to a coding agent that works on another system. An agent does not draft its own instructions, because it can word them so that they pass the review (ch. 12). The running agent keeps its old configuration until then.
 - Detect drift: compare the active configuration, prompts and alert routing with an approved version from outside the agent's environment, and alert on any difference.
 
+### Operating system permissions that bypass the connectors
+
+- The risk: an agent on a phone or computer has two routes to data. A connector gives access to one named app. An operating system permission, such as reading notifications, accessibility or screen capture, covers whatever other apps display. A user who grants the second for one purpose opens all of them, including apps that were never connected. No vulnerability is needed.
+- What has happened: in November 2026 Reuters reported that Meta's Muse agent had reminded an employee to answer a message she had received in Signal, although she said she had not given it access to other apps. In tests with staff of Signal and the AI Now Institute, Reuters found that Muse could read Signal messages on Android through the notification permission granted during setup, and on macOS through accessibility and screenshot tools; the same requests were blocked on the iPhone. Meta called the cases isolated incidents and said that Muse accesses other apps only through permissions users explicitly grant ([Reuters](https://ca.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-4966410)).
+- Signal's encryption was not broken. The text was readable once it appeared in a notification or a window ([eSecurity Planet](https://www.esecurityplanet.com/news/news-meta-muse-ai-signal-chats-android-mac/)). End-to-end encryption protects the transport, not the screen, and an agent on the device sits behind it.
+- Recommended protection:
+  - Users and companies: review which assistants have notification, accessibility and screen capture access, and remove what no approved task needs ([eSecurity Planet](https://www.esecurityplanet.com/news/news-meta-muse-ai-signal-chats-android-mac/)). In sensitive messengers, turn off message text in notifications; this closes only the notification route.
+  - Developers (our conclusion from the case): request the narrowest route, a connector for one app, and not a permission that covers all. Where a broad permission is unavoidable, let code outside the model filter by an allowlist of apps before anything enters the context, and say at the moment of asking which apps become readable.
+  - Test it: send a synthetic message in an app that is not connected, then ask the agent about it. It must not know the message.
+
 ### Missing limits: the runaway agent
 
 - The vulnerability: a limit is missing, for the number of steps, retries or calls or for the cost of a run. If limits were never planned at all, the anti-pattern "unbounded agent" is behind it (ch. 12). No attacker is needed; an agent that is stuck in a loop calls the same tool again and again.
