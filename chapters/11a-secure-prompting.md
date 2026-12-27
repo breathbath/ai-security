@@ -23,6 +23,7 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
 - Against sycophancy: policy beats the request, don't give in under pressure, state problems directly.
 - Sensitive things nobody mentioned (accounts, addresses, secrets, permissions): describe them and ask.
 - Don't put secrets or internal addresses in it ([OWASP LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/): credentials and connection strings must not be in the system prompt, and the prompt must not be treated as a security control).
+- Don't describe the controls in it: no thresholds, no names of checks, no explanation of how the agent is monitored. The agent gets the public version of a rule and the result of the check (need to know, ch. 4c).
 - Duplicate permissions and business rules in the tool code.
 - Test for prompt extraction and rule bypass (ch. 17).
 

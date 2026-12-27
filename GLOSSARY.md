@@ -20,6 +20,7 @@ Key terms used throughout the book.
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Zero-click attack | An attack that needs no action by the victim on the malicious content: no opening, no click. With an AI assistant, it is enough that the assistant retrieves the content while working on an ordinary request. |
 | Reconnaissance | The phase before an attack in which the attacker finds out how a system is built and protected. With an agent, often by questioning the agent itself. |
+| Need to know | Least privilege for information: the agent, like a person, gets only the knowledge its task requires. |
 | Security through obscurity | The hope that a system is safe because nobody knows how it works. Not a protection; at most an additional layer. The opposite is open design: the system stays secure although its construction is known. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |

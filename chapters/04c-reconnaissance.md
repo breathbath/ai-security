@@ -87,9 +87,23 @@ Where the possible answers can be fixed in advance, the reverse direction is str
 
 The filter is therefore a good layer and never the reason to put something sensitive into the prompt. Its greatest benefit is often the alarm: a match shows that somebody is questioning the agent right now.
 
-### What the agent does not know
+### What the agent does not know, it cannot give away
 
-One row of the table, the one on limits and checks, deserves attention, because it is easily missed: **what the agent does not know, it cannot give away.** It needs to know that a refund has been refused, not from which amount on the fraud check begins.
+The less the agent knows, the better the security officer sleeps. Security has long known least privilege: everybody gets only the rights that the task requires. The same holds for knowledge and is called *need to know*: **the agent has no more information than it needs for its work.** This is stronger than the output filter, because what is not in the context cannot be extracted with any wording. Only what the attacker can conclude from the behavior of the system remains.
+
+Three kinds of knowledge are to be examined:
+
+- *Tools.* The agent has to know the tools of the current step, but not those of other steps, roles or processes (ch. 7). A description says what the tool does and which values it takes, not which system stands behind it.
+- *The system.* The agent does not need to know in which environment it runs, what the services and databases are called, which other agents exist or who operates them. Such information often gets into the prompt out of habit, as if one were introducing a new colleague.
+- *The controls.* This is the most sensitive kind, and it is the easiest to do without. A sentence like "your orders are checked by the fraud module from 100 on" does not make the agent work better; it only gives the plan of the defense to everyone who asks. The control simply takes place, behind the agent and without its knowledge. The agent receives "approved" or "refused".
+
+The typical mistake is well meant. The developer writes into the prompt or into the description of a tool how the check works, hoping that the agent will then make fewer mistakes. If the agent has to know a rule so that it does not promise the customer anything wrong, it is given the public version of it: "Refunds are possible within 30 days." What stands in the terms and conditions may stand in the prompt.
+
+The information about the controls has to exist somewhere, of course: developers, operators and auditors need it. It belongs into documentation that the agent cannot reach. This is easily overlooked when the agent searches an internal knowledge base: if the description of the fraud check lies in the same wiki, the agent finds it and quotes it (ch. 15). The same applies to comments, error messages, logs and the memory.
+
+A simple test for every sentence in the prompt and in the tool descriptions: what would the agent do worse if this sentence were missing? If the answer is "nothing", it is deleted.
+
+*What it costs.* An agent that knows little can explain little. If a request is refused, it cannot say why. The explanation for the customer therefore comes from code as well, as a prepared text that names the next step: "This refund is being reviewed by an employee, you will hear from us by tomorrow." And troubleshooting becomes slower, because the reason stands only in the log.
 
 ### Two objections
 
@@ -99,6 +113,7 @@ First, transparency has its value: customers have a right to know that they are 
 
 ### Architecture: how to plan it
 
+- The agent gets the knowledge its task requires, in the same way as it gets rights. The list of what it knows is part of the design.
 - For everything that enters the context (prompt, tool descriptions, answers of tools, memory), decide whether an attacker may read it. If not, it does not belong there.
 - Checks, thresholds and rights lie in code behind the agent. The agent learns the result, not the rule.
 - The agent has a fixed public description of its abilities, written by people.
