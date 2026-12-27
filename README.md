@@ -78,7 +78,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
   - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-surgeon", "Sky's the limit", "Noisy neighbor", "Deferred security", "Security as an add-on"
-  - Anti-patterns of coding agents: "Agent with the developer's whole identity", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
+  - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
 ### Part IV. Application areas

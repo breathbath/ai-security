@@ -178,7 +178,8 @@ To clarify before publication:
   - "Shared resources with critical functions" becomes "noisy neighbor" (decision by the author), an established term from cloud computing, used here in a wider sense. Merging it with "sky's the limit" was considered and rejected: one is about consumption, the other about what is shared.
   - "Deferred security" stays (decision by the author): not every name has to be an image, if it is understood at once. Rejected: "locks come later".
   - "Security as an add-on" stays (decision by the author). With it, the 18 names of the list for application agents are settled.
-  - Open: the five names of the list for coding agents ("agent with the developer's whole identity", "path to production", "shell without a sandbox", "unreviewed merge", "trusted repository content").
+  - "Noisy neighbor" was compared with a cake eaten from a shared fridge and stays: that image suggests a thief, while the agent takes nothing on purpose.
+  - Coding agents: "agent with the developer's whole identity" becomes "developer's twin" (decision by the author). Rejected: "second brain", which usually stands for a personal collection of notes. For the other four names ("path to production", "shell without a sandbox", "unreviewed merge", "trusted repository content") the agent proposed no change; the author has not commented on them.
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
