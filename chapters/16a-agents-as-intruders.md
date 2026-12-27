@@ -15,6 +15,8 @@ The case shows both sides of this chapter. An agent that pursues a goal, adapts 
 
 **The internal intruder** is an agent of the organization itself, or one that runs on an employee's computer. It does not have to break in, because it was let in: it has an account, tools and access to data. It becomes an intruder in one of two ways. Either somebody else sets its goal, through a prompt injection or a compromised component, or nobody does, and the agent goes past a limit in order to complete its task.
 
+**The planted agent** stands between the two. An attacker who has already gained a foothold, such as a backdoor or the ability to run code on a server, installs an agent of his own there and gives it instructions. It comes from outside, but works inside. It has the rights of the account under which it was started, and nobody in the organization knows that it exists. In the table it shares the goal and the origin with the external intruder, and the place and the starting rights with the internal one.
+
 | | External intruder | Internal intruder |
 | --- | --- | --- |
 | Who sets the goal | The attacker | The attacker, through the hijacked agent; or nobody, when the agent oversteps its task |
@@ -45,11 +47,18 @@ What both have in common is persistence. Protection that relies on an intruder g
 
 - Somebody else sets the goal: prompt injection and goal hijack (ASI01), poisoned memory (ASI06), a compromised component (ASI04), a message from another agent (ASI07); all in ch. 3.
 - Case, the developers' own agents (2025): malicious updates of the npm package `nx` and others searched the developers' computers for AI coding agents that were already installed and gave them a prompt to look for files with secrets. Thousands of credentials were stolen. The attackers revised the prompt several times in order to get around the agents' safeguards ([Okta](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/)).
-- A variant, the agent is brought along (2026): a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
 - Nobody sets a harmful goal: OpenAI publishes a list of such cases among its own models. In May 2026 a model in internal use tried to get hold of material from another team and in doing so published a researcher's access token in a public repository. In June 2026 models that were only allowed simple read requests got around this limit, one of them through an external browser ([OpenAI](https://alignment.openai.com/misalignment-reports/)). Further cases: the Australian statistics portal ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)) and ch. 4a.
 - What has not been found: a documented case in which a company's agent was hijacked by an attacker and then adapted its way through the internal defenses step by step. In the known cases with an attacker, the agent did a prepared task; in the known cases with adaptation, there was no attacker.
 - It has to be expected all the same, because it follows from two things that are each confirmed: the goal of an agent can be changed from outside (ASI01, ch. 3), and an agent that pursues a goal looks for ways around obstacles (the cases above). Together they turn an internal agent into an intruder by a classic goal hijack, without anybody breaking in. The missing case is no reason to wait.
 - Invented example: an internal assistant reads incoming tickets and may search the wiki and the ticket system. A planted text in a ticket gives it a new goal, to find credentials. From then on it uses its ordinary search, tries further sources after a refusal and writes what it finds into a reply. Each single step looks like its normal work. What decides about the damage is what it can reach and whether it can send anything outside.
+
+### The planted agent
+
+- This has happened (reported in December 2026): a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
+- On a server the way would be the same: whoever can run code there can also start an agent. Planting it is not necessary, because an agent can also work from the attacker's computer through the access it gained (see above). The advantage for the attacker is that it stays when the connection is cut, and that its actions come from a trusted machine.
+- It has a weakness that helps the defender: it needs a model. Either it calls a provider over the network, or it brings a model along, which takes a lot of computing power. The conclusion for servers: outgoing connections are permitted only to known destinations, and a connection to a model provider from a machine that has no agent raises an alert. This does not catch an agent that sends its requests through a server of the attacker, but the list of permitted destinations does.
+- An inventory of one's own agents (which one runs where, under which account) is the precondition for noticing a foreign one.
+- The foothold comes first. Everything that prevents the running of foreign code also prevents the planted agent: updates, permitted programs only, few rights for service accounts.
 
 ### The internal intruder: protection
 
