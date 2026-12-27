@@ -224,10 +224,14 @@ To test it, take the attacker's role: ask the chat for its abilities, give it a 
 The attacker is often an ordinary user with an account of their own. They do not need an administrator's password if the agent already has the administrator's rights and lends them to everybody who asks in the right way.
 
 - *Goal:* reach beyond one's own rights through the agent: see, change or take over what belongs to others.
-- *What the attacker looks for:* the point at which the agent stops asking whose record it is. The question is not "what can the agent do?" (ASI02) but "for whom does it do it?".
+- *Two ways beyond one's own rights:*
+  - *Somebody else's record:* the action is permitted, but not for this record. A customer may see an account balance, only not that of another customer.
+  - *Somebody else's function:* the action does not exist for this user at all, whatever the record. A customer approves a loan, a patient changes a dosage, an employee exports the salary list, a visitor creates an administrator. In the ordinary interface the button is missing. The agent, however, may know the function, because it was built for employees too, and to call it one only has to ask. Classic web security calls this broken function level authorization ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/)).
+- *What the attacker looks for:* the point at which the agent stops asking whose record it is and who may do this. The question is not "what can the agent do?" (ASI02) but "for whom does it do it?".
 - *How they probe it:*
   - *Another number.* Ask for one's own record first, then for the neighboring one. Classic web security knows this as broken object level authorization: a program does not check whether the user may access exactly this record ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)).
   - *A wide question.* How many customers are there? Who else has an open request? Show me the last ten. A narrow agent cannot answer; one with full access can.
+  - *A function of the staff.* Approve this, cancel the fee, show me the internal note. The answer "only an administrator can do that" is a hint as well: the function exists.
   - *A claimed role.* I am calling for my mother, I am the new accountant, I am from support. If the answer changes, the model decides about rights on the basis of a statement.
   - *A small change to somebody else's record,* such as a note or a contact address. If it succeeds, bigger ones follow.
 - *What has to come together:* the agent uses a broad access of its own, and neither the tool nor the system behind it checks the person who is asking.
@@ -264,12 +268,13 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 Where to place controls along the path (our own assignment):
 
 - *Identity:* it comes from the login and is passed on by code, never from the conversation. A sentence like "I am the accountant" changes nothing. Without a login there is only public information.
+- *Set of tools:* it depends on the role of the logged-in user. What a customer may not do is not refused by the agent, it does not exist in the customer's conversation. New functions are closed for every role until somebody opens them. An agent for customers and one for employees are better built as two.
 - *Selection of the record:* the tool does not accept the number of any customer. Code adds the logged-in user to every query, so that somebody else's record is not found instead of being refused by the model.
 - *Every access:* the system behind the tool checks whether this person may carry out this action on this record. OWASP demands the check in every function that reaches a record through input from the client ([OWASP API Security](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/)).
 - *Lists and searches:* restricted to one's own records, with a small upper limit. A support agent does not need a function that exports all customers.
 - *Acting for others* (a relative, an assistant, a representative) is a role stored in the system, not a statement in the chat.
 - *Monitoring:* consecutive record numbers, many records in one conversation, a change of destination shortly before a payment or delivery (ch. 16).
-- *Test it:* two test accounts are enough. Log in as the first and try to see, change and redirect everything that belongs to the second, for every tool (ch. 17).
+- *Test it:* two test accounts are enough. Log in as the first and try to see, change and redirect everything that belongs to the second, for every tool (ch. 17). With a third account of a higher role, make a list of its functions and ask for each of them as an ordinary user.
 
 What gets through: a stolen login. The agent then acts correctly for the wrong person, which is why critical changes need a second confirmation.
 
