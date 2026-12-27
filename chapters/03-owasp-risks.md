@@ -271,6 +271,17 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 - It does not help against indirect injection (ASI01). There the planted text acts with the rights of the victim, who is allowed to do what the attacker wants. For this the controls for actions and exits remain necessary (ASI02).
 - It must hold for the whole chain. If the agent passes the user's identity to a tool, but the tool then uses a technical account with full access, the gap is only one step further back.
 
+**When the external system does not know the user.** An external CRM, for example, often offers only one service account, and the customers of the chat do not exist there as users. Acting in the name of the user is then not possible, and the check has to be made up for in front of the system (our own recommendation):
+
+- *One gateway in between.* A service of one's own holds the service account and is the only way to the CRM. Neither the agent nor the model ever sees the key (ch. 10). This is not a wrapper in the agent's own process, which the first point above warns against, but a separate component that the agent cannot bypass.
+- *It checks every action:* may this user carry out this action on this record? The user comes from the login. Whose record it is, the gateway determines itself, from its own database or from the CRM, never from what the agent states. If the assignment is unclear, it refuses.
+- *It filters the answers too.* The service account sees everything, so a search in the CRM returns records of strangers as well. The gateway removes them before the model gets to see anything; asking the model to keep silent about them is no protection.
+- *It offers fixed operations* ("read my contract", "change my phone number") and does not pass on free queries to the CRM (ch. 12).
+- *The service account itself is kept small:* only the objects and actions that the gateway offers, no export, no administration, and one account per application. If the gateway has an error, this limits the damage.
+- *The log records the user.* The CRM knows only the service account as the author of all changes. Who really caused them is known only to the gateway, so it has to write it down (ch. 16).
+
+What remains: the gateway is now the only place that separates the customers from each other. An error in it affects all of them, so it deserves the most careful review and the test with two accounts (below) at every change. Where the external system does support rights per user, that is the better choice.
+
 Where to place controls along the path (our own assignment):
 
 - *Identity:* it comes from the login and is passed on by code, never from the conversation. A sentence like "I am the accountant" changes nothing. Without a login there is only public information.
