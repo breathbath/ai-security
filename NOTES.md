@@ -167,7 +167,8 @@ To clarify before publication:
   - "Full trust inside" becomes "bomb in the safe" (idea and decision by the author). "Safe" has a double meaning here: the strongbox and "not dangerous". "Vault" was rejected, because it suggests a tool for storing secrets.
   - "AI security superbrain" stays (decision by the author): the irony is audible and the word "security" says what it is about.
   - "Free text between agents" becomes "agent telegraph" (idea and decision by the author). The image criticizes the unstructured and unchecked text, not communication between agents as such. Rejected: "agent gossip" (suggests that the agents do not talk about their work), "telephone game", "postcards", "freestyle".
-  - "Agent disguised as a tool" becomes "undercover agent" (decision by the author): a play on the two meanings of "agent".
+  - "Agent disguised as a tool" becomes "undercover agent" (decision by the author): a play on the two meanings of "agent". "Agent as a tool" was rejected, because this is the usual name of a legitimate technique; the mistake is that nobody knows or remembers that there is an agent inside.
+  - "Memory shared by everyone" is next; proposal by the agent: "poisoned well".
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
