@@ -22,7 +22,7 @@ Key terms used throughout the book.
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
-| "Full trust inside" | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
+| "Bomb in the safe" | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
 | "AI security superbrain" | Relying on the agent to recognize what is safe, as if ability were a protection. A term of this book. |
 | Automation bias | The tendency to prefer an automated recommendation to one's own judgment, even when better information is available. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
