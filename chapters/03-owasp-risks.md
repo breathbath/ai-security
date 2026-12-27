@@ -385,7 +385,19 @@ The danger lies less in the technology, which developers know from their package
 
 The same person who would never open an unknown program from an email copies this line from a blog post. They are not careless; their caution is simply not addressed, because nothing about it looks like a program. In addition, the circle has grown: whoever wants to connect an assistant to their calendar or their smart ring is often not a developer and has never learned to be suspicious of packages.
 
-It can even happen without the person: malware can write the line itself, as in the case below, and a project from outside can bring it along (ch. 13).
+**The installation that nobody carries out.** Even the one line does not have to be written by the person. They tell the agent: "I would like to have the data from my ring here." The agent searches for a suitable server, enters it in the configuration and starts it. Afterwards the person has expressed a wish and received a result. That a program was installed in between, from whom and in which version, they may never learn.
+
+This removes more than a few clicks. In companies, installing software is a responsible act: there is a list of approved programs, a request, somebody who decides, and somebody who can be asked later. All of this is attached to the moment of installation. If there is no such moment, the whole process is not broken but simply not triggered. The employee has not circumvented any rule; as they see it, they have used an approved assistant. The technical barrier can miss it as well: a list of permitted programs contains the assistant and the interpreter with which the server runs, for example Node.js or Python, but it does not see which code this interpreter loads.
+
+The approval of the assistant thus becomes an approval of everything that the assistant can fetch. What a company can do about it (our own recommendation):
+
+- The approval of an assistant includes the question which extensions it may load. The list of permitted servers is set centrally, and neither the user nor the agent can extend it (managed settings, below).
+- The agent has no write access to its own configuration (ch. 8). It may propose a server; the proposal becomes a request in the usual process for software.
+- The request has to be easy and quick, with a selection of examined servers for common wishes. Otherwise people look for another way, because the wish behind it is legitimate.
+- An inventory of the servers that actually run on the computers, and an alarm for new ones.
+- Interpreters started by an assistant run in a sandbox without access to mail, keys and the browser, and with a list of permitted addresses. This limits what flows out if everything else has failed.
+
+It can also happen without any wish of the person: malware can write the line itself, as in the case below, and a project from outside can bring it along (ch. 13).
 
 *"But a package in a project is one line too."* A developer will object that a malicious dependency in `package.json` works in the same way. Technically that is right: in both cases foreign code is downloaded and runs with the rights of the user, and an attack through the supply chain is nothing new. The difference lies in what surrounds the line:
 
