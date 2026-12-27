@@ -36,6 +36,12 @@ A common assumption: "I'll move everything local and the data is protected." A l
 
 ### Zero-click exfiltration: the assistant reads the attacker's mail
 
+- The attacker's view (a reasoned scenario, built on the chains described below):
+  - *Goal:* confidential company data, without access to an account and without anyone having to fall for a trick.
+  - *What the attacker sees:* an assistant that reads the mailbox and the documents with the user's rights and does not reliably distinguish a message from an instruction. Anyone can put text in front of it by sending an email.
+  - *What the attacker controls:* the text of one message and a server that records requests.
+  - *The path:* word the instruction as an ordinary business requirement, send it, and wait until the assistant retrieves the message for some everyday question. The data then arrives at the server as part of an address.
+  - *What has to come together:* the message is retrieved, the model follows it, confidential data is within the assistant's reach, and one exit is open. The protection below removes these conditions, above all the open exits, because the model's resistance is only probabilistic (ch. 5).
 - The risk: an assistant with access to a mailbox retrieves messages to answer an ordinary question. A message from an attacker can carry an indirect prompt injection, and the assistant then collects confidential data with the user's own permissions and sends it out. "Zero-click" means that the victim neither opens the message nor clicks a link. It is the assistant that reads the message, not the mail client.
 - What has happened: ReLeak, a demonstration by researchers, published on 3 December 2026, showed three such chains in Microsoft 365 Copilot. Cato AI Labs knew of no affected customers, and Microsoft released patches between September and November 2026 ([Cato AI Labs](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/)). The chains differ in the way out:
   - *Image through a trusted service* (CVE-2026-124115): the data is placed in an attacker's address, which is wrapped in a Bing image-search address. The browser's content security policy permits Bing, and Bing fetches the attacker's address from its own servers.

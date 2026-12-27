@@ -8,11 +8,12 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Sections of every risk chapter, in this order:**
 
-1. The risk: what it is, how it works, what harm it does, how to recognize it in one's own system.
-2. What has happened: real cases with sources; demonstrations by researchers are labeled as such; if no case is known, the text says so.
-3. How it gets into a system: the anti-patterns that lead to this risk.
-4. Protection: the measures and their limits.
-5. In practice: architecture (how to plan it), tools (what enforces and checks it), agent (instructions for the coding agent), control (what the person reviews).
+1. The attacker's view: goal, what they see and control, the path, the conditions (added on 27 December 2026, see below).
+2. The risk: what it is, how it works, what harm it does, how to recognize it in one's own system.
+3. What has happened: real cases with sources; demonstrations by researchers are labeled as such; if no case is known, the text says so.
+4. How it gets into a system: the anti-patterns that lead to this risk.
+5. Protection: the measures and their limits.
+6. In practice: architecture (how to plan it), tools (what enforces and checks it), agent (instructions for the coding agent), control (what the person reviews).
 
 **Proposed table of contents** (the assignment of existing material in brackets):
 
@@ -156,12 +157,12 @@ To clarify before publication:
 
 ## 2026-12-27: the attacker's view in every risk
 
-**Proposal by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
+**Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
 
 - In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
-- Suggested form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
+- Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
 - Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
 - Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
 - Limit: an invented scenario is labeled as such and does not replace the real case.
-- First example: the hostile repository in ch. 14.
-- Open: if the form proves itself, it becomes part of "Structure of a topic" in `CLAUDE.md` and of the chapter structure decided on 25 December 2026, and existing risks are rewritten one by one.
+- Examples: the hostile repository (ch. 14) and zero-click exfiltration (ch. 9).
+- The rule is part of "Structure of a topic" in `CLAUDE.md`. Risks written before it get the opening one by one, preferably together with the restructuring into one chapter per risk.
