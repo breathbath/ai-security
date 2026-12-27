@@ -165,6 +165,8 @@ To clarify before publication:
   - "Open agent" becomes "open-ended agent" (decision by the author), as the counterpart to the open-ended tool: the same three properties, applied to the agent itself.
   - "Prompt-only security" becomes "ultimate prompt security" (decision by the author): the irony names the belief behind the mistake, that a prompt is the ultimate protection. In the list of anti-patterns it cannot be taken for advice; where the name stands elsewhere, the text makes clear that an anti-pattern is meant.
   - "Full trust inside" becomes "bomb in the safe" (idea and decision by the author). "Safe" has a double meaning here: the strongbox and "not dangerous". "Vault" was rejected, because it suggests a tool for storing secrets.
+  - "AI security superbrain" stays (decision by the author): the irony is audible and the word "security" says what it is about.
+  - "Free text between agents" is next; proposal by the agent: "agent gossip".
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
