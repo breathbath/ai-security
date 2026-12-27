@@ -133,5 +133,5 @@ Questions for the control point (who checks what: ch. 11b):
 - Other threat modeling sources to assess: MITRE ATLAS, OWASP "Agentic AI – Threats and Mitigations" (ch. 4), the OWASP threat modelling guidance for multi-agent systems (unverified: not yet opened).
 - Beurer-Kellner et al. are reported to conclude that application-specific agents can be secured through principled system design (unverified: the sentence was not found in the abstract, and the full text could not be read to the end). Until confirmed, the chapter cites only the statement about general-purpose agents.
 - Open question: how much convenience does principled protection really cost in everyday use, beyond the one benchmark figure from CaMeL?
-- Open question: the book uses "narrow / general-purpose agent" here and "closed / open agent" in ch. 12 and the glossary. Are these the same distinction, and should one pair of terms be used throughout?
+- Open question: the book uses "narrow / general-purpose agent" here and "closed / open-ended agent" in ch. 12 and the glossary. Are these the same distinction, and should one pair of terms be used throughout?
 - The principle of "least agency" is attributed to the OWASP agentic list (unverified: not found on the announcement or the resource page; check the full text).

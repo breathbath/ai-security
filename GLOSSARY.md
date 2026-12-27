@@ -29,7 +29,7 @@ Key terms used throughout the book.
 | God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. Almighty through its rights, not to be confused with the god object in programming, which has too many functions. |
 | Swiss Army knife | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
 | Open-ended tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
-| Open agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
+| Open-ended agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
 | Agent disguised as a tool | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
 | Self-modifying agent | An agent that can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
 | Unbounded agent | An agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
