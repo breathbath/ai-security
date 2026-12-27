@@ -5,9 +5,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [1. Foundations](chapters/01-foundations.md)
 
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
-- [ClickFix campaign targets crypto users with AI coding agent](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/) — Microsoft, 8 December 2026
-- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
-- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
@@ -389,8 +386,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [When AIOps Become "AI Oops": Subverting LLM-driven IT Operations via Telemetry Manipulation](https://arxiv.org/abs/2508.06394) — Pasquini et al., 8 August 2025
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 
-## [16a. Attackers who use AI agents](chapters/16a-ai-assisted-attackers.md)
+## [16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
 
+- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
+- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
+- [Misalignment Reports and Notices](https://alignment.openai.com/misalignment-reports/) — OpenAI, 2026
+- [The s1ngularity attack: When attackers prompt your AI agents to do their bidding](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/) — Okta, 7 October 2025
 - [18 U.S.C. 1030: Fraud and related activity in connection with computers](https://www.law.cornell.edu/uscode/text/18/1030) — Legal Information Institute, Cornell
 - [A Gingerbread House for LLM Agents](https://arxiv.org/abs/2611.07611) — Roh et al., November 2026
 - [AI Agent Breaks Into Financial Firm and Accesses 15.6 Million Records in 54 Hours](https://cybersecuritynews.com/ai-agent-breach-financial-firms/) — Cyber Security News, 13 December 2026

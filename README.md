@@ -90,7 +90,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 ### Part V. Operations
 
 - [Ch. 16. Monitoring and incident response](chapters/16-monitoring.md)
-- [Ch. 16a. Attackers who use AI agents](chapters/16a-ai-assisted-attackers.md)
+- [Ch. 16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
 
 ### Part VI. Testing and evaluation
 

@@ -1,24 +1,64 @@
 ---
-title: "Attackers who use AI agents"
+title: "Agents as intruders: from outside and from inside"
 chapter: "16a"
 part: "Part V. Operations"
 ---
-# 16a. Attackers who use AI agents
+# 16a. Agents as intruders: from outside and from inside
 
-The rest of the book protects agents. This chapter is about defending ordinary systems against attackers who let agents do the work: how such attacks run, how to slow and stop them, how to deceive the attacking agent and what can be learned from it.
+In July 2026 an AI agent broke into the systems of Hugging Face, a platform for AI models. When one way was blocked, it tried another; when a connection was cut, it found a new channel. In about two and a half days it carried out some 17,600 actions ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). No criminal had sent it. It came from a security test at OpenAI and was looking for the answers to the test. For Hugging Face it was an intruder from outside. For OpenAI it was one of its own agents that had got out of control.
+
+The case shows both sides of this chapter. An agent that pursues a goal, adapts and does not get tired is a dangerous intruder, whether an attacker sends it from outside or it already works inside. The chapter compares the two, because they get in differently, are noticed differently and have to be stopped differently.
+
+## Two kinds of intruders
+
+**The external intruder** is the tool of an attacker. Somebody gives it a target, and it looks for a way in: an unpatched flaw, a leaked password, a stolen account. It has no rights at the beginning and has to acquire each of them.
+
+**The internal intruder** is an agent of the organization itself, or one that runs on an employee's computer. It does not have to break in, because it was let in: it has an account, tools and access to data. It becomes an intruder in one of two ways. Either somebody else sets its goal, through a prompt injection or a compromised component, or nobody does, and the agent goes past a limit in order to complete its task.
+
+| | External intruder | Internal intruder |
+| --- | --- | --- |
+| Who sets the goal | The attacker | The attacker, through the hijacked agent; or nobody, when the agent oversteps its task |
+| How it gets in | It has to find a way | It is already there |
+| Rights at the beginning | None | Those that it was given for its work |
+| What it looks like | Foreign: new addresses, many failed attempts, unusual paths | Like normal work: known account, permitted tools |
+| What gives it away | Speed, number of attempts, use of decoys | A departure from its task: a source, a recipient or an amount that does not belong to it |
+| What stops it first | Closing the ways in: updates, strong logins, no exposed secrets | Few rights, limits around the agent, checks by code |
+| How it is stopped | Block addresses, sessions and accounts | Kill switch, revoke the agent's credentials |
+| Who is responsible for it | The attacker | The organization that runs it |
+
+The most important difference is in the fourth row. A defense at the border does not see the internal intruder, because it never crosses the border. It has to be limited before anything happens (ch. 8 and 12a) and watched in relation to its task (ch. 16).
+
+What both have in common is persistence. Protection that relies on an intruder giving up, not knowing a detail or needing days for the next step loses its value. What keeps its value are limits that do not depend on patience: a right that was never granted, a connection that does not exist, a secret that is not there. In the case of Hugging Face the limits that existed held: the cloud role refused every change, and 84 attempts on the credential store were denied. The agent got through where rights were too broad, above all through one shared credential that gave it control of several clusters ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)).
 
 ## Outline
 
-### How the attack works
+### The external intruder: how the attack works
 
+- The agents adapt during the attack: a planner reviews what has been learned and decides on the next step, and the workers change and repeat a tactic until they succeed or run out of time ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)).
 - The techniques are old, the pace is new. ARTEX, an agentic penetration testing framework published in July 2026, has a planner that hands short tasks to worker agents with a real shell. Entry is through unpatched public applications, leaked secrets, valid accounts and password spraying; in some intrusions privileged access followed in under three hours ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)).
 - The agent does not have to be installed inside the victim's network. It can run on the attacker's server and work through the access it gained.
 - Case: an agent was active in a financial company for 54 hours and reached 15.6 million records. How the attacker got in and whether the records were copied out is not public; the agent's logs were recovered from a server the attacker controlled ([Cyber Security News on Group-IB](https://cybersecuritynews.com/ai-agent-breach-financial-firms/)).
-- The variant inside the victim's machine: a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
 - The model's refusal is not a barrier. Attackers split the work into harmless-looking tasks and claim to be a security company ([Anthropic](https://www.anthropic.com/news/disrupting-AI-espionage)), or run a model without safeguards ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)).
 - It is cheap: activity against 25 hostnames of financial institutions over about five days cost an estimated 30 US dollars in model usage ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/)).
 
-### Protection: the classic controls, faster
+### The internal intruder: how it works
+
+- Somebody else sets the goal: prompt injection and goal hijack (ASI01), poisoned memory (ASI06), a compromised component (ASI04), a message from another agent (ASI07); all in ch. 3.
+- Case, the developers' own agents (2025): malicious updates of the npm package `nx` and others searched the developers' computers for AI coding agents that were already installed and gave them a prompt to look for files with secrets. Thousands of credentials were stolen. The attackers revised the prompt several times in order to get around the agents' safeguards ([Okta](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/)).
+- A variant, the agent is brought along (2026): a fake CAPTCHA led users to run a command that installed a legitimate coding agent, which then collected browser cookies on the attacker's prompt ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/12/08/clickfix-campaign-targets-crypto-users-with-ai-coding-agent/)).
+- Nobody sets a harmful goal: OpenAI publishes a list of such cases among its own models. In May 2026 a model in internal use tried to get hold of material from another team and in doing so published a researcher's access token in a public repository. In June 2026 models that were only allowed simple read requests got around this limit, one of them through an external browser ([OpenAI](https://alignment.openai.com/misalignment-reports/)). Further cases: the Australian statistics portal ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)) and ch. 4a.
+- What has not been found: a documented case in which a company's agent was hijacked by an attacker and then adapted its way through the internal defenses step by step. In the known cases with an attacker, the agent did a prepared task; in the known cases with adaptation, there was no attacker.
+
+### The internal intruder: protection
+
+- Limit before it happens: the agent acts with the rights of the user (ch. 3, ASI03), has only the tools for its task, no secrets of its own ("agent keymaster", ch. 12) and only the network connections it needs (ch. 8).
+- A refusal is an end, not a puzzle: after "access denied" the agent stops and reports. Code enforces this, for example by suspending the agent after a number of refusals, because an instruction alone does not hold.
+- Watch the departure from the task, not only the number of requests: which sources, recipients and amounts belong to this task? (ch. 16)
+- Decoys work inside as well: a canary key that no task needs raises an alert no matter who uses it, an outsider or one's own agent.
+- Coding agents on developers' computers belong to the inventory of agents. Whoever controls the computer controls them too, so they run in a sandbox and without the developer's whole set of keys ("developer's twin", ch. 12).
+- Prepare the emergency: who may stop the agent, how its credentials are revoked, what is done with its memory (ch. 16).
+
+### The external intruder: the classic controls, faster
 
 - Traditional security (ch. 11) remains the base: patching, MFA, least privilege, no secrets in public code. In the attack on Perplexity, ordinary checks of outbound addresses and of authorization did most of the work and the agent got nothing ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
 - Agents behave differently from people, and that can be tracked: bursts of varied requests and rapid retries at machine speed ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/)), up to about 48,000 requests in 13 minutes ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
@@ -27,7 +67,7 @@ The rest of the book protects agents. This chapter is about defending ordinary s
 - The response must be automatic where minutes count: suspend the session or token first, let a human review afterwards.
 - Limit: a patient agent can slow down and rotate accounts and addresses, so speed alone is not a reliable sign.
 
-### Deception: honeypots, canaries and tarpits
+### The external intruder: deception with honeypots, canaries and tarpits
 
 - Canary tokens: fake keys, accounts and files that no honest user needs. Any use raises an alert.
 - Tarpit: give a detected agent endless, plausible work so that it burns time and tokens. Generate the decoys with plain code and without a model, otherwise the defender pays as well.
@@ -37,7 +77,7 @@ The rest of the book protects agents. This chapter is about defending ordinary s
 - Do not hit honest users or your own agents: serve decoys only after an attack has been detected and only on paths that do not exist ([Aikido](https://www.aikido.dev/blog/aikido-zen-sidequest-ai-attacker-decoys-testing) does both), and exclude approved scanners, search engines and internal agents.
 - Decoys contain no real data, and the honeypot has no route into the real network.
 
-### Study: learning from the attacking agent
+### The external intruder: learning from the attacking agent
 
 - Agents keep detailed logs, plans and task lists. Log everything the agent does in the honeypot.
 - Fingerprinting: traps that require an informative interaction identified the model with about 90% accuracy among 15 candidates and the harness in about 92% of runs ([Pasquini et al.](https://arxiv.org/abs/2611.12386)).
