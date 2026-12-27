@@ -178,4 +178,5 @@ To clarify before publication:
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
 - Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
+- Way of working (author): thoughts that come up while the names of the anti-patterns are discussed are only recorded, in the outline of the chapter concerned. Each chapter is worked out in detail later, one at a time. To work out then: examples of irreversible and large actions (ch. 7 and 12).
 - The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.
