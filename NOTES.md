@@ -154,3 +154,14 @@ To clarify before publication:
 - Position of the author: anti-patterns are not part of the foundations and deserve a place of their own. Today ch. 2 (wrong beliefs) stands in Part I and ch. 12 (insecure implementations and design mistakes) in Part III. Open: a part of its own for both chapters, or the catalog already planned for Part IV above. Moving ch. 2 changes the part names or numbers in the README and in the front matter of the chapters, so it belongs to the restructuring pull request, not to a content change.
 - Objection to weigh: a reader who starts with Part I meets the wrong beliefs ("a good system prompt protects me") early, before they shape the design. If ch. 2 moves to the back, the foundations should still name them in a sentence and link to the catalog.
 
+## 2026-12-27: the attacker's view in every risk
+
+**Proposal by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
+
+- In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
+- Suggested form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
+- Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
+- Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
+- Limit: an invented scenario is labeled as such and does not replace the real case.
+- First example: the hostile repository in ch. 14.
+- Open: if the form proves itself, it becomes part of "Structure of a topic" in `CLAUDE.md` and of the chapter structure decided on 25 December 2026, and existing risks are rewritten one by one.
