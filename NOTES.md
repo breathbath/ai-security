@@ -57,7 +57,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Compromised components: "gift horse"
 - Infection between agents: "agent telegraph", "undercover agent"
 - Leaked secrets: "agent keymaster"
-- Misplaced trust of people: "human rubber stamp", "AI security superbrain"
+- Misplaced trust of people: "approval avalanche", "AI security superbrain"
 - Runaway cost: "unbounded agent"; for the damage to other functions: "shared resources with critical functions"
 - Failures nobody notices: "self-modifying agent"
 - All risks: "deferred security", "security as an add-on" (Part I, as the opposite of the central idea)
@@ -72,7 +72,7 @@ The catalog in Part IV holds the complete list.
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
 | What gets out | data theft, leaked secrets | "agent keymaster" |
 | Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "gift horse" |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "human rubber stamp", "AI security superbrain", "self-modifying agent" |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "approval avalanche", "AI security superbrain", "self-modifying agent" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
@@ -172,7 +172,8 @@ To clarify before publication:
   - "Direct access to secrets" becomes "agent keymaster" (idea and decision by the author). Rejected: "key under the doormat".
   - "Superbrain" was compared with "mastermind" and stays: a mastermind suggests an evil plan of the AI, while the mistake is made by the people who hand over security.
   - "Direct dependence on third parties" becomes "gift horse" (decision by the author). It covers everything from outside that becomes part of the agent, not only tools; installing such components is not criticized, only installing them unexamined. Content that the agent merely reads is kept apart, because it belongs to prompt injection.
-  - "Human rubber stamp" is next; proposal by the agent: keep the name.
+  - "Human rubber stamp" becomes "approval avalanche" (decision by the author). An anti-pattern has to name a decision in the design, not the behavior of people: too many requests are the mistake, thoughtless approval is the consequence. Rejected: "human firewall", because a person who confirms critical actions is a recommended measure.
+  - "Self-modifying agent" is next; proposal by the agent: "dog holding its own leash".
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).

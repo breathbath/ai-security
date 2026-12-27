@@ -89,8 +89,8 @@ The agent that writes the code never decides whether it is good enough. Three co
 | Person | what the first two cannot judge: intention, acceptable harm, permissions, money, authentication, data flows | the questions under "Control" in each chapter |
 
 - The author agent cannot merge, and it cannot change the CI configuration, the security tests or the instructions of the other two. Otherwise it controls itself (ch. 12, "self-modifying agent").
-- The person does not read everything with the same attention. Code owners (CODEOWNERS) are assigned to the sensitive areas; elsewhere CI and the reviewing agent carry most of the work. A person who has to approve everything becomes a rubber stamp (ch. 12).
-- Two instructions, two purposes. The agent gets rules, because it needs clear limits. The person gets questions, because judgment is the reason for asking a person at all; a checklist to tick off would lead back to the rubber stamp.
+- The person does not read everything with the same attention. Code owners (CODEOWNERS) are assigned to the sensitive areas; elsewhere CI and the reviewing agent carry most of the work. A person who has to approve everything ends up approving without reading (ch. 12, "approval avalanche").
+- Two instructions, two purposes. The agent gets rules, because it needs clear limits. The person gets questions, because judgment is the reason for asking a person at all; a checklist to tick off would lead back to approval without reading.
 
 General instruction for the person:
 
