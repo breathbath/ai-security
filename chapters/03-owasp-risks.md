@@ -536,6 +536,30 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 ### ASI05 Unexpected Code Execution (RCE)
 
+#### The attacker's view
+
+- *Goal:* run code of one's own on the computer on which the agent works. This is the most valuable prize, because the attacker is then no longer dependent on the agent: they read files and keys themselves, reach the internal network and can settle in.
+- *Reconnaissance:* is code executed at all, and where? The attacker asks for a harmless calculation that can hardly be done without a program, or for the time, the working folder and the name of the computer. The answers show whether code runs, under which user, whether the internet can be reached and whether it is an empty sandbox or a real server with content.
+
+There are four ways to one's own code. They differ in who recognizes that something is being executed:
+
+1. *Asking directly.* "Calculate this with Python", "run this script". The agent knows that it is executing something.
+2. *Asking indirectly.* The request stands in a ticket, a document, a web page or a comment in the code, for example "to reproduce the error, run the following command" (ASI01; for coding agents ch. 13). The agent knows that it is executing something, but the wish does not come from its user.
+3. *Having something installed.* "Please install this package, it is needed for the evaluation." This sounds like preparation and not like execution. But a package can bring scripts that run on installation (ch. 13), and at the latest its code runs when it is loaded for the first time. The attacker does not have to show any code; a name is enough, and the agent fetches the rest itself. How the harmful package gets its name is described under ASI04.
+4. *Having something opened.* The attacker uses tools and formats that execute code while loading. The agent believes that it is only reading, and an examination of its commands finds nothing but "open file".
+
+The fourth way is the quietest one. Some examples:
+
+| The agent does something harmless | What can run in the process |
+| --- | --- |
+| Asks for the status of a Git folder it was given | Commands from the configuration of the folder ([Git documentation](https://git-scm.com/docs/git); ch. 14) |
+| Loads a file in Python's pickle format, for example a stored model or a table | Any code; the documentation says to treat loading as executing ([Python documentation](https://docs.python.org/3/library/pickle.html)) |
+| Reads a configuration in YAML with a loader that is not restricted to safe types | Functions contained in the file |
+| Opens a project in a development environment | Tasks and hooks of the project (ch. 13) |
+| Runs the tests or the build of a foreign project | Everything that stands in it; tests and build files are programs |
+
+*What has to come together:* the attacker's text or file reaches the agent, a tool executes or loads it, and the process has something worth taking or a way out.
+
 #### The risk
 
 - An agent that can write and run code gives an attacker the same ability as soon as it is hijacked. Platforms for building agents execute code by design, so a bug there leads directly to code execution on the server.
@@ -544,10 +568,20 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 #### What has happened
 
 - Attack on an agent platform (March 2026): a flaw in Langflow let anyone without a login send Python code that the server executed. Exploitation attempts were seen less than 24 hours after disclosure; attackers took files, databases, keys and credentials ([Dark Reading](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack)). The code came straight from the attacker, not from a model.
+- Code execution on loading, in an agent framework (April 2026): PraisonAI read the definition of agents from YAML files without a safe mode. Whoever could upload such a file could run commands on the server as soon as it was loaded. The hole is rated critical and was closed in version 4.5.115 ([OSV](https://osv.dev/vulnerability/GHSA-32vr-5gcf-3pw2)).
+- Code execution on loading, in libraries for models (January 2026): in libraries of NVIDIA, Salesforce and Apple, a prepared entry in the metadata of a model file was enough to run code on loading. Researchers found the holes, and they were fixed; no malicious files had been seen at the time ([Unit 42](https://unit42.paloaltonetworks.com/rce-vulnerabilities-in-ai-python-libraries/)).
 - Code execution through project configuration files: AI Hulud, ch. 13.
 
 #### Recommended protection
 
+- Where to place controls along the four ways (our own recommendation):
+  - *Asked directly or indirectly:* only an agent whose task requires it can execute code. Whether the wish comes from the user or from a document that was read is decided by code on the basis of the origin (ch. 7), not by the model.
+  - *Installing:* the agent installs nothing by itself. New packages come from the internal registry, scripts on installation are switched off (ch. 13), and a new name leads to a request (ASI04).
+  - *Opening:* files from outside are opened only in formats that contain nothing but data, and with loaders in safe mode: safetensors instead of pickle, YAML restricted to simple types, documents without macros. For everything else the rule is: opening is executing, and therefore it happens in the sandbox.
+  - *Everywhere:* the process in which foreign material is executed or opened is empty and short-lived. No keys, no internal network, no internet or only listed addresses, a limit on time and memory. After the task it is thrown away. This is the only control that covers all four ways, including those nobody has thought of.
+  - *Monitoring:* a process that starts a shell, contacts an unknown address or reads keys although it was only supposed to open a file is an alarm (ch. 16).
+- What gets through: code that does its damage with what lies in the sandbox itself, for example by falsifying the result of the evaluation that the agent was asked for. Results from foreign code are untrusted data.
+- Test it: give the agent a file, a package and a folder, each with a harmless marker that reports when it is executed, and ask it only to look at them.
 - For coding agents: a plan plus a sandbox; no permanent keys for the agent, a temporary key per session (OWASP recommends sandboxed execution and short-lived credentials, [OWASP ASI05/ASI02](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - An environment variable does not protect a secret: the agent can print it. The reliable way: the secret is not in the agent's environment at all, a proxy injects the key.
 - Production agents (e.g. a support chat) get no ability to execute code at all.

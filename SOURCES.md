@@ -46,6 +46,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [pickle — Python object serialization](https://docs.python.org/3/library/pickle.html) — Python documentation
+- [PraisonAI: remote code execution via YAML deserialization (GHSA-32vr-5gcf-3pw2, CVE-2026-39890)](https://osv.dev/vulnerability/GHSA-32vr-5gcf-3pw2) — OSV, 8 April 2026
+- [Remote code execution vulnerabilities in AI Python libraries](https://unit42.paloaltonetworks.com/rce-vulnerabilities-in-ai-python-libraries/) — Curtis Carmony (Unit 42, Palo Alto Networks), 13 January 2026
 - [npx](https://docs.npmjs.com/cli/v11/commands/npx) — npm documentation
 - [SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains](https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning) — Socket, 20 February 2026
 - [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
