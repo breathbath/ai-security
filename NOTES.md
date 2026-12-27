@@ -54,7 +54,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Data theft and harmful actions: "Swiss Army knife", "open-ended tool"
 - Excessive rights: "god agent"
 - Poisoned memory: "poisoned well"
-- Compromised components: "direct dependence on third parties"
+- Compromised components: "gift horse"
 - Infection between agents: "agent telegraph", "undercover agent"
 - Leaked secrets: "agent keymaster"
 - Misplaced trust of people: "human rubber stamp", "AI security superbrain"
@@ -71,7 +71,7 @@ The catalog in Part IV holds the complete list.
 | What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "poisoned well" |
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "unbounded agent", "shared resources with critical functions" |
 | What gets out | data theft, leaked secrets | "agent keymaster" |
-| Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "direct dependence on third parties" |
+| Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "gift horse" |
 | Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "human rubber stamp", "AI security superbrain", "self-modifying agent" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
@@ -171,7 +171,8 @@ To clarify before publication:
   - "Memory shared by everyone" becomes "poisoned well" (decision by the author).
   - "Direct access to secrets" becomes "agent keymaster" (idea and decision by the author). Rejected: "key under the doormat".
   - "Superbrain" was compared with "mastermind" and stays: a mastermind suggests an evil plan of the AI, while the mistake is made by the people who hand over security.
-  - "Direct dependence on third parties" is next; proposal by the agent: "surprise package".
+  - "Direct dependence on third parties" becomes "gift horse" (decision by the author). It covers everything from outside that becomes part of the agent, not only tools; installing such components is not criticized, only installing them unexamined. Content that the agent merely reads is kept apart, because it belongs to prompt injection.
+  - "Human rubber stamp" is next; proposal by the agent: keep the name.
   - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
   - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
 - Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
