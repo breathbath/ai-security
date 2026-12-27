@@ -150,7 +150,11 @@ To clarify before publication:
 
 **Foundations: what belongs there (27 December 2026):**
 
-- Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1 (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
+- Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1b (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
 - Position of the author: anti-patterns are not part of the foundations and deserve a place of their own. Today ch. 2 (wrong beliefs) stands in Part I and ch. 12 (insecure implementations and design mistakes) in Part III. Open: a part of its own for both chapters, or the catalog already planned for Part IV above. Moving ch. 2 changes the part names or numbers in the README and in the front matter of the chapters, so it belongs to the restructuring pull request, not to a content change.
 - Objection to weigh: a reader who starts with Part I meets the wrong beliefs ("a good system prompt protects me") early, before they shape the design. If ch. 2 moves to the back, the foundations should still name them in a sentence and link to the catalog.
-
+- Decision by the author: chapter 1 gives the overall picture and the context in general terms, in this order: traditional threats and established defenses; what has changed with language models and agents, and which threats are new; attacks have become easier; what the providers do; why this is not always enough and what developers and security specialists can do; how the book is built and how different readers should use it. The tone does not spread panic.
+- Decision by the author: the missing boundary between commands and data is part of the introduction to the subject, but gets a chapter of its own (ch. 1a). What was left of the former chapter 1 (use case, OWASP lists, threat modeling) became ch. 1b.
+- Lowered barrier for attackers: the author's observation is confirmed by reports, with a qualification that the text has to keep. The UK NCSC finds in its review of 2026 that skilled operators benefit the most (sources in ch. 1).
+- Open: the comparison table in ch. 1a has twelve rows, of which the text explains only a few. Either shorten it to the most important ones and move the others to their chapters, or explain more of them.
+- The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.

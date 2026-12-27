@@ -39,7 +39,7 @@ Whether a decision is an anti-pattern depends on the use case, so the list is di
 
 #### Application agents
 
-These are agents that run in production as part of a product. The rules are the strictest: strangers can write to them, they work with real customer data, and nobody watches each step. In return, their tasks are known, so everything else can be removed (ch. 1).
+These are agents that run in production as part of a product. The rules are the strictest: strangers can write to them, they work with real customer data, and nobody watches each step. In return, their tasks are known, so everything else can be removed (ch. 1b).
 
 Names describe the decision. Where an established term exists for the decision or the risk, it is given; the other names are this book's own. The list is derived from the risks in this book, not from a survey of how often each mistake occurs.
 

@@ -30,7 +30,7 @@ The cookbook turns the conclusions of the other chapters into concrete recipes: 
 ### Recipe: security check for every new agent feature
 
 - Problem: an agent that was safe at launch grows, and each addition is reviewed only for whether it works.
-- Tool: the seven questions from ch. 1 as a required part of the pull request template, plus the attack tests from ch. 17 in CI.
+- Tool: the seven questions from ch. 1b as a required part of the pull request template, plus the attack tests from ch. 17 in CI.
 - Setup: a change to the tool list, data sources or permissions cannot be merged without answers and without approval from the owner of those files (CODEOWNERS).
 
 ### Recipe: trifecta check in CI

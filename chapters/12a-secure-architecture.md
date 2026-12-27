@@ -103,7 +103,7 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 
 1. Start with a read-only version: no state-changing tools, synthetic data, no way out.
 2. Build the policy check, the log and the kill switch before the first tool that changes something, not after it.
-3. Add one ability at a time, each with the questions from ch. 1, a new attack test and a run of the trifecta check (ch. 17).
+3. Add one ability at a time, each with the questions from ch. 1b, a new attack test and a run of the trifecta check (ch. 17).
 4. Let state-changing tools first run in dry mode: the action is planned, checked and logged, and a person compares it with what should have happened.
 5. Roll out with low limits and raise them on the basis of the logs.
 6. Give the coding agent that helps to build the application the same rules (ch. 11b).

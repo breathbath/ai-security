@@ -1,6 +1,6 @@
 # AI Agent Security — a Textbook
 
-**Approach:** claims rest on sources (OWASP, papers, provider documentation).
+**Approach:** claims rest on published sources: research papers, security standards, provider documentation and reports of real attacks.
 
 ## Who this book is for
 
@@ -11,7 +11,7 @@ The book is for people who build AI agents or use them in their work and who are
 - **People who decide about agents or use them**, such as product owners and team leads, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
 - **Security specialists** who are new to AI find out which of their methods carry over to agents and where agents are different.
 
-Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required.
+Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required. [Chapter 1](chapters/01-foundations.md#how-the-book-is-built-and-how-to-read-it) suggests an order of reading for each group.
 
 ## Why this book
 
@@ -51,7 +51,9 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part I. Foundations
 
-- [Ch. 1. Foundations and threat modeling](chapters/01-threat-modeling.md)
+- [Ch. 1. Foundations](chapters/01-foundations.md)
+- [Ch. 1a. No boundary between commands and data](chapters/01a-commands-and-data.md)
+- [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 - [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
 ### Part II. Threats
