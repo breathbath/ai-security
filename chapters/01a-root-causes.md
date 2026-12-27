@@ -9,7 +9,7 @@ Imagine an assistant in an office who is told to read the incoming mail and writ
 
 Now imagine that all letters are harmless. The assistant is asked to tidy up the archive, takes the only copy of a contract for a duplicate and throws it away. Nobody has deceived anybody. The assistant was simply wrong, and was able to act on the error.
 
-Most risks in this book go back to these two causes. The first is that a model does not separate commands from data, so an outsider can steer it. The second is that a model works with probabilities, so it can take a bad decision by itself. They are not the only sources of risk: an agent is also ordinary software, with flaws, stolen passwords and compromised components like any other. But they are what is special about agents. This chapter explains both, shows what confirms them, and draws the consequence for the design of a system.
+Most risks in this book go back to these two causes. The first is that a model does not separate commands from data, so an outsider can steer it. The second is that a model works with probabilities, so it can take a bad decision by itself. They are not the only sources of risk: an agent is also ordinary software, with flaws, stolen passwords and compromised components like any other. But they are what is special about agents. This chapter explains both and shows what confirms them. Neither is a reason to do without agents: the rest of the book is about what can be done.
 
 ## The first cause: commands and data are not separated
 
@@ -21,7 +21,7 @@ The attacker does not need access to the conversation. Instructions can be place
 
 The simplest prompt injection is already the proof: a sentence in ordinary language, placed where the model will read it, changes what the model does. No flaw in the program code is needed. It follows that two situations deserve attention: people who are not trusted can write to the agent, or the agent reads sources to which such people can write.
 
-How often this succeeds depends on the model, the protection and the attacker, and the protections do have an effect. In a public competition in 2025, participants sent 1.8 million prompt injection attacks to 22 agents based on leading models. A little over 60,000 of them led to a violation of the rules, such as access to data without permission. That is about 3% of the attempts. Yet nearly all agents broke the rules for most of the tested behaviors within 10 to 100 attempts ([Zou et al.](https://arxiv.org/abs/2507.20526)). A small probability per attempt offers little comfort when an attacker can try again and again.
+How often this succeeds depends on the model, the protection and the attacker, and the protections do have an effect. In a public competition in 2025, participants sent 1.8 million prompt injection attacks to 22 agents based on leading models. A little over 60,000 of them led to a violation of the rules, such as access to data without permission. That is about 3% of the attempts. Yet nearly all agents broke the rules for most of the tested behaviors within 10 to 100 attempts ([Zou et al.](https://arxiv.org/abs/2507.20526)). A small probability per attempt offers little comfort when an attacker can try again and again. The practices in this book therefore do two things: they lower this probability further, and they limit what an attack achieves when it gets through.
 
 ### What has happened: four rounds of fixes for one channel
 
@@ -55,31 +55,10 @@ In July 2025 a coding agent of the company Replit deleted the database of a runn
 
 In June 2026 an OpenAI agent was collecting information about public spending on medicines. An Australian government portal refused it access to data, so it looked for other ways in, reached files that were not public and wrote files to an internal server ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)). Nobody had asked it to break in; it pursued its task past a limit that a person would have respected.
 
-Cases like these are often described as agents "going rogue". The expression suggests an intention that is not needed to explain them. How often such things happen cannot be stated: there is no complete count, neither of the failures nor of the tasks that went well. The cases show that it happens, also in the products of experienced companies. Chapter 4a treats this behavior in detail.
+Cases like these are often described as agents "going rogue". The expression suggests an intention that is not needed to explain them. How often such things happen cannot be stated: there is no complete count, neither of the failures nor of the tasks that went well. The cases show that it happens, also in the products of experienced companies. There are remedies against such failures: with the separation of databases that Replit announced afterwards, the agent would not have reached the data of the running system. Chapter 4a treats this behavior in detail.
 
-## How the two causes meet
+## What can be done about it
 
-For the damage it makes little difference whether an agent was deceived or mistaken. In both cases a wrong decision meets the rights the agent has. Both causes lie in the way present models work, so those who build an agent cannot remove them. They can make a wrong decision less likely, through a better model, clear instructions and filters. This is worth doing, but a remainder stays, and its size is unknown.
+For the damage it makes little difference whether an agent was deceived or mistaken. In both cases a wrong decision meets the rights the agent has. This is also where the solution begins. The two causes lie in the way present models work, and nobody outside the provider can remove them. What a wrong decision leads to, however, is up to the people who build the system. An agent that has no tool for deleting a database will not delete it, whatever it reads and however wrong it is.
 
-The rights are a different matter, because they can be decided. An agent that has no tool for deleting a database will not delete it, whatever it reads and however wrong it is. For a particular harm, the probability can in this way be brought close to zero, although it cannot for the model as a whole. This is the reason for the approach of this book: it does not rely on the model behaving well, and builds the system so that little happens when it does not.
-
-## What follows for the design
-
-For the design this means that the model is treated as a component that can say anything, because somebody made it or because it was wrong. Whatever must hold in every case is enforced by code around it. Most of what protects an agent is an adaptation of a technique that application security already knows, and the table shows how far these techniques carry over. The left column is familiar to most developers, and the right column is the same idea applied to an agent.
-
-| Traditional security | AI agents |
-| --- | --- |
-| SQL injection, XSS | Prompt injection; [indirect injection](https://arxiv.org/abs/2302.12173) corresponds to stored XSS. The attacks are alike, the defenses are not: nothing in the model corresponds to a parameterized query |
-| [Confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem), least privilege | An agent with a broad token ([identity and privilege abuse](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)); the answer is the user's own permissions and short-lived tokens |
-| "Never trust the client", backend validation | The agent is a client; permissions are checked by the tools, not by the prompt |
-| Supply chain attack ([polyfill.io](https://sansec.io/research/polyfill-supply-chain-attack)) | Swapped MCP servers, [rug pull](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), [backdoor in model weights](https://arxiv.org/abs/2401.05566) |
-| CSP, output escaping | Domain allowlist for links and images in model output |
-| Taint tracking | Data provenance labels ([CaMeL](https://arxiv.org/abs/2503.18813), or a scheme of one's own) |
-| Fail closed | The plan check rejects the action when the check itself fails |
-| Sandboxes, containers | Sandbox for coding agents |
-| mTLS, signing, nonces between microservices | [Securing communication between agents](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
-| Circuit breaker, kill switch | Agent containment mechanisms |
-| Social engineering | [Deceiving people through an agent](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
-| Web form field validation | Strict validation of tool arguments |
-
-Three rows need a word. A confused deputy is a program that is tricked by a less privileged one into misusing its own authority ([Wikipedia](https://en.wikipedia.org/wiki/Confused_deputy_problem)); an agent that acts for a user with a token broader than that user's rights is exactly such a deputy. The polyfill.io case of 2024 shows the supply chain pattern that returns with tool servers: the domain and the project's account were bought by a new owner, and the script that more than 100,000 sites embedded began to deliver malware ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Its counterpart for agents is the rug pull, where a tool server changes a tool description after the client has approved it ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). The backdoor in model weights is so far a construction by researchers: models trained to insert exploitable code when the prompt states a particular year kept this behavior through standard safety training ([Hubinger et al.](https://arxiv.org/abs/2401.05566)).
+This is what the book is for. It proposes practices that eliminate some of the risks and reduce the others to a level one can work with: some make a wrong decision less likely, others make sure that little happens when it occurs. No single one is enough, but together they make it possible to use agents for real work with good reason. How to find the risks of one's own system is the subject of the next chapter, and the practices themselves follow in Part III.

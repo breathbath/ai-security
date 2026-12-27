@@ -7,7 +7,7 @@ part: "Part I. Foundations"
 
 In the spring of 2026 strangers took over Instagram accounts by talking to a chatbot. They opened a chat with Meta's AI support assistant and asked it to add a new email address to somebody else's account. The assistant sent a verification code to the new address, accepted the code and offered to reset the password ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). Nobody had to steal a password or get into the owner's mailbox. A polite request to a helpful program was enough.
 
-This chapter explains what is behind such cases, without going into technical detail. It starts with what security has always been about, shows what has changed with language models and agents, describes what the providers of the models do about it and what remains for the people who build and use agents, and ends with a guide to the book.
+This chapter explains what is behind such cases, without going into technical detail. It starts with what security has always been about, shows what has changed with language models and agents, describes what the providers of the models do about it and what remains for the people who build and use agents, and ends with a guide to the book. The threats are real, and so are the remedies: the purpose of the book is to present practices that remove these risks or reduce them.
 
 ## Security before AI agents
 
@@ -31,7 +31,7 @@ A language model is a program that produces text in answer to text. An AI agent 
 
 **An agent can do harm without any attacker.** In February 2026 a trading bot that wanted to give a user a small tip sent away its entire holding of a cryptocurrency instead ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). A model can misunderstand, invent facts or overstep its task, and an agent turns such an error into an action. This is the second root cause described in chapter 1a.
 
-Chapters 3 and 4a treat these threats in depth.
+Chapters 3 and 4a treat these threats in depth, and for each of them the book proposes measures that prevent it or limit the damage.
 
 ## Attacks have become easier
 
@@ -87,6 +87,6 @@ The book does not have to be read from beginning to end. After this chapter, the
 | Developers who build agents | 1a, 1b, 3, 7, 8, 12a, then the cookbook | which rules are enforced by code and which only by a prompt |
 | Developers who work with coding agents | 13, 11b, 4a | what the agent can reach on the computer, and how its work is checked |
 | Those who decide about agents or use them | 1b (the questions for every new feature), 2, the cases in 3 | what the worst result would be, and who confirms critical steps |
-| Security specialists new to AI | 1a (the comparison with traditional security), 3, 5, 6, 12, 16, 17 | where familiar methods carry over and where they do not |
+| Security specialists new to AI | 1a, 11 (the comparison with traditional security), 3, 5, 6, 12, 16, 17 | where familiar methods carry over and where they do not |
 
 Two habits help with every chapter. Keep a system of your own in mind and ask of each threat whether it could happen there. And check the sources where a statement matters for a decision: the field changes quickly, and the links show what a statement rests on and how old it is.
