@@ -801,7 +801,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 
 - We found no confirmed public case of an error amplifying itself through a chain of agents. The nearest reports concern a single agent or an unproven chain:
   - Disputed (December 2025): according to the Financial Times, Amazon's coding agent Kiro deleted and recreated an environment, which led to a 13-hour interruption of an AWS service ([Engadget](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html)). Amazon speaks of user error: a role with misconfigured access controls, one service in one region affected ([Amazon](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro)).
-  - Link unproven (February 2026): a researcher showed that the title of a GitHub issue could steer the AI triage agent of the Cline project and lead on to its release keys ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/)). Days after publication someone used a stolen npm token to release a modified version. That the token was obtained this way is not established ([Cremit](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection)).
+  - Link unproven (February 2026): a researcher showed that the title of a GitHub issue could steer the AI triage agent of the Cline project and lead on to its release keys ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/)). Days after publication someone used a stolen npm token to release a modified version. That the token was obtained this way is not established ([Cremit](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection)). Why such an agent had a command line at all: ch. 4k.
 
 #### Recommended protection
 

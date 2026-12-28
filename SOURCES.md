@@ -308,6 +308,16 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [tj-actions changed-files through 45.0.7 allows remote attackers to discover secrets by reading actions logs (GHSA-mrrh-fwg8-r2c3)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) — OSV, March 2025
 - [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
 
+## [4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
+
+- [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview.md) — Anthropic, Claude Code Docs
+- [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
+- [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
+- [OpenCode, SECURITY.md](https://github.com/anomalyco/opencode/security) — OpenCode project
+- [How "Clinejection" Turned an AI Bot into a Supply Chain Attack](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/) — Snyk, February 2026
+- [Agent Compromised by Agent To Deploy an Agent](https://www.mbgsec.com/posts/2026-02-19-agent-repo-compromised-by-agent-to-install-an-agent/) — Michael Bargury, 19 February 2026
+- [Securing CI/CD in an agentic world: Claude Code Github action case](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/) — Microsoft, 5 June 2026
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [Input and output AI guardrails, Model Studio](https://help.aliyun.com/zh/model-studio/content-security) — Alibaba Cloud documentation (in Chinese)
@@ -476,8 +486,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
-- [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview.md) — Anthropic, Claude Code Docs
-- [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
 - [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
 - [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [God object](https://en.wikipedia.org/wiki/God_object) — Wikipedia

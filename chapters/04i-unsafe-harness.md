@@ -25,6 +25,8 @@ This differs from prompt injection, although the two are often combined. An inje
 
 It also differs from a malicious component. In this chapter the makers are honest and the program is genuine. A harness can also be harmful on purpose, because somebody built it that way or took over its releases. Then no correction is to be expected from the maker, and the protection of the supply chain applies: a checked copy, a waiting period for updates and an internal registry (ch. 3, risk 5). The outer boundary described below helps in both cases.
 
+A third case is a sound harness that is used for something it was not made for, such as a coding agent inside a product. That is not a hole in the program but a wrong choice, and it has a chapter of its own (ch. 4k).
+
 ## What has happened
 
 The cases come from researchers. The reports mention no successful attack on real users; Microsoft, however, did see attempts to plant instructions for agents in public projects.

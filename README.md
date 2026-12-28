@@ -70,6 +70,7 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 - [Ch. 4h. The weaker model in the background](chapters/04h-forced-fallback.md)
 - [Ch. 4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
 - [Ch. 4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
+- [Ch. 4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
 
 ### Part III. Defense
 

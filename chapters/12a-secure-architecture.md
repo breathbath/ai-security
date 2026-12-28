@@ -65,6 +65,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 | Network | In the tool. Each tool knows its own destination and its own account | Local connections to its tools and to the entrance through which the model is called, also when the model is hosted elsewhere. No name resolution to the outside | Data hidden in the arguments of a call, for example in a search query |
 | Private data | In the tool, wherever the task allows it | A result or a reference instead of the content | Conclusions drawn from results; data that the agent has to read after all |
 
+- This applies to the harness as well: one that was made for developers brings files, commands and network access along. For an application a harness that begins without tools is the better start (ch. 4k).
 - The network rule is enforced from outside, by the firewall or the network settings of the container, and not by a setting that the agent could change. New and unknown ways out then lead nowhere, because there is no connection they could use.
 - For private data there are three levels. The strictest one that the task allows is chosen:
   1. *The tool answers the question.* The agent asks "may this order be returned?" and receives yes or no with a reason code, not the customer's record.
