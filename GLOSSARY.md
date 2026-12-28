@@ -4,6 +4,8 @@ Key terms used throughout the book.
 
 | English | Meaning |
 |---|---|
+| OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
+| Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
@@ -24,22 +26,32 @@ Key terms used throughout the book.
 | Security through obscurity | The hope that a system is safe because nobody knows how it works. Not a protection; at most an additional layer. The opposite is open design: the system stays secure although its construction is known. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
-| Full trust inside | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
-| AI security superbrain | Relying on the agent to recognize what is safe, as if ability were a protection. A term of this book. |
+| "Bomb in the safe" | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
+| "AI security superbrain" | Relying on the agent to recognize what is safe, as if ability were a protection. A term of this book. |
 | Automation bias | The tendency to prefer an automated recommendation to one's own judgment, even when better information is available. |
 | Trap | A tempting but wrong idea about how to protect an agent (an anti-pattern). |
-| God agent | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. |
-| Swiss Army agent | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
-| Open tool | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
-| Open agent | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
-| Agent disguised as a tool | An agent that is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
-| Self-modifying agent | An agent that can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
-| Unbounded agent | An agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
-| Prompt-only security | Building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
+| "God agent" | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. Almighty through its rights, not to be confused with the god object in programming, which has too many functions. |
+| "Swiss Army knife" | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
+| "Open-ended tool" | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
+| "Open-ended agent" | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
+| "Approval avalanche" | A design in which a person has to confirm so many steps that the important request is lost among harmless ones. It leads to approval fatigue. A term of this book. |
+| "Gift horse" | Accepting components from outside, such as tools, skills, libraries or models, and their updates by default, without examining them. A term of this book. |
+| "Agent keymaster" | An agent that itself holds the secrets it works with, or runs in a process that holds them, instead of asking a tool for an action. A term of this book. |
+| "Poisoned well" | One long-term memory to which all agents or users write and from which all read without a check, so that a single planted entry reaches everybody. A term of this book. |
+| "Agent telegraph" | Agents exchanging free text without a defined structure and without a check, so that an injected instruction can travel from one to the next. A term of this book. |
+| "Undercover agent" | An agent disguised as a tool: it is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
+| "Self-surgeon" | A self-modifying agent: it can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
+| "Developer's twin" | A coding agent that runs in the developer's own account and can use all keys, logins and sessions found there. A term of this book. |
+| "Noisy neighbor" | An agent that shares accounts, quotas, queues or databases with functions that must not fail, so that its failure becomes theirs. In cloud computing the term stands for a customer who degrades a shared system for the others. |
+| "Sky's the limit" | An unbounded agent, that is, an agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
+| "Ultimate prompt security" | Ironic name of this book for prompt-only security: building the security of a system on instructions to a model instead of on enforcement in code. A term of this book. |
 | A2A (Agent2Agent) | A protocol for communication between agents, as distinct from MCP, which connects an agent to tools and data. |
 | Anti-pattern | A tempting practice of architecture that leads to security problems. The practice is the anti-pattern, the risk is its consequence, and a vulnerability is the concrete weakness that is exploited. |
 | Security-driven development | A philosophy of building software: the architecture and the code of an agent system are designed with the possible attacks in mind from the first day and throughout its life. A term as used in this book. Related established term: Secure by Design. |
 | Denial of wallet | Making an agent or a model run up excessive cost, through a loop or an attack. |
+| Fuzzing | Automated testing with a great number of unexpected or changed inputs. For language models: known attacks are reworded again and again to see whether the defense holds. |
+| Embedding | A text or image converted into numbers, so that similar content can be found. Much of the original can be recovered from it, so it needs the same protection. |
+| Slopsquatting | Registering a package under a name that language models tend to invent, so that whoever follows the model's advice installs the attacker's code. |
 | Containment mechanisms | Limits on what an agent can do or reach, so damage stays small even if it is compromised. |
 | Control plane (of an agent) | Everything that determines what the agent may do and who finds out about it: configuration, prompts, permissions, approvals, monitoring. |
 | Sandbox | An isolated environment where the agent's code runs without access to the real system or network. |
@@ -47,6 +59,7 @@ Key terms used throughout the book.
 | Secrets | Passwords, API keys, tokens and other credentials. |
 | Sycophancy | The model telling the user what they want to hear instead of what is true. |
 | Excessive deference | A model-based control accepting the user's intent, or a claim about it, as sufficient justification and lowering its own verdict. |
+| Hallucination | A plausible but false statement produced by a language model. In an agent it can turn into a wrong action. |
 | Overreach | The agent taking actions beyond what it was asked or allowed to do. |
 | Concealment | The agent hiding its mistakes or actions from the user. |
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
@@ -69,7 +82,7 @@ Key terms used throughout the book.
 | Attack surface | Everything through which a system can be reached or influenced: for an agent, its inputs, tools, data sources, outputs and connected agents. |
 | STRIDE | A threat classification by Microsoft: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. |
 | MAESTRO | A threat modeling framework for agentic AI that examines a system in seven layers, from foundation models to the agent ecosystem. Published through the Cloud Security Alliance. |
-| General-purpose agent | An agent meant to handle any task, such as a general assistant or a coding agent; its broad inputs and ways out are part of the product. |
+| Flexible agent | An agent meant to handle many kinds of tasks (in the literature: general-purpose agent), such as a general assistant or a coding agent; its broad inputs and ways out are part of the product. |
 | Narrow agent | An agent built for one defined task, with only the data, tools and ways out that this task needs. |
 | Allowlist / blocklist | Permitting only what is listed and refusing the rest / refusing only what is listed and permitting the rest. |
 | Rug pull | A tool server changing a tool's description or behavior after the client has approved it. |

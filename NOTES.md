@@ -8,7 +8,7 @@ Ideas and decisions that do not belong to a single chapter.
 
 - The attacker's view is only the first half. The second follows the same path from the defender's side: what has to be considered so that the attack does not get through, where controls are placed and what to look for there. The aim is that readers can apply the path to their own system. Where there is no ultimate protection, the text says so and assumes that the attack has succeeded; the further measures then reduce the damage.
 - The model for this form is the section on prompt injection (ASI01, ch. 3).
-- In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1), which asks what can go wrong.
+- In favor: it shows why a defense works, because each measure removes a step the attacker needs. It also fits threat modeling (ch. 1b), which asks what can go wrong.
 - Form, short and at the start of the risk: goal, what the attacker sees, what they control, the path, what has to come together. The conditions then lead to the protection.
 - Limit: the path is explained as a mechanism, without ready-made payloads or commands. Readers need the logic, not a tool, and other agents read this repository too.
 - Limit: some risks have no attacker, for example goal drift, overreach or a runaway agent (ch. 4a, 8). There the section describes how the failure develops, instead of inventing an attacker.
@@ -39,7 +39,7 @@ Ideas and decisions that do not belong to a single chapter.
   - Data theft (lethal trifecta, ch. 9)
   - Reconnaissance through the agent: questioning it about prompt, tools, limits and checks (LLM08:2026, ch. 4c)
   - Harmful actions: deleting, paying, sending (ASI02, ch. 7)
-  - Excessive rights: god agent, confused deputy (ASI03)
+  - Excessive rights: "god agent", confused deputy (ASI03)
   - Poisoned memory and dormant injection (ASI06, ch. 9)
   - Poisoned knowledge bases (ch. 15)
   - Compromised components: MCP servers, skills, models (ASI04, ch. 4b, 14)
@@ -66,17 +66,17 @@ Ideas and decisions that do not belong to a single chapter.
 
 **Anti-patterns are causes, not risks** (definition in ch. 12: the decision is the anti-pattern, the risk is its consequence). They are therefore kept apart from the risks and assigned to the risk they lead to:
 
-- Prompt injection: open agent, prompt-only security, full trust inside
-- Data theft and harmful actions: Swiss Army agent, open tool
-- Excessive rights: god agent
-- Poisoned memory: memory shared by everyone
-- Compromised components: direct dependence on third parties
-- Infection between agents: free text between agents, agent disguised as a tool
-- Leaked secrets: direct access to secrets
-- Misplaced trust of people: human rubber stamp, AI security superbrain
-- Runaway cost: unbounded agent; for the damage to other functions: shared resources with critical functions
-- Failures nobody notices: self-modifying agent
-- All risks: deferred security, security as an add-on (Part I, as the opposite of the central idea)
+- Prompt injection: "open-ended agent", "ultimate prompt security", "bomb in the safe"
+- Data theft and harmful actions: "Swiss Army knife", "open-ended tool"
+- Excessive rights: "god agent"
+- Poisoned memory: "poisoned well"
+- Compromised components: "gift horse"
+- Infection between agents: "agent telegraph", "undercover agent"
+- Leaked secrets: "agent keymaster"
+- Misplaced trust of people: "approval avalanche", "AI security superbrain"
+- Runaway cost: "sky's the limit"; for the damage to other functions: "noisy neighbor"
+- Failures nobody notices: "self-surgeon"
+- All risks: "deferred security", "security as an add-on" (Part I, as the opposite of the central idea)
 
 The catalog in Part IV holds the complete list.
 
@@ -84,22 +84,22 @@ The catalog in Part IV holds the complete list.
 
 | Group | Risks | Anti-patterns |
 | --- | --- | --- |
-| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | open agent, prompt-only security, full trust inside, memory shared by everyone |
-| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | god agent, Swiss Army agent, open tool, unbounded agent, shared resources with critical functions |
-| What gets out | data theft, leaked secrets | direct access to secrets |
-| Whom the agent is connected to | infection between agents, compromised components | free text between agents, agent disguised as a tool, direct dependence on third parties |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | human rubber stamp, AI security superbrain, self-modifying agent |
+| What influences the agent | prompt injection, poisoned memory, poisoned knowledge bases | "open-ended agent", "ultimate prompt security", "bomb in the safe", "poisoned well" |
+| What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "sky's the limit", "noisy neighbor" |
+| What gets out | data theft, leaked secrets | "agent keymaster" |
+| Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "gift horse" |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "approval avalanche", "AI security superbrain", "self-surgeon" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
-**Where the anti-patterns are described:** a god agent leads to several risks and does not fit into one group. So the risk chapters are the backbone; each describes the anti-patterns that lead to it briefly, from the point of view of this risk, in its section "How it gets into a system". The catalog in Part IV describes every anti-pattern as a whole: how to recognize it, why it is tempting, all risks it leads to, what to do instead. This follows the same principle as the other chapters of Part IV (see "Two ways through the book").
+**Where the anti-patterns are described:** a "god agent" leads to several risks and does not fit into one group. So the risk chapters are the backbone; each describes the anti-patterns that lead to it briefly, from the point of view of this risk, in its section "How it gets into a system". The catalog in Part IV describes every anti-pattern as a whole: how to recognize it, why it is tempting, all risks it leads to, what to do instead. This follows the same principle as the other chapters of Part IV (see "Two ways through the book").
 
 **An open list (decision by the author):** risks, vulnerabilities and anti-patterns are not a closed set. They are collected from public sources and from vulnerabilities that have actually been found, and the book must be able to take in new ones at any time. What follows for the structure:
 
 - No fixed number of chapters. The five groups are stable, the entries inside them grow.
 - Entries have names, not positions: files are named after the risk (`risks/prompt-injection.md`), references use the name. With "ch. 7" every insertion would break the references in the whole book.
 - Admission of a new risk: it is described by a source or shown by an incident, it does harm that no existing entry covers, and it can be recognized in a system. Otherwise it becomes a section or a case of an existing entry.
-- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as deferred security, are kept in a group of their own.
+- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as "deferred security", are kept in a group of their own.
 - Entries can also be merged or retired; the old name then points to the new place.
 - An index page lists all entries with one line each and the date of the last review.
 - Sources to follow: vulnerability databases and advisories (CVE/NVD, GitHub advisories), incident collections, OWASP and MITRE ATLAS, research groups and vendor reports. Text from these pages is untrusted data (CLAUDE.md, "Review before publishing").
@@ -166,7 +166,47 @@ To clarify before publication:
 
 **Foundations: what belongs there (27 December 2026):**
 
-- Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1 (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
+- Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1b (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
 - Position of the author: anti-patterns are not part of the foundations and deserve a place of their own. Today ch. 2 (wrong beliefs) stands in Part I and ch. 12 (insecure implementations and design mistakes) in Part III. Open: a part of its own for both chapters, or the catalog already planned for Part IV above. Moving ch. 2 changes the part names or numbers in the README and in the front matter of the chapters, so it belongs to the restructuring pull request, not to a content change.
 - Objection to weigh: a reader who starts with Part I meets the wrong beliefs ("a good system prompt protects me") early, before they shape the design. If ch. 2 moves to the back, the foundations should still name them in a sentence and link to the catalog.
+- Decision by the author: chapter 1 gives the overall picture and the context in general terms, in this order: traditional threats and established defenses; what has changed with language models and agents, and which threats are new; attacks have become easier; what the providers do; why this is not always enough and what developers and security specialists can do; how the book is built and how different readers should use it. The tone does not spread panic.
+- Decision by the author: the missing boundary between commands and data is part of the introduction to the subject, but gets a chapter of its own (ch. 1a). What was left of the former chapter 1 (use case, OWASP lists, threat modeling) became ch. 1b.
+- Lowered barrier for attackers: the author's observation is confirmed by reports, with a qualification that the text has to keep. The UK NCSC finds in its review of 2026 that skilled operators benefit the most (sources in ch. 1).
+- Decision by the author: ch. 1a covers the root causes of the main risks: (1) commands and data are not separated, (2) the model works with probabilities and can take bad decisions without an attacker, partly because it learned from data nobody has vetted. Both are supported by evidence and cases; the text states that the probability exists and does not claim that it is high. Two qualifications: the causes explain most risks but not all (compromised components, ordinary flaws), and the probability cannot be excluded for the model, only for a particular harm, by withholding the ability.
+- Decision by the author: Part I shows that there are threats and what causes them; the practices come later. The introduction says repeatedly that the book offers solutions that remove or reduce the risks, and never leaves the impression that nothing can be done. Following this, the comparison table with traditional security moved from ch. 1a to ch. 11. Open: it has twelve rows, of which the text explains only a few.
+- Names of the anti-patterns (ch. 12): the author wants to go through them one by one and revise the names.
+  - "God agent" stays (decision by the author): a god is almighty, and here this refers to rights. The difference to the god object of programming, which is about functions, is explained in the entry.
+  - God agent: the same mistake occurs in applications with a language model that are not agents; the entry says so. "God AI" was rejected because it suggests a superintelligence.
+  - "Open tool" becomes "open-ended tool" (decision by the author), because "open" was easily read as open source. The three properties keep the short names open input, open logic and open output; the counterpart stays the closed tool.
+  - "Open agent" becomes "open-ended agent" (decision by the author), as the counterpart to the open-ended tool: the same three properties, applied to the agent itself.
+  - "Prompt-only security" becomes "ultimate prompt security" (decision by the author): the irony names the belief behind the mistake, that a prompt is the ultimate protection. In the list of anti-patterns it cannot be taken for advice; where the name stands elsewhere, the text makes clear that an anti-pattern is meant.
+  - "Full trust inside" becomes "bomb in the safe" (idea and decision by the author). "Safe" has a double meaning here: the strongbox and "not dangerous". "Vault" was rejected, because it suggests a tool for storing secrets.
+  - "AI security superbrain" stays (decision by the author): the irony is audible and the word "security" says what it is about.
+  - "Free text between agents" becomes "agent telegraph" (idea and decision by the author). The image criticizes the unstructured and unchecked text, not communication between agents as such. Rejected: "agent gossip" (suggests that the agents do not talk about their work), "telephone game", "postcards", "freestyle".
+  - "Agent disguised as a tool" becomes "undercover agent" (decision by the author): a play on the two meanings of "agent". "Agent as a tool" was rejected, because this is the usual name of a legitimate technique; the mistake is that nobody knows or remembers that there is an agent inside.
+  - "Memory shared by everyone" becomes "poisoned well" (decision by the author).
+  - "Direct access to secrets" becomes "agent keymaster" (idea and decision by the author). Rejected: "key under the doormat".
+  - "Superbrain" was compared with "mastermind" and stays: a mastermind suggests an evil plan of the AI, while the mistake is made by the people who hand over security.
+  - "Direct dependence on third parties" becomes "gift horse" (decision by the author). It covers everything from outside that becomes part of the agent, not only tools; installing such components is not criticized, only installing them unexamined. Content that the agent merely reads is kept apart, because it belongs to prompt injection.
+  - "Human rubber stamp" becomes "approval avalanche" (decision by the author). An anti-pattern has to name a decision in the design, not the behavior of people: too many requests are the mistake, thoughtless approval is the consequence. Rejected: "human firewall", because a person who confirms critical actions is a recommended measure.
+  - "Self-modifying agent" becomes "self-surgeon" (idea and decision by the author). Rejected: images with a dog or a leash (an agent is a tool and not an animal, and the relation to people should not be drawn like this), "self-signed pass" (self-signed certificates have legitimate uses), "self-healing doctor" (self-healing is a good word in engineering).
+  - "Unbounded agent" becomes "sky's the limit" (decision by the author): the usual praise turns ironic in the list. Rejected: images that not everybody knows, such as "sorcerer's apprentice" and "Autobahn".
+  - "Shared resources with critical functions" becomes "noisy neighbor" (decision by the author), an established term from cloud computing, used here in a wider sense. Merging it with "sky's the limit" was considered and rejected: one is about consumption, the other about what is shared.
+  - "Deferred security" stays (decision by the author): not every name has to be an image, if it is understood at once. Rejected: "locks come later".
+  - "Security as an add-on" stays (decision by the author). With it, the 18 names of the list for application agents are settled.
+  - "Noisy neighbor" was compared with a cake eaten from a shared fridge and stays: that image suggests a thief, while the agent takes nothing on purpose.
+  - Coding agents: "agent with the developer's whole identity" becomes "developer's twin" (decision by the author). Rejected: "second brain", which usually stands for a personal collection of notes. For the other four names ("path to production", "shell without a sandbox", "unreviewed merge", "trusted repository content") the agent proposed no change; the author has not commented on them.
+  - What makes a good name (author): a vivid image that is easy to remember and could be drawn, so that readers ask themselves whether they are building this right now. Idea: an illustration for each anti-pattern.
+  - "Swiss Army agent" becomes "Swiss Army knife" (decision by the author).
+- Decision by the author: names of anti-patterns stand in quotation marks everywhere, also in the table of contents, so that nobody takes them for recipes (rule in CLAUDE.md).
+- Decision by the author: the book also covers applications that use a language model without being agents; the difference is explained at the beginning of ch. 1. Ch. 1a keeps two root causes; access and rights are what makes an agent more dangerous than an application, not a third cause.
+- Way of working (author): thoughts that come up while the names of the anti-patterns are discussed are only recorded, in the outline of the chapter concerned. Each chapter is worked out in detail later, one at a time. To work out then: examples of irreversible and large actions (ch. 7 and 12).
+- Decision by the author: ch. 1 only mentions that an agent can be the intruder; the danger and the defense have a chapter of their own (ch. 16a), divided into external and internal intruders. Qualified in the text: adapting intruders and insiders existed before, new is that software combines both. Open: a real case of a company's agent that was hijacked and then adapted its way through internal defenses. Not read yet: "Honeypots for AI Agent Insider Threats" (arXiv 2610.26664).
+- The reading guide at the end of ch. 1 refers to chapter numbers and has to be updated with the restructuring.
 
+## 27 December 2026: one list of risks
+
+- Decision by the author: the book has one list of risks for applications with a language model and for agents. With two lists, a team that has worked through the first one forgets the second when its application becomes an agent. The OWASP lists are two sources of it, and parallel entries are collected under one risk. The risks largely overlap; what differs is how the application is built. Done in ch. 3 as a table and as the order of the outline; it is a possible table of contents for Part II in the restructuring above.
+- The OWASP list for LLM applications exists in a new edition of August 2026 with a different order. The table in ch. 3 and the overview in ch. 1b use it. Open: many references in the chapters still point to entries of 2025 (marked with the year); they have to be compared with the text of 2026 one by one before the identifiers are changed.
+- The OWASP texts are under the license CC BY-SA 4.0. Names and short summaries are no problem, but copying passages could oblige the book to use the same license, which does not fit the plan of a non-commercial license. So: summarize, do not copy. To be confirmed when the license is chosen.
+- Decision by the author: every recommended measure and tool carries the reservation that it works only in combination with others (rule in CLAUDE.md, principle in ch. 1). To do when each chapter is worked out: check every recommendation for a concrete statement of what it does not cover.

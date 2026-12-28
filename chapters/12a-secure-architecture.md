@@ -22,8 +22,8 @@ The other chapters start from a risk and end with a defense. This one starts fro
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).
-   Every agent gets a clear role. For each one, write down its task, its rights, what it reads, the possible results and the limit for every resource it uses; a result outside this list is rejected by code (ch. 12, open agent).
-5. **Define the tools**, one operation each, with narrow arguments (ch. 12, open tool).
+   Every agent gets a clear role. For each one, write down its task, its rights, what it reads, the possible results and the limit for every resource it uses; a result outside this list is rejected by code (ch. 12, "open-ended agent").
+5. **Define the tools**, one operation each, with narrow arguments (ch. 12, "open-ended tool").
 6. **Place the checkpoints**: policy check, human confirmation, limits.
 7. **Only then write prompts.** If the design is safe only with a perfect prompt, go back to step 3.
 
@@ -103,7 +103,7 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 
 1. Start with a read-only version: no state-changing tools, synthetic data, no way out.
 2. Build the policy check, the log and the kill switch before the first tool that changes something, not after it.
-3. Add one ability at a time, each with the questions from ch. 1, a new attack test and a run of the trifecta check (ch. 17).
+3. Add one ability at a time, each with the questions from ch. 1b, a new attack test and a run of the trifecta check (ch. 17).
 4. Let state-changing tools first run in dry mode: the action is planned, checked and logged, and a person compares it with what should have happened.
 5. Roll out with low limits and raise them on the basis of the logs.
 6. Give the coding agent that helps to build the application the same rules (ch. 11b).

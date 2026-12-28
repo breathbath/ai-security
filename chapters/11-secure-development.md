@@ -5,7 +5,26 @@ part: "Part III. Defense"
 ---
 # 11. Secure agent development practices (OWASP "Securing Agentic Applications")
 
+## What carries over from traditional security
 
+The model at the center of an agent has to be treated as a component that can say anything, because somebody made it or because it was wrong (ch. 1a). Whatever must hold in every case is enforced by code around it. For this code nobody has to start from nothing. Most of what protects an agent is an adaptation of a technique that application security already knows, and the table shows how far these techniques carry over. The left column is familiar to most developers, and the right column is the same idea applied to an agent.
+
+| Traditional security | AI agents |
+| --- | --- |
+| SQL injection, XSS | Prompt injection; [indirect injection](https://arxiv.org/abs/2302.12173) corresponds to stored XSS. The attacks are alike, the defenses are not: nothing in the model corresponds to a parameterized query |
+| [Confused deputy](https://en.wikipedia.org/wiki/Confused_deputy_problem), least privilege | An agent with a broad token ([identity and privilege abuse](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/)); the answer is the user's own permissions and short-lived tokens |
+| "Never trust the client", backend validation | The agent is a client; permissions are checked by the tools, not by the prompt |
+| Supply chain attack ([polyfill.io](https://sansec.io/research/polyfill-supply-chain-attack)) | Swapped MCP servers, [rug pull](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks), [backdoor in model weights](https://arxiv.org/abs/2401.05566) |
+| CSP, output escaping | Domain allowlist for links and images in model output |
+| Taint tracking | Data provenance labels ([CaMeL](https://arxiv.org/abs/2503.18813), or a scheme of one's own) |
+| Fail closed | The plan check rejects the action when the check itself fails |
+| Sandboxes, containers | Sandbox for coding agents |
+| mTLS, signing, nonces between microservices | [Securing communication between agents](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
+| Circuit breaker, kill switch | Agent containment mechanisms |
+| Social engineering | [Deceiving people through an agent](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) |
+| Web form field validation | Strict validation of tool arguments |
+
+Three rows need a word. A confused deputy is a program that is tricked by a less privileged one into misusing its own authority ([Wikipedia](https://en.wikipedia.org/wiki/Confused_deputy_problem)); an agent that acts for a user with a token broader than that user's rights is exactly such a deputy. The polyfill.io case of 2024 shows the supply chain pattern that returns with tool servers: the domain and the project's account were bought by a new owner, and the script that more than 100,000 sites embedded began to deliver malware ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)). Its counterpart for agents is the rug pull, where a tool server changes a tool description after the client has approved it ([Invariant Labs](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks)). The backdoor in model weights is so far a construction by researchers: models trained to insert exploitable code when the prompt states a particular year kept this behavior through standard safety training ([Hubinger et al.](https://arxiv.org/abs/2401.05566)).
 
 ## Outline
 

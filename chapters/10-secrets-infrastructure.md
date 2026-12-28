@@ -11,7 +11,7 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
 
 ### How secrets leak from an agent system
 
-- The cause is an anti-pattern: the agent has direct access to secrets (ch. 12). The following are paths, not causes.
+- The cause is an anti-pattern: the agent itself holds the secrets ("agent keymaster", ch. 12). The following are paths, not causes.
 - Through the agent: the key is in its context, and any injection can send it out. In the monitoring this looks like an ordinary answer, so nobody notices.
 - Through logs and tool output: tools print debug output with tokens in it, and the framework feeds it into the model's context. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)). Logs are also kept for a long time and copied to collectors, dashboards, backups and service providers. Stolen logs are often considered harmless; with a key in them they are not.
 - Protection in this order:

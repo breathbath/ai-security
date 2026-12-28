@@ -1,8 +1,17 @@
 # AI Agent Security — a Textbook
 
-**Who it is for:** developers and users of AI agents who are not security experts. Every term is explained, and examples come from practice (a support bot, a coding agent), without academic tone or needless complexity.
+**Approach:** claims rest on published sources: research papers, security standards, provider documentation and reports of real attacks.
 
-**Approach:** claims rest on sources (OWASP, papers, provider documentation).
+## Who this book is for
+
+The book is for people who build AI agents or use them in their work and who are not security experts. It also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)). Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
+
+- **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
+- **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
+- **People who decide about agents or use them**, such as product owners and team leads, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
+- **Security specialists** who are new to AI find out which of their methods carry over to agents and where agents are different.
+
+Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required. [Chapter 1](chapters/01-foundations.md#how-the-book-is-built-and-how-to-read-it) suggests an order of reading for each group.
 
 ## Why this book
 
@@ -42,7 +51,9 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part I. Foundations
 
-- [Ch. 1. Foundations and threat modeling](chapters/01-threat-modeling.md)
+- [Ch. 1. Foundations](chapters/01-foundations.md)
+- [Ch. 1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
+- [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 - [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
 ### Part II. Threats
@@ -67,6 +78,8 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
 - [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-surgeon", "Sky's the limit", "Noisy neighbor", "Deferred security", "Security as an add-on"
+  - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
 ### Part IV. Application areas
@@ -78,7 +91,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 ### Part V. Operations
 
 - [Ch. 16. Monitoring and incident response](chapters/16-monitoring.md)
-- [Ch. 16a. Attackers who use AI agents](chapters/16a-ai-assisted-attackers.md)
+- [Ch. 16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
 
 ### Part VI. Testing and evaluation
 

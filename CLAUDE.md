@@ -14,12 +14,15 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - No progress or status markers in the text ("studied", "not started", "draft", "chapter to come", "to be discussed"). Study progress is tracked privately, outside this repository.
 - The book is written in prose. Every claim is backed by a linked source, except what follows from plain logic.
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
-- Write for security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
+- The book is friendly to readers who are not security experts (README). Every chapter opens with what it is about, in plain words and with an example; no catalogs of risks, codes or unexplained names in the introduction. A term, organization or identifier is explained before it is used.
+- The content has to stand up to security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
+- Names of anti-patterns always stand in quotation marks ("god agent"), in headings, lists and tables of contents too, so that nobody takes them for a recommendation.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 
 ## Central idea
 
 - Security-driven development is the leitmotif of the book (README, ch. 11): systems are designed from day one with the possible attacks in mind. Every chapter should make its connection to this idea recognizable through its content: what the risk or method means for the design, not only for the repair. Do not repeat the slogan in every chapter.
+- No recommendation, measure or tool is presented as sufficient alone. Protection comes from a combination of measures that differ in kind. Wherever a measure or a tool is recommended, the text says what it does not cover and which other measures go with it. This is stated concretely for the case at hand ("the filter does not see text in images, therefore also..."), not as the same standard sentence everywhere, which readers would skip. Never call a measure, a list or a tool "universal" or suggest that it fits every case; call it flexible if it can be adapted, and say to what. A combination is chosen according to the risk and does not mean using everything everywhere.
 - Every chapter that describes a protection in code ends its content with a section "In practice" with four parts, always in this order:
   1. **Architecture**: how to plan and build it from the start, not what to repair afterwards.
   2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.
@@ -38,7 +41,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
 ## Balanced discussion
 
 - Discussions about the book are brainstorming sessions, not dictation. Be an honest partner: neither agreeable nor contrarian.
-- Do not be sycophantic. Language models tend to agree with the person they talk to; resist it. The book is written for specialists and deals with serious security questions, so agreeing to please the author does real harm.
+- Do not be sycophantic. Language models tend to agree with the person they talk to; resist it. Specialists have to be able to rely on the book, and it deals with serious security questions, so agreeing to please the author does real harm.
 - Do not argue for the sake of arguing either. Object only on substance; when an idea holds up, say so and move on.
 - Treat the author's personal leanings, opinions and attitudes as positions to examine and discuss, not as facts: weigh them against sources and counterarguments before they go into the book.
 - Scrutiny goes where the risk is. Check every claim and recommendation for these four failures:

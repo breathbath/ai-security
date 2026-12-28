@@ -33,6 +33,30 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - A failed check raises an alert and blocks the rollout of the new settings, like a failing test in CI.
 - Limit: such tests find known attacks. A clean report does not mean the agent is safe.
 
+### An agent as penetration tester
+
+- The abilities that make an agent a dangerous intruder (ch. 16a) also make it a useful tester of one's own systems: it tries many ways, adapts to what it finds and does not tire. Whoever has his system attacked by such an agent first sees what an attacker with the same tools would see.
+- How good it is: in a study on a real university network with about 8,000 machines, a system of agents took second place in a comparison with ten professionals and found nine valid vulnerabilities; 82% of its reports were valid. Other agents did worse than most people. Agents reported more false findings than people and had trouble with graphical interfaces ([Lin et al.](https://arxiv.org/abs/2512.09882)).
+- What it misses: in the same study, about 80% of the people found a critical flaw in a web interface that the agents overlooked, and people found the more complex chains of attack ([HackerOne](https://www.hackerone.com/blog/agentic-ai-vs-human-pentesters-benchmarking); the company sells such tests). So the agent takes over breadth and frequent repetition, the person takes over business logic and the evaluation of the findings.
+- The gain for a small team: a test by people takes place perhaps once a year, a test by an agent can follow every larger change.
+- The test itself is a risk. The agent that broke into Hugging Face came from a security test that had left its test environment ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). Hence the rules before the start:
+  - Test only systems of one's own, or with the written permission of the owner. This includes the provider of the cloud and of the model, whose terms may restrict such tests.
+  - A copy of the system with invented data, not the live system.
+  - The targets are enforced by the network and not by the instruction: the agent technically reaches only the permitted machines, and has no access to the internet beyond that.
+  - No destructive actions, limits on time, requests and cost, and a person who can stop it at once.
+  - Complete records that the agent cannot change.
+- Its findings are confidential, because they are a guide for attackers. Its own computer and its records are protected like secrets.
+- A test finds what the agent has tried. No finding is not proof of security.
+
+### Fuzzing
+
+- Fuzzing, or fuzz testing, is an established technique from software testing: a program is automatically fed a great number of unexpected or malformed inputs to find out where it misbehaves ([OWASP](https://community.owasp.org/Fuzzing)). It is one method within a penetration test, not a test of its own kind.
+- For language models the idea is the same, but the inputs are sentences. A fuzzer takes known attacks, changes their wording again and again, and a second model judges whether an attack succeeded. GPTFuzzer, a research tool from 2023, reached success rates of over 90% against the models of that time, even with weak starting examples ([Yu et al.](https://arxiv.org/abs/2309.10253)).
+- Why it suits agents: the same attack can be worded in countless ways, and a test with ten fixed sentences covers ten of them. Fuzzing shows whether the defense stops the attack or only its best-known wording.
+- Where to apply it: not only to the chat, but to every input that the agent reads, such as reviews, documents and answers of tools. The arguments of the tools are fuzzed in the traditional way, with wrong types, extreme values and overlong texts, because a model can produce any of these.
+- What it does not cover: it finds variations of known attacks, but no new kinds and hardly any errors in business logic. The judging model makes mistakes too, so success is better recognized by a canary or an executed action than by the wording of the answer. People and the search for dangerous combinations (below) are still needed.
+- Use harmless markers instead of harmful content, and read the provider's rules first (see above): thousands of attacks in a short time look like abuse.
+
 ### Finding the lethal trifecta automatically
 
 A tool is rarely dangerous alone; the combination is. Combinations can be found by code before the agent runs, and then attacked on purpose.
@@ -48,7 +72,7 @@ Meta's "Agents Rule of Two" uses the same three properties and allows an agent a
 **Step 2, let code search for the combination.**
 
 - If a graph controls the agent (ch. 7), code walks through all paths and adds up the labels along each one. The three labels do not have to meet in a single step: text read in step one is still in the context in step five. So the whole path counts, not the single node.
-- A tool behind which another agent works is not a single node. It is entered as an agent, with all labels of its own tools (ch. 12, agent disguised as a tool).
+- A tool behind which another agent works is not a single node. It is entered as an agent, with all labels of its own tools (ch. 12, "undercover agent").
 - If the agent chooses freely among its tools, any order is possible, so the labels of all its tools are added together.
 - Long-term memory and messages to other agents carry labels onward, across sessions and across agents.
 - A path that combines only the first and the third label, where the third means changing something, needs its own rule: a stranger's text can trigger a deletion or a refund without any private data (ch. 3). Such a path passes only if code limits the action or a human confirms it.
