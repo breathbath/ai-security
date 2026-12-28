@@ -7,6 +7,35 @@ part: "Part III. Defense"
 
 The other chapters start from a risk and end with a defense. This one starts from an empty repository: how to structure an application with agents, its code and the work on it, so that as few risks as possible arise and the remaining ones stay contained.
 
+## Do you need an agent at all?
+
+This is the first question of the design, and it is often skipped. "We are building an agent" is then the beginning of the project and not the result of a consideration. A better beginning is: what is the task, and what would an agent do in it that a simpler solution cannot do?
+
+The question matters for security because an agent is active. A direct call to a model is a request and an answer, and then it is over. An agent works over many steps and sometimes for a long time. It looks at each result, adapts the next step to it and tries another way after a refusal. This is what makes it useful, and it is also what an attacker gains. With a direct call, one planted text can falsify one answer. With an agent it can steer everything that follows, and the agent looks for the way around an obstacle by itself (cases: ch. 10 and 16a).
+
+A direct call is not free of risk either. Its answer can be falsified, and the data that was sent lies with the provider. With an agent these risks remain and others are added: misused tools, a hijacked goal, borrowed rights, poisoned memory, errors that continue over several steps. OWASP keeps a list of its own for agents beside the one for applications with language models (both in ch. 3).
+
+Three solutions, from the simplest to the most demanding:
+
+| Situation | Solution | Example |
+| --- | --- | --- |
+| The steps are known, and no language has to be understood | Ordinary code | An authority calculates a fee from the data of a form |
+| The steps are known, but language has to be understood | Code with single calls to a model, which returns fixed fields | An insurance company sorts incoming letters by subject; the code decides where each one goes |
+| The steps cannot be known in advance, because each depends on what the previous one has found | An agent with narrow tools of its own | An IT department has the cause of an unusual fault searched for in several systems, with read access |
+
+The first solution that does the job is the right one. Two makers of models, who would profit from more agents, advise the same restraint. Anthropic recommends starting with the simplest solution and using fixed courses in code for well-defined tasks ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). OpenAI advises checking first whether the task really needs an agent, because otherwise an ordinary program may be enough ([OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)).
+
+Four questions help with the decision:
+
+- Can you draw the steps on a sheet of paper? Then code can execute them.
+- What does the agent have to decide by itself, and what happens if it decides wrongly? If nobody can name such a decision, no agent is needed. If a wrong one cannot be reversed, a person has to decide.
+- Who writes to it or supplies the texts that it reads? The more strangers, the higher the price of its freedom.
+- Would you still build it if you had to operate, watch and secure it for years?
+
+There are good reasons for an agent: tasks with many unforeseeable cases, rules that can hardly be written down completely, searches in which each finding determines the next step. "Others have one too" and "the coding assistant works so well" are not among them (ch. 12, "dev harness in prod"). The decision also need not cover the whole application. Often one step needs an agent, and the rest remains ordinary code.
+
+One caution applies to the simpler solutions: their advantage is lost if the program carries out the answer of the model unchecked, for example runs it as code or as a database query. Then there is no agent, but the model acts all the same.
+
 ## Outline
 
 ### Starting point
@@ -18,7 +47,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 ### Order of the design decisions
 
-1. **Is an agent needed at all?** If the steps are known in advance, write ordinary code and call a model only where language has to be understood. A step without a model cannot be hijacked by an injection. A direct call to a model whose answer is checked has fewer threats than an agent that acts by itself (comparison: ch. 12, "dev harness in prod").
+1. **Is an agent needed at all?** The first section of this chapter. A step without a model cannot be hijacked by an injection.
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).

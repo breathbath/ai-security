@@ -54,7 +54,7 @@ The task was to sort and answer reports. For this an agent needs to read the rep
 | Uses a tool that was overlooked | Operating system: no shell in the container, system calls and folders restricted (ch. 4j) | Started programs, access to files outside of the list | What the program itself needs |
 | Takes data or keys along | No keys in the process, network closed (ch. 9, 10, 12a) | Unusual destinations | Permitted destinations that pass data on |
 
-**Before the choice: is an agent needed?** If the steps are known in advance, code with single calls to a model is enough, and the question of the harness does not arise (ch. 12, "dev harness in prod"; ch. 12a).
+**Before the choice: is an agent needed?** If the steps are known in advance, code with single calls to a model is enough, and the question of the harness does not arise (first section of ch. 12a).
 
 **First choice: a harness that begins empty.** Many applications need only a loop that calls the model and a handful of tools of their own. Such a harness has no command line that would have to be switched off. What is missing cannot be forgotten.
 
