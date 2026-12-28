@@ -31,7 +31,7 @@ If running commands is among the tools, the list of the other tools hardly matte
 
 The same applies to agents for other internal work. An agent for administration brings rights to change servers and accounts. An agent for monitoring brings a view of logs and of the structure of the system. It only reads, and yet it can tell a stranger how the system is protected.
 
-The decision behind this risk is the anti-pattern "workshop at the counter" (ch. 12).
+The decision behind this risk is the anti-pattern "dev harness in prod" (ch. 12).
 
 ## What has happened
 

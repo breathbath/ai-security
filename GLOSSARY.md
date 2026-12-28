@@ -43,7 +43,7 @@ Key terms used throughout the book.
 | "God agent" | An agent that acts on a user's request with broader rights than that user has, in the extreme case rights to everything. Almighty through its rights, not to be confused with the god object in programming, which has too many functions. |
 | "Swiss Army knife" | One agent with every tool and every data source, which decides freely what to use. A term of this book. |
 | "Open-ended tool" | A tool with open input (it accepts anything that will be interpreted), open logic (it runs whatever it is told) or open output (it returns anything, without a fixed structure). The opposite is a closed tool. Terms of this book. |
-| "Workshop at the counter" | An agent made for internal technical work, such as programming, administration or monitoring, that is built into a product with its powers and serves strangers there. A term of this book. |
+| "Dev harness in prod" | An agent made for internal technical work, such as programming, administration or monitoring, that is built into a product with its powers and serves strangers there. A term of this book. |
 | "Open-ended agent" | An application agent without a defined task: it accepts any request, decides freely on its steps and can answer with anything. The opposite is a closed agent, whose task, inputs, permitted steps and possible results are fixed by the design. Terms of this book. |
 | "Approval avalanche" | A design in which a person has to confirm so many steps that the important request is lost among harmless ones. It leads to approval fatigue. A term of this book. |
 | "Gift horse" | Accepting components from outside, such as tools, skills, libraries or models, and their updates by default, without examining them. A term of this book. |
