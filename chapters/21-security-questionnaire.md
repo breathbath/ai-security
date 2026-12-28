@@ -5,17 +5,13 @@ part: "Part IX. Self-assessment"
 ---
 # 21. Security questionnaire for LLM applications, production agents and coding agents
 
-A hospital wants to introduce an assistant that arranges appointments. The project team has read a lot about security and has a good feeling. Then somebody asks: "Which addresses can this agent reach?" Nobody knows. This is the purpose of a questionnaire. It does not replace knowledge, but it asks the questions that nobody has thought of, and it shows where a team only believes what it could know.
+This chapter is a security audit in the form of questions. It brings together the risks and recommendations that are spread over the book, so that you can check your own system against them: which of the weaknesses described here does it have, and which protection is missing?
 
-This chapter turns the risks of the book into 47 questions and adds 24 on the anti-patterns, with the signs by which they can be recognized. It covers three kinds of systems: applications that call a large language model (LLM) without tools, agents and groups of agents in production applications, and coding agents. A table shows which questions belong to which. It is meant for teams that examine their own system, for buyers who question a supplier, and as preparation for an audit.
+It covers three kinds of systems: applications that call a large language model (LLM) without tools, agents and groups of agents in production applications, and coding agents. There are 47 questions on the risks and 24 on the anti-patterns, with the signs by which they can be recognized. A table shows which of them belong to which kind of system.
 
-## What it can do and what it cannot
+The result is a list of findings: missing protection, and points about which nobody in the team knows the answer. It is not a proof that the system is secure. A good answer says that a protection is intended; whether it holds is shown only by a test, and therefore every question names a check. The questionnaire does not replace a threat model of your own system (ch. 1b), an attack test (ch. 17) or a legal examination (ch. 19). It covers what is special about language models and agents; the ordinary security of the application has its own list of requirements (ASVS, ch. 18).
 
-A questionnaire finds missing protection and missing knowledge. It does not prove a vulnerability, and above all it does not prove that there is none. An empty line or an "unknown" means: here an attack has a chance, examine it more closely. A good description means: a protection is intended, not that it holds. That is shown only by the test. This is why every question names a check.
-
-It does not replace a threat model (ch. 1b), because it does not know what would be the worst thing in your system. Nor does it replace an attack test (ch. 17) or a legal examination (ch. 19). It covers what is special about language models and agents; the ordinary security of the application has its own list of requirements (ASVS, ch. 18).
-
-There are more extensive questionnaires for formal purposes. The one of the Cloud Security Alliance for AI systems has 320 questions in its version 1.1 and is used for self-assessment and for the evaluation of suppliers ([Cloud Security Alliance](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai)). The list here is shorter, concentrates on applications with language models and agents and leads from each question to the chapter with the explanation.
+There are more extensive questionnaires for formal purposes. The one of the Cloud Security Alliance for AI systems has 320 questions in its version 1.1 and is used for self-assessment and for the evaluation of suppliers ([Cloud Security Alliance](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai)). The list here is shorter and leads from each question to the chapter with the explanation.
 
 ## How to use it
 
