@@ -143,7 +143,14 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 | Main cost | Remaining risk, needless questions | Less functionality, policies have to be written |
 
 - Recommendation (our own conclusion): for actions with serious consequences, such as payments, sending data out or changing rights, the origin of the values is checked by code, and an oversight agent comes on top. Where the task is open and cannot be planned, the oversight agent remains, with narrow rights and a sandbox.
-- What this costs, above all in functionality:
+- The same separation applied to the guard itself (idea by the author; our own transfer, not tested in the sources):
+  1. *Code collects the facts:* the action, the recipient, the file, the rights, and for each value where it came from. Google's oversight agent already tracks the origin of files and data within a session ([Google DeepMind](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents)).
+  2. *A reader without rights* looks at the untrusted text, if it is needed at all, and answers only fixed questions with fixed answers: does the text ask for an action, yes or no; does it name a recipient, yes or no. It cannot pass on an explanation, because an explanation is what persuades a judge.
+  3. *The deciding model* sees the user's request, the facts and these answers, but never the text itself or the agent's justification.
+  4. *Code has the last word.* Fixed rules forbid or hold an action whatever the model says; the model may only make the decision stricter.
+- What the guard loses by this: it can no longer recognize that an unusual action is justified by the content, for example that an invoice really names a new account. Such cases go to a person, so there will be more questions. It also sees less of slow manipulation that shows only in the wording; a separate check of the text may raise an alert for this, but not give permission (see "Context isolation" above).
+- What remains open even then: the reader can be deceived and give a wrong answer to a fixed question. The deception can then no longer argue, but it can still lie. That is why the origin is recorded by code and not reported by the reader.
+- What CaMeL costs, above all in functionality:
   - The planning model does not see what the tools return. Tasks in which a text decides about the next step ("do what the email asks for") are hardly possible, and this is exactly what the design is meant to prevent. In a benchmark CaMeL solved 77% of the tasks, an unprotected system 84% ([abstract](https://arxiv.org/abs/2503.18813)).
   - Somebody has to write and maintain the policies, and the tools have to take part ([sec. 9.1 and 9.3](https://arxiv.org/html/2503.18813)).
   - Too strict policies lead to many questions, and people who are asked too often approve without looking ([sec. 9.2](https://arxiv.org/html/2503.18813)).
