@@ -342,7 +342,8 @@ For example:
 - a program executes it as code or as a database query;
 - a browser displays links, images or scripts from it;
 - a customer relies on a price, a deadline or an account number;
-- it is stored and read again later.
+- it is stored and read again later;
+- a promise, such as a discount, that a customer later demands with a screenshot.
 
 **Answer:** Text: for each use, the check in code. Binding statements come from the database and not from the words of the model.
 
