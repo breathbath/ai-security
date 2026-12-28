@@ -30,6 +30,11 @@ Order of the chapter: what RAG is, how such a system is built and where it can b
 - *Demonstrated:* testers of Pen Test Partners used the agents in SharePoint to look for passwords and internal documents. An agent printed the contents of a password file that the browser was not allowed to open or download, and the access did not appear in the file's list of visitors ([Pen Test Partners](https://www.pentestpartners.com/security-blog/exploiting-copilot-ai-for-sharepoint/), May 2025; an authorized test, the state of the product at that time).
 - *What it means for the design:*
   - Whoever may not see a document must not be able to find it through the agent. The rights of the person asking are checked in code during the search.
+  - Data for different groups of readers lies in different indexes, for example public product information, internal rules and personnel files. A mistake in a filter then does not open everything at once.
+    - The separation holds only if code chooses the index from the login of the person asking. If the agent may reach all indexes and chooses by itself, it is one common pool with several names.
+    - Inside an index the rights of the single document are still checked, because groups are rarely that clean: a personnel file belongs to one person and not to "personnel".
+    - The price: more indexes to maintain, and a document for several groups has to be kept in step or stored once with a filter. Separate by readers and sensitivity, not by every topic.
+  - For every source it is recorded which information it contains, who may read it and who decided that it enters the index. A source without this entry is not indexed.
   - What would be most valuable to an attacker, above all access data, does not enter the index at all.
   - Monitoring moves to the search: every query is recorded with the person who asked and the documents that were returned, not only with the account of the agent. Signals: many different topics in a short time, questions about passwords or keys, many documents marked as confidential, unusual hours (ch. 16).
   - Limits for each person: number of queries, number of different documents. They bring back a part of the slowness that used to protect.
@@ -54,4 +59,3 @@ Order of the chapter: what RAG is, how such a system is built and where it can b
 **Open**
 
 - Cases that really happened, for each risk; so far only the demonstration by Pen Test Partners has been checked. To be examined: a report about an insider who used the company's own assistant for data theft (April 2026, attributed to Unit 42, unverified), and SearchLeak in Microsoft 365 Copilot (Varonis, unverified).
-- Whether the common pool becomes an anti-pattern of its own in ch. 12.
