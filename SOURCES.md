@@ -388,6 +388,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
 - [DROP USER Statement](https://dev.mysql.com/doc/refman/8.4/en/drop-user.html) — MySQL 8.4 Reference Manual, Oracle
 - [Credentials and Secrets Management](https://docs.strongdm.com/concepts/security/credentials-and-secrets-management) — StrongDM documentation
+- [How to Eliminate Shared Database Passwords: MySQL, PostgreSQL, and More](https://goteleport.com/blog/eliminate-shared-database-passwords) — Teleport, 5 June 2026
 - [SPIFFE Overview](https://spiffe.io/docs/latest/spiffe-about/overview/) — SPIFFE
 - [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) — Google Cloud documentation
 - [Gitleaks](https://gitleaks.io/) — Gitleaks

@@ -73,7 +73,7 @@ A register of approved harnesses with versions, in the same place as skills and 
 Rules for a team that builds its own harness:
 
 ```
-- The control interface requires a secret that is not available inside the sandbox. An address or a header is no proof of origin.
+- The control interface requires a secret that is not available inside the sandbox. An address or a header stated by the caller is no proof of origin.
 - The sandbox also blocks connections to the own computer, except for listed ports.
 - Read and run nothing from a project folder before the user has approved it. This includes programs that are called in the background, such as Git.
 - Write a test in which a process inside the sandbox tries to change its own permissions. It must fail.
