@@ -281,6 +281,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
 
+- [Securing CI/CD in an agentic world: Claude Code Github action case](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/) — Microsoft, 5 June 2026
+- [OpenCode, SECURITY.md](https://github.com/anomalyco/opencode/security) — OpenCode project
+- [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
 - [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [GitSpawn: A Single Flaw Lets Untrusted Repos Run Code in Claude Code, Codex, Cursor, and Grok](https://www.manifold.security/blog/ai-coding-agents-git-hijack) — Manifold Security, 1 September 2026
 - [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
@@ -386,6 +389,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 
+- [Securing CI/CD in an agentic world: Claude Code Github action case](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/) — Microsoft, 5 June 2026
 - [proc(5)](https://man7.org/linux/man-pages/man5/proc.5.html) — Linux manual page
 - [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html) — Linux manual page
 - [Running containers](https://docs.docker.com/engine/containers/run/) — Docker documentation

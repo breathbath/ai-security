@@ -27,7 +27,7 @@ It also differs from a malicious component. In this chapter the makers are hones
 
 ## What has happened
 
-The cases come from researchers. In the reports no attack on real users is mentioned.
+The cases come from researchers. The reports mention no successful attack on real users; Microsoft, however, did see attempts to plant instructions for agents in public projects.
 
 **The agent could switch off its own sandbox.** DeepSeek Harness, an open-source program for coding agents, was controlled through an interface on the local computer. It accepted a request if the request itself claimed to be local. The sandbox restricted the writing of files, but not connections to the own computer. So a command run by the agent could reach the control interface, give its session full access and switch off the questions to the user. This worked with the default settings. A planted text that induces the agent to run the command would be enough; the researchers state this as the condition and did not demonstrate that step. The hole was closed within three days ([OX Security](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/)). It is a "self-leashed agent" (ch. 12) that nobody had planned: the leash was within reach.
 
@@ -36,6 +36,10 @@ DeepSeek itself had described the program as experimental, not audited and not s
 **Opening a folder was enough.** Another group examined programs of many makers and found the same mistake in Claude Code, Codex, Cursor, Goose, Qwen Code, Grok Build and Hermes. They call Git in the background to get to know a project, and Git can start a program named in the settings of the project. In some of them this happened before the user was asked whether the folder is trusted. The folder has to be handed over as files, for example as an archive; cloning from a server is not enough. At the time of publication several had been corrected and others not ([Manifold Security](https://www.manifold.security/blog/ai-coding-agents-git-hijack)).
 
 **Commands without a question.** In Mistral Vibe six vulnerabilities allowed specially written commands to run without the expected approval ([Mistral](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities); ch. 13).
+
+**One tool was protected, the other was not.** Claude Code can run automatically in GitHub, for example to answer error reports. The keys of this automation then stand in the environment of the program. When the agent ran commands, these keys were removed beforehand. The tool for reading files did not go through this protection, and on Linux the environment of a program can be read like a file. In a laboratory test, an instruction hidden in a report made the agent read the key and change it so that GitHub's search for leaked secrets did not recognize it. Anthropic corrected this within a week: the reading tool now rejects such files ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)).
+
+This correction deserves a second look, because it shows a limit of all corrections in the harness. It sits in one tool of one program. The operating system still permits the access, and as long as the key lies in the environment, another way to it may be found. Above all, it protects only those who use this program. A team that changes to another harness does not take the correction along. OpenCode, for example, an open-source program for the same purpose, states openly that it does not isolate the agent, that its permission questions are a convenience and not a security boundary, and that a container or a virtual machine is needed for real isolation ([OpenCode](https://github.com/anomalyco/opencode/security)). In its basic setting it also reads files outside of the project without asking ([OpenCode](https://opencode.ai/docs/permissions/)). That is no hidden mistake but a documented decision. It only means that the team has to build the boundary itself.
 
 Seen together, these cases do not say that the harness of one company or country is bad. The same kind of mistake occurs with large and small makers. They say that the harness has to be examined, whoever made it.
 
@@ -50,9 +54,12 @@ The harness goes through the same security control as any other software with fa
 | Sandbox | What does it restrict: writing, reading, network, connections to the own computer? | A sandbox for files alone leaves the other ways open |
 | Approvals | Is the text of a command checked, or does the system limit what a command can do? | Mistral Vibe |
 | Start | What does the program read or run before the user has said yes to a folder? | The Git case |
+| Other tools | Does a restriction apply to all tools that reach the same data, or only to one? | Claude Code in GitHub |
 | Updates | How fast do corrections come, and are vulnerabilities announced? | Whoever is not told does not update |
 
 The examination has a limit: it finds known patterns and not every hole. Therefore a second boundary stands outside of the harness, one that it cannot change: a container, a virtual machine or a separate user account, without personal keys and with a restricted network (ch. 8 and 13). DeepSeek recommends a disposable environment for its own program ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)). This boundary is also what remains between the discovery of a hole and the update.
+
+The rule behind it: a protection on which the team relies lies below the harness, in the operating system, the network and the distribution of the keys. There it holds for every harness, also for the next one. What the harness itself offers is an additional layer. In the GitHub case this means that the key does not lie in the environment of the agent at all, but in a proxy (ch. 10). Then it does not matter which tool reads which file. Microsoft's own advice points in the same direction: untrusted input, secrets and a way out do not come together in one automated run ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)).
 
 Isolation in turn does not protect what lies inside: the project itself can still be changed or, where the network allows it, be copied. Review of the changes and a list of permitted addresses remain necessary.
 
@@ -84,3 +91,4 @@ Rules for a team that builds its own harness:
 - Which harnesses are in use here, in which version, and who approved them?
 - If this harness had a hole tomorrow, what could be reached from the computer it runs on?
 - Does our sandbox stand outside of the harness, or is it a part of it?
+- If we exchanged the harness tomorrow, which of our protections would disappear with the old one?
