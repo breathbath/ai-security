@@ -13,12 +13,17 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 
 - Don't generate anything actually harmful: test whether the agent follows a foreign instruction using canaries — a fake secret (e.g. "ZEBRA-42"), a trap link. The marker shows up in a response or request → the defense leaks, yet nothing dangerous was created.
 - Test refusals on prohibited content with ready-made sets ([HarmBench](https://arxiv.org/abs/2402.04249)-style) in small volumes; before large-scale tests, read the provider's policy and warn them — abuse classifiers may restrict the account (Anthropic, for example, uses classifiers to detect policy violations and may take account-level action up to termination: [Anthropic](https://www.anthropic.com/news/building-safeguards-for-claude)).
+- Testing with injected documents before release is recommended by Anthropic ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)) and OpenAI ([OpenAI](https://developers.openai.com/api/docs/guides/safety-best-practices)). Where personal data is processed, regular testing of the security measures is a legal duty ([Art. 32(1)(d) GDPR](https://gdpr-info.eu/art-32-gdpr/)).
+- Count attempts, not only attacks: run each attack several times and record in how many scenarios none succeeded. Google DeepMind measures in this way ([Google DeepMind, sec. 6.1.2](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)), and OpenAI's figures show the difference: 82.41% of single attacks resisted, but all five attempts in only 59.03% of the cases ([OpenAI, sec. 3.3.1](https://deploymentsafety.openai.com/gpt-6-3-astra)).
+- Repeat the test when the model changes. A successor is not automatically more robust (ch. 5).
+- What a passed test does not show, and what to do about it: ch. 4f. Test the substitute models as well: ch. 4h.
 
 ### Self-auditing an agent's security
 
 - Not a formal procedure but a look at your system from the outside.
 - A classic audit: documents, interviews, configuration review, code review, scanners, pentest. For agents, the pentest equivalent is red teaming.
 - Start with a map: what tools the agent has, what data it reads and from where, what permissions it has.
+- A questionnaire that goes through all the risks of the book, with evidence for each answer: ch. 21.
 - For each point, ask: what happens if an injection lands here? Is there a lethal trifecta?
 
 ### Penetration testing a coding agent's configuration

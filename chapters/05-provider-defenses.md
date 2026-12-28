@@ -9,6 +9,24 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 
 ## Outline
 
+### The developers' layers of protection at a glance
+
+- The developers describe several layers, because none of them holds alone. OpenAI names four: training, sandbox, blocking safeguards, monitoring and response ([OpenAI](https://openai.com/index/managing-frontier-ai-risk/)). Google DeepMind names five: training, safeguards during use, monitoring with account measures, control of the AI and restricted access ([Google DeepMind, sec. 2](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)).
+
+| Layer | What it does | Examples | Where it ends |
+| --- | --- | --- | --- |
+| 1. Training | The model learns to refuse and to ignore planted instructions | Google filters training data and trains with attacks ([sec. 2.1](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | A tendency and not a boundary; can get worse with a new version (figures below) |
+| 2. Filters for inputs and outputs | Separate models examine what goes in and comes out | Anthropic: three stages, from a probe inside the model to a classifier that decides ([sec. 3.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). Mistral: inputs only, outputs by a separate call ([Mistral](https://docs.mistral.ai/studio/safety-moderation)). Alibaba Cloud: inputs and outputs, switched off by default ([Alibaba Cloud](https://help.aliyun.com/zh/model-studio/content-security)) | False alarms, new wordings |
+| 3. Limits for actions | Sandbox, approval of actions, checks of tool calls | OpenAI: sandbox and automatic review of actions ([OpenAI](https://openai.com/index/managing-frontier-ai-risk/)). Google DeepMind: an oversight agent (ch. 16) | Mostly in the developer's own products; whoever uses only the interface builds this layer alone |
+| 4. Monitoring | Logs are examined for misuse; people review; access can be blocked | Google: from flagged logs to disabled accounts ([sec. 2.3](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | Works after the event; data has to be stored for it |
+| 5. Restricted access | Dangerous abilities only for vetted users | Verification programs at Anthropic for security and life sciences ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)); trusted access at Google ([sec. 2.5](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | Effort for legitimate users |
+
+- The most important distinction: these layers serve two different goals. Some protect the world from the user, for example against help with cyberattacks or biological weapons. Others protect the user from an attacker, above all against prompt injection. A filter of the first kind does not notice that an email asks the agent to forward a customer list, because nothing in this sentence is dangerous in itself. Before relying on a layer, find out which of the two it is meant for.
+- The barriers have side effects that a team has to plan for. According to Anthropic, the filters of Claude Opus 5.6 also stop much legitimate work, such as research in cryptography and, without verification, most defensive security work ([system card, sec. 1.5 and 3.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). An agent for such tasks needs a planned reaction to a refusal. In the apps an older model takes over and the user is told; developers can switch this on for the interface ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)), with the consequences described in ch. 4h.
+- Open models: the filters and the monitoring of the provider do not come with the weights. Whoever runs a model on their own hardware keeps layer 1 at most, and it can be removed by further training (ch. 19). Layers 2 to 4 are then their own task (ch. 2).
+- Questions for the choice of a provider: which layers are active on the way we use the model (app, interface, own hardware)? Which are switched off by default? What happens when a filter triggers? What is stored for the monitoring, and for how long?
+- What no layer of the developer covers: the rules of the business. Who may receive a refund and which record belongs to whom is known only to the application (ch. 1).
+
 ### Classifiers
 
 - A separate small model checks the text going into and coming out of the main model and scores it by category: injection, harmful content, data leakage (examples: [Llama Guard](https://arxiv.org/abs/2312.06674) classifies prompts and responses by risk category; [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) detects prompt attacks).
@@ -28,6 +46,26 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 - OpenAI (December 2025): prompt injection is "unlikely to ever be fully solved" ([OpenAI](https://openai.com/index/hardening-atlas-against-prompt-injection)).
 - Anthropic: no model is fully protected ("No browser agent is immune to prompt injection": [Anthropic](https://www.anthropic.com/research/prompt-injection-defenses); "no system is completely immune": [Claude Code security](https://code.claude.com/docs/en/security)); it recommends sandboxes and restricting permissions ([Anthropic, sandboxing](https://www.anthropic.com/engineering/claude-code-sandboxing)).
 - Google DeepMind proposed CaMeL ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); authors from Google, Google DeepMind and ETH Zurich), where decisions about actions are made by ordinary code (section 6.7).
+
+### What providers recommend to those who build with their models
+
+- Anthropic, on indirect injection: pass content from outside only as a tool result, state where it comes from, encode it as JSON, screen it with a small classifier, limit permissions, and test the agent with injected documents ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)). For deployment: isolation, a restricted network, and a proxy outside the agent's environment that adds the credentials, so that the agent never sees them ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
+- OpenAI: check at every handoff between steps what comes from an untrusted source, limit the data each tool receives, and require approval for sensitive actions ([OpenAI, agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety)). In general: test with adversarial inputs, let people review results where much is at stake, and limit the length of inputs and outputs ([OpenAI, best practices](https://developers.openai.com/api/docs/guides/safety-best-practices)).
+- Google: its Secure AI Framework names two main risks of agents, disclosure of sensitive data and rogue actions, and assigns controls to them: permissions, control by the user, observability and validation of outputs ([Google, SAIF](https://saif.google/secure-ai-framework/focus-on-agents)).
+- Meta: the "Agents Rule of Two" limits an agent to two of three risky properties within one session ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/); ch. 3 and 17).
+- Mistral: guardrails that check inputs before they reach the model; outputs need a separate call. They can be set to block the request if the check itself fails ([Mistral](https://docs.mistral.ai/studio/safety-moderation)). The page speaks of jailbreaks and does not name prompt injection, so it should not be read as a protection against it.
+- What they have in common: permissions and approval outside the model stand next to filters and prompts, not behind them. This supports the conclusion of this chapter.
+- Limits: the recommendations describe the provider's own products and change with them. A model from another provider needs its own tests, and following a list does not replace a threat model of the application (ch. 1b).
+
+### What the developers measure: resistance to indirect injection
+
+- Anthropic, Claude Opus 5.6: in its internal tests on coding tasks 1.9% of new attacks succeeded without additional safeguards and less than 0.1% with them. For agents built directly on the interface, without the protections of Anthropic's products, it was 13.1% for new attacks ([Anthropic, sec. 5.2.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)).
+- OpenAI, GPT-6.3 Astra: 99.66% of single attacks resisted in one test, 82.41% in a harder one with generated environments. In the harder test all of five attempts were resisted in only 59.03% of the cases, less than with the previous model ([OpenAI, sec. 3.3](https://deploymentsafety.openai.com/gpt-6-3-astra)).
+- Google DeepMind, Gemini 4 Argon: measures how many scenarios survive a given number of attempts by an attacker who adapts, because fixed test sets are soon solved ([Google DeepMind, sec. 6.1](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)).
+- Meta, Muse Spark: in one test the highest success rate of attacks among the models compared; Meta calls prompt injection unsolved for all models ([Meta, sec. 3.2](https://arxiv.org/pdf/2606.12429)).
+- Mistral and DeepSeek: no comparable figures in the documents read.
+- The figures cannot be ranked against each other, because tests, attackers and number of attempts differ. Three lessons hold for all: repeated attempts raise the rate, in most of Anthropic's tests new attacks succeed more often than known ones, and a newer model can be worse than its predecessor.
+- For the design: whoever builds on the plain interface does not inherit the protection of the provider's product. Test your own agent again after every change of model (ch. 17), and plan as if one attempt succeeds.
 
 ### Real techniques used by providers
 

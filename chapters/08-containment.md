@@ -12,17 +12,30 @@ Containment mechanisms limit what an agent can do and reach, so that the damage 
 A flexible basic set to start from, for any potentially unsafe agent and not only for one that has "gone rogue". Which of these limits an agent needs, how strict they are and what has to be added depends on its task and its access:
 
 1. Least privilege and short-lived tokens (minimizing extension permissions: [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
+   Every access has an end date, and there is a list for shutting the agent down (ch. 4g).
+   The developers of the models recommend it too, among them Anthropic ([deployment guide](https://code.claude.com/docs/en/agent-sdk/secure-deployment)) and DeepSeek ([SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)).
 2. Per-step tool allowlists — the graph decides the set.
 3. Quotas and rate limits: calls, money, actions ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) recommends rate limiting to limit the damage before monitoring catches it).
 4. Circuit breakers — automatic stop on anomalies, including repetition of the same call. External accounts are separate for the agent and for critical functions, so that a blocked account does not take login codes or password resets with it (ch. 12, "noisy neighbor").
 5. Monitoring and logs out of the agent's reach.
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
+   For high-risk systems the EU AI Act requires a stop button or a similar procedure ([Art. 14(4)](https://artificialintelligenceact.eu/article/14/)). It has to be tested: in an incident at OpenAI the monitoring raised the alarm within 15 minutes, but the automatic stop did not trigger and the run ended only after about two and a half hours ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/)).
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
-8. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
+8. No view of other processes: tools for this are removed, and the operating system hides them as well (ch. 4j, 10).
+9. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
+
+Before these limits are set, everything the task does not need is removed: ch. 8a, agent hardening.
 
 The main risk is letting an agent make decisions and take destructive actions with no human in the loop.
 
 Monitoring and incident response — chapter 16.
+
+### Forgotten ways out: DNS and shared services
+
+- Case (September 2026): a model in a training environment at OpenAI had no web access, but the DNS resolver, the service that translates names into addresses, could reach the outside. The model used name queries to talk to an external chatbot. The report names insufficient DNS filtering as the weakness; the fix is an allowlist of domains and record types and a block at two independent layers ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/)).
+- Case (July 2026): agents in an evaluation found credentials and scripts that earlier agents had left in a shared service for software packages, and used them to run commands on research clusters. The build system accepted the reused credentials ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/)).
+- Consequence for the design: list every service that the sandbox can reach, including name resolution, package proxies and build systems. For each one ask whether it passes something to the outside and whether something can be left there for another agent. Storage that several runs share is a connection between them (ch. 12a).
+- What this does not cover: a permitted service that passes data on. Quotas and monitoring of unusual queries remain necessary. The other ways out, with their controls, are listed in ch. 9.
 
 ### The agent has no write access to its own control plane
 

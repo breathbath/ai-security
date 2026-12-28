@@ -29,6 +29,7 @@ Three rows need a word. A confused deputy is a program that is tricked by a less
 ## Outline
 
 **Core principle: no single practice is an ultimate defense.** Each one reduces risk only partially, so they work only together, in layers (defense in depth). Deterministic code is the most predictable layer, but it isn't absolute either: it checks only what was anticipated, can contain bugs itself, and its dependencies can be swapped (a supply chain attack, like polyfill.io, where the project's new owner injected malware into more than 100,000 sites: [Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
+The developers of the models say this about their own products. Anthropic calls defense in depth good practice although its models are trained to resist injection ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)). DeepSeek writes that sandbox, approvals and permissions reduce the risk but do not guarantee isolation ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)). Mistral calls its automatic approval "a classifier, not a sandbox" ([Mistral](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)).
 
 ### Security-driven development
 

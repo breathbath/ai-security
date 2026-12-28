@@ -7,6 +7,35 @@ part: "Part III. Defense"
 
 The other chapters start from a risk and end with a defense. This one starts from an empty repository: how to structure an application with agents, its code and the work on it, so that as few risks as possible arise and the remaining ones stay contained.
 
+## Do you need an agent at all?
+
+This is the first question of the design, and it is often skipped. "We are building an agent" is then the beginning of the project and not the result of a consideration. A better beginning is: what is the task, and what would an agent do in it that a simpler solution cannot do?
+
+The question matters for security because an agent is active. A direct call to a model is a request and an answer, and then it is over. An agent works over many steps and sometimes for a long time. It looks at each result, adapts the next step to it and tries another way after a refusal. This is what makes it useful, and it is also what an attacker gains. With a direct call, one planted text can falsify one answer. With an agent it can steer everything that follows, and the agent looks for the way around an obstacle by itself (cases: ch. 10 and 16a).
+
+A direct call is not free of risk either. Its answer can be falsified, and the data that was sent lies with the provider. With an agent these risks remain and others are added: misused tools, a hijacked goal, borrowed rights, poisoned memory, errors that continue over several steps. OWASP keeps a list of its own for agents beside the one for applications with language models (both in ch. 3).
+
+Three solutions, from the simplest to the most demanding:
+
+| Situation | Solution | Example |
+| --- | --- | --- |
+| The steps are known, and no language has to be understood | Ordinary code | An authority calculates a fee from the data of a form |
+| The steps are known, but language has to be understood | Code with single calls to a model, which returns fixed fields | An insurance company sorts incoming letters by subject; the code decides where each one goes |
+| The steps cannot be known in advance, because each depends on what the previous one has found | An agent with narrow tools of its own | An IT department has the cause of an unusual fault searched for in several systems, with read access |
+
+The first solution that does the job is the right one. The use case has to justify the agent, and not the other way round. If it can be covered by a direct call to a model, called a completion in many interfaces, this is the better choice for security: there are fewer places at which an attacker can start and fewer things he can set in motion. There are no tools that could be misused, no memory that could be poisoned, and no series of steps that could be steered. Above all, there is no internal intruder in this application: an agent of one's own that is turned by an attacker and then works inside with its own rights (ch. 16a). A model that only answers cannot become one, as long as the program checks the answer before using it. Intruders from outside and agents elsewhere in the company, for example on developers' computers, are not affected by this. Two makers of models, who would profit from more agents, advise the same restraint. Anthropic recommends starting with the simplest solution and using fixed courses in code for well-defined tasks ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). OpenAI advises checking first whether the task really needs an agent, because otherwise an ordinary program may be enough ([OpenAI](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/)).
+
+Four questions help with the decision:
+
+- Can you draw the steps on a sheet of paper? Then code can execute them.
+- What does the agent have to decide by itself, and what happens if it decides wrongly? If nobody can name such a decision, no agent is needed. If a wrong one cannot be reversed, a person has to decide.
+- Who writes to it or supplies the texts that it reads? The more strangers, the higher the price of its freedom.
+- Would you still build it if you had to operate, watch and secure it for years?
+
+There are good reasons for an agent: tasks with many unforeseeable cases, rules that can hardly be written down completely, searches in which each finding determines the next step. "An agent is simply better" is not among them. Better at what, and compared with what? The sentence becomes a reason only when it names the task and the simpler solution that was tried and did not suffice, for example: "The fixed course recognizes the subject of seven out of ten letters, the other three need a search in several systems." Then it can be examined, and often it turns out that only this remainder needs an agent. "Everybody is building agents now" is no reason either. It says something about the market and nothing about the task, and the others do not answer for the damage in your system. Nor is "the coding assistant works so well" (ch. 12, "dev harness in prod"). The decision also need not cover the whole application. Often one step needs an agent, and the rest remains ordinary code.
+
+One caution applies to the simpler solutions: their advantage is lost if the program carries out the answer of the model unchecked, for example runs it as code or as a database query. Then there is no agent, but the model acts all the same.
+
 ## Outline
 
 ### Starting point
@@ -18,7 +47,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 ### Order of the design decisions
 
-1. **Is an agent needed at all?** If the steps are known in advance, write ordinary code and call a model only where language has to be understood. A step without a model cannot be hijacked by an injection.
+1. **Is an agent needed at all?** The first section of this chapter. A step without a model cannot be hijacked by an injection.
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).
@@ -57,7 +86,42 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 The goal is an architecture in which a new agent cannot complete the lethal trifecta (ch. 3) by accident. Checking after every change (ch. 17) finds the problem; these principles make it less likely to arise.
 
-**Principle 1, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
+**Principle 1, the agent decides and the tools have the access.** The process in which the model runs holds as little as possible: no secrets, no network, and private data only where the task requires it. Everything else lives in tools, that is, in ordinary code outside of the agent. The starting question is not "what do we forbid?" but "what does this agent need for its work?", and the answer is usually short.
+
+| What | Where it lives | What the agent keeps | What still gets through |
+| --- | --- | --- | --- |
+| Secrets | In the tool service or a proxy; better still no permanent secret at all, but a workload identity, with which a program proves who it is (ch. 10) | Nothing | Misuse of what the tool permits |
+| Network | In the tool. Each tool knows its own destination and its own account | Local connections to its tools and to the entrance through which the model is called, also when the model is hosted elsewhere. No name resolution to the outside | Data hidden in the arguments of a call, for example in a search query |
+| Private data | In the tool, wherever the task allows it | A result or a reference instead of the content | Conclusions drawn from results; data that the agent has to read after all |
+
+- This applies to the harness as well: one that was made for developers brings files, commands and network access along. For an application a harness that begins without tools is the better start (ch. 4k).
+- An existing or ready-made agent is brought closer to this principle by hardening: everything the task does not need is removed, step by step and with a test (ch. 8a).
+- The network rule is enforced from outside, by the firewall or the network settings of the container, and not by a setting that the agent could change. New and unknown ways out then lead nowhere, because there is no connection they could use.
+- For private data there are three levels. The strictest one that the task allows is chosen:
+  1. *The tool answers the question.* The agent asks "may this order be returned?" and receives yes or no with a reason code, not the customer's record.
+  2. *The agent moves a reference.* It works with "address of customer 1", and code inserts the real value at the end. The idea comes from the Dual LLM pattern, where the controlling model handles only names of variables ([Simon Willison](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/); ch. 6).
+  3. *The agent reads the content,* because it has to understand it, for example to summarize a letter. Then only the necessary fields are loaded, with the rights of the user, and the rules of the trifecta apply in full.
+- Moving an ability into a tool does not remove it. If the agent chooses the arguments freely, a tool with network access is still the agent's way out, and the trifecta is complete as before (ch. 3). What is gained is a place at which code can decide. So the tool fixes the destination and the account, limits the arguments to narrow fields, and checks the user's permissions itself, as OWASP demands ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
+- The separation has to be real: the tool runs as a process of its own, under a different user or in a different container, otherwise the agent reads the tool's memory or files (ch. 10). Anthropic describes the same construction, an agent without a network interface of its own that reaches the outside only through a proxy which adds the credentials ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
+- Cost: every new destination needs a tool or an entry in a list, and the tools become the most valuable target in the system. This principle is meant for agents in applications, and there it can be applied strictly. An agent whose work consists of exploring, such as a coding or research agent, cannot be cut this narrowly. For it, the list of destinations and the separation of reading and acting carry more weight.
+
+**The call to the model is a way out too.** An agent without a network of its own still has to reach its model, and with a hosted model this one permitted connection can lead further than expected.
+
+- Providers offer tools that run on their own servers: web search, opening pages, running code, connecting to MCP servers. Whoever sends the request switches them on by a field in it. The provider then opens the connection: with Anthropic the fetching of pages runs there ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)), and both Anthropic and OpenAI connect to an MCP server whose address stands in the request ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [OpenAI](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md)). The firewall around the agent sees only the permitted connection to the provider.
+- What makes this dangerous is the false sense of security. The team has closed everything within its own infrastructure and considers the system sealed. It overlooks the ability at the provider because it has never used it or does not know that it exists. So part of the design is the question what each permitted service can do in our name, and not only what we use it for.
+- There are two cases, and they need different controls:
+  - *The tool is switched on on purpose.* Then an injected text can make the model use it, and data leaves in a search query or in the call to an MCP server. Anthropic itself warns against opening pages where untrusted text and sensitive data meet ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)).
+  - *The tool is not switched on.* The model cannot change this by what it writes, because the request is put together by the program around it. But whoever controls that program, or can run commands in an environment that reaches the provider, sends a request of their own with any tool, any MCP address, or the key of a foreign account (demonstrated, ch. 9, [Johann Rehberger](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration)).
+- What to do (our own recommendation):
+  - All calls go through a gateway outside of the agent. It builds the request anew from permitted fields, instead of removing forbidden ones, because providers keep adding new fields. Tools on the provider's side, MCP addresses and files given by an address are not among them unless somebody has approved them.
+  - The gateway inserts the company's key and discards any other. It permits only the paths that are needed, for example the one for messages and not the one for uploading files.
+  - Ready-made gateways exist; Anthropic names LiteLLM as one that inserts credentials ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)). Whether a product also rejects unknown fields and tools has to be checked and tested, and not assumed. The gateway is a component like any other: LiteLLM itself was the target of a supply chain attack in March 2026 (ch. 3).
+  - The same is switched off a second time at the provider, where this is offered. In Anthropic's console, for example, an administrator can disable the fetching of pages ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)), the connection to MCP servers ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)) and images given by an address ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision)); the latter two are on by default. The two layers complement each other: the gateway also covers foreign accounts, the setting also covers requests that bypass the gateway with the company's key.
+  - If the agent needs a search, it gets one as a tool of its own, which checks the query. If the provider's search is used all the same, it runs in a step that has no private data (ch. 7).
+- What remains: the provider sees everything that is sent to the model. That is a question of the contract and of which data is sent at all (ch. 9). A model that you run yourself avoids this, but brings duties of its own (ch. 2).
+- Test it: send a request with a web search and one with an unknown key from the agent's environment. Both must fail. Repeat this when the provider brings out a new version of its interface.
+
+**Principle 2, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
 
 - Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
 - A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models.
@@ -66,9 +130,9 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - Isolation prevents a trifecta between agents, not inside one. A new agent that has all three links by itself is dangerous even with no connections, so each agent is checked on its own first.
 - Cost: more components, and more interfaces to maintain. Separate by data and purpose, not by every function.
 
-**Principle 2, at most two links per component.** Each agent declares in the inventory (ch. 17) which of the three it has. Code refuses to deploy one that declares all three. A component with two links is still able to do damage (ch. 3, operational harm).
+**Principle 3, at most two links per component.** Each agent declares in the inventory (ch. 17) which of the three it has. Code refuses to deploy one that declares all three. A component with two links is still able to do damage (ch. 3, operational harm).
 
-**Principle 3, labels travel with the data.** This is information-flow control, and it covers the connections that isolation has to leave open.
+**Principle 4, labels travel with the data.** This is information-flow control, and it covers the connections that isolation has to leave open.
 
 - Every value carries where it came from and who may read it; whatever is derived from it inherits the labels. CaMeL implements this in an interpreter that tracks dependencies between values and checks a policy before each tool call ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); ch. 6). Fides from Microsoft tracks confidentiality and integrity labels and enforces policies deterministically ([Costa et al.](https://arxiv.org/abs/2505.23643)).
 - Without such an interpreter, assume the coarse version: everything a model writes inherits the labels of everything in its context, because nobody can tell which part influenced the output.
@@ -77,7 +141,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - Only code that enforces a narrow format may remove a label, never a model.
 - Limits named by the CaMeL authors: somebody has to write and maintain the policies, side channels remain, and attacks that only change the text of an answer are out of scope ([Debenedetti et al.](https://arxiv.org/html/2503.18813)).
 
-**How the principles fit together:** isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.
+**How the principles fit together:** moving access into the tools creates the places where code can decide, isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.
 
 ### Ways to limit what an agent does
 
@@ -130,11 +194,12 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 
 #### Architecture: how to plan it
 
-- The whole chapter; in short: the model proposes, code decides, and connections are opened explicitly.
+- The whole chapter; in short: the model proposes, code decides, access lives in the tools, and connections are opened explicitly.
 
 #### Tools: what enforces and checks it
 
 - [Import Linter](https://import-linter.readthedocs.io/en/stable/) (Python), whose contracts forbid agent code to import the database client.
+- Network rules of the container or the cluster that close everything by default, and a test in CI that tries to reach an outside address from the agent's environment. It must fail.
 - The trifecta check in CI, a script of your own that reads the tool inventory (ch. 17).
 
 #### Agent: what to tell the coding agent
@@ -143,7 +208,9 @@ Rules to add to the instructions when the task concerns the architecture (how to
 
 ```
 - Do not import a database or HTTP client in agent code. Use the tool interface.
+- Do not give the agent's process a secret or a network permission. If it needs an ability, propose a tool with a fixed destination and narrow arguments.
 - Do not connect two agents directly or through a shared store. Propose a schema and ask.
+- Do not switch on tools on the model provider's side (search, page fetching, code execution, MCP connections). Propose them as a new way out and ask.
 - Register every new tool with its input and output schema, labels, limits and permitted steps.
 - Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
 ```
@@ -155,3 +222,4 @@ Questions for the control point (who checks what: ch. 11b):
 - Draw the data flow of the change. Does the drawing match the code?
 - Which agent becomes more powerful through this change, directly or through another agent?
 - Which rule of the change exists only in a prompt?
+- Does the agent really need to see this content, or would a result or a reference be enough?

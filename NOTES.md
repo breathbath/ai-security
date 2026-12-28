@@ -75,7 +75,7 @@ Ideas and decisions that do not belong to a single chapter.
 - Leaked secrets: "agent keymaster"
 - Misplaced trust of people: "approval avalanche", "AI security superbrain"
 - Runaway cost: "sky's the limit"; for the damage to other functions: "noisy neighbor"
-- Failures nobody notices: "self-surgeon"
+- Failures nobody notices: "self-leashed agent"
 - All risks: "deferred security", "security as an add-on" (Part I, as the opposite of the central idea)
 
 The catalog in Part IV holds the complete list.
@@ -88,7 +88,7 @@ The catalog in Part IV holds the complete list.
 | What the agent may do | excessive rights, harmful actions, code execution, runaway cost | "god agent", "Swiss Army knife", "open-ended tool", "sky's the limit", "noisy neighbor" |
 | What gets out | data theft, leaked secrets | "agent keymaster" |
 | Whom the agent is connected to | infection between agents, compromised components | "agent telegraph", "undercover agent", "gift horse" |
-| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "approval avalanche", "AI security superbrain", "self-surgeon" |
+| Who watches | the agent's own errors, misplaced trust of people, failures nobody notices | "approval avalanche", "AI security superbrain", "self-leashed agent" |
 
 Each group opens with a page that shows which anti-pattern leads to which risk. A risk chapter describes its anti-patterns briefly and links to the catalog.
 
@@ -189,7 +189,7 @@ To clarify before publication:
   - "Superbrain" was compared with "mastermind" and stays: a mastermind suggests an evil plan of the AI, while the mistake is made by the people who hand over security.
   - "Direct dependence on third parties" becomes "gift horse" (decision by the author). It covers everything from outside that becomes part of the agent, not only tools; installing such components is not criticized, only installing them unexamined. Content that the agent merely reads is kept apart, because it belongs to prompt injection.
   - "Human rubber stamp" becomes "approval avalanche" (decision by the author). An anti-pattern has to name a decision in the design, not the behavior of people: too many requests are the mistake, thoughtless approval is the consequence. Rejected: "human firewall", because a person who confirms critical actions is a recommended measure.
-  - "Self-modifying agent" becomes "self-surgeon" (idea and decision by the author). Rejected: images with a dog or a leash (an agent is a tool and not an animal, and the relation to people should not be drawn like this), "self-signed pass" (self-signed certificates have legitimate uses), "self-healing doctor" (self-healing is a good word in engineering).
+  - "Self-modifying agent" becomes "self-surgeon" (idea and decision by the author). Rejected: images with a dog or a leash (an agent is a tool and not an animal, and the relation to people should not be drawn like this), "self-signed pass" (self-signed certificates have legitimate uses), "self-healing doctor" (self-healing is a good word in engineering). Changed on 28 December 2026: "self-surgeon" becomes "self-leashed agent" (decision by the author), because the image of a surgeon operating on himself sounds cruel. The objection to the leash was weighed again: the name speaks of an agent and not of a dog, and the image shows the mistake directly, since a leash limits only if somebody else holds it.
   - "Unbounded agent" becomes "sky's the limit" (decision by the author): the usual praise turns ironic in the list. Rejected: images that not everybody knows, such as "sorcerer's apprentice" and "Autobahn".
   - "Shared resources with critical functions" becomes "noisy neighbor" (decision by the author), an established term from cloud computing, used here in a wider sense. Merging it with "sky's the limit" was considered and rejected: one is about consumption, the other about what is shared.
   - "Deferred security" stays (decision by the author): not every name has to be an image, if it is understood at once. Rejected: "locks come later".
@@ -210,3 +210,16 @@ To clarify before publication:
 - The OWASP list for LLM applications exists in a new edition of August 2026 with a different order. The table in ch. 3 and the overview in ch. 1b use it. Open: many references in the chapters still point to entries of 2025 (marked with the year); they have to be compared with the text of 2026 one by one before the identifiers are changed.
 - The OWASP texts are under the license CC BY-SA 4.0. Names and short summaries are no problem, but copying passages could oblige the book to use the same license, which does not fit the plan of a non-commercial license. So: summarize, do not copy. To be confirmed when the license is chosen.
 - Decision by the author: every recommended measure and tool carries the reservation that it works only in combination with others (rule in CLAUDE.md, principle in ch. 1). To do when each chapter is worked out: check every recommendation for a concrete statement of what it does not cover.
+
+## 28 December 2026: analyze the safety frameworks of model developers
+
+- Decision by the author: the published frameworks of Anthropic, OpenAI, Google DeepMind and Meta (links in ch. 19 and `SOURCES.md`) are recorded as sources and are to be analyzed one by one. So far only their versions, their purpose and parts of OpenAI's text have been checked.
+- Questions for the analysis: which risks and thresholds does each one name, above all for cyberattacks and for autonomous agents? What happens when a threshold is reached, and who decides? What is a firm commitment and what may the developer change by itself? Who checks from outside? Which security controls can a team that builds agents adopt (ch. 8, 10, 16)? What do the frameworks leave to that team (ch. 5)?
+- Mistral is on the list too (decision by the author). No detailed public version of its framework was found; look again later, and until then use what others report about it.
+- The published safety reports of the developers are to be read as well (decision by the author): system cards, risk reports, reports on misalignment (list in ch. 19). Order proposed: OpenAI's reports on misalignment first, because they describe real behavior of agents; then the parts of the system cards on prompt injection and agents. For each: what was tested, how, with what result, and which chapter it belongs to.
+- The recommendations of the providers for secure work with their models are to be compared with each other and with the book (decision by the author; first overview in ch. 5): what do all of them say, where do they contradict each other, what is missing in the book?
+- Chinese sources on risks are to be analyzed as well (idea by the author). Order proposed: the TC260 practice guide on deploying agents, the appendix on agents in Framework 3.0, the list of 11 risks, then the framework of Shanghai AI Laboratory. Compare the lists with OWASP (ch. 3): which risks are missing on either side? Check quotations with somebody who reads Chinese, because the summaries rest on machine translation.
+- Compare them with what the law requires (ch. 19). Still to be read in the original: the text of California's SB 53, which could not be opened.
+- First pass over all of these sources (decision by the author: all in parallel). Known risks received links to the developers, laws and Chinese standards at the existing recommendations; risks that were missing received chapters of their own (4d to 4h). Read only in part, because the documents are long: the system cards of Anthropic and OpenAI, the reports of Google DeepMind and Meta, Anthropic's risk report. Of OpenAI's 29 reports on misalignment ten were read.
+- The author considers Chinese sources a strength of the book, because few Western readers look at them. Qualified: OWASP published its list for agents in December 2025, before the TC260 documents on agents of 2026, so the book does not claim that China was first. Where the Chinese guidance goes further is the end of an agent's life (ch. 4g).
+- Open: the special commitment on agents that the Chinese industry alliance started in February 2026 (only a news report was found, not the text); a commitment on GEO from the same meeting, which concerns GEO poisoning (ch. 3).

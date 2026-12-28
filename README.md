@@ -63,6 +63,14 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 - [Ch. 4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 - [Ch. 4b. Training-related model risks](chapters/04b-training-risks.md)
 - [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
+- [Ch. 4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
+- [Ch. 4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
+- [Ch. 4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
+- [Ch. 4g. Forgotten agents: the end of the life cycle](chapters/04g-forgotten-agents.md)
+- [Ch. 4h. The weaker model in the background](chapters/04h-forced-fallback.md)
+- [Ch. 4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
+- [Ch. 4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
+- [Ch. 4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
 
 ### Part III. Defense
 
@@ -72,13 +80,14 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 - [Ch. 7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
 - [Ch. 8. Agent containment mechanisms](chapters/08-containment.md)
+- [Ch. 8a. Agent hardening: removing what the task does not need](chapters/08a-agent-hardening.md)
 - [Ch. 9. Data protection](chapters/09-data-protection.md)
 - [Ch. 10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 - [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
 - [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
 - [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
-  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-surgeon", "Sky's the limit", "Noisy neighbor", "Deferred security", "Security as an add-on"
+  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-leashed agent", "Sky's the limit", "Noisy neighbor", "Dev harness in prod", "Deferred security", "Security as an add-on"
   - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
@@ -105,3 +114,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 ### Part VIII. Cookbook: a practical guide for developers
 
 - [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
+
+### Part IX. Self-assessment
+
+- [Ch. 21. Security questionnaire for agents](chapters/21-security-questionnaire.md)

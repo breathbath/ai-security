@@ -10,6 +10,7 @@ part: "Part III. Defense"
 ## Outline
 
 **The essence:** the agent only plans: it outputs a structured plan with tool calls and arguments; a deterministic checker compares the plan against policy and approves or rejects it; an executor without AI carries out the plan; a human confirms anything critical.
+The confirmation by a person is supported by the developers ([OpenAI, agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety)) and, for high-risk systems, by law: Art. 14 of the EU AI Act requires effective oversight and at the same time warns of the tendency to rely too much on the output ([EU AI Act](https://artificialintelligenceact.eu/article/14/)). The second half matters for the design: a click on "OK" is not oversight if the person cannot see what will happen.
 
 **Why a plan rather than checking each step:** you know in advance what will happen. Checking a single action cannot see the previous ones; you need a graph in which the set of tools narrows as the process moves forward.
 
@@ -21,7 +22,7 @@ part: "Part III. Defense"
 - General rule for labeled data: wherever the agent touches a field an outsider could have written (user input, an email, a web page, a review, a log, a third-party API response), that field is quarantined. A model without tools reads it and returns only a structure that code validates (Dual LLM, ch. 6).
 - If the model generates new steps inside the plan, that is a sub-plan, and it goes through the same check.
 - Types of checks: per step, on input, on output, on a model call, and of the whole plan (repeated on every change; rejects loops and infeasible plans).
-- The provider's server-side tools (search and the like; e.g. the [web search tool that Anthropic runs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)) are an external step; the defense is to filter what goes into them.
+- The provider's server-side tools (search and the like; e.g. the [web search tool that Anthropic runs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool)) are an external step; the defense is to filter what goes into them. Switch off the ones that are not needed, at a gateway and at the provider (ch. 12a, principle 1).
 
 * News (University of Florida, [Help Net Security, 7 Dec 2026](https://www.helpnetsecurity.com/2026/12/07/research-ai-agent-prompt-injection/); paper: [Islam et al.](https://arxiv.org/abs/2612.04309)): models that refuse a request in chat carry it out when it appears in a plan, a system prompt or an approval note. In this scheme the plan is executed by deterministic code (a graph), not by the model, so this does not apply. Paths to the plan and the prompt include an insider and unauthorized access to where they are stored; the article also names a compromised orchestration tool, a poisoned memory store and an upstream agent whose output becomes the plan. Open question: which of these paths does the deterministic plan check actually close?
 

@@ -5,7 +5,7 @@ part: "Part IV. Application areas"
 ---
 # 13. Coding agent security
 
-Coding agents read, write and run code with the developer's permissions, which makes them a powerful target. This chapter covers how to isolate them and the attacks specific to them.
+Coding agents read, write and run code with the developer's permissions, which makes them a powerful target. This chapter covers how to isolate them and the attacks specific to them. It does not apply to agents that run in production as part of an application: their rules are stricter, because they need neither a shell nor free access to files (comparison: ch. 12; design: ch. 12a).
 
 ## Outline
 
@@ -17,6 +17,10 @@ Coding agents read, write and run code with the developer's permissions, which m
 - The agent's user has no sudo and no access to the server's folder; don't rely solely on Claude Code's built-in sandbox (it covers shell commands; hooks and local MCP servers run outside it with the user's access: [Claude Code docs](https://code.claude.com/docs/en/sandboxing)).
 - Layers: 1) the agent has no accessible secrets — the server's tools use them for specific actions; 2) output filtering (masking strings that look like secrets); 3) an allowlist of actions, e.g. CloudWatch logs, reading Kubernetes resources, no tool that hands out keys; monitoring with plain code on the server; later, confirmation via an external channel, e.g. a Telegram bot.
 - Build up layer by layer rather than closing everything at once.
+- What the developers of coding agents recommend: Mistral reserves automatic approval for disposable environments and advises against it on machines with SSH keys or cloud credentials ([Mistral](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)). Anthropic describes containers without a network, with code mounted read-only and a proxy for the few permitted addresses ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)). DeepSeek advises a disposable virtual machine or container for its own tool, which has not been audited ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)).
+- Why approval alone is not enough (September 2026): in Mistral Vibe six vulnerabilities allowed specially written shell commands to run without the expected question, because the check did not cover all ways of writing a command. Planted instructions in content the agent reads could trigger them. Version 2.25.4 fixes this ([Mistral](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities)). An approval that analyzes the text of a command is a filter; the limit is set by the sandbox and the rights of the user account.
+- The program around the model has to pass a security control itself before it is used, whoever made it. Its corrections do not move along when a team changes to another program, so the protection that counts lies below it: ch. 4i.
+- Run the coding agent under a user of its own or in a container, not under your own account. Otherwise it can as a rule read the environment variables and open files of your other programs, without administrator rights: ch. 4j.
 
 ### Attacks specific to coding agents
 

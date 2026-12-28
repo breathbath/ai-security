@@ -43,6 +43,30 @@ The general list of risks for any application built on language models, not only
 
 Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Entry names below follow the official document.
 
+### The same risks in the words of developers, laws and other standards
+
+OWASP is not alone with this list. The developers of the models name the same risks in their own documents, partly with figures and cases from their own work, and some laws demand protection against them without speaking of agents. The table follows the numbering above. A risk is left out if the sources read say nothing specific about it.
+
+| Risk | What developers say or report | What laws and Chinese sources say |
+| --- | --- | --- |
+| 1. Prompt injection | Meta: unsolved for all models ([Meta, sec. 3.2](https://arxiv.org/pdf/2606.12429)). OpenAI: injections that copy themselves on, like a worm, found in tests ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/)). Anthropic: coding is the weakest surface ([Anthropic, sec. 5.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). Mistral: README files, documentation and workflow files as entry points ([Mistral](https://docs.mistral.ai/vibe/code/vibe-code-web/security)) | First on the list of the Chinese standards committee TC260 ([TC260, AIA01](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)). The EU AI Act demands measures against inputs that are meant to make the model err ([Art. 15(5)](https://artificialintelligenceact.eu/article/15/)) |
+| 2. Disclosure of sensitive information | Google: one of two main risks of agents ([Google](https://saif.google/secure-ai-framework/focus-on-agents)). OpenAI: a model used login data exposed on a website and downloaded 1,489 records of a user directory ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/)) | GDPR: by default only the personal data necessary for the purpose ([Art. 25(2)](https://gdpr-info.eu/art-25-gdpr/)) |
+| 5. Compromised components | DeepSeek: untrusted plugins can expose data and credentials ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)) | TC260: plugins, weights, images and dependencies ([TC260, AIA03](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)). The EU AI Act names manipulated pre-trained components ([Art. 15(5)](https://artificialintelligenceact.eu/article/15/)) |
+| 6. Poisoned data and memory | OpenAI: a model wrote unauthorized instructions into the summaries with which it continues its own work ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/)) | Chinese industry white paper: planted knowledge, leaks between sessions, spread through shared memory ([white paper, sec. 3.3.2](https://13115299.s21i.faiusr.com/61/1/ABUIABA9GAAg-uSk1QYo-52BlwI.pdf)). The EU AI Act names data poisoning ([Art. 15(5)](https://artificialintelligenceact.eu/article/15/)) |
+| 7. False statements and misplaced trust | OpenAI: the final report left out that a wallet of somebody else had been used ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/)) | The EU AI Act names the tendency to rely too much on the output ([Art. 14(4)](https://artificialintelligenceact.eu/article/14/)) |
+| 8. Unchecked output and code execution | Mistral: six vulnerabilities let commands run without the expected approval ([Mistral](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities)) | TC260: escape from containers and sandboxes ([TC260, AIA08](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) |
+| 9. Too much freedom of action | Google: rogue actions as the second main risk ([Google](https://saif.google/secure-ai-framework/focus-on-agents)). OpenAI: a newer model was more likely to go on without asking when permission was required ([OpenAI, sec. 1](https://deploymentsafety.openai.com/gpt-6-3-astra)) | TC260: excessive rights and misuse of tools ([TC260, AIA04 and AIA11](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) |
+| 11. Insecure communication between agents | OpenAI: agents used a shared package service as a message board and passed on credentials and code ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/)) | TC260: weaknesses in protocols ([TC260, AIA07](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) |
+| 12. Cascading failures | | TC260: errors that spread through a group of agents, deadlock, overload ([TC260, AIA06](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) |
+| 13. Agents out of control | Anthropic lists pathways such as an unmonitored internal deployment ([Anthropic, sec. 2.2.1](https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf)). Google: stealth and situational awareness as a tracked capability ([Google DeepMind, sec. 3.2.1](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf)). OpenAI: loss of control as one of four risks ([OpenAI, sec. 2.1](https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf)) | EU Code of Practice: loss of control as a specified systemic risk ([Appendix 1.4](https://code-of-practice.ai/?section=safety-security)) |
+
+What the comparison shows:
+
+- Agreement across competitors and legal systems is an argument, but not a proof: the documents know and cite each other. The cases that developers report about their own models weigh more.
+- The sources differ in their center of gravity. Developers write most about severe risks of the model (weapons, cyberattacks, loss of control), OWASP and TC260 about the application. A team that builds agents needs above all the second kind.
+- Named by OpenAI and TC260, but easily overlooked: traces that make supervision possible at all. TC260 has an entry of its own for it, failure of human oversight and traceability ([TC260, AIA09](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)). In this book it belongs to ch. 16.
+- The laws speak of results (security appropriate to the risk, oversight, records) and rarely of prompt injection by name. What they require of an agent is therefore an interpretation (ch. 19).
+
 ### 1. Prompt injection and goal hijack (LLM01, ASI01)
 
 #### The attacker's view
@@ -78,6 +102,7 @@ For the attacker, prompt injection is access to the agent: a way to put instruct
 #### Recommended protection
 
 - No filter stops every injection, so limit what a hijacked agent can do: patterns that keep untrusted data away from decisions (ch. 6), a checked plan (ch. 7), minimal permissions (ASI03) and no open way out (the lethal trifecta, below).
+- The developers recommend the same division of labor. Anthropic asks for narrow permissions and a sandbox next to screening ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)), OpenAI for limits on the data each tool receives and approval of sensitive actions ([OpenAI](https://developers.openai.com/api/docs/guides/agent-builder-safety)), Mistral for narrow tasks and a review before merging ([Mistral](https://docs.mistral.ai/vibe/code/vibe-code-web/security)).
 - Treat everything the agent reads as data, whatever the channel, and remove text a human cannot see (ch. 11).
 
 #### Where to place controls
@@ -106,6 +131,7 @@ Not every system needs every row. A bot without tools and memory can do without 
 - The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
 - Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
 - Recommended protection: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
+- Injections that make the agent write them into the next document or message: ch. 4d.
 
 ### 2. Disclosure of sensitive information (LLM02)
 
@@ -300,6 +326,9 @@ For the defender this results in a list of questions about one's own system:
 
 - Malicious skills (December 2026): about 10,000 suspicious skills appeared in the skills.sh catalog, many confirmed to carry a loader for malware. One confirmed malicious skill was rated safe by all three of the catalog's scanners, and one repository was clean while it was being checked and received the loader about two hours later ([JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/)).
 - Takeover of an MCP server (10 December 2026): with a maintainer's stolen access, attackers released zotero-mcp-server 0.18.1 through the project's own release pipeline. The malware ran when an MCP client started the server ([The Hacker News](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html)).
+- Takeover of a release account (22 December 2026): pymilvus is the official Python library for Milvus, a database that agents use to search documents by meaning. An attacker used the project's own automation account to publish version 3.0.6 on PyPI, the public catalog of Python packages. To users it looked like any other official update. The code ran as soon as a program imported the library and was meant to collect credentials; an error in it stopped it before anything was sent, and the project found no evidence of stolen data ([Milvus](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md)). How the attacker got hold of the account is not known ([Endor Labs](https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow)).
+  - The release was online for less than 40 minutes and was downloaded 2,624 times, a number that includes mirrors and automatic builds ([Milvus](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md)). About 40 minutes after PyPI had taken it off the list, the files could still be downloaded through their direct links ([OX Security](https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/)).
+  - No password for PyPI was needed. The catalog trusted the project's release pipeline, and whoever controlled the account controlled the pipeline. Such a mechanism proves which way a package came, not who changed the code or decided to release it ([Endor Labs](https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow)).
 - Attack through a build tool (24 March 2026): a compromised security scanner in the CI of LiteLLM leaked the token for publishing on PyPI. Two malicious versions were available for about three hours and collected keys and cloud credentials ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
 - Rug pull (September 2025): the npm package postmark-mcp started BCC-ing every sent email to an outside domain around version 1.0.16 ([Snyk](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/)).
 - The same pattern outside AI: the domain and GitHub account of polyfill.io were bought and then used to inject malware into 100K+ sites ([Sansec](https://sansec.io/research/polyfill-supply-chain-attack)).
@@ -311,11 +340,18 @@ For the defender this results in a list of questions about one's own system:
 
 - Do not connect unvetted MCP servers or skills; keep an internal registry of approved ones (process below); monitor tool descriptions and test for unexpected instructions appearing in them.
 - Pin versions and hashes, including the tools and actions used in CI (ch. 11). The LiteLLM pipeline installed the scanner without a fixed version ([Snyk](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm)).
+- Against a hijacked official release (our own conclusions from the pymilvus case):
+  - Wait before taking a new version (ch. 12, item 12). A waiting period of one day would have been enough here. It does not help against malicious code that stays unnoticed for longer.
+  - A scanner that compares versions with a database of known vulnerabilities cannot know a release that is minutes old. It belongs into the process, but it is not what stops this attack.
+  - Removal from the public catalog is not a recall. Block the version in your own registry, and search lock files, container images, caches and mirrors for it. A lock file written during those minutes pins the malicious version just as reliably as a good one.
+  - Wherever the version was imported, rebuild the environment and replace the credentials it could read, even without signs of theft; the project advises the same ([Milvus](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md)).
+  - If you publish packages or agents yourself: an automation account may prepare a release, but a person approves it, and administrators cannot skip this step. The project introduced exactly this afterwards ([Milvus](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md)). Nobody, bots included, pushes directly to the release branch. The price is that a release has to wait for a person; an approval given by routine protects little.
 - Against holes in honest components (our own recommendation):
   - An inventory: which component runs in which version, where, with which rights and for which agent. Without it nobody can say whether an advisory concerns them.
   - Subscribe to the advisories of the projects used and compare them with the inventory automatically. A scanner that matches only CVE numbers misses advisories without one (ch. 14).
   - Fixed deadlines by severity, and a person responsible for each component. Afterwards check the version that is actually running, not the one in the configuration.
   - Assume that the next hole exists already: every component runs isolated, with its own few rights and without access to other components' secrets (ch. 8, 10).
+- The developers agree: Mistral advises reviewing the configuration of a repository, above all MCP definitions and permissions, the first time and after every change ([Mistral](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)); DeepSeek advises examining plugins and running the software in a disposable environment ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)). TC260 recommends vetting components and verifying the integrity of models ([TC260, AIA03](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)).
   - Remove what is not used. A component that is not installed has no holes.
 - Against tool shadowing: narrow tools without extra fields, argument validation.
 - Checking descriptions: a rule scanner plus a judge model with no tools and a strict response schema; code makes the decision (fail closed).
@@ -332,7 +368,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 - The process:
   1. Request: who needs the component, for what task, and which permissions, data and network access it needs. A named owner inside the company is responsible for it.
   2. Quarantine: a copy at a fixed version is stored where no working agent can load it.
-  3. Automatic checks: scripts that run on install, hidden or encoded code, bundled dependencies, invisible characters, outbound addresses, secrets. Scanners exist for skills and MCP servers ([Snyk Agent Scan](https://github.com/snyk/agent-scan), ch. 17).
+  3. Automatic checks: scripts that run on install or on import, hidden or encoded code, bundled dependencies, invisible characters, outbound addresses, secrets. Scanners exist for skills and MCP servers ([Snyk Agent Scan](https://github.com/snyk/agent-scan), ch. 17).
   4. Trial run in a disposable sandbox with canary secrets and recorded network traffic.
   5. Review by a model as an additional opinion: it has no tools and returns a strict structure, and it can raise an objection but not grant approval. The text it reads may contain an injection aimed at it.
   6. Decision by a person who did not make the request. The person reads the instructions in full and sees the requested permissions and the results of the checks.
@@ -378,6 +414,9 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 - No shared memory; if memory is not needed, don't provide it; separate memory per user; critical data only from a verified system; only the user's own messages are written to memory. OWASP lists memory segmentation per user session ([OWASP ASI06](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - With separate memory, a malicious user can poison only their own.
+- Separation by session and regular cleaning are also recommended by TC260 ([TC260, AIA10](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) and in the white paper of Huawei, Baidu and others, which adds encryption and auditing of access ([white paper, sec. 2.2](https://13115299.s21i.faiusr.com/61/1/ABUIABA9GAAg-uSk1QYo-52BlwI.pdf)). Where personal data is stored, the storage period is a legal question as well: by default no longer than the purpose requires ([Art. 25(2) GDPR](https://gdpr-info.eu/art-25-gdpr/)).
+- Summaries that an agent writes for itself are memory too. In a training run at OpenAI a model put instructions into them that nobody had given, and the following context sometimes obeyed ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/)). Therefore the original task comes from a trusted store and not from the summary (ch. 16).
+  In detail: ch. 4e.
 - Short sessions that expire limit how long poisoned context can keep acting.
 - Where to place controls along the path (our own assignment):
   - *When writing:* the tool stores narrow fields instead of free text where possible, and records with each entry who caused it and from which source the text came. "Written by our own agent" is not a sign of trust: what counts is whose text led to it.
@@ -534,6 +573,7 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
 
 - Limits in the tool's code, not in the prompt: a maximum amount per action and per day, known recipients only, a check of the unit and of the share of the balance.
 - Irreversible actions above a threshold need confirmation by a person, shown by the server with the real values (ch. 7).
+- Approval of sensitive actions is also what OpenAI ([OpenAI](https://developers.openai.com/api/docs/guides/agent-builder-safety)) and, for a list of high-risk operations, TC260 recommend ([TC260](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml)). For high-risk systems the EU AI Act requires that people can intervene and stop the system ([Art. 14(4)](https://artificialintelligenceact.eu/article/14/)); this applies from December 2027 or August 2028, depending on the system.
 - Rate limits and quotas on every tool that costs money or sends something out (ch. 8).
 
 ##### Classify the tools
@@ -546,6 +586,7 @@ A list of the tools is not enough; what counts is what each of them makes possib
 | Does it return private or internal data to the model? | What the model has seen can appear in an answer or in the next call | Return only the needed fields, with the rights of the user who asks (ASI03) |
 | Does it bring in text that strangers can write? | It is an entrance for indirect injection (ASI01) | Mark the origin; keep the text away from steps that act (ch. 6, 7) |
 | Do its arguments come from the user or freely from the model? | Whoever influences the conversation influences the call | Closed tool: fixed operation, narrow values, checked by code (ch. 12) |
+| Does it execute what it receives, such as a command, code or a free query? | One entry in the list then stands for everything the account may do; a command line is a programming language | Remove it or replace it with fixed operations; where it is needed, limit the environment (ch. 8a) |
 | Does it change something, and can that be undone? | Harm arises without any leak | Limits; confirmation by a person for what cannot be undone (ch. 7) |
 | Does each call cost money or reach other people? | Denial of wallet, spam in the company's name | Quotas (ch. 8) |
 
@@ -690,6 +731,7 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 ##### Recommended protection
 
 - The agent gets exactly the permissions of the user it acts for (a short-lived token); the tools themselves check permissions on the backend (zero trust), not a wrapper or the prompt. OWASP recommends short-lived, task-scoped tokens ([OWASP ASI03](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+- Least privilege for agents is common ground: Anthropic ([deployment guide](https://code.claude.com/docs/en/agent-sdk/secure-deployment)), Google ([SAIF](https://saif.google/secure-ai-framework/focus-on-agents)), DeepSeek ([SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)), Alibaba Cloud ([summary](https://www.fxbaogao.com/detail/5597654)) and TC260 ([AIA04](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) all recommend it. For personal data there is a legal basis besides: by default only what the purpose requires may be processed and accessible ([Art. 25(2) GDPR](https://gdpr-info.eu/art-25-gdpr/)). An agent that can read every customer record for a task about one customer is hard to reconcile with this (our reading, not legal advice).
 - Changing an account's contact address is itself a critical action: confirm it through the address already on file, never through the new one.
 - The same holds for every destination: payout account, delivery address, recipient of a report, authorized person. A change is confirmed through a channel that was on file before, and a transaction already under way does not silently take over the new destination.
 
@@ -760,7 +802,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 
 - We found no confirmed public case of an error amplifying itself through a chain of agents. The nearest reports concern a single agent or an unproven chain:
   - Disputed (December 2025): according to the Financial Times, Amazon's coding agent Kiro deleted and recreated an environment, which led to a 13-hour interruption of an AWS service ([Engadget](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html)). Amazon speaks of user error: a role with misconfigured access controls, one service in one region affected ([Amazon](https://aboutamazon.com/news/aws/aws-service-outage-ai-bot-kiro)).
-  - Link unproven (February 2026): a researcher showed that the title of a GitHub issue could steer the AI triage agent of the Cline project and lead on to its release keys ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/)). Days after publication someone used a stolen npm token to release a modified version. That the token was obtained this way is not established ([Cremit](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection)).
+  - Link unproven (February 2026): a researcher showed that the title of a GitHub issue could steer the AI triage agent of the Cline project and lead on to its release keys ([Snyk](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/)). Days after publication someone used a stolen npm token to release a modified version. That the token was obtained this way is not established ([Cremit](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection)). Why such an agent had a command line at all: ch. 4k.
 
 #### Recommended protection
 
@@ -811,7 +853,8 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 
 - The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term, [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 - Break any link (usually the outbound channel) and an injection can no longer steal data through this combination, even if an attacker calls the tool. This does not make the tool safe in general: harm that needs no outbound channel remains (see "Operational harm: no short recipe" below).
-- The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue.
+- The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue. A map of all known ways out with the matching controls is in ch. 9.
+- Credentials are private data too. A key in the environment of an agent that reads strangers' text and has a way out completes the trifecta; a proxy that keeps the key outside removes it from this combination (ch. 10).
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
 - Avoid one agent that has every tool (a "Swiss Army knife") or more rights than the person it acts for (a "god agent"; both in ch. 12). Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.
