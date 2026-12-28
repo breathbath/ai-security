@@ -532,6 +532,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
+- [From Individual to Society: A Survey on Social Simulation Driven by Large Language Model-based Agents](https://arxiv.org/pdf/2412.03563) — Mou et al., arXiv, December 2024
+- [Tools: agents as tools](https://openai.github.io/openai-agents-python/tools/) — OpenAI Agents SDK documentation
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
