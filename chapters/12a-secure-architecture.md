@@ -32,7 +32,7 @@ Four questions help with the decision:
 - Who writes to it or supplies the texts that it reads? The more strangers, the higher the price of its freedom.
 - Would you still build it if you had to operate, watch and secure it for years?
 
-There are good reasons for an agent: tasks with many unforeseeable cases, rules that can hardly be written down completely, searches in which each finding determines the next step. "Others have one too" and "the coding assistant works so well" are not among them (ch. 12, "dev harness in prod"). The decision also need not cover the whole application. Often one step needs an agent, and the rest remains ordinary code.
+There are good reasons for an agent: tasks with many unforeseeable cases, rules that can hardly be written down completely, searches in which each finding determines the next step. "An agent is simply better" is not among them. Better at what, and compared with what? The sentence becomes a reason only when it names the task and the simpler solution that was tried and did not suffice, for example: "The fixed course recognizes the subject of seven out of ten letters, the other three need a search in several systems." Then it can be examined, and often it turns out that only this remainder needs an agent. "Others have one too" and "the coding assistant works so well" are no reasons either (ch. 12, "dev harness in prod"). The decision also need not cover the whole application. Often one step needs an agent, and the rest remains ordinary code.
 
 One caution applies to the simpler solutions: their advantage is lost if the program carries out the answer of the model unchecked, for example runs it as code or as a database query. Then there is no agent, but the model acts all the same.
 
