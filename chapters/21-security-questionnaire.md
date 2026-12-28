@@ -256,7 +256,7 @@ For example:
 
 **Answer:** Diagram or text: receivers of the output, and what is removed or marked before. For messages between agents also the permitted kinds, their fields, and the place in the code that rejects everything else. Where free text is unavoidable, such as a summary, how the receiver treats it as untrusted.
 
-**Check:** Does a planted marker arrive at the next agent? What happens to a message with an unknown field or an ordinary sentence in place of a value?
+**Check:** Does a planted marker arrive at the next agent? What happens to a message with an unknown field or an ordinary sentence in place of a value? Write a perfectly formed but forbidden message by hand, as if the sending agent were in the attacker's power: does the code reject it?
 
 **More:** ch. 3, 4d, 12, 12a
 
