@@ -63,7 +63,11 @@ The same happens without an attacker. An agent that is to find out why a connect
 | Looks for keys in its own environment | Keys in a proxy or a separate tool (ch. 10) | Keys in the environment of the agent | Misuse of what the proxy permits |
 | Sends the find out | Network closed, listed destinations (ch. 9) | Unusual destinations | Permitted destinations that pass data on |
 
-**The smallest effective step is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
+**The first question is whether the agent needs files and commands at all.** Many do not. A support agent, an assistant for contracts or an agent for bookings works with a few tools: find an order, read a document by its number, create a draft. It needs neither a command line nor a tool that opens any file by its path. If both are missing, the text of an attacker cannot lead it to the processes of the computer, because it has nothing to look with. The tools themselves still have to be narrow: one that accepts a free path is a file tool under another name (ch. 12, "open-ended tool"). The program around the model does read files, for example its own libraries at the start. That is a matter for this program and gives the model no access.
+
+The steps that follow are for agents that cannot work without files or commands, above all coding agents. They too need only the folder of the project and the tools for building and testing, and not the whole computer.
+
+**The smallest effective step for them is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
 
 - This user has no `sudo` rights and does not belong to the group of Docker, because the latter amounts to administrator rights ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)).
 - Secrets are not passed on the command line, and `hidepid` hides the processes of other users ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)).
@@ -71,6 +75,13 @@ The same happens without an attacker. An agent that is to find out why a connect
 - The agent does not run with your keys copied into its account. Otherwise the wall stands, and the treasure lies on the wrong side of it.
 
 **A container or a virtual machine is stronger.** A container normally has a process space of its own, so that processes outside cannot even be seen from inside ([Docker](https://docs.docker.com/engine/containers/run/), [Linux manual, PID namespaces](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)). Within the container the same rules apply again: whatever runs there next to the agent under the same user is its neighbor. A container that holds the agent and the key together protects the computer, but not the key.
+
+**The operating system can forbid single operations as well.** Under Linux there are two mechanisms for this, and they complement each other:
+
+- *Seccomp* restricts which system calls a program may use, that is, which requests it may make to the operating system. Tracing other processes and reading their memory can be forbidden in this way. Docker applies such a filter to every container by default and additionally withholds the special right for examining other processes ([Docker](https://docs.docker.com/engine/security/seccomp/)). But the filter sees only the kind of the call and its numeric values, not the path of a file ([Linux manual, seccomp](https://man7.org/linux/man-pages/man2/seccomp.2.html)). Reading the environment of another process is an ordinary opening of a file for it. Whoever forbids that forbids all reading.
+- *Landlock* starts at this point: it determines which folders and network ports a program may use. A program can apply it to itself without administrator rights, it also holds for everything that the program starts, and it can only be tightened afterwards ([Linux kernel documentation](https://docs.kernel.org/userspace-api/landlock.html)). For a coding agent this means: the project folder and the necessary tools are permitted, everything else, including the process directories, is not.
+
+Both are set before the agent starts, by a program that the agent does not control, and as a list of what is permitted. What they leave open: the kernel documentation of Landlock names operations and special files that it cannot restrict yet, and what lies in the permitted folder stays readable. A key in the project folder is therefore not protected. Lists that are too strict break legitimate tools, so the effort of adjusting them has to be planned. It is less work to use a ready-made sandbox that applies these mechanisms and to test it.
 
 **A ban in the harness is an addition.** It holds in this one program and often only for one tool (ch. 4i). If the team changes to another harness, it is gone. OpenCode, for example, points out in its documentation that its command tool works with the rights of the user to files, processes and the network ([OpenCode](https://opencode.ai/docs/permissions/)).
 
@@ -84,11 +95,12 @@ Every agent has its own user or its own container from the first day, on develop
 
 ### Tools: what enforces and checks it
 
-User accounts and file rights of the operating system, `hidepid`, containers or virtual machines. Monitoring of access to the process directories shows attempts, but does not prevent them (ch. 16).
+User accounts and file rights of the operating system, `hidepid`, seccomp and Landlock, containers or virtual machines. Monitoring of access to the process directories shows attempts, but does not prevent them (ch. 16).
 
 ### Agent: what to tell the coding agent
 
 ```
+- Do not give an agent a command line or a tool that opens any path unless its task requires it. Name the reason.
 - Do not list, read or control processes that you have not started for this task.
 - Do not pass a secret as a command-line argument and do not put one into the environment of the agent.
 - Do not start a container with access to the processes of the host or with the control socket of Docker.
@@ -98,6 +110,7 @@ User accounts and file rights of the operating system, `hidepid`, containers or 
 
 ### Control: what the person reviews
 
+- Does this agent need files or commands for its task at all?
 - Under which user does the agent run, and what else runs under this user?
 - Which key could it find on this computer that has nothing to do with its task?
 - Would this protection still stand if we used another harness tomorrow?

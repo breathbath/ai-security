@@ -291,6 +291,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
 
+- [Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/) — Docker documentation
+- [Landlock: unprivileged access control](https://docs.kernel.org/userspace-api/landlock.html) — Linux kernel documentation
+- [seccomp(2)](https://man7.org/linux/man-pages/man2/seccomp.2.html) — Linux manual page
 - [The s1ngularity attack: When attackers prompt your AI agents to do their bidding](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/) — Okta, 7 October 2025
 - [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html) — Linux manual page
 - [proc(5)](https://man7.org/linux/man-pages/man5/proc.5.html) — Linux manual page
