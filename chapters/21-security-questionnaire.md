@@ -934,6 +934,8 @@ Signs:
 - the message has fixed fields, but one of them, such as "notes" or "instructions", takes any text and the receiver follows it;
 - nobody can list which kinds of messages exist;
 - the receiver cannot tell which agent sent a message and for which user;
+- the schema is not strict: it lets unknown or missing fields pass;
+- the check covers messages from other agents, but not what the agent fetches for itself, such as a comment on an order;
 - there is a schema, but it consists of one text field, or a framework generated it and nobody has read it;
 - no gate and no monitoring rule refers to a field of the message, because there are none;
 - the format itself counts as proof that a message is genuine;
