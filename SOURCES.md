@@ -289,6 +289,20 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
 - [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
 
+## [4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
+
+- [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html) — Linux manual page
+- [proc(5)](https://man7.org/linux/man-pages/man5/proc.5.html) — Linux manual page
+- [proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) — Linux manual page
+- [packet(7)](https://man7.org/linux/man-pages/man7/packet.7.html) — Linux manual page
+- [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html) — Linux manual page
+- [Running containers](https://docs.docker.com/engine/containers/run/) — Docker documentation
+- [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/) — Docker documentation
+- [Securing CI/CD in an agentic world: Claude Code Github action case](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/) — Microsoft, 5 June 2026
+- [3.3M Monthly Downloads: Official Milvus Python SDK Ships a Credential Stealer](https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/) — OX Security, 22 December 2026
+- [tj-actions changed-files through 45.0.7 allows remote attackers to discover secrets by reading actions logs (GHSA-mrrh-fwg8-r2c3)](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3) — OSV, March 2025
+- [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [Input and output AI guardrails, Model Studio](https://help.aliyun.com/zh/model-studio/content-security) — Alibaba Cloud documentation (in Chinese)

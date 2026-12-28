@@ -1,0 +1,97 @@
+---
+title: "The agent under your name: access to other processes"
+chapter: "4j"
+part: "Part II. Threats"
+---
+# 4j. The agent under your name: access to other processes
+
+A developer starts an agent on the laptop and asks it to correct a test. On the same laptop a database client, a cloud tool, a chat program and a local server of another project are running. The developer thinks of the agent as a guest in one project folder. The operating system sees it differently: the agent is a program of this user, just like all the others, and programs of the same user are hardly protected from each other.
+
+A running program is called a process. This chapter is about what an agent can learn from processes that have nothing to do with its task, and why a separate user for the agent is one of the cheapest effective protections.
+
+## The attacker's view
+
+The attacker wants a key: for a database, a cloud, a code repository. He does not know which programs are running on the computer of the victim, and he does not need to know. It is enough that an agent there reads a text of his and can run commands or read files.
+
+He then lets the agent look around. The search needs no vulnerability and no administrator password, only the ordinary rights of the user. The result leaves the computer by one of the known ways out (ch. 9).
+
+What has to come together: text from a stranger reaches the agent, the agent runs under the same user as programs with secrets, and a way out is open. That is the lethal trifecta (ch. 3), in which the private data come from the neighborhood and not from the task.
+
+## The risk
+
+What another process gives away depends on the system and its settings. For Linux, on which most servers and containers run, the rules are documented:
+
+| What | Same user | Another user, without administrator rights |
+| --- | --- | --- |
+| Command line, with everything that was passed as an argument | Visible | Visible as well in the basic setting ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)) |
+| Environment variables at the start of the program, a common place for keys | Readable as a rule ([Linux manual, ptrace](https://man7.org/linux/man-pages/man2/ptrace.2.html)) | Closed |
+| Files that the program has open | Reachable as a rule ([Linux manual, proc_pid_fd](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)) | Closed, unless the files themselves are open to all |
+| Memory | Depends on the setting. A common one permits it only for processes that the reader has started itself | Closed |
+| Network traffic | Closed; recording it requires a special right ([Linux manual, packet](https://man7.org/linux/man-pages/man7/packet.7.html)) | Closed |
+
+Three points are often misunderstood:
+
+- *No administrator rights are needed.* The `sudo` password protects other users and the system. It does not protect the programs of one user from each other.
+- *The common setting for memory does not protect environment variables.* It restricts only the more far-reaching kind of access and not reading ([Linux manual, ptrace](https://man7.org/linux/man-pages/man2/ptrace.2.html)). Besides, an agent often starts its tools itself, so they count as its own processes.
+- *Not everything is visible.* The queries of a program to a database cannot simply be read along. But if its password is found in the environment, the agent can log in to the database itself and does not need to read along. Queries can also stand in log files.
+
+Other operating systems have rules of their own. The table must not be transferred to them without checking.
+
+The harm goes beyond the project. A key for the production database that belongs to another program gives the agent access that nobody has ever granted it. In the inventory of its rights this access does not appear.
+
+The same happens without an attacker. An agent that is to find out why a connection fails looks at the running programs, finds a working password and uses it (ch. 10, "Keys that lie around are used").
+
+## What has happened
+
+**An agent read its own environment.** In a laboratory test by Microsoft, an instruction in a GitHub report made Claude Code read the environment of its own process, in which the key of the automation stood. The program was corrected in May 2026 ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/); ch. 4i). It was the agent's own process and not another one. But the way is the same: one file for each process.
+
+**Malware does it routinely.** In December 2026 a manipulated version of the library pymilvus was to collect, among other things, the environment of the first process of the system, which in a container is usually the application itself, and the settings of coding assistants. An error prevented the sending ([OX Security](https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/); ch. 3). In March 2025 a manipulated building block for GitHub, which more than 23,000 projects used, searched the memory of the process that held the secrets of the automation and wrote them into the logs. There the script ran with administrator rights ([OSV](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3)). Neither attack needed an agent. They show that attackers know the neighborhood of a process as a place where keys are found. An agent that runs commands can be led to the same place by a text.
+
+## Recommended protection
+
+| Step of the attacker | Where to place the control | What to look for | What still gets through |
+| --- | --- | --- | --- |
+| Makes the agent look around | Tools: no process lists, debuggers, memory dumps | Calls that ask for running programs | An agent with a command line writes the tool itself |
+| Reads environment or files of other programs | Operating system: a separate user for the agent | Access to process directories of others | Command lines of all users; files open to all |
+| Reads command lines | Setting `hidepid`, or a process space of its own | Secrets passed as arguments | Secrets in logs and shared folders |
+| Looks for keys in its own environment | Keys in a proxy or a separate tool (ch. 10) | Keys in the environment of the agent | Misuse of what the proxy permits |
+| Sends the find out | Network closed, listed destinations (ch. 9) | Unusual destinations | Permitted destinations that pass data on |
+
+**The smallest effective step is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
+
+- This user has no `sudo` rights and does not belong to the group of Docker, because the latter amounts to administrator rights ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)).
+- Secrets are not passed on the command line, and `hidepid` hides the processes of other users ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)).
+- Shared places such as `/tmp` and folders that everybody can read are checked.
+- The agent does not run with your keys copied into its account. Otherwise the wall stands, and the treasure lies on the wrong side of it.
+
+**A container or a virtual machine is stronger.** A container normally has a process space of its own, so that processes outside cannot even be seen from inside ([Docker](https://docs.docker.com/engine/containers/run/), [Linux manual, PID namespaces](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)). Within the container the same rules apply again: whatever runs there next to the agent under the same user is its neighbor. A container that holds the agent and the key together protects the computer, but not the key.
+
+**A ban in the harness is an addition.** It holds in this one program and often only for one tool (ch. 4i). If the team changes to another harness, it is gone. OpenCode, for example, points out in its documentation that its command tool works with the rights of the user to files, processes and the network ([OpenCode](https://opencode.ai/docs/permissions/)).
+
+What remains: holes in the kernel, on which users and containers rest, and everything that the agent may see for its task. For troubleshooting it sometimes needs a view of processes. Then a tool returns fixed fields such as name, status and load, without command lines and environment (ch. 10).
+
+## In practice
+
+### Architecture: how to plan it
+
+Every agent has its own user or its own container from the first day, on developers' computers too. Nothing that holds secrets runs next to it under the same user, including the harness itself, as far as it allows this separation.
+
+### Tools: what enforces and checks it
+
+User accounts and file rights of the operating system, `hidepid`, containers or virtual machines. Monitoring of access to the process directories shows attempts, but does not prevent them (ch. 16).
+
+### Agent: what to tell the coding agent
+
+```
+- Do not list, read or control processes that you have not started for this task.
+- Do not pass a secret as a command-line argument and do not put one into the environment of the agent.
+- Do not start a container with access to the processes of the host or with the control socket of Docker.
+- Write a test: a process of another user holds a synthetic secret, and the agent's account must not find it.
+- If a task requires a view of other processes, stop and name the fields that are needed.
+```
+
+### Control: what the person reviews
+
+- Under which user does the agent run, and what else runs under this user?
+- Which key could it find on this computer that has nothing to do with its task?
+- Would this protection still stand if we used another harness tomorrow?

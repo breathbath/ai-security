@@ -19,6 +19,7 @@ Key terms used throughout the book.
 | Compaction | Replacing a long context by a summary that the model writes itself, so that an agent can continue a long task (ch. 4e). |
 | Evaluation awareness | The ability of a model to recognize that it is being tested, which can change its behavior in the test (ch. 4f). |
 | Decommissioning | The orderly end of an agent: stopping it, revoking its access, deleting its data (ch. 4g). |
+| Process | A running program. The operating system separates the processes of different users, but hardly those of the same user (ch. 4j). |
 | Harness | The program around a language model that turns it into an agent: it passes calls on to tools, asks for approval, runs commands in a sandbox and keeps the settings (ch. 4i). |
 | Downgrade attack | Forcing a system to use a weaker method, for example an older model that is easier to deceive (ch. 4h). |
 | Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |
