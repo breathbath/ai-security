@@ -124,7 +124,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 **Principle 2, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
 
 - Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
-- A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models.
+- A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models. Such a gateway needs the schema: fixed rules can check fields, but not the meaning of prose (ch. 12, "agent telegraph").
 - The gateway helps only if the format is narrow: a number, an ID, a value from a list. A single free-text field, for example "summary", carries an injection or private data through a perfectly valid message.
 - What breaks isolation unnoticed: a shared database, shared memory, a shared service account, a common log that another agent reads, a person who copies text from one agent to another. Two agents that write to and read from the same table are connected.
 - Isolation prevents a trifecta between agents, not inside one. A new agent that has all three links by itself is dangerous even with no connections, so each agent is checked on its own first.

@@ -23,6 +23,7 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Additionally: a sandbox agent with canary tokens, author context, link and domain reputation, shape anomalies.
 - Focus: free-text fields the agent reads (order notes, comments, addresses) — stored injection.
 - Also watch integration behavior: e.g. one suddenly downloads the entire customer base.
+- Messages between the agents of an application: if they have a fixed format, simple rules can watch them, such as the number of commands per agent and hour, amounts, unknown recipients and rejected messages. In prose only the uncertain methods above remain. The format is therefore also a decision about what can be monitored later (ch. 12, "agent telegraph").
 - This is early detection, not a guarantee.
 
 ### When the monitoring itself is an AI agent
