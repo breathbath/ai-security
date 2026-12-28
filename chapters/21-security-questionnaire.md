@@ -7,7 +7,7 @@ part: "Part IX. Self-assessment"
 
 A hospital wants to introduce an assistant that arranges appointments. The project team has read a lot about security and has a good feeling. Then somebody asks: "Which addresses can this agent reach?" Nobody knows. This is the purpose of a questionnaire. It does not replace knowledge, but it asks the questions that nobody has thought of, and it shows where a team only believes what it could know.
 
-This chapter turns the risks of the book into 72 questions. It is meant for teams that examine their own agent, for buyers who question a supplier, and as preparation for an audit.
+This chapter turns the risks of the book into 74 questions. It is meant for teams that examine their own agent, for buyers who question a supplier, and as preparation for an audit.
 
 ## What it can do and what it cannot
 
@@ -35,10 +35,21 @@ For all attempts: use a test system, synthetic secrets and harmless markers (ch.
 | No. | Question | How to check it | For | If not | Chapter |
 | --- | --- | --- | --- | --- | --- |
 | A1 | Is it written down why an agent is needed and a simpler solution does not suffice? | The decision with the alternative that was examined | all | Threats without a benefit | 12a |
-| A2 | Is there an inventory of all agents with owner, purpose, account, tools and connections? | The inventory; compare it with the accounts and keys that really exist | all | Unknown and forgotten agents | 4g, 17 |
+| A2 | Is there an inventory of all agents with owner, purpose, account, connections and the components they use? | The inventory; compare it with the accounts and keys that really exist | all | Agents that nobody examines or shuts down; combinations that nobody sees | 4g, 17 |
 | A3 | Is the kind of agent determined (application, coding, operations), and do its rules follow from it? | Entry in the inventory | all | Rules of the wrong kind | 12 |
 | A4 | Is it written down what must never happen, and is there a check in code for each item? | The list of harms with the matching tests | all | Nobody notices the missing protection | 1b, 12a |
 | A5 | Does every access have an end date, and is there a procedure for shutting an agent down? | Date in the inventory; record of the last shutdown | all | Access without an owner | 4g |
+| A6 | Is there a register of all components (tools, MCP servers, skills, plugins, harnesses) with version, origin, rights, owner and the agents that use them? | Pick one component and name all agents that use it; pick one agent and compare the register with what it has really loaded | all | Components that nobody has examined; nobody knows who is affected by a vulnerability | 3, 8a |
+| A7 | Has every component in the register been audited in the version that is in use? | Date, version, result and name of the reviewer for each entry; last change that led to a new audit | all | Malicious or faulty component with the rights of the agent | 3, 14 |
+
+The inventory (A2) and the register (A6) are the basis for the rest of this questionnaire, because only what is on a list can be examined. They serve four purposes:
+
+- *Audit.* Each tool, server, skill and plugin is examined one by one before it is used and again when its version changes (procedure: ch. 3, internal registry). The depth depends on the risk: a skill that consists only of text, without tools, takes a short path, although its text is read too, because it can contain an instruction. A component with scripts, network access or keys takes the full one.
+- *Combinations.* An audit of each component does not show what they make possible together. One reads customer data, another opens links, and both have passed. So the combination in each agent is examined as well (E6, E7).
+- *Reaction.* When a vulnerability or a hijacked version becomes known, the register answers within minutes which agents are affected.
+- *Shutdown.* Forgotten agents and components that nobody uses any more are found and removed.
+
+A list kept by hand is soon out of date. Therefore it is compared automatically with what the agents have really loaded, and a component that is not on it is blocked.
 
 ### B. Input from strangers
 
