@@ -45,7 +45,7 @@ Key terms used throughout the book.
 | "Poisoned well" | One long-term memory to which all agents or users write and from which all read without a check, so that a single planted entry reaches everybody. A term of this book. |
 | "Agent telegraph" | Agents exchanging free text without a defined structure and without a check, so that an injected instruction can travel from one to the next. A term of this book. |
 | "Undercover agent" | An agent disguised as a tool: it is connected as a tool and treated with the trust, rights and secrets of ordinary code, although it decides by itself and can be deceived. A term of this book. |
-| "Self-surgeon" | A self-modifying agent: it can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
+| "Self-leashed agent" | A self-modifying agent that holds its own leash: it can change what determines its own behavior: settings, permissions, system prompt, tools, tests or alerts. |
 | "Developer's twin" | A coding agent that runs in the developer's own account and can use all keys, logins and sessions found there. A term of this book. |
 | "Noisy neighbor" | An agent that shares accounts, quotas, queues or databases with functions that must not fail, so that its failure becomes theirs. In cloud computing the term stands for a customer who degrades a shared system for the others. |
 | "Sky's the limit" | An unbounded agent, that is, an agent whose design states no limits for the resources it uses, such as tokens, steps, tool calls, repetitions, computing power or money. A term of this book. |
