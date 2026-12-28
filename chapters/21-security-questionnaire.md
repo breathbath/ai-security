@@ -934,6 +934,8 @@ Signs:
 - the message has fixed fields, but one of them, such as "notes" or "instructions", takes any text and the receiver follows it;
 - nobody can list which kinds of messages exist;
 - the receiver cannot tell which agent sent a message and for which user;
+- the format itself counts as proof that a message is genuine;
+- the receiver looks for commands in a text, so that an email with a correctly written command would be enough;
 - the receiver acts without checking;
 - an agent without a certain right asks another one that has it.
 
