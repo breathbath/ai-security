@@ -31,7 +31,7 @@ If running commands is among the tools, the list of the other tools hardly matte
 
 The same applies to agents for other internal work. An agent for administration brings rights to change servers and accounts. An agent for monitoring brings a view of logs and of the structure of the system. It only reads, and yet it can tell a stranger how the system is protected.
 
-Two thinking traps lead there: "it works so well for programming" and "the extra tools do no harm" (ch. 2). The tests of the team confirm the first one, because they ask whether the assistant answers correctly, and not what else it could do.
+Two thinking traps lead there: "it works so well for programming" and "the extra tools do no harm" (explained in ch. 12, "dev harness in prod"). The tests of the team confirm the first one, because they ask whether the assistant answers correctly, and not what else it could do.
 
 The decision behind this risk is the anti-pattern "dev harness in prod" (ch. 12).
 
