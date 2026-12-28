@@ -4,6 +4,7 @@ Key terms used throughout the book.
 
 | English | Meaning |
 |---|---|
+| Credential proxy | A service between the agent and a resource that logs in on the agent's behalf. The agent never sees the key, but can still use everything the proxy permits (ch. 10). |
 | OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
 | Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
@@ -26,6 +27,7 @@ Key terms used throughout the book.
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
+| Workload identity | An identity for a program instead of a person. The program proves who it is and receives short-lived access in place of a permanent key (ch. 10). |
 | Zero-click attack | An attack that needs no action by the victim on the malicious content: no opening, no click. With an AI assistant, it is enough that the assistant retrieves the content while working on an ordinary request. |
 | Reconnaissance | The phase before an attack in which the attacker finds out how a system is built and protected. With an agent, often by questioning the agent itself. |
 | Need to know | Least privilege for information: the agent, like a person, gets only the knowledge its task requires. |

@@ -386,6 +386,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Art. 32 GDPR: Security of processing](https://gdpr-info.eu/art-32-gdpr/) — gdpr-info.eu
 - [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
 - [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
+- [DROP USER Statement](https://dev.mysql.com/doc/refman/8.4/en/drop-user.html) — MySQL 8.4 Reference Manual, Oracle
+- [Credentials and Secrets Management](https://docs.strongdm.com/concepts/security/credentials-and-secrets-management) — StrongDM documentation
+- [SPIFFE Overview](https://spiffe.io/docs/latest/spiffe-about/overview/) — SPIFFE
+- [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) — Google Cloud documentation
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
 - [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
 
