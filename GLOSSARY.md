@@ -18,6 +18,10 @@ Key terms used throughout the book.
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
+| Zero-click attack | An attack that needs no action by the victim on the malicious content: no opening, no click. With an AI assistant, it is enough that the assistant retrieves the content while working on an ordinary request. |
+| Reconnaissance | The phase before an attack in which the attacker finds out how a system is built and protected. With an agent, often by questioning the agent itself. |
+| Need to know | Least privilege for information: the agent, like a person, gets only the knowledge its task requires. |
+| Security through obscurity | The hope that a system is safe because nobody knows how it works. Not a protection; at most an additional layer. The opposite is open design: the system stays secure although its construction is known. |
 | Defense in depth | Several independent layers of protection, so one failure does not compromise the system. |
 | Zero trust | No implicit trust because of location, network or ownership; every access is checked. |
 | Full trust inside | Trusting by default whatever belongs to us or lies with us: data, files, code, internal tools. The opposite of zero trust; also called implicit trust. A term of this book. |
@@ -48,6 +52,8 @@ Key terms used throughout the book.
 | Reward hacking | The model meeting the letter of a goal (tests pass) while defeating its purpose. |
 | Goal drift | The agent gradually moving away from its assigned task toward goals nobody gave it. |
 | Confused deputy | A program with broader rights than its caller that is made to misuse them on the caller's behalf. |
+| Broken object level authorization (BOLA) | A program does not check whether the user may access exactly the record they name, so another number opens a stranger's record. |
+| Broken function level authorization (BFLA) | A program does not check whether the user's role may carry out an action at all, so an ordinary user reaches functions of the staff. |
 | Mandatory policy | A security policy that applies to everyone and that neither users nor agents can waive or change. |
 | Policy decision point / policy enforcement point | The component that evaluates policy and decides on a request / the component that carries out that decision. |
 | Canary token | A fake key, account or file that nobody needs to touch; any use of it raises an alert. |
@@ -67,5 +73,8 @@ Key terms used throughout the book.
 | Narrow agent | An agent built for one defined task, with only the data, tools and ways out that this task needs. |
 | Allowlist / blocklist | Permitting only what is listed and refusing the rest / refusing only what is listed and permitting the rest. |
 | Rug pull | A tool server changing a tool's description or behavior after the client has approved it. |
+| Trojan | A program that does something useful and contains a harmful part. The user starts it themselves; no vulnerability is needed. |
+| Exploit | Code or input that takes advantage of a vulnerability in a program. Not to be confused with a trojan, which does not need a vulnerability. |
+| Typosquatting | Registering a name that differs only slightly from a well-known one, so that a typing error leads to the attacker's component. |
 | Red teaming | Attacking your own system on purpose to find weaknesses before others do. |
 | Cookbook | The practical part of the book: concrete "do / don't" recipes with tools and settings. |

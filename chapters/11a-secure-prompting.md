@@ -23,6 +23,7 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
 - Against sycophancy: policy beats the request, don't give in under pressure, state problems directly.
 - Sensitive things nobody mentioned (accounts, addresses, secrets, permissions): describe them and ask.
 - Don't put secrets or internal addresses in it ([OWASP LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/): credentials and connection strings must not be in the system prompt, and the prompt must not be treated as a security control).
+- Don't describe the controls in it: no thresholds, no names of checks, no explanation of how the agent is monitored. The agent gets the public version of a rule and the result of the check (need to know, ch. 4c).
 - Duplicate permissions and business rules in the tool code.
 - Test for prompt extraction and rule bypass (ch. 17).
 
@@ -52,7 +53,6 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
 - What is known about it:
   - For documents in a knowledge base, such split attacks have been shown: passages that look harmless one by one and mislead the model when they are retrieved together, with a success rate above 80%, past defenses that examine documents individually ([Zhang et al.](https://arxiv.org/pdf/2609.16818)).
   - Prompts in a writable store are a real target. In February 2026 a security firm's agent obtained read and write access to the production database of McKinsey's internal assistant ([The Decoder](https://the-decoder.com/an-ai-agent-hacked-mckinseys-internal-ai-platform-in-two-hours-using-a-decades-old-technique/)); a commentator speaks of 95 system prompts that could have been changed ([The Stack](https://www.thestack.technology/mckinsey-ai-agent-hacked-lilli/)). No change of a prompt was reported.
-  - A real case of a harmless-looking block that passed human review and became effective only in combination is not known to us (unverified).
 - How to plan for it:
   - *Check the assembled prompt, in all its variants.* The unit of approval is the finished text that the model reads, not the block and not the changed line. If the prompt varies, every variant is generated, tested with the attack tests and approved.
     - Code can enforce this: for each approved variant the hash is stored, and at run time a prompt whose hash is not in the list is not used. A new block, a changed word or an unforeseen combination then stops at the check by itself, whoever wrote it.

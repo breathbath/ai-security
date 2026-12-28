@@ -27,6 +27,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
+- [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
 - [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
@@ -45,6 +46,33 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [pickle — Python object serialization](https://docs.python.org/3/library/pickle.html) — Python documentation
+- [PraisonAI: remote code execution via YAML deserialization (GHSA-32vr-5gcf-3pw2, CVE-2026-39890)](https://osv.dev/vulnerability/GHSA-32vr-5gcf-3pw2) — OSV, 8 April 2026
+- [Remote code execution vulnerabilities in AI Python libraries](https://unit42.paloaltonetworks.com/rce-vulnerabilities-in-ai-python-libraries/) — Curtis Carmony (Unit 42, Palo Alto Networks), 13 January 2026
+- [npx](https://docs.npmjs.com/cli/v11/commands/npx) — npm documentation
+- [SANDWORM_MODE: Shai-Hulud-Style npm Worm Hijacks CI Workflows and Poisons AI Toolchains](https://socket.dev/blog/sandworm-mode-npm-worm-ai-toolchain-poisoning) — Socket, 20 February 2026
+- [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
+- [We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) — Spracklen et al., USENIX Security 2025
+- [git, section SECURITY](https://git-scm.com/docs/git) — Git documentation
+- [SmartLoader Clones Oura Ring MCP to Deploy Supply Chain Attack](https://www.straiker.ai/blog/smartloader-clones-oura-ring-mcp-to-deploy-supply-chain-attack) — Straiker, 5 February 2026
+- [MCP servers: releases (v2.7.0, 2026.12.5)](https://github.com/modelcontextprotocol/servers/releases) — Model Context Protocol, GitHub, 5 December 2026
+- [API5:2023 Broken Function Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa5-broken-function-level-authorization/) — OWASP API Security Top 10, 2023
+- [API1:2023 Broken Object Level Authorization](https://api-security.owasp.org/editions/2023/en/0xa1-broken-object-level-authorization/) — OWASP API Security Top 10, 2023
+- [Testing for the Circumvention of Work Flows (WSTG-BUSL-06)](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/06-Testing_for_the_Circumvention_of_Work_Flows/) — OWASP Web Security Testing Guide 4.2
+- [Test Number of Times a Function Can Be Used Limits (WSTG-BUSL-05)](https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/10-Business_Logic_Testing/05-Test_Number_of_Times_a_Function_Can_Be_Used_Limits/) — OWASP Web Security Testing Guide 4.2
+- [Memory Injection Attacks on LLM Agents via Query-Only Interaction](https://arxiv.org/abs/2503.03704) — Dong et al., arXiv, March 2025, revised February 2026
+- [Beyond Payment Verification: A Lifecycle Relational Security Analysis of Agentic Payment Protocols](https://arxiv.org/abs/2612.20927) — Huang et al., arXiv, December 2026
+- [Fooling AI Agents: Web-Based Indirect Prompt Injection Observed in the Wild](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/) — Kaleli et al. (Unit 42, Palo Alto Networks), 3 March 2026
+- [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
+- [Schema Reference (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/schema) — Model Context Protocol
+- [Exfiltration via AI Agent Tool Invocation (AML.T0086)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/) — MITRE ATLAS, via MITRE D3FEND
+- [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
+- [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
+- [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
+- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [AI search engines cite Reddit, YouTube, and LinkedIn most: Study](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138) — Danny Goodwin (Search Engine Land), 31 March 2026
+- [AI citation data: no universal top source](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285) — Jen Cornwell (Search Engine Land), 11 March 2026
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
 - [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
@@ -130,6 +158,18 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
 
+## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
+
+- [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
+- [Kerckhoffs's principle](https://en.wikipedia.org/wiki/Kerckhoffs%27s_principle) — Wikipedia
+- [Discover LLM System Information (AML.T0069)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0069/) — MITRE ATLAS, via MITRE D3FEND
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [LLM08:2026 Hidden Context Exposure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM08_HiddenContextExposure.md) — OWASP GenAI Security Project, 2026
+- [LLM red teaming](https://www.promptfoo.dev/docs/red-team/) — promptfoo documentation
+- [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
+- [Sydney (Microsoft)](https://en.wikipedia.org/wiki/Sydney_(Microsoft)) — Wikipedia
+- [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — arXiv
@@ -180,6 +220,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
+- [As Meta bets big on Muse AI agent, early safety mishaps surface](https://ca.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-4966410) — Reuters via Investing.com, 18 November 2026
+- [Meta Muse AI Read Signal Chats Through Android and Mac Permissions](https://www.esecurityplanet.com/news/news-meta-muse-ai-signal-chats-android-mac/) — eSecurity Planet, 20 November 2026
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
 - [Idempotent requests](https://docs.stripe.com/api/idempotent_requests) — Stripe documentation
 - [GitHub Copilot: Remote Code Execution via Prompt Injection (CVE-2025-53773)](https://embracethered.com/blog/posts/2025/github-copilot-remote-code-execution-via-prompt-injection/) — Embrace The Red, 12 August 2025
@@ -192,6 +234,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
+- [ReLeak: Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot, One Year After EchoLeak](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/) — Cato AI Labs, 3 December 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
@@ -302,12 +345,18 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [14. MCP security](chapters/14-mcp.md)
 
+- [git, section SECURITY](https://git-scm.com/docs/git) — Git documentation
+- [mcp-server-git: arbitrary command execution via a repository's own Git configuration (GHSA-6hqx-gqrx-c5r2)](https://github.com/modelcontextprotocol/servers/security/advisories/GHSA-6hqx-gqrx-c5r2) — Model Context Protocol, GitHub, 11 November 2026
+- [MCP servers: releases (v2.7.0, 2026.12.5)](https://github.com/modelcontextprotocol/servers/releases) — Model Context Protocol, GitHub, 5 December 2026
+- [MCP Servers v2.7.0 Fixes 32 Repository and Filesystem Advisories](https://www.deepinspect.ai/blog/mcp-servers-v270-2026-12-5-security-release-repository-trust-boundary) — DeepInspect, 10 December 2026
 - [Authorization — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization) — Model Context Protocol
 - [Model Context Protocol Specification (2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18) — Model Context Protocol
 - [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
 
 ## [15. RAG security](chapters/15-rag.md)
 
+- [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
+- [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
 - [PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models](https://arxiv.org/abs/2402.07867) — Zou et al., 2024
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020
 
