@@ -489,9 +489,10 @@ For example:
 - documents uploaded by customers;
 - web pages that are taken over automatically;
 - documents that the person asking may not open;
+- a customer review that the agent treats like a company rule;
 - poisoned documents that come back with every matching question.
 
-**Answer:** Table: source, who can write to it, trusted or untrusted, who may read it, who approved it. In addition: how the label reaches the single piece, what the agent may no longer do when an untrusted piece is in the request, and how the rights are checked for each query.
+**Answer:** Table: source, who can write to it, trusted or untrusted, for which statements the agent may refer to it, who may read it, who approved it and until when. In addition: how the label reaches the single piece, what the agent may no longer do when an untrusted piece is in the request, and how the rights are checked for each query.
 
 **Check:** Plant a document with a marker; ask without the right to a document. Remove everything that came from one source: does it work, and how long does it take?
 

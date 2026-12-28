@@ -61,6 +61,21 @@ Order of the chapter: what RAG is, how such a system is built and where it can b
 - *That a company has to answer for such statements has been decided in one case:* a tribunal in Canada held Air Canada responsible for wrong information that its chatbot had given about a reduced fare, and awarded the customer 812 Canadian dollars ([Moffatt v. Air Canada](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do), February 2024; ch. 3). The customer was honest and nobody had manipulated anything; it was a small claim, and other countries may decide differently. Whether somebody who planted the false rule could demand anything is a different question: that would presumably be fraud, but the company first has to notice and prove it (legal assessment: unverified).
 - *Not only discounts:* a wrong dose in the knowledge base of a clinic, a changed bank account in the instructions for payments, a wrong deadline at a public authority. There the victim is the person who relies on the answer.
 - *Protection against the false fact:* binding statements such as prices, discounts, deadlines and account numbers do not come from the text found but from the database or an approved document, and code inserts them (ch. 12a, support bot). The answer to a customer is no approval: the refund itself is decided by code according to the real rules. The conversation and the pieces used are stored, so that it can be proved afterwards where a statement came from.
+- *Classes of sources:* every source gets a class when it is admitted, and the class decides for which statements the agent may refer to it. A proposal:
+
+  | Class | Example | The agent may use it for |
+  | --- | --- | --- |
+  | Binding | Approved company policy, price list, database | Promises, prices, deadlines, conditions |
+  | Informative | Manual, internal wiki, article of one's own | Explanations, but no promises |
+  | Foreign | Customer review, forum, foreign web page | "Customers report that ...", always with the source named |
+
+  - The class depends on the topic as well: a manual is binding for the operation of a device and not for the right of return.
+  - It is a fixed boundary and not a score that is added up. Otherwise twenty planted reviews outweigh one policy.
+  - Code applies it before the model answers: for a question about refunds only binding sources are searched, so that the review does not reach the request at all. Recognizing the topic is often the work of a model and can fail; in case of doubt the stricter rule applies.
+  - "Binding" is confirmed by a person who is responsible for the topic, with a version and an end date. When it has expired, the document drops to a lower class until it is confirmed again. A changed document loses the confirmation.
+  - If there is no binding source, the agent says so and passes the question to a person or to the official page. It does not fill the gap from a lower class. If two binding sources contradict each other, it does the same, and the contradiction is reported.
+  - The reference is checked by code: does the source named exist, was it really among the pieces found, and does it have the class required? For binding statements the exact wording or the value from the database is shown, not a retelling.
+- *What classes do not solve:* the model can misunderstand or shorten a correct binding source. That the answer really follows from the source cannot be checked reliably by code; a second model can compare the two as an additional layer (ch. 2). In the case of Air Canada the chatbot contradicted the company's own rules, and the cause is not known; classes alone might not have prevented it. That is why, for promises, the text or value of the source itself is shown.
 - *What remains:* the agent can still say something wrong in free words. A notice that only the written rules are binding is useful, but its legal effect differs and it does not replace the measures above.
 
 4. Knowledge base poisoning ([PoisonedRAG](https://arxiv.org/abs/2402.07867)): a false fact is enough, no instruction is needed.
