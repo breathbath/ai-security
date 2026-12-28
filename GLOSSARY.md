@@ -10,6 +10,7 @@ Key terms used throughout the book.
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
+| Completion | A direct call to a language model: a text goes in, a text comes back, and the call is over. The model does not act by itself (ch. 12a). |
 | Skill | A package of instructions, often with scripts, that an agent loads to perform a certain kind of task. |
 | Quarantine (of a component) | A stage in which a third-party component is stored and examined but cannot be loaded by any working agent. |
 | Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
