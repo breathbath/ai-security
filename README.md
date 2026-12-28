@@ -117,4 +117,4 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 
 ### Part IX. Self-assessment
 
-- [Ch. 21. Security questionnaire for agents](chapters/21-security-questionnaire.md)
+- [Ch. 21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)

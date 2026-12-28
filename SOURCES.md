@@ -746,6 +746,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 - [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
 
-## [21. Security questionnaire for agents](chapters/21-security-questionnaire.md)
+## [21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)
 
 - [AI Controls Matrix v1.1: Strengthening the Foundation for Trustworthy AI](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai) — Cloud Security Alliance, July 2026
