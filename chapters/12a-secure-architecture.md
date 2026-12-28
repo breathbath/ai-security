@@ -18,7 +18,7 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 ### Order of the design decisions
 
-1. **Is an agent needed at all?** If the steps are known in advance, write ordinary code and call a model only where language has to be understood. A step without a model cannot be hijacked by an injection.
+1. **Is an agent needed at all?** If the steps are known in advance, write ordinary code and call a model only where language has to be understood. A step without a model cannot be hijacked by an injection. A direct call to a model whose answer is checked has fewer threats than an agent that acts by itself (comparison: ch. 12, "dev harness in prod").
 2. **List the harm first.** What must never happen (money sent to a stranger, customer data disclosed, records deleted)? Each item becomes a rule in code and a test.
 3. **Draw the data flows.** For every source: who can write to it. For every store: who may read it. For every tool: what it changes and where it sends data. The three trifecta links and the state-changing tools become visible here (ch. 3).
 4. **Cut into narrow agents along these lines**, so that reading strangers' text, holding private data and acting are separate. Choose the pattern for each one (ch. 6).

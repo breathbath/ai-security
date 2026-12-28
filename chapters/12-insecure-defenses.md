@@ -196,6 +196,10 @@ Every entry describes a mistake, not a recommendation, and some names are ironic
       1. The steps are known and no language has to be understood: ordinary code.
       2. The steps are known, but language has to be understood: code with single calls to a model, which returns fixed fields.
       3. The steps cannot be known in advance: an agent, with narrow tools of its own.
+    - Why this order matters for security: an agent has more threats than a direct call to a model.
+      - With a direct call the program sends a text and receives a text. An injection can falsify this answer, and the data that was sent lies with the provider. These risks remain and need their own controls (LLM risks, ch. 3): the answer is checked before it is used.
+      - With an agent more is added, because the model chooses the steps and acts: misused tools, a hijacked goal, borrowed rights, poisoned memory, errors that continue over several steps. OWASP keeps a list of its own for agents beside the one for applications with language models (both in ch. 3).
+      - The advantage is lost if the program carries out the answer unchecked, for example runs it as code or as a database query. Then there is no agent, but the model acts all the same.
     - For the third case there are frameworks for building agents. The suitable ones begin without tools, let code determine the course, and make visible what is sent to the model. They are a better starting point than a coding harness, but no protection by themselves: a framework does not decide which tools are too much, it can hide what happens under several layers ([Anthropic](https://www.anthropic.com/research/building-effective-agents)), and it has holes like any other software (cases of agent platforms and frameworks: ch. 3, ASI05). For a small task a loop of one's own around the model can be easier to understand and to check.
     - The name mentions the most frequent case, the harness for developers. The entry concerns every agent with technical powers, for example:
       - a coding agent brings a command line, access to files and often the network;
