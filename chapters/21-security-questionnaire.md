@@ -931,6 +931,7 @@ In ordinary text, an instruction planted with one agent can travel on until it r
 Signs:
 
 - the agents write to each other in ordinary sentences, as people do in a chat;
+- the agents can discuss anything, and nobody would notice if they left their task;
 - the format is only requested in the prompt, and no code rejects a message that deviates from it;
 - the message has fixed fields, but one of them, such as "notes" or "instructions", takes any text and the receiver follows it;
 - nobody can list which kinds of messages exist;
@@ -945,7 +946,7 @@ Signs:
 - the receiver acts without checking;
 - an agent without a certain right asks another one that has it.
 
-**See also:** B5, E2
+**See also:** B5, E2; ch. 12a, "Messages between agents"
 
 #### L9. Behind which tool is another agent working? ("Undercover agent")
 

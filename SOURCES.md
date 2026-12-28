@@ -532,7 +532,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
-- [Understanding JSON Schema: object](https://json-schema.org/understanding-json-schema/reference/object) — JSON Schema
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
@@ -551,6 +550,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Securing AI Agents with Information-Flow Control](https://arxiv.org/abs/2505.23643) — Costa et al. (Fides), arXiv, May 2025
 - [Import Linter](https://import-linter.readthedocs.io/en/stable/) — Import Linter documentation
+- [Understanding JSON Schema: object](https://json-schema.org/understanding-json-schema/reference/object) — JSON Schema
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 

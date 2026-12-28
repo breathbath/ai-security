@@ -124,7 +124,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 **Principle 2, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
 
 - Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
-- A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models. Such a gateway needs the schema: fixed rules can check fields, but not the meaning of prose (ch. 12, "agent telegraph").
+- A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models. Such a gateway needs the schema: fixed rules can check fields, but not the meaning of prose (example below, "Messages between agents").
 - The gateway helps only if the format is narrow: a number, an ID, a value from a list. A single free-text field, for example "summary", carries an injection or private data through a perfectly valid message.
 - What breaks isolation unnoticed: a shared database, shared memory, a shared service account, a common log that another agent reads, a person who copies text from one agent to another. Two agents that write to and read from the same table are connected.
 - Isolation prevents a trifecta between agents, not inside one. A new agent that has all three links by itself is dangerous even with no connections, so each agent is checked on its own first.
@@ -142,6 +142,57 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - Limits named by the CaMeL authors: somebody has to write and maintain the policies, side channels remain, and attacks that only change the text of an answer are out of scope ([Debenedetti et al.](https://arxiv.org/html/2503.18813)).
 
 **How the principles fit together:** moving access into the tools creates the places where code can decide, isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.
+
+### Messages between agents: fields instead of text
+
+Principle 2 opens a connection between two agents only as a message with a fixed schema. This section shows what such a message looks like and what it achieves. It applies to agents in applications whose tasks are known in advance.
+
+An agent in a shop handles refunds and receives its orders from the agent that talks to the customers. If the two talk in prose, it gets "refund customer 123 the amount of order 345, because the shoes did not fit". With a fixed format it gets this:
+
+```json
+{"action": "refund", "customer_id": 123, "order_id": 345, "reason": "does_not_fit"}
+```
+
+No protocol for agents is needed for this; a simple JSON object with a schema is enough. The same works for an appointment in a hospital or a change of address at a public authority.
+
+#### What code checks
+
+Code intercepts every input of the agent before the model sees it, and checks it in two steps.
+
+- *The form.* The action and the reason come from a list, the numbers are numbers, nothing is missing and nothing is added. JSON alone does not achieve this, the schema has to be strict. In JSON Schema, for example, additional fields are permitted and listed fields are optional unless the schema says otherwise (`additionalProperties: false`, `required`; [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object)). Without that, a field "note" with an instruction passes.
+- *The content, against the database.* The customer matches the login of the original request and has an active account. The order exists, belongs to this customer, is paid and has not been refunded yet. The amount comes from the order and not from the message, and the money goes only to the payment method with which the order was paid.
+
+#### What this achieves
+
+- *Planted instructions do not travel.* An attacker often cannot reach the agent that has the interesting right. So they plant a sentence with an agent that reads foreign text and hope that it is passed on until it arrives at the one that can carry it out. In a chain of free text every agent is a carrier. A command from a list, numbers and identifiers leave the sentence no field, and the chain breaks at the first handover.
+- *A deceived agent does not decide.* The design may assume that the sending agent is entirely in the attacker's hands and writes perfect JSON. It still achieves only what the rules permit for this customer, because the decision lies in code that no text can persuade.
+- *Repeated and forged messages mostly fail.* The same refund sent a second time is rejected, because the order has already been refunded, even if the message is genuine. A forged message still needs a real order in the right status. And if the money can only go back to where it came from, a stranger gains hardly anything.
+- *Gates and monitoring get something to hold on to.* A rule such as "refund, amount up to 100, order belongs to this customer" gives the same answer every time, and twenty refunds in an hour can be counted (ch. 16). In prose the same request can be phrased in any number of ways.
+- *The task has edges.* An agent that receives orders with fixed fields and returns a status from a list has little opportunity to leave its task. Other agents cannot draw it into a conversation, each order starts with a fresh context, and a poem is not a valid result: code rejects it, and nobody else reads it. The input alone does not achieve this. A model can wander off in its own steps even after a perfect order, so the output has to be closed too, and the number of steps limited. That this reduces drift is our conclusion from the way it works; the effect has not been measured (ch. 4a, "Goal drift").
+- *Developers have to decide early.* Whoever defines a message writes down which commands exist, which values are allowed and who may send them. The question "what is permitted here, and what is not?" is answered while writing the code and not after an incident, and it becomes visible where the validators belong: at every handover. With free text the question never comes up, because everything works in the demo. This is security-driven development on a small scale (ch. 11).
+
+#### Why not simply a model that checks the text?
+
+With prose, even simple questions become difficult: which order is meant, which amount, is this a request or a quotation? A developer who has to check this soon says, with good reason, "here I need a model". But this judge reads the same text, and whoever has mixed an instruction into the refund request can address a sentence to the judge as well. The mistake was made one step earlier, when free text was allowed as a message.
+
+A model may translate, but it must not decide. At the beginning of the chain it turns the customer's sentence into the object with fixed fields. If it is deceived, the code still rejects a stranger's order or a refund already made. If a judge is deceived, the result is an approval. As an additional layer, for example to notice suspicious texts, a judge is useful (ch. 16); it is not the last word.
+
+#### Where the protection ends
+
+- *The format has to be real.* A schema with one text field "message", or one that a framework has derived from a function without anybody reading it, looks like a format and has decided nothing.
+- *No way around it.* A shared memory, a common file or a ticket that both agents read leads past the gate. So does what the agent fetches for itself: if it reads the comment on the order, free text is back. Such a field is left out or goes to a reader without tools (ch. 6).
+- *A format proves no origin.* It makes forging somewhat harder, but it can be learned from public code, error messages or the agent itself (ch. 4c). The design assumes that the attacker knows it. Genuineness comes from authentication between the agents and from messages that are signed and protected against replay (ASI07, ch. 3).
+- *The message is built by code.* If the receiver searches a text for something that looks like a message, an email with a correctly written command is enough. Code outside the model builds the message and sets the sender and the user itself.
+- *Check and booking are one step.* Otherwise two identical messages that arrive at the same moment both find "not yet refunded" (idempotency, ch. 8). Actions that use nothing up, such as "send the customer a message" or "credit 10 euros as a gesture", can be repeated without any contradiction in the database; there the message needs an identifier that is accepted only once.
+- *What satisfies every rule gets through:* a permitted refund that the customer did not want, another order of the same customer, a false reason, and whatever nobody has written a rule for. Against this rest help limits, and a confirmation by the customer or an employee for large or irreversible actions (ch. 7).
+
+#### Cost, and when text remains
+
+For a task that is known in advance the agent loses little: it gets the same information, only in fields, and can still think, look things up and phrase an answer. This is our own reasoning and not a measurement. The price is that the format has to be maintained, and that the agents can no longer settle unforeseen cases among themselves. Such a case goes to a person or becomes a new kind of message.
+
+If the input is as closed as in the example, ask whether an agent is still needed at this point. Checking an order and paying back a known amount is often ordinary code, and the model is needed only at the beginning.
+
+Where the task itself is open, for example research or work on program code, fixed fields cannot express it. There free text remains, and the protection lies in few rights, separation and the environment (ch. 7 and 13). Whoever already has agents that talk in prose does not have to rebuild everything at once: every tool call has arguments, and the tool can check them from the first day. That is one place for checks instead of two; the gate before the agent comes next.
 
 ### Ways to limit what an agent does
 
