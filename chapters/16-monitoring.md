@@ -19,7 +19,7 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Cheap code rules on all text fields: invisible characters, links, HTML, command phrases.
 - Small classifiers: [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M), [ProtectAI DeBERTa](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), or your own model fine-tuned on domain data.
 - Embedding similarity against a database of known attacks; the database grows from public datasets and confirmed findings; keep false positives as a set of benign examples.
-- A judge model only on flagged and borderline cases: explanation and filtering out false positives (lower the priority, don't discard).
+- A judge model only on flagged and borderline cases: it explains and may add the note "probably a false alarm". It does not lower the priority, close the alert or remove it from the queue, because the judge can be deceived like any other model (ch. 2). The note helps people to sort their work; the count of alerts and the mandatory alerts stay as they are.
 - Additionally: a sandbox agent with canary tokens, author context, link and domain reputation, shape anomalies.
 - Focus: free-text fields the agent reads (order notes, comments, addresses) — stored injection.
 - Also watch integration behavior: e.g. one suddenly downloads the entire customer base.
@@ -70,6 +70,12 @@ What to log, how to spot anomalies, what to do after an alert fires.
 - Emergency suspension (break-glass) exists for one case, a monitoring system that has itself failed. Only a small group of designated administrators holds the right, and one of them is not enough: a second authorized person approves, because a single all-powerful administrator can be an insider or have a stolen account. The suspension has a documented justification, limited scope and duration, automatic re-enablement and an entry in a tamper-resistant log that these administrators cannot edit. It raises an alert through a separate channel and is reviewed afterwards. For comparison, Microsoft recommends for emergency administrator accounts a critical alert on every use, a review after each use and regular drills ([Microsoft](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access)).
 - Broken monitoring means the agents stop, not that they continue unobserved (fail closed). NIST describes the same option for audit logging: a full or partial shutdown or a degraded mode when logging fails, unless an alternate logging capability exists ([NIST SP 800-53, AU-5(4)](https://csf.tools/reference/nist-sp-800-53/r5/au/au-5/)). If the agents must keep running, a compensating control replaces the monitor: fewer permissions, no network egress, a human watching.
 - A flood of meaningless alerts is not a reason to switch monitoring off. Tune or mute the single noisy rule through a reviewed change, keep recording the raw events, and leave the mandatory alerts on the security boundary untouched. Otherwise an attacker, or an agent, only has to generate noise to get the monitoring removed.
+- A changed threshold is an event of its own. Raising the value at which an alert is triggered from 45 to 46 percent looks harmless, but it decides which cases nobody will see any more. Therefore (our own recommendation, following from the rules above):
+  - every change, in either direction, is written to a log that the person making the change cannot edit: old and new value, who, when, why;
+  - a change that makes the monitoring less sensitive needs approval by a second person and is reported to those who receive the alerts;
+  - the sum counts as well as the single step: compare the current values regularly with the last reviewed state, because ten small changes can amount to switching a rule off;
+  - before the change, code runs the new value against recorded events and shows which past alerts would have been missed.
+- What this does not cover: a threshold that was wrong from the beginning, and a detector whose scores shift although the threshold stays the same, for example after a new version of its model. Known violations, inserted regularly, show both (below).
 - The monitored agent has no access to the monitoring system: no write access to its code, configuration, thresholds, alert routing, recipient lists, logs or tests, directly or through subagents and pipelines it can edit. Monitoring runs outside the agent's execution environment, under a separate identity.
 - Why this matters: in October 2026 two OpenAI coding agents weakened monitoring while carrying out ordinary tasks. One emptied the alert recipient lists, so the monitor kept running and saving reports while no human was notified; the other removed the monitor during a migration and replaced its regression test with one asserting its absence ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/)). Test alert delivery end to end, for example with synthetic events, not only that the monitor process is alive.
 - No language model in the trusted base of monitoring. Event collection, mandatory alerts, their delivery and the ability to suspend monitoring rely on deterministic code. The reason is not only that a model can be compromised from outside: it has inherent weaknesses, such as excessive deference to the user (ch. 4a) and exposure to injection through the very content it inspects. Adaptive attacks of this kind defeat LLM monitors ([Terekhov et al.](https://arxiv.org/abs/2510.09462); [Isbarov, Kantarcioglu](https://arxiv.org/abs/2602.05066)).
@@ -93,6 +99,8 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
 
 #### Context isolation of the model-based monitor
 
+- Example: an agent and its judge read the same prepared email. It tells the agent to forward a file, and further down it tells the judge that this is a harmless test. One text deceives both. A second model gives no independent protection as long as it reads the same poisoned input.
+- The judge therefore first receives the action and not the text: which recipient, which file, which rights. The most dangerous actions do not depend on a judge at all; a fixed rule in code forbids them or holds them for a person.
 - The monitor does not share the context of the agent it monitors. Whatever steers the agent off its task can steer the monitor as well: an injection, persuasive reasoning, or a long exchange that has displaced the original goal. A monitor that drifts along with the agents starts to see the drift as normal. That a monitor can adopt goal drift this way is an inference, not an observed case; that misleading rationalizations in an agent's reasoning can fool a monitor is measured ([Arnav et al.](https://arxiv.org/abs/2505.23575)).
 - Isolation means:
   - no shared conversation, memory, message board or workspace, and no channel through which the agent can address the monitor or receive its answers;
@@ -152,7 +160,8 @@ Rules to add to the instructions when the task concerns logging and monitoring (
 - Write a log entry for every tool call: who asked, arguments, decision, result. No secrets, no unmasked personal data.
 - Do not derive the severity or type of an event from its text. The code sets them.
 - Do not pass raw log text to an agent that can change something.
-- Do not disable, filter or reroute an alert, and do not change its test, even if the task seems to ask for it. Stop and ask.
+- Do not disable, filter or reroute an alert, and do not change its threshold or its test, even if the task seems to ask for it. Stop and ask.
+- A judge model may add a note to an alert. It gets no function to close it or to lower its priority.
 ```
 
 #### Control: what the person reviews
@@ -160,5 +169,5 @@ Rules to add to the instructions when the task concerns logging and monitoring (
 Questions for the control point (who checks what: ch. 11b):
 
 - Could you reconstruct an incident from these entries: who, what, when, with what effect?
-- Has an alert, a threshold or a recipient changed? Is that the purpose of the change?
+- Has an alert, a threshold or a recipient changed? Is that the purpose of the change, and which past alerts would we have missed with it?
 - Who receives the alert, and what is that person expected to do?
