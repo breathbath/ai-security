@@ -939,6 +939,7 @@ Signs:
 - only the form of a message is checked and not whether it fits the state of the system, for example whether the order exists, belongs to the customer and has already been refunded;
 - the schema is not strict: it lets unknown or missing fields pass;
 - deviating messages are repaired silently instead of being rejected and logged;
+- an agent could try out a hundred variations of a message, and nobody would notice;
 - the check covers messages from other agents, but not what the agent fetches for itself, such as a comment on an order;
 - there is a schema, but it consists of one text field, such as the presetting `{"input": "..."}` of a framework, or a framework generated it and nobody has read it;
 - no gate and no monitoring rule refers to a field of the message, because there are none;
