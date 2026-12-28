@@ -613,7 +613,8 @@ For example:
 - who asked for what;
 - which text the agent had read before;
 - which tool was called with which values;
-- what happened as a result.
+- what happened as a result;
+- what a customer was told, on which sources it rested, and what these sources said at that time.
 
 **Answer:** Text: one freely chosen action, completely reconstructed.
 

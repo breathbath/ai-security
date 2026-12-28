@@ -596,6 +596,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [Art. 5 GDPR: Principles relating to processing of personal data](https://gdpr-info.eu/art-5-gdpr/) — gdpr-info.eu
+- [Art. 17 GDPR: Right to erasure](https://gdpr-info.eu/art-17-gdpr/) — gdpr-info.eu
 - [Talk Is Not Always Cheap — AI Chatbot's Misinformation Leads to Liability](https://cassels.com/?p=18555) — Cassels, 23 February 2024
 - [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do) — Civil Resolution Tribunal of British Columbia, 14 February 2024
 - [Your AI Assistant Is an Attacker's Favorite Recon Tool](https://www.varonis.com/blog/ai-post-compromise-recon) — Varonis, 10 March 2026
