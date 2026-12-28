@@ -210,3 +210,9 @@ To clarify before publication:
 - The OWASP list for LLM applications exists in a new edition of August 2026 with a different order. The table in ch. 3 and the overview in ch. 1b use it. Open: many references in the chapters still point to entries of 2025 (marked with the year); they have to be compared with the text of 2026 one by one before the identifiers are changed.
 - The OWASP texts are under the license CC BY-SA 4.0. Names and short summaries are no problem, but copying passages could oblige the book to use the same license, which does not fit the plan of a non-commercial license. So: summarize, do not copy. To be confirmed when the license is chosen.
 - Decision by the author: every recommended measure and tool carries the reservation that it works only in combination with others (rule in CLAUDE.md, principle in ch. 1). To do when each chapter is worked out: check every recommendation for a concrete statement of what it does not cover.
+
+## 28 December 2026: analyze the safety frameworks of model developers
+
+- Decision by the author: the published frameworks of Anthropic, OpenAI and Google DeepMind (links in ch. 19 and `SOURCES.md`) are recorded as sources and are to be analyzed one by one. So far only their versions, their purpose and parts of OpenAI's text have been checked.
+- Questions for the analysis: which risks and thresholds does each one name, above all for cyberattacks and for autonomous agents? What happens when a threshold is reached, and who decides? What is a firm commitment and what may the developer change by itself? Who checks from outside? Which security controls can a team that builds agents adopt (ch. 8, 10, 16)? What do the frameworks leave to that team (ch. 5)?
+- Compare them with what the law requires (ch. 19). Still to be read in the original: the text of California's SB 53, which could not be opened.

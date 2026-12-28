@@ -494,6 +494,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [19. Regulation](chapters/19-regulation.md)
 
+- [Frontier Safety Framework](https://deepmind.google/frontier-safety/) — Google DeepMind, version 3.1, 17 April 2026
+- [New York Amends the RAISE Act to Align More Closely with California Law](https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely) — Morrison Foerster, 3 April 2026
+- [OpenAI's Frontier Governance Framework](https://openai.com/index/openai-frontier-governance-framework/) — OpenAI, 28 May 2026
+- [Preparedness Framework, version 2](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf) — OpenAI, 15 April 2025
+- [Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy) — Anthropic, version 3.4, 8 July 2026
+- [S8828, chapter amendment to the RAISE Act](https://www.nysenate.gov/legislation/bills/2025/S8828) — New York State Senate, signed 27 March 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai) — European Commission
 - [Legal framework of EU data protection](https://commission.europa.eu/law/law-topic/data-protection/legal-framework-eu-data-protection_en) — European Commission
 - [The Act Texts](https://artificialintelligenceact.eu/the-act/) — EU Artificial Intelligence Act (Future of Life Institute)
