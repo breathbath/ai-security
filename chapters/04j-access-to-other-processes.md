@@ -21,7 +21,7 @@ What has to come together: text from a stranger reaches the agent, the agent run
 
 ## The risk
 
-An agent that can run commands under your account has to be treated like an account that may already be compromised. One successful injection is enough, and the attacker can do what you can do without administrator rights. He does not need your password, because you have started the agent and given it your rights yourself. Chapter 16a calls such an agent an internal intruder: it does not break in, it was let in, and its actions look like normal work.
+An agent that can run commands under your account has to be treated like an account that may already be compromised. One successful injection is enough, and the attacker can do what you can do without administrator rights. He does not need your password, because you have started the agent and given it your rights yourself. The anti-pattern behind it is the "developer's twin" (ch. 12): a double of the person with all of the person's keys. Chapter 16a calls such an agent an internal intruder: it does not break in, it was let in, and its actions look like normal work.
 
 What another process gives away depends on the system and its settings. For Linux, on which most servers and containers run, the rules are documented:
 
