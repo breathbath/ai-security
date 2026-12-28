@@ -84,6 +84,7 @@ What both have in common is persistence. Protection that relies on an intruder g
 ### The internal intruder: protection
 
 - Limit before it happens: the agent acts with the rights of the user (ch. 3, ASI03), has only the tools for its task, no secrets of its own ("agent keymaster", ch. 12) and only the network connections it needs (ch. 8).
+- The most thorough protection comes before all others: no agent where none is needed. If the task can be done by ordinary code or by a direct call to a model whose answer is checked, there is nobody inside who could be turned (ch. 12a, first section).
 - Plan as if the injection had already succeeded. The question for the design is not whether the agent will be deceived but what the account under which it runs can reach on that day.
 - The agent gets an account of its own in the operating system, without administrator rights and without access to Docker, or a container of its own; how and with which gaps: ch. 4j. This does not contradict the first point. In an application the agent must not be able to do more than the user for whom it works; on the computer it should be able to do less than the person who starts it.
 - A separate account does not limit what lies in the project folder or what the agent's own tools permit. For these, narrow tools, review of changes and closed ways out remain necessary (ch. 9, 12a).
