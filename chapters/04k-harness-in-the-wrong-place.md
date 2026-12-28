@@ -58,13 +58,24 @@ The task was to sort and answer reports. For this an agent needs to read the rep
 
 **First choice: a harness that begins empty.** Many applications need only a loop that calls the model and a handful of tools of their own. Such a harness has no command line that would have to be switched off. What is missing cannot be forgotten.
 
+**Which framework?** A known and maintained one, and not one of one's own. Whoever writes a framework takes on work that others have already done, including the mistakes they have already found: the handling of tool calls, interruptions, errors and approvals. Its weaknesses are then known to nobody, and nobody reports them. A small loop around the model for a single task is something else; it consists of a few pages of code that one person can check completely. If it begins to grow and to serve several agents, it is on the way to becoming a framework, and this is the time to change to a ready-made one.
+
+"Known" is a good beginning and not yet a proof. Langflow and LiteLLM were widely used when they were attacked in March 2026 (ch. 3). A well-known project is examined by more people, and it is also a more rewarding target. So the choice follows criteria that can be checked. The guide of the Open Source Security Foundation names among others whether the component is needed at all, whether it is the genuine one and not an imitation, how it is maintained and which security practices it follows ([OpenSSF](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html)). For a framework for agents we add:
+
+- Does it begin without tools, and does it show what is sent to the model?
+- Is there an address for reporting vulnerabilities, are they announced, and how fast did corrections come in the past?
+- Do several people maintain it, or would it stand still if one of them left?
+- How many other packages does it bring along? Each of them can be attacked too.
+
+**Updates belong to it from the first day.** They close known vulnerabilities, and so they remove the largest part of this risk, but not all of it: a new hole exists before its correction, and an update can itself be manipulated. Therefore security updates come quickly and ordinary ones after a short waiting period, both with a test and from a checked source (ch. 12, "gift horse"). After each update the tools offered are compared with the approved list (ch. 8a).
+
 **Second choice: strip the existing harness.** If a developer harness is used because of its other strengths, all built-in tools are excluded, and not only left off the list of permitted ones. Loading settings, extensions and instruction files from the surroundings is switched off. After that the test counts and not the configuration: look up in the log of the requests to the model which tools are really offered (procedure: ch. 8a). This list is compared in CI with the approved one, because an update of the harness can bring new tools.
 
 Stripping alone is not enough. It depends on the harness observing its own settings, and holes occur there (ch. 4i). So the restriction at the level of the operating system comes on top.
 
 **If the product has to run code,** for example to evaluate a customer's table, this happens in a separate disposable environment for each customer, without keys and without a network. OpenCode itself recommends a container or a virtual machine to anybody who needs real isolation ([OpenCode](https://github.com/anomalyco/opencode/security)).
 
-The price: a harness of one's own means more work in the beginning, and conveniences of the ready-made one are lost. A stripped harness has to be checked again after every update. For an internal prototype without strangers, without real data and without keys the ready-made harness is acceptable; the change belongs before the first outside user, not after.
+The price: an application with an empty framework means more work in the beginning, because the tools have to be written, and conveniences of the ready-made coding harness are lost. A stripped harness has to be checked again after every update. For an internal prototype without strangers, without real data and without keys the ready-made harness is acceptable; the change belongs before the first outside user, not after.
 
 ## In practice
 

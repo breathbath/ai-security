@@ -310,6 +310,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
 
+- [Concise Guide for Evaluating Open Source Software](https://best.openssf.org/Concise-Guide-for-Evaluating-Open-Source-Software.html) — OpenSSF, 28 March 2025
 - [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview.md) — Anthropic, Claude Code Docs
 - [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
 - [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
