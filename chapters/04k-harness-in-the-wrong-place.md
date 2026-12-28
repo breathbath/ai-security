@@ -58,7 +58,7 @@ The task was to sort and answer reports. For this an agent needs to read the rep
 
 **First choice: a harness that begins empty.** Many applications need only a loop that calls the model and a handful of tools of their own. Such a harness has no command line that would have to be switched off. What is missing cannot be forgotten.
 
-**Second choice: strip the existing harness.** If a developer harness is used because of its other strengths, all built-in tools are excluded, and not only left off the list of permitted ones. Loading settings, extensions and instruction files from the surroundings is switched off. After that the test counts and not the configuration: look up in the log of the first request to the model which tools are really offered (procedure: ch. 8a). This list is compared in CI with the approved one, because an update of the harness can bring new tools.
+**Second choice: strip the existing harness.** If a developer harness is used because of its other strengths, all built-in tools are excluded, and not only left off the list of permitted ones. Loading settings, extensions and instruction files from the surroundings is switched off. After that the test counts and not the configuration: look up in the log of the requests to the model which tools are really offered (procedure: ch. 8a). This list is compared in CI with the approved one, because an update of the harness can bring new tools.
 
 Stripping alone is not enough. It depends on the harness observing its own settings, and holes occur there (ch. 4i). So the restriction at the level of the operating system comes on top.
 

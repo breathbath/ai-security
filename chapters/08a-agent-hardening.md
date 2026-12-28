@@ -46,13 +46,13 @@ The table is a map and not a program that every agent has to go through in full.
 
 1. **Write down what the task needs.** This is the approved list: tools, destinations, data, rights. Without it nobody can say what is superfluous.
 2. **Find out everything that is potentially there,** above all what nobody has switched on, because it is available by default:
-   - *Tools:* the built-in ones of the harness, those of extensions and skills, those of the model provider. The running agent counts, not the configuration. The two differ more often than expected: in one widespread library a list of "allowed" tools determines only which ones run without a question, and the others remain available ([Anthropic](https://code.claude.com/docs/en/agent-sdk/permissions.md)).
+   - *Tools:* the built-in ones of the harness, those of extensions and skills, those of the model provider. The running agent counts, not the configuration. The two can differ: in one widespread library a list of "allowed" tools determines only which ones run without a question, and the others remain available ([Anthropic](https://code.claude.com/docs/en/agent-sdk/permissions.md)).
    - *Servers:* connected MCP servers, also those that come from a project folder, a user account or the settings of the organization, and each single tool that they offer.
    - *Access:* keys in the environment, in files and in logged-in programs; rights of the account under which the agent runs, including those it inherits from groups and roles.
    - *Ways out:* which addresses can be reached, including name resolution and internal services (map: ch. 9).
    - *The environment:* programs in the container, readable and writable folders, neighboring processes (ch. 4j).
 
-   Three sources complement each other: the documentation of the presettings, the first request to the model in the log, which contains all the tools offered, and trying it out from the agent's environment. Asking the agent itself is a quick beginning, but no proof, because it can leave something out or invent something.
+   Three sources complement each other: the documentation of the presettings, the requests to the model in the log, which contain the tools offered (not only the first one, because some harnesses load tools later), and trying it out from the agent's environment. Asking the agent itself is a quick beginning, but no proof, because it can leave something out or invent something.
 3. **Switch off everything that is not on the approved list.** Removing is better than forbidding, and forbidding in code or in the operating system is better than forbidding in the prompt. What does not exist cannot be reached by a detour.
 4. **Test both directions.** The agent must still be able to do its work, and the forbidden attempts must fail.
 5. **Record the result as a baseline and compare automatically.** Every update of the harness, the framework or the provider can bring new functions. Without a comparison the agent grows back.
