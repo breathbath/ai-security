@@ -371,6 +371,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
+- [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) — Anthropic, Claude Platform Docs
+- [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) — OpenAI API documentation
 - [Claude Pirate: Abusing Anthropic's File API For Data Exfiltration](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration) — Johann Rehberger (Embrace The Red), 28 October 2025
 - [Exfiltration, Tactic TA0010](https://attack.mitre.org/tactics/TA0010/) — MITRE ATT&CK
 - [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
@@ -481,6 +483,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
+- [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) — Anthropic, Claude Platform Docs
+- [MCP connector](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector) — Anthropic, Claude Platform Docs
+- [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) — Anthropic, Claude Platform Docs
+- [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) — OpenAI API documentation
+- [Claude Pirate: Abusing Anthropic's File API For Data Exfiltration](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration) — Johann Rehberger (Embrace The Red), 28 October 2025
 - [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
 - [The Dual LLM pattern for building AI assistants that can resist prompt injection](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — Simon Willison, 25 April 2023
 - [Defeating Prompt Injections by Design (full text)](https://arxiv.org/html/2503.18813) — Debenedetti et al. (CaMeL), arXiv, March 2025

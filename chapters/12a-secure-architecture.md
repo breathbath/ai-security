@@ -74,6 +74,20 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - The separation has to be real: the tool runs as a process of its own, under a different user or in a different container, otherwise the agent reads the tool's memory or files (ch. 10). Anthropic describes the same construction, an agent without a network interface of its own that reaches the outside only through a proxy which adds the credentials ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
 - Cost: every new destination needs a tool or an entry in a list, and the tools become the most valuable target in the system. An agent whose work consists of exploring, such as a coding or research agent, cannot be cut this narrowly. For it, the list of destinations and the separation of reading and acting carry more weight.
 
+**The call to the model is a way out too.** An agent without a network of its own still has to reach its model, and with a hosted model this one permitted connection can lead further than expected.
+
+- Providers offer tools that run on their own servers: web search, opening pages, running code, connecting to MCP servers. Whoever sends the request switches them on by a field in it. The provider then opens the connection: with Anthropic the fetching of pages runs there ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)), and both Anthropic and OpenAI connect to an MCP server whose address stands in the request ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector), [OpenAI](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md)). The firewall around the agent sees only the permitted connection to the provider.
+- There are two cases, and they need different controls:
+  - *The tool is switched on on purpose.* Then an injected text can make the model use it, and data leaves in a search query or in the call to an MCP server. Anthropic itself warns against opening pages where untrusted text and sensitive data meet ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)).
+  - *The tool is not switched on.* The model cannot change this by what it writes, because the request is put together by the program around it. But whoever controls that program, or can run commands in an environment that reaches the provider, sends a request of their own with any tool, any MCP address, or the key of a foreign account (demonstrated, ch. 9, [Johann Rehberger](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration)).
+- What to do (our own recommendation):
+  - All calls go through a gateway outside of the agent. It builds the request anew from permitted fields, instead of removing forbidden ones, because providers keep adding new fields. Tools on the provider's side, MCP addresses and files given by an address are not among them unless somebody has approved them.
+  - The gateway inserts the company's key and discards any other. It permits only the paths that are needed, for example the one for messages and not the one for uploading files.
+  - The same is switched off a second time at the provider, where this is offered. In Anthropic's console, for example, an administrator can disable the fetching of pages ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)), the connection to MCP servers ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)) and images given by an address ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/vision)); the latter two are on by default. The two layers complement each other: the gateway also covers foreign accounts, the setting also covers requests that bypass the gateway with the company's key.
+  - If the agent needs a search, it gets one as a tool of its own, which checks the query. If the provider's search is used all the same, it runs in a step that has no private data (ch. 7).
+- What remains: the provider sees everything that is sent to the model. That is a question of the contract and of which data is sent at all (ch. 9). A model that you run yourself avoids this, but brings duties of its own (ch. 2).
+- Test it: send a request with a web search and one with an unknown key from the agent's environment. Both must fail. Repeat this when the provider brings out a new version of its interface.
+
 **Principle 2, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
 
 - Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
@@ -163,6 +177,7 @@ Rules to add to the instructions when the task concerns the architecture (how to
 - Do not import a database or HTTP client in agent code. Use the tool interface.
 - Do not give the agent's process a secret or a network permission. If it needs an ability, propose a tool with a fixed destination and narrow arguments.
 - Do not connect two agents directly or through a shared store. Propose a schema and ask.
+- Do not switch on tools on the model provider's side (search, page fetching, code execution, MCP connections). Propose them as a new way out and ask.
 - Register every new tool with its input and output schema, labels, limits and permitted steps.
 - Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
 ```
