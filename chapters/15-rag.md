@@ -1,9 +1,9 @@
 ---
-title: "RAG security"
+title: "RAG security risks"
 chapter: "15"
 part: "Part IV. Application areas"
 ---
-# 15. RAG security
+# 15. RAG security risks
 
 [RAG](https://arxiv.org/abs/2005.11401) feeds documents from a knowledge base into the model's context, so the knowledge base becomes part of the attack surface.
 
