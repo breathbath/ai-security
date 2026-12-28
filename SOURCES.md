@@ -596,6 +596,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [Fake profiles on Facebook target holiday scam victims](https://which.co.uk/news/article/fake-profiles-on-facebook-target-holiday-scam-victims-aprcI5z9OxqT) — Which?, 22 May 2026
 - ['A scammer messaged me through Booking.com's app'](https://www.which.co.uk/news/article/a-scammer-messaged-me-through-booking.coms-app-aE4XI5J2w1hd) — Which?, 29 January 2025
 - [Art. 5 GDPR: Principles relating to processing of personal data](https://gdpr-info.eu/art-5-gdpr/) — gdpr-info.eu
 - [Art. 17 GDPR: Right to erasure](https://gdpr-info.eu/art-17-gdpr/) — gdpr-info.eu

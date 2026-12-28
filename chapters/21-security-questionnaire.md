@@ -491,6 +491,7 @@ For example:
 - documents uploaded by customers;
 - web pages that are taken over automatically;
 - documents that the person asking may not open;
+- records about single persons, such as bookings or orders, that got into the index by mistake;
 - a customer review that the agent treats like a company rule;
 - poisoned documents that come back with every matching question.
 
