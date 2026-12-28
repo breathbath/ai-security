@@ -7,7 +7,7 @@ part: "Part IX. Self-assessment"
 
 A hospital wants to introduce an assistant that arranges appointments. The project team has read a lot about security and has a good feeling. Then somebody asks: "Which addresses can this agent reach?" Nobody knows. This is the purpose of a questionnaire. It does not replace knowledge, but it asks the questions that nobody has thought of, and it shows where a team only believes what it could know.
 
-This chapter turns the risks of the book into 47 questions. It is meant for teams that examine their own agent, for buyers who question a supplier, and as preparation for an audit.
+This chapter turns the risks of the book into 47 questions and adds 24 on the anti-patterns, with the signs by which they can be recognized. It is meant for teams that examine their own agent, for buyers who question a supplier, and as preparation for an audit.
 
 ## What it can do and what it cannot
 
@@ -20,7 +20,7 @@ There are more extensive questionnaires for formal purposes. The one of the Clou
 ## How to use it
 
 1. **Fill it in for one agent, not for "our AI".** Two agents of the same company can have quite different answers.
-2. **Leave out what does not concern you.** Sections I and J are meant for one kind of agent only. A question that does not apply gets the reason why not, for example "has no memory".
+2. **Leave out what does not concern you.** Sections I and J, and the last part of section L, are meant for one kind of agent only. A question that does not apply gets the reason why not, for example "has no memory".
 3. **Answer the question for the whole topic.** The examples are a beginning and not a list to tick off. Hardly any question can be answered with "yes" or "no", because such an answer hides what nobody knows. Each one names the form it needs:
    - *Text:* a few sentences, specific enough that an outsider could check them. "Is regulated in the process" is no answer.
    - *Table:* one line for each agent, tool, key or destination. The line that nobody can fill in is the finding.
@@ -247,6 +247,7 @@ For example:
 
 For example:
 
+- tools that run any code or whole programs, such as bash;
 - tools that the harness brings along;
 - tools of the model provider, such as web search;
 - tools of connected MCP servers;
@@ -809,6 +810,296 @@ For example:
 **Check:** The report.
 
 **More:** ch. 17
+
+### L. Anti-patterns
+
+An anti-pattern is a tempting design that leads to harm (ch. 12). The names stand in quotation marks, because they are mistakes and not recommendations. Hardly anybody would say that their own system contains a "god agent". Its signs, however, can be recognized. So each question is followed by signs, among them sentences that are often heard in projects.
+
+This section overlaps with the questions above on purpose. Those ask about a single protection, these about the decision behind it. It is possible that all tools are entered correctly in a table and that together they still are a "Swiss Army knife".
+
+**Answer,** the same for all questions of this section: which signs apply, with an example from your own system; whether this is intended; what is changed, or who has accepted the risk and until when. One sign is a reason to look more closely and not yet a proof. The signs are our own and not complete.
+
+**More:** ch. 12, under the name.
+
+**In the architecture**
+
+#### L1. Where may the agent do more than the person for whom it works? ("God agent")
+
+Signs:
+
+- one technical account serves all users;
+- the account has administrator rights, "so that everything works";
+- the tool receives the customer number from the conversation and not from the login;
+- asked for the data of another customer, the agent refuses only because the prompt says so;
+- nobody can say why a certain right is needed.
+
+**See also:** D1, C3
+
+#### L2. Which tools and sources does the agent have beyond its task? ("Swiss Army knife")
+
+Signs:
+
+- the task cannot be described in one sentence without "and";
+- the list of tools grows with every request;
+- tools that have not been called for months;
+- one agent reads strangers' text, sees private data and acts;
+- every tool is available in every step.
+
+**See also:** C1, E2
+
+#### L3. Which tool leaves it to the caller what happens? ("Open-ended tool")
+
+Signs:
+
+- the argument is called "query", "command", "code", "url" or "prompt";
+- the list of tools contains something that runs any code or whole programs, such as bash, PowerShell or Python;
+- a harmless-looking tool starts a shell or an interpreter internally;
+- another agent works behind it;
+- it returns raw pages, error messages or free text;
+- the description says "general", "any" or "helper".
+
+**See also:** C2
+
+#### L4. What does the agent do when somebody asks for something outside its task? ("Open-ended agent")
+
+Signs:
+
+- it answers questions on any topic;
+- it writes program code or poems although it is meant to rate reviews;
+- no answer counts as wrong;
+- nothing limits which steps it takes and how many.
+
+**See also:** B4, C6
+
+#### L5. Which protection exists only as a sentence in a prompt? ("Ultimate prompt security")
+
+Signs:
+
+- "never", "under no circumstances" or words in capital letters in the system prompt;
+- the prompt becomes longer after each incident;
+- a second model with the instruction "check whether this is allowed" has the last word;
+- if one imagines the prompt empty, the agent can suddenly do harmful things.
+
+**See also:** H1, A4
+
+#### L6. What counts as safe only because it is ours? ("Bomb in the safe")
+
+Signs:
+
+- "that is an internal system" is given as a reason;
+- database fields filled in by customers go to the agent unmarked;
+- files from one's own repository are not checked;
+- internal services accept requests without proof of identity.
+
+**See also:** B1, B2
+
+#### L7. Where does the agent itself decide about security? ("AI security superbrain")
+
+Signs:
+
+- the agent judges whether a request is permitted;
+- it checks its own result;
+- a model has the last word on another agent;
+- "the new model is so good that it notices this".
+
+**See also:** H1, C4
+
+#### L8. What do agents say to each other, and who checks it? ("Agent telegraph")
+
+Signs:
+
+- the messages are free text;
+- the receiver acts without checking;
+- nobody can say which kinds of messages exist;
+- an agent without a certain right asks another one that has it.
+
+**See also:** B5, E2
+
+#### L9. Behind which tool is another agent working? ("Undercover agent")
+
+Signs:
+
+- a tool returns differently worded answers to the same input;
+- it takes a task in free text;
+- in the design it is entered as a tool, although it uses a model;
+- it holds keys because "only tools have access".
+
+**See also:** C2, A2
+
+#### L10. Who writes into a memory from which others read? ("Poisoned well")
+
+Signs:
+
+- one memory for all users or agents;
+- entries without author, source or date;
+- the agent decides by itself what it remembers;
+- nobody has ever deleted an entry.
+
+**See also:** F2
+
+#### L11. Which keys does the agent, or its process, carry with it? ("Agent keymaster")
+
+Signs:
+
+- keys in environment variables, configuration files or the prompt;
+- a tool that is only a function in the same process;
+- answers of tools that contain access data;
+- one key for several services.
+
+**See also:** D2, D3
+
+#### L12. What came in from outside without anybody examining it? ("Gift horse")
+
+Signs:
+
+- "latest" instead of a fixed version;
+- installation directly from a public catalog;
+- updates that install themselves;
+- "the author is well known" as a reason;
+- nobody has read the text of a skill.
+
+**See also:** A5, G3
+
+#### L13. Where are people asked so often that they no longer read? ("Approval avalanche")
+
+Signs:
+
+- dozens of requests a day;
+- nearly everything is approved, within seconds;
+- the request shows the summary of the agent and not the real values;
+- unimportant and dangerous actions look the same;
+- when asked about the protection, the team answers "a person confirms everything".
+
+**See also:** C4
+
+#### L14. Which of its own limits can the agent change? ("Self-leashed agent")
+
+Signs:
+
+- its settings or rules lie in a folder in which it may write;
+- it may rewrite its system prompt or its skills;
+- it can pause the monitoring or change thresholds;
+- it can extend its rights or its running time;
+- "a person approves its changes", but sees only its own explanation.
+
+**See also:** H1
+
+#### L15. For which resource is there no limit? ("Sky's the limit")
+
+Signs:
+
+- nobody can say what a normal run costs;
+- the bill is the first sign that something is wrong;
+- no maximum number of steps;
+- the agent "will finish when it is done";
+- the same action can be repeated without end.
+
+**See also:** C5
+
+#### L16. What else stops working when the agent uses up a resource or is blocked? ("Noisy neighbor")
+
+Signs:
+
+- the agent sends mails through the same account as login codes;
+- a shared key or a shared quota at the model provider;
+- the agent queries the production database directly;
+- blocking the agent would block other functions too.
+
+**See also:** C5, H4
+
+#### L17. Which abilities of an internal agent have come into the product? ("Dev harness in prod")
+
+Signs:
+
+- the harness is known from programming;
+- the program of the product starts the command of a coding agent for each request, such as `claude -p` or `opencode run`, or uses its library;
+- the running agent has a shell, although nobody ordered it;
+- only a list of "allowed" tools has been set, nothing has been excluded;
+- questions such as "may I run this command?" appear in the product or have been switched off;
+- an administration or monitoring agent answers customers.
+
+**See also:** G1, C1
+
+**In the way of working**
+
+#### L18. Which protection has been postponed, and until when? ("Deferred security")
+
+Signs:
+
+- "it is only a prototype", "only internal", "only for the demo";
+- switched-off checks without a date;
+- a demonstration that has real users by now;
+- temporary rights that nobody dares to remove.
+
+**See also:** A6, A2
+
+#### L19. At which point of the project does security have a say? ("Security as an add-on")
+
+Signs:
+
+- the first security question comes before the release;
+- another team is "responsible for that";
+- a filter was bought instead of changing the design;
+- new features are decided without the question of how they can be abused;
+- after the yearly audit nobody asks until the next one.
+
+**See also:** A1, K3
+
+**With coding agents**
+
+#### L20. What of the developer does the agent have at its disposal? ("Developer's twin")
+
+Signs:
+
+- it runs in the developer's own account;
+- SSH keys, cloud logins and browser sessions are within reach;
+- it can read the developer's mail;
+- in the logs its actions cannot be told apart from those of the person.
+
+**See also:** I2, D1
+
+#### L21. By which way could the agent reach the live system? ("Path to production")
+
+Signs:
+
+- access data for production on the development computer;
+- a connection to the real database "for troubleshooting";
+- the agent may start a release;
+- production and test differ only in one setting.
+
+**See also:** I2
+
+#### L22. Where do the commands of the agent run? ("Shell without a sandbox")
+
+Signs:
+
+- directly on the computer of the developer;
+- with open network access;
+- in a mode that switches off all questions;
+- the sandbox was switched off because something did not work.
+
+**See also:** D3, E1
+
+#### L23. Which change of the agent reaches the product without anybody having understood it? ("Unreviewed merge")
+
+Signs:
+
+- the agent may write into the main branch;
+- reviews of hundreds of lines take one minute;
+- a second agent is the only reviewer;
+- tests were changed together with the code.
+
+**See also:** I3
+
+#### L24. What from a foreign project takes effect before somebody has looked at it? ("Trusted repository content")
+
+Signs:
+
+- hooks, tasks and rules are active when the folder is opened;
+- MCP servers from the project start by themselves;
+- the question "do you trust this folder?" is always answered with yes.
+
+**See also:** I1
 
 ## An example: one question answered
 

@@ -202,6 +202,7 @@ Every entry describes a mistake, not a recommendation, and some names are ironic
       - a coding agent brings a command line, access to files and often the network;
       - an administration agent brings rights to change servers, accounts and settings;
       - a monitoring agent brings a view of logs, processes and the structure of the system. It looks harmless because it only reads, but it can tell a stranger how the system is built and protected (ch. 4c), and logs can contain keys (ch. 10).
+    - A sign that is easy to check: the program of the product starts the command of a coding agent, such as `claude -p`, or uses its library to answer customers (ch. 4k).
     - The threat that follows from this decision, with a case and the protection step by step: ch. 4k. In short: the technical tools of a harness made for developers are there in the product too, unless somebody has explicitly removed them.
     - Leads to: code execution (ASI05) and tool misuse (ASI02) by anybody who can write to the agent, access to keys and other processes on the server (ch. 4j), changes to the infrastructure, reconnaissance (ch. 4c), and a complete lethal trifecta (ch. 3). Holes in the program around the model (ch. 4i) then concern the product too.
     - Difference from the neighbors: the "Swiss Army knife" (2) has too many tools for its own task, and the "open-ended tool" (3) is a mistake in one tool. Here a whole agent is moved into an environment for which it was not made. The same agent can be in the right place where it was made for: a coding agent in a sandbox, an administration or monitoring agent in the internal network, with approved procedures and without strangers as users.
@@ -249,7 +250,7 @@ When one agent changes its role, for example a coding agent that is asked to "qu
 
 #### Using the list
 
-Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
+The signs by which each entry can be recognized in an existing system stand in the questionnaire (ch. 21, section L). Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
 
 ### In practice
 

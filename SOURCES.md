@@ -314,6 +314,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview.md) — Anthropic, Claude Code Docs
 - [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
 - [Permissions](https://opencode.ai/docs/permissions/) — OpenCode documentation
+- [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) — Anthropic, Claude Code Docs
+- [CLI](https://opencode.ai/docs/cli/) — OpenCode documentation
 - [OpenCode, SECURITY.md](https://github.com/anomalyco/opencode/security) — OpenCode project
 - [How "Clinejection" Turned an AI Bot into a Supply Chain Attack](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/) — Snyk, February 2026
 - [Agent Compromised by Agent To Deploy an Agent](https://www.mbgsec.com/posts/2026-02-19-agent-repo-compromised-by-agent-to-install-an-agent/) — Michael Bargury, 19 February 2026
