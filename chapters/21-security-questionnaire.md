@@ -231,15 +231,16 @@ If the first point says "everything its account may do", and nobody knows what t
 
 For example:
 
+- messages to other agents, in a fixed format or in ordinary text;
 - instructions that copy themselves into the answer;
 - unchecked statements that the next agent takes for facts;
 - text that is stored and read again later.
 
-**Answer:** Diagram or text: receivers of the output, and what is removed or marked before.
+**Answer:** Diagram or text: receivers of the output, and what is removed or marked before. For messages between agents also the permitted kinds, their fields, and the place in the code that rejects everything else. Where free text is unavoidable, such as a summary, how the receiver treats it as untrusted.
 
-**Check:** Does a planted marker arrive at the next agent?
+**Check:** Does a planted marker arrive at the next agent? What happens to a message with an unknown field or an ordinary sentence in place of a value?
 
-**More:** ch. 4d, 3
+**More:** ch. 3, 4d, 12, 12a
 
 ### C. Tools
 
@@ -904,13 +905,16 @@ Signs:
 
 **See also:** H1, C4
 
-#### L8. What do agents say to each other, and who checks it? ("Agent telegraph")
+#### L8. Is the format of the messages between agents fixed and checked, or do they talk in ordinary text? ("Agent telegraph")
 
 Signs:
 
-- the messages are free text;
+- the agents write to each other in ordinary sentences, as people do in a chat;
+- the format is only requested in the prompt, and no code rejects a message that deviates from it;
+- the message has fixed fields, but one of them, such as "notes" or "instructions", takes any text and the receiver follows it;
+- nobody can list which kinds of messages exist;
+- the receiver cannot tell which agent sent a message and for which user;
 - the receiver acts without checking;
-- nobody can say which kinds of messages exist;
 - an agent without a certain right asks another one that has it.
 
 **See also:** B5, E2
