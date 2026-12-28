@@ -476,6 +476,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview.md) — Anthropic, Claude Code Docs
+- [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
 - [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
 - [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [God object](https://en.wikipedia.org/wiki/God_object) — Wikipedia
