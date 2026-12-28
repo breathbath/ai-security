@@ -67,7 +67,7 @@ Bash is only the best-known name. There are many such programs, called shells: s
 
 Such tools have open logic: the operation is not fixed by the tool but arrives with the call (ch. 12, "open-ended tool"). The command line is the clearest example, but not the only one:
 
-- running code, for example in Python;
+- running code, for example in Python, JavaScript or another programming language. This opens the same doors as a shell: with a few lines, a program reads files, builds connections and starts other programs;
 - any database query instead of a fixed one;
 - a browser that the agent operates freely, or a request to any address;
 - a tool behind which another agent works out for itself what to do;
@@ -77,7 +77,9 @@ Therefore every tool on the list gets a second question. The first one is: is it
 
 1. **Agent in an application: remove it.** In its place comes a tool with a fixed operation. "Show the status of order N" instead of "run this query". Usually it turns out that the agent used the open tool for only three or four operations.
 2. **Agent that needs it for its work, such as a coding agent: the list of tools no longer says anything about the limits.** What the account, the sandbox and the network permit now counts. This is where the hardening takes place (ch. 4j and 13).
-3. **A list of permitted commands is not a boundary.** It helps against mistakes, but the text of a command can be written in many ways, and permitted programs can often start others. Anthropic calls such a check in its own documentation a tripwire and names isolation as the real control ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). A list of forbidden commands is weaker still, because it misses everything that nobody has thought of.
+3. **A list of permitted commands is not a boundary.** It helps against mistakes, but the text of a command can be written in many ways, and permitted programs can often start others. Whoever puts a language such as Python on the list of permitted commands has permitted everything. Anthropic calls such a check in its own documentation a tripwire and names isolation as the real control ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). A list of forbidden commands is weaker still, because it misses everything that nobody has thought of.
+
+What about a language that is merely installed? Many agents are written in Python themselves, so it cannot simply be removed from the container. As long as no tool leads to it, the model does not reach it; the text of an attacker alone does not start a program. It becomes important when somebody takes over the application through a hole: then everything that lies in the container is a tool for the next step. So languages, shells and package managers that the application does not need are removed, and for the one that remains the restrictions of the operating system apply (ch. 4j).
 
 ### "I need bash, because I have to run a command"
 
