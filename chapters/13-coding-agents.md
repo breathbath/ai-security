@@ -5,7 +5,7 @@ part: "Part IV. Application areas"
 ---
 # 13. Coding agent security
 
-Coding agents read, write and run code with the developer's permissions, which makes them a powerful target. This chapter covers how to isolate them and the attacks specific to them.
+Coding agents read, write and run code with the developer's permissions, which makes them a powerful target. This chapter covers how to isolate them and the attacks specific to them. It does not apply to agents that run in production as part of an application: their rules are stricter, because they need neither a shell nor free access to files (comparison: ch. 12; design: ch. 12a).
 
 ## Outline
 

@@ -36,6 +36,12 @@ Whether a decision is an anti-pattern depends on the use case, so the list is di
 | Data and systems | production data | code and test data; production should be out of reach | production systems themselves |
 | Set of tasks | narrow and known in advance | open | known procedures, plus incidents |
 | Shell | an anti-pattern | part of the job, inside a sandbox | only as approved procedures |
+| Files | none by path; documents only through a tool with a fixed purpose | the project folder | only through approved procedures |
+| Network | none of its own, only the tools have it | listed destinations | only through approved procedures |
+| Other processes | not visible | only those it has started itself | fixed fields from a tool |
+| Where the protection starts | everything that the task does not need is taken away | what the work needs stays, the environment around it is closed | as with application agents, plus a person before changes |
+
+The last row is the most important difference. With an application agent almost everything can be closed, because its tasks are known. The same rules would make a coding agent useless; its protection lies in the sandbox around it. Whoever mixes the two either builds a coding agent that nobody can work with, or gives an agent in production the freedoms of a coding agent. The second mistake is the dangerous one. It arises easily when a program made for coding is built into a product.
 
 #### Application agents
 

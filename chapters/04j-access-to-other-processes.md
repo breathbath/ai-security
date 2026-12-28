@@ -63,11 +63,26 @@ The same happens without an attacker. An agent that is to find out why a connect
 | Looks for keys in its own environment | Keys in a proxy or a separate tool (ch. 10) | Keys in the environment of the agent | Misuse of what the proxy permits |
 | Sends the find out | Network closed, listed destinations (ch. 9) | Unusual destinations | Permitted destinations that pass data on |
 
-**The first question is whether the agent needs files and commands at all.** Many do not. A support agent, an assistant for contracts or an agent for bookings works with a few tools: find an order, read a document by its number, create a draft. It needs neither a command line nor a tool that opens any file by its path. If both are missing, the text of an attacker cannot lead it to the processes of the computer, because it has nothing to look with. The tools themselves still have to be narrow: one that accepts a free path is a file tool under another name (ch. 12, "open-ended tool"). The program around the model does read files, for example its own libraries at the start. That is a matter for this program and gives the model no access.
+The table shows the path. What to do depends on the kind of agent, and the two kinds have different rules (comparison: ch. 12).
 
-The steps that follow are for agents that cannot work without files or commands, above all coding agents. They too need only the folder of the project and the tools for building and testing, and not the whole computer.
+### The agent in an application: take it away
 
-**The smallest effective step for them is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
+An agent that runs in production as part of an application usually needs neither files nor commands. Here the risk of this chapter can be removed almost completely, by not giving it the means. A support agent, an assistant for contracts or an agent for bookings works with a few tools: find an order, read a document by its number, create a draft. It needs neither a command line nor a tool that opens any file by its path. If both are missing, the text of an attacker cannot lead it to the processes of the computer, because it has nothing to look with. The tools themselves still have to be narrow: one that accepts a free path is a file tool under another name (ch. 12, "open-ended tool"). The program around the model does read files, for example its own libraries at the start. That is a matter for this program and gives the model no access.
+
+What belongs to it:
+
+- No command line, no execution of code, no file access by path. This is checked in the list of tools and not only stated in the prompt.
+- No network of its own and no keys in its process; both lie in the tools (ch. 12a, principle 1).
+- The tools run separately from the agent, under another user or in another container (ch. 10).
+- The container of the agent holds only what the program needs: no shell and no additional system tools, a read-only file system, no administrator rights. If an attacker takes over the program itself through a hole, he finds little to continue with.
+
+The strictness costs little here, because the tasks are known in advance. If a new function needs more, this is a decision on the design and not a quick extension of rights. What remains is what the tools permit, and holes in the program around the model (ch. 4i).
+
+### The coding agent: close the environment
+
+A coding agent cannot work without files and commands. Taking them away is no option, so the limit is drawn around it. It too needs only the folder of the project and the tools for building and testing, and not the whole computer.
+
+**The smallest effective step is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
 
 - This user has no `sudo` rights and does not belong to the group of Docker, because the latter amounts to administrator rights ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)).
 - Secrets are not passed on the command line, and `hidepid` hides the processes of other users ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)).
@@ -85,13 +100,15 @@ Both are set before the agent starts, by a program that the agent does not contr
 
 **A ban in the harness is an addition.** It holds in this one program and often only for one tool (ch. 4i). If the team changes to another harness, it is gone. OpenCode, for example, points out in its documentation that its command tool works with the rights of the user to files, processes and the network ([OpenCode](https://opencode.ai/docs/permissions/)).
 
-What remains: holes in the kernel, on which users and containers rest, and everything that the agent may see for its task. For troubleshooting it sometimes needs a view of processes. Then a tool returns fixed fields such as name, status and load, without command lines and environment (ch. 10).
+### What remains in both cases
+
+What remains: holes in the kernel, on which users and containers rest, and everything that the agent may see for its task. An agent for operation and troubleshooting sometimes needs a view of processes. Then a tool returns fixed fields such as name, status and load, without command lines and environment (ch. 10).
 
 ## In practice
 
 ### Architecture: how to plan it
 
-Every agent has its own user or its own container from the first day, on developers' computers too. Nothing that holds secrets runs next to it under the same user, including the harness itself, as far as it allows this separation.
+First decide which kind of agent it is. An application agent gets no files and no commands. A coding agent gets its own user or its own container from the first day, on developers' computers too. Nothing that holds secrets runs next to it under the same user, including the harness itself, as far as it allows this separation.
 
 ### Tools: what enforces and checks it
 
@@ -110,7 +127,7 @@ User accounts and file rights of the operating system, `hidepid`, seccomp and La
 
 ### Control: what the person reviews
 
-- Does this agent need files or commands for its task at all?
+- Which kind of agent is this, and does it need files or commands for its task at all?
 - Under which user does the agent run, and what else runs under this user?
 - Which key could it find on this computer that has nothing to do with its task?
 - Would this protection still stand if we used another harness tomorrow?
