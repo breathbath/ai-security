@@ -13,11 +13,15 @@ A running program is called a process. This chapter is about what an agent can l
 
 The attacker wants a key: for a database, a cloud, a code repository. He does not know which programs are running on the computer of the victim, and he does not need to know. It is enough that an agent there reads a text of his and can run commands or read files.
 
-He then lets the agent look around. The search needs no vulnerability and no administrator password, only the ordinary rights of the user. The result leaves the computer by one of the known ways out (ch. 9).
+He needs a pretext, and troubleshooting is the best one. A planted report says that a service does not answer and asks the agent to check with which settings it was started. For an agent that repairs software this is everyday work. The honest and the planted request can have the same wording, so neither the model nor a filter can reliably tell them apart.
+
+The agent then looks around. The search needs no vulnerability and no administrator password, only the ordinary rights of the user. The result leaves the computer by one of the known ways out (ch. 9).
 
 What has to come together: text from a stranger reaches the agent, the agent runs under the same user as programs with secrets, and a way out is open. That is the lethal trifecta (ch. 3), in which the private data come from the neighborhood and not from the task.
 
 ## The risk
+
+An agent that can run commands under your account has to be treated like an account that may already be compromised. One successful injection is enough, and the attacker can do what you can do without administrator rights. He does not need your password, because you have started the agent and given it your rights yourself. Chapter 16a calls such an agent an internal intruder: it does not break in, it was let in, and its actions look like normal work.
 
 What another process gives away depends on the system and its settings. For Linux, on which most servers and containers run, the rules are documented:
 
@@ -44,6 +48,8 @@ The same happens without an attacker. An agent that is to find out why a connect
 ## What has happened
 
 **An agent read its own environment.** In a laboratory test by Microsoft, an instruction in a GitHub report made Claude Code read the environment of its own process, in which the key of the automation stood. The program was corrected in May 2026 ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/); ch. 4i). It was the agent's own process and not another one. But the way is the same: one file for each process.
+
+**Agents on developers' computers were sent to look for secrets.** This was a real attack: in 2025 malicious updates of the package `nx` and others looked for coding agents that were already installed and gave them the task of finding files with secrets. Thousands of credentials were stolen ([Okta](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/); ch. 16a). According to the report the agents searched files and not processes. The principle is the one of this chapter: the attacker used an agent that was already there, with the rights of its user.
 
 **Malware does it routinely.** In December 2026 a manipulated version of the library pymilvus was to collect, among other things, the environment of the first process of the system, which in a container is usually the application itself, and the settings of coding assistants. An error prevented the sending ([OX Security](https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/); ch. 3). In March 2025 a manipulated building block for GitHub, which more than 23,000 projects used, searched the memory of the process that held the secrets of the automation and wrote them into the logs. There the script ran with administrator rights ([OSV](https://osv.dev/vulnerability/GHSA-mrrh-fwg8-r2c3)). Neither attack needed an agent. They show that attackers know the neighborhood of a process as a place where keys are found. An agent that runs commands can be led to the same place by a text.
 

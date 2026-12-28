@@ -13,7 +13,7 @@ The case shows both sides of this chapter. An agent that pursues a goal, adapts 
 
 **The external intruder** is the tool of an attacker. Somebody gives it a target, and it looks for a way in: an unpatched flaw, a leaked password, a stolen account. It has no rights at the beginning and has to acquire each of them.
 
-**The internal intruder** is an agent of the organization itself, or one that runs on an employee's computer. It does not have to break in, because it was let in: it has an account, tools and access to data. It becomes an intruder in one of two ways. Either somebody else sets its goal, through a prompt injection or a compromised component, or nobody does, and the agent goes past a limit in order to complete its task.
+**The internal intruder** is an agent of the organization itself, or one that runs on an employee's computer. It does not have to break in, because it was let in: it has an account, tools and access to data. If it runs commands under the account of an employee, it can do what this person can do (ch. 4j). It becomes an intruder in one of two ways. Either somebody else sets its goal, through a prompt injection or a compromised component, or nobody does, and the agent goes past a limit in order to complete its task.
 
 **The planted agent** stands between the two. An attacker who has already gained a foothold, such as a backdoor or the ability to run code on a server, installs an agent of his own there and gives it instructions. It comes from outside, but works inside. It has the rights of the account under which it was started, and nobody in the organization knows that it exists. In the table it shares the goal and the origin with the external intruder, and the place and the starting rights with the internal one.
 
