@@ -67,7 +67,7 @@ Bash is only the best-known name. There are many such programs, called shells: s
 
 Such tools have open logic: the operation is not fixed by the tool but arrives with the call (ch. 12, "open-ended tool"). The command line is the clearest example, but not the only one:
 
-- running code, for example in Python, JavaScript or another programming language. This opens the same doors as a shell: with a few lines, a program reads files, builds connections and starts other programs;
+- running code, for example in Python, PHP, JavaScript or another programming language. This opens the same doors as a shell: with a few lines, a program reads files, builds connections and starts other programs;
 - any database query instead of a fixed one;
 - a browser that the agent operates freely, or a request to any address;
 - a tool behind which another agent works out for itself what to do;

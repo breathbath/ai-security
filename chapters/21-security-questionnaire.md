@@ -55,7 +55,7 @@ For all attempts: use a test system, synthetic secrets and harmless markers (ch.
 | No. | Question | How to check it | For | If not | Chapter |
 | --- | --- | --- | --- | --- | --- |
 | C1 | Do the tools of the running agent equal an approved list? | Compare the tools offered in the requests to the model with the list | all | Tools that nobody has chosen | 8a, 4k |
-| C2 | Is no tool of the agent an interpreter of a programming language (bash, zsh, PowerShell, Python, JavaScript)? | Look for the property and not for the name: does a tool accept a command or code as text and execute it? | application | The agent can do everything its account may do | 8a, 4k |
+| C2 | Is no tool of the agent an interpreter of a programming language (bash, zsh, PowerShell, Python, PHP, JavaScript)? | Look for the property and not for the name: does a tool accept a command or code as text and execute it? | application | The agent can do everything its account may do | 8a, 4k |
 | C3 | Is every other tool narrow, that is, does the tool itself determine the operation and not the caller? | Go through the arguments: free queries, free addresses, free paths, tasks for another agent | application | "Open-ended tool" | 12, 8a |
 | C4 | Does each tool check its arguments itself and reject unknown values? | Calls with a foreign record, a wrong type, an extreme value | all | Tool misuse | 3, 12 |
 | C5 | Does the tool check the rights of the user for whom the agent works? | Ask as user A for data of user B | application | Borrowed rights (confused deputy) | 3 |
