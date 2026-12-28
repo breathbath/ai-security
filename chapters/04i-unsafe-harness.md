@@ -23,7 +23,7 @@ The harness runs with the rights of the person who started it. A hole in it ther
 
 This differs from prompt injection, although the two are often combined. An injection deceives the model. Here the program itself makes the mistake, and it can be corrected like other software. That is the good news of this chapter: a hole in a harness can be closed by an update, prompt injection cannot.
 
-It also differs from a malicious component (ch. 3, risk 5). The makers are honest and the program is genuine.
+It also differs from a malicious component. In this chapter the makers are honest and the program is genuine. A harness can also be harmful on purpose, because somebody built it that way or took over its releases. Then no correction is to be expected from the maker, and the protection of the supply chain applies: a checked copy, a waiting period for updates and an internal registry (ch. 3, risk 5). The outer boundary described below helps in both cases.
 
 ## What has happened
 

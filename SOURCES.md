@@ -147,6 +147,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
 - [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
 - [Report on the malicious zotero-mcp-server 0.18.1 release](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) — The Hacker News, December 2026
+- [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
+- [pymilvus 3.0.6: a credential stealer reached PyPI through the project's own merge bot and release workflow](https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow) — Endor Labs, 22 December 2026
+- [3.3M Monthly Downloads: Official Milvus Python SDK Ships a Credential Stealer](https://www.ox.security/blog/pymilvus-hijacked-official-milvus-python-sdk-ships-a-credential-stealer-via-github-pypi-3-3m-monthly-downloads-affected/) — OX Security, 22 December 2026
 - [How a Poisoned Security Scanner Became the Key to Backdooring LiteLLM](https://snyk.io/articles/poisoned-security-scanner-backdooring-litellm) — Snyk, March 2026
 - [LeaderboardCoup: malicious skills campaign on skills.sh](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/) — JFrog, 21 December 2026
 - [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
@@ -431,6 +434,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
 - [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [God object](https://en.wikipedia.org/wiki/God_object) — Wikipedia
 - [Noisy Neighbor antipattern](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor) — Microsoft, Azure Architecture Center, June 2025
