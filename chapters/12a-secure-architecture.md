@@ -95,6 +95,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 | Private data | In the tool, wherever the task allows it | A result or a reference instead of the content | Conclusions drawn from results; data that the agent has to read after all |
 
 - This applies to the harness as well: one that was made for developers brings files, commands and network access along. For an application a harness that begins without tools is the better start (ch. 4k).
+- An existing or ready-made agent is brought closer to this principle by hardening: everything the task does not need is removed, step by step and with a test (ch. 8a).
 - The network rule is enforced from outside, by the firewall or the network settings of the container, and not by a setting that the agent could change. New and unknown ways out then lead nowhere, because there is no connection they could use.
 - For private data there are three levels. The strictest one that the task allows is chosen:
   1. *The tool answers the question.* The agent asks "may this order be returned?" and receives yes or no with a reason code, not the customer's record.

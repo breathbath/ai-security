@@ -401,6 +401,14 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Conftest](https://www.conftest.dev/) — Open Policy Agent
 - [Kyverno](https://kyverno.io/) — Kyverno (CNCF)
 
+## [8a. Agent hardening: removing what the task does not need](chapters/08a-agent-hardening.md)
+
+- [Hardening](https://csrc.nist.gov/glossary/term/hardening) — NIST Computer Security Resource Center, glossary (from SP 800-152)
+- [CM-7: Least Functionality](https://csf.tools/reference/nist-sp-800-53/r5/cm/cm-7/) — NIST SP 800-53 Rev. 5, via CSF Tools
+- [Minimal or distroless images](https://docs.docker.com/dhi/core-concepts/distroless/) — Docker documentation
+- [Configure permissions (Agent SDK)](https://code.claude.com/docs/en/agent-sdk/permissions.md) — Anthropic, Claude Code Docs
+- [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) — Anthropic, Claude Platform Docs
+
 ## [9. Data protection](chapters/09-data-protection.md)
 
 - [Web fetch tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool) — Anthropic, Claude Platform Docs

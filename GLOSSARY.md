@@ -22,6 +22,7 @@ Key terms used throughout the book.
 | Decommissioning | The orderly end of an agent: stopping it, revoking its access, deleting its data (ch. 4g). |
 | System call | A request of a program to the operating system, for example to open a file or start a program. Refusing calls that are not needed limits a program whatever it is persuaded to do (ch. 4j). |
 | Process | A running program. The operating system separates the processes of different users, but hardly those of the same user (ch. 4j). |
+| Hardening | Taking means of attack away from a system by closing vulnerabilities and removing or switching off what the task does not need (NIST). Applied to agents: also tools, instructions, memory and provider functions (ch. 8a). |
 | Harness | The program around a language model that turns it into an agent: it passes calls on to tools, asks for approval, runs commands in a sandbox and keeps the settings (ch. 4i). |
 | Downgrade attack | Forcing a system to use a weaker method, for example an older model that is easier to deceive (ch. 4h). |
 | Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |

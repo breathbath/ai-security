@@ -1,0 +1,92 @@
+---
+title: "Agent hardening: removing what the task does not need"
+chapter: "8a"
+part: "Part III. Defense"
+---
+# 8a. Agent hardening: removing what the task does not need
+
+Whoever puts a server into operation does not leave it as it was delivered. Services that nobody uses are switched off, standard passwords are changed, programs that are not needed are removed. This is called hardening. NIST describes it as a process that takes means of attack away, by closing vulnerabilities and turning off what is not essential ([NIST](https://csrc.nist.gov/glossary/term/hardening)). With containers the idea has been carried far: a hardened image contains the application and what it needs to run, but no command line, no package manager and no tools for looking around ([Docker](https://docs.docker.com/dhi/core-concepts/distroless/)). An attacker who gets in finds an empty room.
+
+The same practice can be applied to agents. An agent has more places at which something superfluous collects than a server has: not only programs and services, but also tools, instructions, memory, connections and abilities of the model provider. A travel assistant that was once connected to the calendar of the whole company for a demonstration still has this connection a year later. Nobody uses it, and nobody has removed it.
+
+## The problem: what is unused is not harmless
+
+A function that nobody uses attracts no attention. It is not tested, not updated and not watched. For an attacker it is as good as any other. With agents there is a further point: the model is told about every tool that is offered to it, so a planted instruction can call one that no user has ever called.
+
+NIST has a control for this in its catalog for information systems, called least functionality: a system offers only the abilities that its task requires, what is unnecessary is restricted or blocked, and the rest is reviewed at intervals. In stricter variants only approved programs may run at all ([NIST SP 800-53, CM-7](https://csf.tools/reference/nist-sp-800-53/r5/cm/cm-7/)). Hardening an agent means applying this control to everything that belongs to the agent.
+
+## Where it stands among the other measures
+
+Three terms are easily confused:
+
+- **Architecture** (ch. 12a) decides at the beginning which parts there are and who may do what. An agent that starts empty needs little hardening.
+- **Hardening** takes away from a finished or ready-made system what the task does not need, and closes known weaknesses. It is necessary because hardly any agent is built from nothing: harness, framework, container and provider bring presettings along, and with time more is added.
+- **Containment** (ch. 8) limits what remains: quotas, confirmations, an emergency stop.
+
+So hardening is not a substitute for a good design. An agent with broad rights that is needed in this form by its design cannot be hardened into a safe one.
+
+## What is hardened
+
+| Layer | What is removed or closed | How to recognize that it worked | Details |
+| --- | --- | --- | --- |
+| Tools | Everything the task does not use, including tools that a harness brings along | The list offered to the model equals the approved list | ch. 4k, 12 |
+| Arguments of tools | Free text, free addresses, free paths, where a fixed value is enough | A call with a foreign value is refused | ch. 12, "open-ended tool" |
+| Rights and keys | Rights beyond the task, permanent keys, keys in the environment | A search in the agent's environment finds no key | ch. 10 |
+| Harness | Automatic loading of settings, extensions and instruction files; modes without checks; open control interfaces | A planted settings file has no effect | ch. 4i, 13 |
+| Model provider | Tools on the provider's side that are not needed | A request with such a tool is refused | ch. 12a |
+| Container and operating system | Command line, additional programs, writable folders, administrator rights, system calls that are not needed | A command cannot be started | ch. 4j |
+| Network | All destinations except the listed ones, including name resolution | A request to a foreign address fails | ch. 9 |
+| Memory and knowledge base | Old entries without a known origin, write access for strangers | Entries without an origin are not loaded | ch. 9, 15 |
+| Prompt | Outdated rules, internal details such as names of systems and thresholds | The prompt could be published without harm | ch. 11a, 4c |
+| Versions | Known vulnerabilities in harness, framework and libraries | No open entry in the vulnerability scan | ch. 3 |
+
+The table is a map and not a program that every agent has to go through in full. What comes first depends on what can cause the greatest harm.
+
+## How to proceed
+
+1. **Write down what the task needs.** This is the approved list: tools, destinations, data, rights. Without it nobody can say what is superfluous.
+2. **Determine what is really there.** The running agent counts, not the configuration. The two differ more often than expected: in one widespread library a list of "allowed" tools determines only which ones run without a question, and the others remain available ([Anthropic](https://code.claude.com/docs/en/agent-sdk/permissions.md)).
+3. **Remove the difference.** Removing is better than forbidding, and forbidding in code or in the operating system is better than forbidding in the prompt. What does not exist cannot be reached by a detour.
+4. **Test both directions.** The agent must still be able to do its work, and the forbidden attempts must fail.
+5. **Record the result as a baseline and compare automatically.** Every update of the harness, the framework or the provider can bring new functions. Without a comparison the agent grows back.
+
+Existing agents are best hardened in small steps, with a look at the logs: which tools were called in the last weeks, and by whom? What was never used is a candidate for removal, but not a certain one. A rarely needed tool, such as the one for the annual report, would appear unused as well. So the owner of the agent is asked before it is removed.
+
+## Two kinds of agents, two degrees
+
+**An agent in an application** can be hardened far. Its task is known, so nearly every line of the table can be applied strictly, up to a container without a command line.
+
+**A coding agent** needs a command line, files and usually a network. Here hardening means closing the environment around it: no personal keys, no foreign project folders, listed destinations, no automatic loading of files from foreign repositories (ch. 13). An agent for operations lies in between: its powers remain, but as approved procedures and not as a free command line (ch. 12).
+
+## What hardening does not solve
+
+- It does not prevent injections. The model can still be deceived. It then has less with which it could do harm.
+- It does not protect against the misuse of what is needed. An agent that has to issue refunds can be persuaded to issue a wrong one. For this there are limits, checks in code and confirmation by a person (ch. 7 and 8).
+- It ages. New vulnerabilities appear, and new functions are added.
+- It costs something. Troubleshooting becomes harder when a container has no tools for looking around; Docker names this as a drawback of its own hardened images and offers a separate, temporary access for it ([Docker](https://docs.docker.com/dhi/core-concepts/distroless/)). With an agent, a development environment with more freedom and synthetic data helps, so that nobody loosens the production environment in a hurry.
+
+## In practice
+
+### Architecture: how to plan it
+
+Begin empty and add, instead of beginning full and removing. The approved list belongs to the design and lies in the repository, with an owner. Development and production have separate configurations.
+
+### Tools: what enforces and checks it
+
+A test in CI that compares tools, destinations and rights of the running agent with the approved list. Minimal container images. Vulnerability scanners for libraries and images. The settings of the model provider for the whole organization, for example for switching off page fetching ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool)). None of these tools knows what the task needs; this list has to come from the team.
+
+### Agent: what to tell the coding agent
+
+```
+- Do not add a tool, a destination, a right or a library without entering it in the approved list and naming the task that needs it.
+- Remove what is no longer used in the same change. Do not leave it switched off.
+- Exclude the built-in tools of a harness explicitly.
+- Write a test for each removed ability that shows that it is no longer available.
+- If something does not work after hardening, name what is missing. Do not loosen the baseline.
+```
+
+### Control: what the person reviews
+
+- What can this agent do that it has not done in the last three months, and who still needs it?
+- Which entry of the approved list would you no longer approve today?
+- When was the baseline last compared with the running agent?

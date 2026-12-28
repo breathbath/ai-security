@@ -24,6 +24,8 @@ A flexible basic set to start from, for any potentially unsafe agent and not onl
 8. No view of other processes: tools for this are removed, and the operating system hides them as well (ch. 4j, 10).
 9. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
 
+Before these limits are set, everything the task does not need is removed: ch. 8a, agent hardening.
+
 The main risk is letting an agent make decisions and take destructive actions with no human in the loop.
 
 Monitoring and incident response — chapter 16.
