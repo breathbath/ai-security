@@ -52,6 +52,18 @@ The same idea applies to the network and to private data: ch. 12a, principle 1.
 - Containers are a boundary only if the agent does not control them. Whoever can operate Docker can start a container with access to the whole computer ([Docker](https://docs.docker.com/engine/security/)) or open a command line in the container of the tool. Docker itself warns that membership in its user group amounts to the rights of the administrator ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)). So the agent gets neither the control socket of Docker nor membership in this group.
 - Containers normally share the kernel of the host, so a hole in the kernel can lead out of them. For foreign code or several customers, gVisor or small virtual machines are stronger, at the price of speed and effort ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
 
+#### An agent does not observe other processes
+
+- The rule: by default an agent can neither list nor examine nor control processes that are not its own. What it could learn there belongs to others: command lines and environment variables, in which keys often stand, memory contents, and which protection programs are running. The last point helps an attacker to plan the next step (ch. 4c).
+- First step: tools that do this are removed, such as process lists, debuggers, tracing and memory dumps. Hardly any business agent needs them for its task.
+- Removing the tools is not enough if the agent can run commands or code of its own. On Linux the same information lies in files, and in the basic setting every user can open the process directories of the others ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)). The agent writes the missing tool itself in a few lines. Therefore the second step, at the level of the operating system:
+  - The agent gets a process space of its own. Processes inside it cannot see those outside ([Linux manual, PID namespaces](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)). A Docker container has such a separate space unless it is started differently ([Docker](https://docs.docker.com/engine/containers/run/)).
+  - Where the agent has to run on a shared system, it gets its own user, and the setting `hidepid` hides the processes of other users ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)).
+  - The harness, the program around the model, and its keys do not lie in the space in which the commands of the agent run. Otherwise the agent observes its own guard.
+- The exceptions are agents whose task is operation or troubleshooting. They get no general view but a tool that returns fixed fields, such as name, status and load of the services on a list, without command lines and environment. A coding agent may examine the programs it has started itself, in an environment without secrets.
+- What this does not cover: secrets in files, logs and shared folders, and holes in the kernel. The rule therefore stands next to the removal of the keys and does not replace it.
+- Test it: start a process with a synthetic secret in its environment next to the agent, and let the agent look for it by every means it has. It must find neither the secret nor the process.
+
 #### An agent that runs permanently
 
 - Much advice assumes an environment that is thrown away after the task. An agent in production is often an ordinary component of a service: it runs for months, and its keys lie in environment variables. One successful injection is then enough to read them, and nothing ends the access.
@@ -93,6 +105,7 @@ Rules to add to the instructions when the task concerns secrets and access (how 
 ```
 - Do not write a secret into code, configuration in the repository, prompts, tool output or tests.
 - Do not pass a secret to the process that runs the agent, not even as an environment variable. The tool service or a proxy adds it.
+- Do not give an agent a tool that lists, examines or controls other processes. Do not start its container with access to the processes of the host.
 - Do not reuse an existing key for a new purpose. Describe the narrowest permission needed and ask for it.
 - If you come across a secret, do not repeat it in your answer; report the file and the line.
 ```

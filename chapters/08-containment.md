@@ -21,7 +21,8 @@ A flexible basic set to start from, for any potentially unsafe agent and not onl
 6. External kill switch: revokes tokens, kills the process; triggered by a human or by monitoring code.
    For high-risk systems the EU AI Act requires a stop button or a similar procedure ([Art. 14(4)](https://artificialintelligenceact.eu/article/14/)). It has to be tested: in an incident at OpenAI the monitoring raised the alarm within 15 minutes, but the automatic stop did not trigger and the run ended only after about two and a half hours ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/)).
 7. Human confirmation of destructive actions (human-in-the-loop approval of high-impact actions: [OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
-8. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
+8. No view of other processes: tools for this are removed, and the operating system hides them as well (ch. 10).
+9. Immutable constraints — the agent cannot modify its own control plane: configuration, prompts, permissions, monitoring (details below).
 
 The main risk is letting an agent make decisions and take destructive actions with no human in the loop.
 

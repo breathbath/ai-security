@@ -386,6 +386,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 
+- [proc(5)](https://man7.org/linux/man-pages/man5/proc.5.html) — Linux manual page
+- [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html) — Linux manual page
+- [Running containers](https://docs.docker.com/engine/containers/run/) — Docker documentation
 - [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html) — Linux manual page
 - [proc_pid_environ(5)](https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html) — Linux manual page
 - [Docker Engine security](https://docs.docker.com/engine/security/) — Docker documentation
