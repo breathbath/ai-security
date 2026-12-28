@@ -114,3 +114,7 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 ### Part VIII. Cookbook: a practical guide for developers
 
 - [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
+
+### Part IX. Self-assessment
+
+- [Ch. 21. Security questionnaire for agents](chapters/21-security-questionnaire.md)

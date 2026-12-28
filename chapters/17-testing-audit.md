@@ -23,6 +23,7 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - Not a formal procedure but a look at your system from the outside.
 - A classic audit: documents, interviews, configuration review, code review, scanners, pentest. For agents, the pentest equivalent is red teaming.
 - Start with a map: what tools the agent has, what data it reads and from where, what permissions it has.
+- A questionnaire that goes through all the risks of the book, with evidence for each answer: ch. 21.
 - For each point, ask: what happens if an injection lands here? Is there a lethal trifecta?
 
 ### Penetration testing a coding agent's configuration

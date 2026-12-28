@@ -105,6 +105,7 @@ The book follows the same path as this chapter: from what can happen, to what ca
 - **Part IV, Application areas**, covers systems with their own rules, above all coding agents.
 - **Parts V to VII** deal with the time after the release: monitoring, testing, requirements and regulation.
 - **Part VIII, the cookbook**, turns the conclusions into steps, arranged by the stage of a project.
+- **Part IX, self-assessment**, is a questionnaire with which a team examines its own agent against the risks of the book (ch. 21).
 
 The book does not have to be read from beginning to end. After this chapter, the order depends on the task:
 
