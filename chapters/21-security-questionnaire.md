@@ -907,6 +907,8 @@ Signs:
 
 #### L8. Is the format of the messages between agents fixed and checked, or do they talk in ordinary text? ("Agent telegraph")
 
+In ordinary text, an instruction planted with one agent can travel on until it reaches the agent that is able to carry it out. A fixed format, enforced by code, leaves it no field to travel in.
+
 Signs:
 
 - the agents write to each other in ordinary sentences, as people do in a chat;
