@@ -972,7 +972,8 @@ Signs:
 - one memory for all users or agents;
 - entries without author, source or date;
 - the agent decides by itself what it remembers;
-- nobody has ever deleted an entry.
+- nobody has ever deleted an entry;
+- an agent decides something because another agent has noted that it was decided like this before.
 
 **See also:** F2
 
