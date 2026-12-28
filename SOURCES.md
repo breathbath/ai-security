@@ -595,6 +595,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [Your AI Assistant Is an Attacker's Favorite Recon Tool](https://www.varonis.com/blog/ai-post-compromise-recon) — Varonis, 10 March 2026
+- [Exploiting Copilot AI for SharePoint](https://www.pentestpartners.com/security-blog/exploiting-copilot-ai-for-sharepoint/) — Pen Test Partners, 7 May 2025
 - [LLM09:2026 Vector and Embedding Weaknesses](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md) — OWASP GenAI LLM Top 10 2026
 - [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
 - [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND

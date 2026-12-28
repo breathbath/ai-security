@@ -21,7 +21,20 @@ Order of the chapter: what RAG is, how such a system is built and where it can b
 - In ordinary applications it is established practice to decide which data is visible to whom. With RAG the knowledge often lands in one common pool, in the hope that the model will find what is needed. Nobody decides any more who may see what.
 - Two beliefs support this: knowledge that has been converted into vectors is no longer readable, and knowledge behind an agent is better protected than a file. Both are wrong. A large part of the text can be recovered from embeddings ([LLM09:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md)), and the agent hands out the content by itself, because that is its task.
 - Rule: whatever is in the index counts as published to everybody who may ask the agent. If the agent is public, that is the internet. The exception is an index in which code checks the rights of the person asking for every search.
-- It is worse than a published file: an attacker used to have to copy large amounts of data and find their way through unknown structures. Here the victim's own agent does this work: it searches, summarizes and highlights, in answer to ordinary questions. The harm therefore begins with a question and not with a break-in.
+
+**The main danger: the search works for the attacker** (stands first in the chapter, before the single risks, because it makes each of them worse)
+
+- *Before:* whoever obtained unlawful access to a large collection of documents had to copy it, find their way through unknown structures and pick out what was valuable. That took time, and a mass download is a pattern that monitoring can notice and interrupt.
+- *With RAG:* the attacker asks. The victim's own agent understands the question, searches the whole collection by meaning, and returns only what is of value: passwords, contracts, salaries, summarized and explained. No large amount of data moves, only a few answers.
+- *Why it is hard to notice:* the agent is a legitimate user of the index, and searching it is its task. In the logs of the document store its account appears, doing what it always does. Varonis describes the same change for assistants in office software: what used to be dozens of file accesses becomes a few queries, and rules built on file accesses miss it (an analysis, not an incident; the company sells products for this purpose; [Varonis](https://www.varonis.com/blog/ai-post-compromise-recon), March 2026).
+- *Demonstrated:* testers of Pen Test Partners used the agents in SharePoint to look for passwords and internal documents. An agent printed the contents of a password file that the browser was not allowed to open or download, and the access did not appear in the file's list of visitors ([Pen Test Partners](https://www.pentestpartners.com/security-blog/exploiting-copilot-ai-for-sharepoint/), May 2025; an authorized test, the state of the product at that time).
+- *What it means for the design:*
+  - Whoever may not see a document must not be able to find it through the agent. The rights of the person asking are checked in code during the search.
+  - What would be most valuable to an attacker, above all access data, does not enter the index at all.
+  - Monitoring moves to the search: every query is recorded with the person who asked and the documents that were returned, not only with the account of the agent. Signals: many different topics in a short time, questions about passwords or keys, many documents marked as confidential, unusual hours (ch. 16).
+  - Limits for each person: number of queries, number of different documents. They bring back a part of the slowness that used to protect.
+- *What gets through:* a patient attacker with a few well-chosen questions looks like an ordinary employee. This is why the rights and the content of the index matter more than the detection.
+- Objection to keep in mind: the danger is not new in kind, a good company search had it too. New are the understanding of the question, the summary and the reach across many sources.
 
 **Risks**
 
@@ -40,5 +53,5 @@ Order of the chapter: what RAG is, how such a system is built and where it can b
 
 **Open**
 
-- Cases that really happened, for each risk; so far none has been checked.
+- Cases that really happened, for each risk; so far only the demonstration by Pen Test Partners has been checked. To be examined: a report about an insider who used the company's own assistant for data theft (April 2026, attributed to Unit 42, unverified), and SearchLeak in Microsoft 365 Copilot (Varonis, unverified).
 - Whether the common pool becomes an anti-pattern of its own in ch. 12.
