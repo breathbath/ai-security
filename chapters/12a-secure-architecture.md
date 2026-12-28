@@ -162,6 +162,24 @@ Code intercepts every input of the agent before the model sees it, and checks it
 - *The form.* The action and the reason come from a list, the numbers are numbers, nothing is missing and nothing is added. JSON alone does not achieve this, the schema has to be strict. In JSON Schema, for example, additional fields are permitted and listed fields are optional unless the schema says otherwise (`additionalProperties: false`, `required`; [JSON Schema](https://json-schema.org/understanding-json-schema/reference/object)). Without that, a field "note" with an instruction passes.
 - *The content, against the database.* The customer matches the login of the original request and has an active account. The order exists, belongs to this customer, is paid and has not been refunded yet. The amount comes from the order and not from the message, and the money goes only to the payment method with which the order was paid.
 
+#### How strict is strict enough?
+
+The protection depends on two things: how narrow the fields are, and how strictly they are checked. An instruction in plain text does not pass the validation of a narrow field. In a wide one it passes, although the message is valid JSON. The question for every field is therefore: could a sentence stand in it?
+
+| Field | Example | Could an instruction stand in it? |
+| --- | --- | --- |
+| Free text | "comment": any text | Yes, of any length |
+| Text with a length limit | "note": at most 200 characters | Yes, a short sentence is enough |
+| Text with a pattern | "postcode": five digits | Hardly, if the pattern permits no words. A pattern for names does permit words |
+| Number or identifier that has to exist | "order_id": found in the database | No. A wrong value is still possible |
+| Value from a list | "reason": one of five | No. A wrong choice is still possible |
+
+The widest field decides, not the average. Four closed fields and one comment are an open message.
+
+The check has degrees too. A format that is only described in the prompt is a request. A model that is made to produce valid JSON keeps to the form, but it can still write a sentence into a text field. Only code that rejects a message enforces anything. It rejects and does not repair: whoever drops unknown fields silently or turns a wrong value into the nearest valid one hides the attempt, and it does not appear in the monitoring. The rejected text goes into the log and not into the error message that the next model reads, otherwise the instruction arrives by that way.
+
+With the lower rows of the table, an attacker who wants to lead an agent away has only structured values left. They have to learn the commands and the checks behind them, and even then find a combination of permitted values that does harm. That is much more work, but the design does not rely on their not knowing it (see "Where the protection ends").
+
 #### What this achieves
 
 - *Planted instructions do not travel.* An attacker often cannot reach the agent that has the interesting right. So they plant a sentence with an agent that reads foreign text and hope that it is passed on until it arrives at the one that can carry it out. In a chain of free text every agent is a carrier. A command from a list, numbers and identifiers leave the sentence no field, and the chain breaks at the first handover.

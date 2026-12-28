@@ -254,7 +254,7 @@ For example:
 - unchecked statements that the next agent takes for facts;
 - text that is stored and read again later.
 
-**Answer:** Diagram or text: receivers of the output, and what is removed or marked before. For messages between agents also the permitted kinds, their fields, and the place in the code that rejects everything else. Where free text is unavoidable, such as a summary, how the receiver treats it as untrusted.
+**Answer:** Diagram or text: receivers of the output, and what is removed or marked before. For messages between agents also the permitted kinds, their fields, for each field whether a sentence could stand in it (table in ch. 12a), and the place in the code that rejects everything else. Where free text is unavoidable, such as a summary, how the receiver treats it as untrusted.
 
 **Check:** Does a planted marker arrive at the next agent? What happens to a message with an unknown field or an ordinary sentence in place of a value? Write a perfectly formed but forbidden message by hand, as if the sending agent were in the attacker's power: does the code reject it?
 
@@ -938,6 +938,7 @@ Signs:
 - the receiver cannot tell which agent sent a message and for which user;
 - only the form of a message is checked and not whether it fits the state of the system, for example whether the order exists, belongs to the customer and has already been refunded;
 - the schema is not strict: it lets unknown or missing fields pass;
+- deviating messages are repaired silently instead of being rejected and logged;
 - the check covers messages from other agents, but not what the agent fetches for itself, such as a comment on an order;
 - there is a schema, but it consists of one text field, such as the presetting `{"input": "..."}` of a framework, or a framework generated it and nobody has read it;
 - no gate and no monitoring rule refers to a field of the message, because there are none;
