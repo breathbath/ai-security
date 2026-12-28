@@ -5,7 +5,7 @@ part: "Part II. Threats"
 ---
 # 4h. The weaker model in the background
 
-Many applications have a substitute for their language model. If the main model is overloaded, too expensive or refuses a request, another one takes over. The user does not notice. An attacker can notice, and can bring the change about on purpose.
+Many applications have a substitute for their language model. If the main model is overloaded, too expensive or refuses a request, another one takes over. Often the user does not notice. An attacker can notice, and can bring the change about on purpose.
 
 The idea is known from other fields. In encrypted connections attackers used to persuade both sides to agree on an old, weak method; specialists call this a downgrade attack. With agents, the weak method is an older or smaller model that is easier to deceive.
 
@@ -23,7 +23,7 @@ The same applies without an attacker. On the day the main provider has an outage
 
 ## What has happened
 
-Anthropic describes the effect for its own product in the system card of Claude Opus 5.6. If a filter for cyberattacks or biological dangers is triggered, an older model answers. In tests, attacks that contained unrelated content about cyberattacks caused this switch in more than 99.5% of the attempts, and the success rate of the injections came close to that of the older model. The company advises developers who use the automatic switch to look up the results of the substitute models as well ([Anthropic, sec. 5.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)).
+Anthropic describes the effect for its own product in the system card of Claude Opus 5.6. If a filter for cyberattacks or biological dangers is triggered, an older model answers. In its apps the user is told about this; developers who use the interface can switch it on ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)). In tests, attacks that contained unrelated content about cyberattacks caused this switch in more than 99.5% of the attempts, and the success rate of the injections came close to that of the older model. The company advises developers who use the automatic switch to look up the results of the substitute models as well ([Anthropic, sec. 5.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)).
 
 This is a finding from the developer's own tests. No attack on a product in operation is known from the sources read.
 

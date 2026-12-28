@@ -273,10 +273,14 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4h. The weaker model in the background](chapters/04h-forced-fallback.md)
 
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic, 21 December 2026
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
 
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
+- [Input and output AI guardrails, Model Studio](https://help.aliyun.com/zh/model-studio/content-security) — Alibaba Cloud documentation (in Chinese)
+- [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic, 21 December 2026
+- [Managing frontier AI risk: From training to deployment](https://openai.com/index/managing-frontier-ai-risk/) — OpenAI, November 2026
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
 - [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI, 11 December 2026
 - [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026

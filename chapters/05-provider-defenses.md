@@ -9,6 +9,24 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 
 ## Outline
 
+### The developers' layers of protection at a glance
+
+- The developers describe several layers, because none of them holds alone. OpenAI names four: training, sandbox, blocking safeguards, monitoring and response ([OpenAI](https://openai.com/index/managing-frontier-ai-risk/)). Google DeepMind names five: training, safeguards during use, monitoring with account measures, control of the AI and restricted access ([Google DeepMind, sec. 2](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)).
+
+| Layer | What it does | Examples | Where it ends |
+| --- | --- | --- | --- |
+| 1. Training | The model learns to refuse and to ignore planted instructions | Google filters training data and trains with attacks ([sec. 2.1](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | A tendency and not a boundary; can get worse with a new version (figures below) |
+| 2. Filters for inputs and outputs | Separate models examine what goes in and comes out | Anthropic: three stages, from a probe inside the model to a classifier that decides ([sec. 3.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). Mistral: inputs only, outputs by a separate call ([Mistral](https://docs.mistral.ai/studio/safety-moderation)). Alibaba Cloud: inputs and outputs, switched off by default ([Alibaba Cloud](https://help.aliyun.com/zh/model-studio/content-security)) | False alarms, new wordings |
+| 3. Limits for actions | Sandbox, approval of actions, checks of tool calls | OpenAI: sandbox and automatic review of actions ([OpenAI](https://openai.com/index/managing-frontier-ai-risk/)). Google DeepMind: an oversight agent (ch. 16) | Mostly in the developer's own products; whoever uses only the interface builds this layer alone |
+| 4. Monitoring | Logs are examined for misuse; people review; access can be blocked | Google: from flagged logs to disabled accounts ([sec. 2.3](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | Works after the event; data has to be stored for it |
+| 5. Restricted access | Dangerous abilities only for vetted users | Verification programs at Anthropic for security and life sciences ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)); trusted access at Google ([sec. 2.5](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)) | Effort for legitimate users |
+
+- The most important distinction: these layers serve two different goals. Some protect the world from the user, for example against help with cyberattacks or biological weapons. Others protect the user from an attacker, above all against prompt injection. A filter of the first kind does not notice that an email asks the agent to forward a customer list, because nothing in this sentence is dangerous in itself. Before relying on a layer, find out which of the two it is meant for.
+- The barriers have side effects that a team has to plan for. According to Anthropic, the filters of Claude Opus 5.6 also stop much legitimate work, such as research in cryptography and, without verification, most defensive security work ([system card, sec. 1.5 and 3.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). An agent for such tasks needs a planned reaction to a refusal. In the apps an older model takes over and the user is told; developers can switch this on for the interface ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)), with the consequences described in ch. 4h.
+- Open models: the filters and the monitoring of the provider do not come with the weights. Whoever runs a model on their own hardware keeps layer 1 at most, and it can be removed by further training (ch. 19). Layers 2 to 4 are then their own task (ch. 2).
+- Questions for the choice of a provider: which layers are active on the way we use the model (app, interface, own hardware)? Which are switched off by default? What happens when a filter triggers? What is stored for the monitoring, and for how long?
+- What no layer of the developer covers: the rules of the business. Who may receive a refund and which record belongs to whom is known only to the application (ch. 1).
+
 ### Classifiers
 
 - A separate small model checks the text going into and coming out of the main model and scores it by category: injection, harmful content, data leakage (examples: [Llama Guard](https://arxiv.org/abs/2312.06674) classifies prompts and responses by risk category; [Llama Prompt Guard 2](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) detects prompt attacks).
