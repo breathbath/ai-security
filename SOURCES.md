@@ -494,6 +494,16 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [19. Regulation](chapters/19-regulation.md)
 
+- [Agent Security Standardization Research (TC260-TR-005-2026)](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf) — TC260, March 2026 (in Chinese)
+- [AI Safety Governance Framework 3.0, announcement and PDF](https://www.tc260.org.cn/tc260/xwdt1/202609/d513a007d04347f58e483fabaefb34b8.shtml) — TC260, 14 September 2026 (in Chinese)
+- [AI Safety Governance Framework 3.0, reproduced text](https://www.smartcity.team/policies/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%94%BF%E7%AD%96%E5%BA%93/ai_safety_governance_framework_v3/) — smartcity.team (in Chinese)
+- [AI Safety Index, Winter 2026](https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf) — Future of Life Institute, December 2026
+- [Cybersecurity Standards Practice Guide: Security Guidelines for Deploying and Using Agents](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml) — TC260, 1 July 2026 (in Chinese)
+- [Draft practice guide on the secure development of agent systems, call for comments](https://www.tc260.org.cn/tc260/tzgg/202609/e5b82ae7aca244d19d36b39575cbb458.shtml) — TC260, 18 September 2026 (in Chinese)
+- [Frontier AI Risk Management Framework 2.0](https://concordia-ai.com/research/frontier-ai-risk-management-framework-2-0/) — Concordia AI, Shanghai AI Laboratory, July 2026
+- [General Security Requirements for Artificial Intelligence Agent Application, plan 20263116-Q-252](https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=4C5277928DA2411EE06397BE0A0AE436) — national standards platform of China, 27 June 2026 (in Chinese)
+- [Meta Superintelligence Scaling Framework](https://research.meta.ai/static/meta-superintelligence-scaling-framework) — Meta, version 2.1, October 2026
+- [Risk notice on the secure use of OpenClaw](https://www.secrss.com/articles/88383) — CNCERT, reproduced by Secrss, 10 March 2026 (in Chinese)
 - [Frontier Safety Framework](https://deepmind.google/frontier-safety/) — Google DeepMind, version 3.1, 17 April 2026
 - [New York Amends the RAISE Act to Align More Closely with California Law](https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely) — Morrison Foerster, 3 April 2026
 - [OpenAI's Frontier Governance Framework](https://openai.com/index/openai-frontier-governance-framework/) — OpenAI, 28 May 2026

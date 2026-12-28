@@ -213,6 +213,8 @@ To clarify before publication:
 
 ## 28 December 2026: analyze the safety frameworks of model developers
 
-- Decision by the author: the published frameworks of Anthropic, OpenAI and Google DeepMind (links in ch. 19 and `SOURCES.md`) are recorded as sources and are to be analyzed one by one. So far only their versions, their purpose and parts of OpenAI's text have been checked.
+- Decision by the author: the published frameworks of Anthropic, OpenAI, Google DeepMind and Meta (links in ch. 19 and `SOURCES.md`) are recorded as sources and are to be analyzed one by one. So far only their versions, their purpose and parts of OpenAI's text have been checked.
 - Questions for the analysis: which risks and thresholds does each one name, above all for cyberattacks and for autonomous agents? What happens when a threshold is reached, and who decides? What is a firm commitment and what may the developer change by itself? Who checks from outside? Which security controls can a team that builds agents adopt (ch. 8, 10, 16)? What do the frameworks leave to that team (ch. 5)?
+- Mistral is on the list too (decision by the author). No detailed public version of its framework was found; look again later, and until then use what others report about it.
+- Chinese sources on risks are to be analyzed as well (idea by the author). Order proposed: the TC260 practice guide on deploying agents, the appendix on agents in Framework 3.0, the list of 11 risks, then the framework of Shanghai AI Laboratory. Compare the lists with OWASP (ch. 3): which risks are missing on either side? Check quotations with somebody who reads Chinese, because the summaries rest on machine translation.
 - Compare them with what the law requires (ch. 19). Still to be read in the original: the text of California's SB 53, which could not be opened.
