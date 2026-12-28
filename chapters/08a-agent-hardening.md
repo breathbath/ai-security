@@ -63,6 +63,8 @@ Existing agents are best hardened in small steps, with a look at the logs: which
 
 A list with five tools looks short. If one of them is called "bash", it is not. Bash is the command line of many Linux systems, and as a tool it often appears in the list exactly under this name. For the model it is one tool with essentially one field, the command ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). What is written into this field can be anything, because a command line is not only an operating surface but a complete programming language ([GNU](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html)). Through this one entry the agent can start every program on the computer that its account may start: read files, build connections, look at processes. If a program is missing, it writes one. So one line in the list can weigh more than all the others together.
 
+Bash is only the best-known name. There are many such programs, called shells: sh, zsh and fish on Linux and macOS, PowerShell and the command prompt on Windows. In the list of tools the entry can also be called "terminal", "execute" or "run command". So do not search for the word "bash", but for the property: a tool that accepts a command as text and has it executed.
+
 Such tools have open logic: the operation is not fixed by the tool but arrives with the call (ch. 12, "open-ended tool"). The command line is the clearest example, but not the only one:
 
 - running code, for example in Python;
@@ -76,6 +78,21 @@ Therefore every tool on the list gets a second question. The first one is: is it
 1. **Agent in an application: remove it.** In its place comes a tool with a fixed operation. "Show the status of order N" instead of "run this query". Usually it turns out that the agent used the open tool for only three or four operations.
 2. **Agent that needs it for its work, such as a coding agent: the list of tools no longer says anything about the limits.** What the account, the sandbox and the network permit now counts. This is where the hardening takes place (ch. 4j and 13).
 3. **A list of permitted commands is not a boundary.** It helps against mistakes, but the text of a command can be written in many ways, and permitted programs can often start others. Anthropic calls such a check in its own documentation a tripwire and names isolation as the real control ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). A list of forbidden commands is weaker still, because it misses everything that nobody has thought of.
+
+### "I need bash, because I have to run a command"
+
+This is the most frequent reason for a command line in an application, and it does not hold. A single command needs a single tool, not a programming language. If an agent for a logistics company has to convert a delivery note into a PDF with a certain program, it does not get bash with the request to use only this program. It gets a tool "convert delivery note", which accepts the number of the delivery note. The command itself stands in the code of the tool, written by the team. The agent does not see it and cannot change it.
+
+The wrapping has to be done properly, otherwise the open logic returns through the back door. OWASP describes the rules for this ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html)):
+
+- First ask whether a command is needed at all. For many tasks the programming language has a function of its own, for example for creating a folder.
+- The program is fixed, and the arguments are handed over separately from it, not joined to one line of text that a shell interprets.
+- Each argument is checked against permitted values or a narrow pattern. A number is only a number.
+- A value must not be able to turn into an option of the program. Some programs start others or write files if they receive the right option, so a permitted program with free arguments is not a closed tool.
+
+What the agent gets back is limited as well: a status and the result, not the complete output of the program with paths and error messages. The tool runs with its own narrow rights (ch. 10), because the program it calls can have holes too.
+
+The effort is small, usually one function per command. If the list of commands to be wrapped becomes long and nobody can say in advance what will be needed, this is a sign that the task belongs to a coding or operations agent in a closed environment and not into the application.
 
 ## Two kinds of agents, two degrees
 

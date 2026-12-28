@@ -404,6 +404,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8a. Agent hardening: removing what the task does not need](chapters/08a-agent-hardening.md)
 
+- [OS Command Injection Defense Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html) — OWASP Cheat Sheet Series
 - [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) — Anthropic, Claude Platform Docs
 - [Tools (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) — Model Context Protocol
 - [What is a shell? (Bash Reference Manual)](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html) — GNU
