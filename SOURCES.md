@@ -59,6 +59,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
+- [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
+- [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
 - [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
@@ -163,6 +165,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
 - [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [AI cyberattacks: LLM slop squatting](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting) — IEEE Spectrum
@@ -413,6 +416,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [A stateful neuro-symbolic security oversight agent for autonomous coding agents](https://deepmind.google/documents/63/SecurityOversightAgent.pdf) — Google DeepMind, 16 December 2026
+- [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents) — Google DeepMind, 21 December 2026
+- [Independent Assessment of Anthropic's Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) — METR, 22 December 2026
 - [AU-5: Response to Audit Logging Process Failures (NIST SP 800-53 Rev. 5)](https://csf.tools/reference/nist-sp-800-53/r5/au/au-5/) — CSF Tools, reproducing NIST
 - [Manage emergency access admin accounts](https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access) — Microsoft Learn, June 2026
 - [Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols](https://arxiv.org/abs/2510.09462) — Terekhov et al., October 2025
