@@ -291,6 +291,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
 
+- [AppContainer isolation](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation) — Microsoft Learn
 - [Seccomp security profiles for Docker](https://docs.docker.com/engine/security/seccomp/) — Docker documentation
 - [Landlock: unprivileged access control](https://docs.kernel.org/userspace-api/landlock.html) — Linux kernel documentation
 - [seccomp(2)](https://man7.org/linux/man-pages/man2/seccomp.2.html) — Linux manual page

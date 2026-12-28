@@ -23,7 +23,7 @@ What has to come together: text from a stranger reaches the agent, the agent run
 
 An agent that can run commands under your account has to be treated like an account that may already be compromised. One successful injection is enough, and the attacker can do what you can do without administrator rights. He does not need your password, because you have started the agent and given it your rights yourself. The anti-pattern behind it is the "developer's twin" (ch. 12): a double of the person with all of the person's keys. Chapter 16a calls such an agent an internal intruder: it does not break in, it was let in, and its actions look like normal work.
 
-What another process gives away depends on the system and its settings. For Linux, on which most servers and containers run, the rules are documented:
+What another process gives away depends on the system and its settings. Linux serves as the example here, because its rules are publicly documented in detail:
 
 | What | Same user | Another user, without administrator rights |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Three points are often misunderstood:
 - *The common setting for memory does not protect environment variables.* It restricts only the more far-reaching kind of access and not reading ([Linux manual, ptrace](https://man7.org/linux/man-pages/man2/ptrace.2.html)). Besides, an agent often starts its tools itself, so they count as its own processes.
 - *Not everything is visible.* The queries of a program to a database cannot simply be read along. But if its password is found in the environment, the agent can log in to the database itself and does not need to read along. Queries can also stand in log files.
 
-Other operating systems have rules of their own. The table must not be transferred to them without checking.
+Other operating systems have rules of their own. The table must not be transferred to them without checking. The question it answers is the same everywhere: what can a program learn about its neighbors without administrator rights?
 
 The harm goes beyond the project. A key for the production database that belongs to another program gives the agent access that nobody has ever granted it. In the inventory of its rights this access does not appear.
 
@@ -59,7 +59,7 @@ The same happens without an attacker. An agent that is to find out why a connect
 | --- | --- | --- | --- |
 | Makes the agent look around | Tools: no process lists, debuggers, memory dumps | Calls that ask for running programs | An agent with a command line writes the tool itself |
 | Reads environment or files of other programs | Operating system: a separate user for the agent | Access to process directories of others | Command lines of all users; files open to all |
-| Reads command lines | Setting `hidepid`, or a process space of its own | Secrets passed as arguments | Secrets in logs and shared folders |
+| Reads command lines | Operating system: processes of other users hidden, or a process space of its own | Secrets passed as arguments | Secrets in logs and shared folders |
 | Looks for keys in its own environment | Keys in a proxy or a separate tool (ch. 10) | Keys in the environment of the agent | Misuse of what the proxy permits |
 | Sends the find out | Network closed, listed destinations (ch. 9) | Unusual destinations | Permitted destinations that pass data on |
 
@@ -85,18 +85,18 @@ A coding agent cannot work without files and commands. Taking them away is no op
 **The smallest effective step is a separate user.** The agent runs under an account that owns only the project folder. The environment, open files and memory of your programs are then closed to it. This costs little: an account, and rights for the shared folder. It is only complete with four additions:
 
 - This user has no `sudo` rights and does not belong to the group of Docker, because the latter amounts to administrator rights ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)).
-- Secrets are not passed on the command line, and `hidepid` hides the processes of other users ([Linux manual, proc](https://man7.org/linux/man-pages/man5/proc.5.html)).
+- Secrets are not passed on the command line, and the system is set so that processes of other users are hidden, where it offers this.
 - Shared places such as `/tmp` and folders that everybody can read are checked.
 - The agent does not run with your keys copied into its account. Otherwise the wall stands, and the treasure lies on the wrong side of it.
 
 **A container or a virtual machine is stronger.** A container normally has a process space of its own, so that processes outside cannot even be seen from inside ([Docker](https://docs.docker.com/engine/containers/run/), [Linux manual, PID namespaces](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html)). Within the container the same rules apply again: whatever runs there next to the agent under the same user is its neighbor. A container that holds the agent and the key together protects the computer, but not the key.
 
-**The operating system can forbid single operations as well.** Under Linux there are two mechanisms for this, and they complement each other:
+**Forbid system calls that the agent does not need.** Everything a program does outside of its own calculations it requests from the operating system: open a file, start a program, build a connection, examine another process. Such a request is called a system call. What the system refuses the agent cannot obtain by persuasion, by another tool or by code of its own. Two kinds of restriction belong together, whatever the operating system:
 
-- *Seccomp* restricts which system calls a program may use, that is, which requests it may make to the operating system. Tracing other processes and reading their memory can be forbidden in this way. Docker applies such a filter to every container by default and additionally withholds the special right for examining other processes ([Docker](https://docs.docker.com/engine/security/seccomp/)). But the filter sees only the kind of the call and its numeric values, not the path of a file ([Linux manual, seccomp](https://man7.org/linux/man-pages/man2/seccomp.2.html)). Reading the environment of another process is an ordinary opening of a file for it. Whoever forbids that forbids all reading.
-- *Landlock* starts at this point: it determines which folders and network ports a program may use. A program can apply it to itself without administrator rights, it also holds for everything that the program starts, and it can only be tightened afterwards ([Linux kernel documentation](https://docs.kernel.org/userspace-api/landlock.html)). For a coding agent this means: the project folder and the necessary tools are permitted, everything else, including the process directories, is not.
+- *Which kinds of request are permitted.* Examining and controlling other processes, reading their memory and recording network traffic are not needed for normal work and can be refused altogether.
+- *Which objects they may concern.* This second part is easily forgotten. Opening a file is a permitted kind of request, because nothing works without it. Depending on the system, information about other processes can be read in exactly this way; on Linux it is so. So the folders and network destinations are restricted as well: the project folder and the necessary tools are permitted, everything else is not.
 
-Both are set before the agent starts, by a program that the agent does not control, and as a list of what is permitted. What they leave open: the kernel documentation of Landlock names operations and special files that it cannot restrict yet, and what lies in the permitted folder stays readable. A key in the project folder is therefore not protected. Lists that are too strict break legitimate tools, so the effort of adjusting them has to be planned. It is less work to use a ready-made sandbox that applies these mechanisms and to test it.
+Both are written as a list of what is permitted, are set before the agent starts, by a program that the agent does not control, and also hold for everything that the agent starts. How this is done differs from system to system, and one system's settings cannot be copied to another. The requirement remains the same and can be tested everywhere. Two limits remain: what lies in the permitted folder stays readable, so a key in the project folder is not protected, and lists that are too strict break legitimate tools, so the effort of adjusting them has to be planned. It is less work to use a ready-made sandbox and to test it.
 
 **A ban in the harness is an addition.** It holds in this one program and often only for one tool (ch. 4i). If the team changes to another harness, it is gone. OpenCode, for example, points out in its documentation that its command tool works with the rights of the user to files, processes and the network ([OpenCode](https://opencode.ai/docs/permissions/)).
 
@@ -112,7 +112,12 @@ First decide which kind of agent it is. An application agent gets no files and n
 
 ### Tools: what enforces and checks it
 
-User accounts and file rights of the operating system, `hidepid`, seccomp and Landlock, containers or virtual machines. Monitoring of access to the process directories shows attempts, but does not prevent them (ch. 16).
+User accounts and file rights exist on every system, containers and virtual machines on most. The means for restricting a single program differ; some examples as a starting point for a search, not as a complete list:
+
+- Linux: seccomp for the kinds of system calls ([Linux manual](https://man7.org/linux/man-pages/man2/seccomp.2.html)), Landlock for folders and network ports ([kernel documentation](https://docs.kernel.org/userspace-api/landlock.html)), the setting `hidepid` for hiding processes ([Linux manual](https://man7.org/linux/man-pages/man5/proc.5.html)). Docker applies a filter for system calls to its containers by default ([Docker](https://docs.docker.com/engine/security/seccomp/)).
+- Windows: AppContainer, which separates a program from the user's credentials, from files, the network and other processes ([Microsoft](https://learn.microsoft.com/en-us/windows/win32/secauthz/appcontainer-isolation)).
+
+Whichever means is chosen, the test with the synthetic secret (below) shows whether it works. Monitoring of access to the process directories shows attempts, but does not prevent them (ch. 16).
 
 ### Agent: what to tell the coding agent
 
