@@ -276,6 +276,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Introducing Claude Opus 5.6 and Claude Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) — Anthropic, 21 December 2026
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
 
+## [4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
+
+- [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
+- [GitSpawn: A Single Flaw Lets Untrusted Repos Run Code in Claude Code, Codex, Cursor, and Grok](https://www.manifold.security/blog/ai-coding-agents-git-hijack) — Manifold Security, 1 September 2026
+- [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
+- [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [Input and output AI guardrails, Model Studio](https://help.aliyun.com/zh/model-studio/content-security) — Alibaba Cloud documentation (in Chinese)
@@ -424,6 +431,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [God object](https://en.wikipedia.org/wiki/God_object) — Wikipedia
 - [Noisy Neighbor antipattern](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor) — Microsoft, Azure Architecture Center, June 2025
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026

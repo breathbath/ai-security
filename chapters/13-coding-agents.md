@@ -19,6 +19,7 @@ Coding agents read, write and run code with the developer's permissions, which m
 - Build up layer by layer rather than closing everything at once.
 - What the developers of coding agents recommend: Mistral reserves automatic approval for disposable environments and advises against it on machines with SSH keys or cloud credentials ([Mistral](https://docs.mistral.ai/vibe/code/safety-approvals-permissions)). Anthropic describes containers without a network, with code mounted read-only and a proxy for the few permitted addresses ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)). DeepSeek advises a disposable virtual machine or container for its own tool, which has not been audited ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)).
 - Why approval alone is not enough (September 2026): in Mistral Vibe six vulnerabilities allowed specially written shell commands to run without the expected question, because the check did not cover all ways of writing a command. Planted instructions in content the agent reads could trigger them. Version 2.25.4 fixes this ([Mistral](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities)). An approval that analyzes the text of a command is a filter; the limit is set by the sandbox and the rights of the user account.
+- The program around the model has to pass a security control itself before it is used, whoever made it: ch. 4i.
 
 ### Attacks specific to coding agents
 
