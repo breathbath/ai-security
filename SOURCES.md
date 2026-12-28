@@ -218,6 +218,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
+- [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
+- [Focus on Agents, Secure AI Framework](https://saif.google/secure-ai-framework/focus-on-agents) — Google
+- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
+- [Moderation & Guardrailing](https://docs.mistral.ai/studio/safety-moderation) — Mistral AI Docs
+- [Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices) — OpenAI API documentation
+- [Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) — OpenAI API documentation
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
 - [Constitutional AI: Harmlessness from AI Feedback](https://arxiv.org/abs/2212.08073) — arXiv
 - [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection) — OpenAI
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
@@ -494,6 +501,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [19. Regulation](chapters/19-regulation.md)
 
+- [Deployment Safety Hub, system cards](https://deploymentsafety.openai.com/) — OpenAI
+- [Frontier AI Risk Management Framework in Practice, version 1.5](https://arxiv.org/html/2602.14457) — Shanghai AI Laboratory, February 2026
+- [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026
+- [Misalignment and control reports and notices](https://openai.com/safety-alignment/misalignment-reports/) — OpenAI
+- [Model cards](https://deepmind.google/models/model-cards/) — Google DeepMind
+- [Muse Spark Safety & Preparedness Report](https://arxiv.org/abs/2606.12429) — Meta, 2026
+- [System cards](https://www.anthropic.com/system-cards) — Anthropic
 - [Agent Security Standardization Research (TC260-TR-005-2026)](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf) — TC260, March 2026 (in Chinese)
 - [AI Safety Governance Framework 3.0, announcement and PDF](https://www.tc260.org.cn/tc260/xwdt1/202609/d513a007d04347f58e483fabaefb34b8.shtml) — TC260, 14 September 2026 (in Chinese)
 - [AI Safety Governance Framework 3.0, reproduced text](https://www.smartcity.team/policies/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%94%BF%E7%AD%96%E5%BA%93/ai_safety_governance_framework_v3/) — smartcity.team (in Chinese)
