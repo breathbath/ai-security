@@ -251,7 +251,7 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 - Planner: sees these fields and the current customer's order from the database, proposes `refund(order_id, reason_code)`. The amount is not an argument; the tool takes it from the order.
 - Policy check: the order belongs to this customer, it is within the return period, it has not been refunded. Above a threshold an employee confirms.
 - Tool service: checks the same again with the customer's permissions, applies a daily limit, pays only to the original payment method.
-- Answer: amounts and deadlines are inserted from the database; links come from the backend.
+- Answer: amounts and deadlines are inserted from the database; links come from the backend. A commitment to the customer is an offer with a number, an amount and an end date that code creates and displays beside the conversation; a sentence of the agent is none (ch. 3, risk 7).
 - What an injection in the email can still reach: a wrong category, or a refund that the customer is entitled to anyway. The damage is limited by design, not by the model's resistance.
 
 ### Review questions for a finished design
