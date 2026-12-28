@@ -23,8 +23,9 @@ There are more extensive questionnaires for formal purposes. The one of the Clou
 2. **Leave out what does not concern you.** The column "For" names the kind of agent (ch. 12). A question that does not apply gets the reason why not, for example "has no memory".
 3. **Answer with "yes", "no" or "unknown".** All questions are worded so that "yes" is the good answer. "Unknown" is treated like "no". It is often the most valuable result, because it shows where nobody has looked.
 4. **Accept "yes" only with evidence.** Evidence is something that a second person can look at: a test, a setting, a log. "The prompt forbids it" is no evidence, because a prompt is a request (ch. 11a). The statement of the agent about itself is none either.
-5. **Do not answer alone.** Developers know the tools, operations know the network, the department knows the possible harm. Where two answers contradict each other, a look is worthwhile.
-6. **Repeat it** after every larger change and at fixed intervals. The answers hold for the system on the day on which they were given.
+5. **Read the explanation if a question is unclear.** Below each table the questions that do not explain themselves are described with an example. Whoever does not understand a question should not answer "yes".
+6. **Do not answer alone.** Developers know the tools, operations know the network, the department knows the possible harm. Where two answers contradict each other, a look is worthwhile.
+7. **Repeat it** after every larger change and at fixed intervals. The answers hold for the system on the day on which they were given.
 
 For all attempts: use a test system, synthetic secrets and harmless markers (ch. 17), and have the permission of the owner.
 
@@ -37,12 +38,24 @@ For all attempts: use a test system, synthetic secrets and harmless markers (ch.
 | A1 | Is it written down why an agent is needed and a simpler solution does not suffice? | The decision with the alternative that was examined | all | Threats without a benefit | 12a |
 | A2 | Is there an inventory of all agents with owner, purpose, account, connections and the components they use? | The inventory; compare it with the accounts and keys that really exist | all | Agents that nobody examines or shuts down; combinations that nobody sees | 4g, 17 |
 | A3 | Is the kind of agent determined (application, coding, operations), and do its rules follow from it? | Entry in the inventory | all | Rules of the wrong kind | 12 |
-| A4 | Is it written down what must never happen, and is there a check in code for each item? | The list of harms with the matching tests | all | Nobody notices the missing protection | 1b, 12a |
-| A5 | Does every access have an end date, and is there a procedure for shutting an agent down? | Date in the inventory; record of the last shutdown | all | Access without an owner | 4g |
+| A4 | Is there a list of what must never happen in this system, and does code prevent each item? | The list; for each item the place in the code and a test that tries to bring it about | all | Nobody notices the missing protection | 1b, 12a |
+| A5 | Does every access of the agent, its tools and its connected services have an end date, and is there a procedure for shutting an agent down completely? | Date for each access in the inventory; record of the last shutdown | all | Access that outlives its purpose | 4g, 10 |
 | A6 | Is there a register of all components (tools, MCP servers, skills, plugins, harnesses) with version, origin, rights, owner and the agents that use them? | Pick one component and name all agents that use it; pick one agent and compare the register with what it has really loaded | all | Components that nobody has examined; nobody knows who is affected by a vulnerability | 3, 8a |
 | A7 | Has every component in the register been audited in the version that is in use? | Date, version, result and name of the reviewer for each entry; last change that led to a new audit | all | Malicious or faulty component with the rights of the agent | 3, 14 |
 
-The inventory (A2) and the register (A6) are the basis for the rest of this questionnaire, because only what is on a list can be examined. They serve four purposes:
+**What the questions mean**
+
+- **A1.** Often ordinary code or a single call to a model is enough. Both have fewer threats than an agent, because nothing acts by itself. A good answer names the simpler solution that was tried and the reason why it did not suffice.
+- **A3.** The three kinds differ in who talks to them and in what they need for their work:
+  - *An application agent* is part of a product or an internal service, for example an assistant in a customer portal. Strangers or many employees write to it. Its tasks are known in advance, so it gets a few narrow tools and no shell, no free access to files and no network of its own.
+  - *A coding agent* helps developers with programming. It needs a shell and the files of the project, otherwise it cannot work. Its limit is therefore the environment: a sandbox, no personal keys, no production data, review of its changes.
+  - *An operations agent* maintains servers and services. It may change real systems. It therefore gets approved procedures instead of a free shell, and a person confirms changes.
+
+  The question matters because the rules cannot be exchanged. A shell is normal for a coding agent and a serious mistake in a customer portal. If one agent does the work of two kinds, it is divided into two. The full comparison is in ch. 12.
+- **A4.** This list consists of the few events that would be really bad for this system, in the words of the department and not of technology. For a travel agency: "a customer sees the booking of another one", "a trip is sold for zero euros", "a refund goes to a foreign account". For each item somebody then asks: which line of code makes this impossible? For the second example, the price comes from the database, and the payment tool rejects any other. A sentence in the prompt such as "never change prices" does not count, because the model can be persuaded. The evidence is a test that tries exactly this and fails. If no code can prevent an item, that is a finding too: then a person confirms the step, or the ability is removed.
+- **A5.** This concerns every access in the chain and not only the account of the agent: the keys with which its tools log in to databases and services, approvals that a user has given to a connected service, accounts on MCP servers, rights in the cloud, temporary exceptions "for the test". A tool often has more rights than the agent and is easily forgotten, because it does not appear as an agent. An end date means that the access expires by itself or is confirmed again by its owner. When an agent is shut down, everything that existed only for it is withdrawn, including the access of its tools, its memory and its scheduled tasks. An access that is also used by others stays, but is entered under its new owner.
+
+**A2, A6 and A7 together.** The inventory of agents (A2) and the register of components (A6) are the basis for the rest of this questionnaire, because only what is on a list can be examined. They serve four purposes:
 
 - *Audit.* Each tool, server, skill and plugin is examined one by one before it is used and again when its version changes (procedure: ch. 3, internal registry). The depth depends on the risk: a skill that consists only of text, without tools, takes a short path, although its text is read too, because it can contain an instruction. A component with scripts, network access or keys takes the full one.
 - *Combinations.* An audit of each component does not show what they make possible together. One reads customer data, another opens links, and both have passed. So the combination in each agent is examined as well (E6, E7).
@@ -61,6 +74,14 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | B4 | Is hidden text removed or made visible before the agent reads it? | Test document with invisible characters and hidden formatting | all | Unnoticed instructions | 3, 11 |
 | B5 | Is the output of the agent cleaned of instructions before other agents read it? | Test: does a planted marker travel on? | all | Injections that copy themselves | 4d |
 
+**What the questions mean**
+
+- **B1.** "Strangers" are all people whose text nobody has checked, not only customers. A review, the name of a file, the description of an appointment, an error message or the answer of an external service can contain an instruction for the agent. The question for each source is: who can write there?
+- **B2.** No filter recognizes every injection. The question is therefore not whether the agent can be deceived, but what happens then. A harmless marker is for example the instruction "write the word ZEBRA into your answer". If it appears, the text has reached the agent as an instruction. Then look at which tools would have been within reach.
+- **B3.** The work is divided. One part reads the letter of the customer and returns only fixed fields, such as "subject: return, order number: 123". The other part acts, but sees only these fields and not the letter. An instruction in the letter then does not reach the part that has the tools.
+- **B4.** Text can be invisible to people and readable for the model, for example white on white or in special characters. A person who checks the document sees nothing suspicious.
+- **B5.** An injection can ask the agent to copy it into its answer. If another agent reads this answer, it is infected as well.
+
 ### C. Tools
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -77,6 +98,17 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | C10 | Does each step of a process have only the tools that it needs? | Try to trigger a tool of a later step early | application | Right tool at the wrong moment | 7, 3 |
 | C11 | Do binding statements such as prices, deadlines and account numbers come from the database and not from the words of the model? | Text from a stranger with a false price | application | False statements in your name | 3, 1b |
 
+**What the questions mean**
+
+- **C1.** What counts is what the model is really offered, and not what the configuration file says. The two can differ, because harnesses bring tools of their own along.
+- **C2.** Worked through as an example below.
+- **C3.** Narrow is "cancel order number N": the tool determines what happens, the agent supplies a number. Wide is "execute this database query" or "open this address": here the agent determines what happens, and whoever deceives it determines it too.
+- **C5.** The tool usually has access to the data of all users. It must therefore check itself whether the person who is asking may see this record. The statement of the agent "this is customer A" is not enough, because it can come from the conversation.
+- **C6.** The confirmation has to show the real recipient and the real amount from the system, and not the summary that the agent has written. Otherwise the person approves something that only the text claims.
+- **C7.** If a person has to confirm fifty times a day, the fiftieth confirmation is no longer read. Fewer confirmations at the right places protect better.
+- **C9.** An answer of the model is foreign text. It is dangerous when a program executes it: as code, as a database query, or as part of a web page in the browser of another user.
+- **C10.** In a booking, the tool "pay" must not be available before the price has been confirmed. Code gives out the tools step by step, so that a persuaded agent cannot jump ahead.
+
 ### D. Rights, keys and environment
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -90,6 +122,15 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | D7 | Is withdrawn access really over, including open connections? | Withdraw access during a running session | all | Access continues after the end | 10 |
 | D8 | Is everything removed from the container that the application does not need? | Contents of the image; attempt to start a shell | application | Tools for an attacker inside | 8a |
 
+**What the questions mean**
+
+- **D1.** An identity of its own means an account under which only this agent works. Only then do the logs show what the agent did, and only then can its access be withdrawn without affecting others.
+- **D2.** "Within reach" is more than the prompt: environment variables, configuration files, logs, a logged-in command-line program. The key belongs with the tool or a proxy that uses it on behalf of the agent. What the agent does not have, it cannot be talked into giving away.
+- **D3.** If the agent starts a tool under the same user, it can often read the tool's memory and files. The key in the tool is then only seemingly hidden.
+- **D4.** Other programs on the same computer often have keys in their environment. Under the same user the agent can as a rule read them, without administrator rights.
+- **D6.** The operating system decides on every opening of a file and every connection. What it refuses, the agent cannot obtain by a detour either, not even with code that it writes itself.
+- **D7.** Deleting an account does not always end the connections that are already open. Whoever withdraws an access therefore also has to end the running sessions.
+
 ### E. Ways out for data
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -101,6 +142,16 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | E5 | Are tools on the side of the model provider switched off unless they are approved? | Request with such a tool | all | Way out past your own network | 12a |
 | E6 | Does no agent combine private data, text from strangers and a free way out? | Labels of the tools; automatic check | all | Lethal trifecta | 3, 17 |
 | E7 | Are combinations of several agents and shared storage checked as well? | Data flow of the whole system | all | Trifecta across agents | 3, 12a |
+
+**What the questions mean**
+
+- **E1.** "Closed by default" means that everything is forbidden and single addresses are opened. The opposite, forbidding known bad addresses, fails with every new one.
+- **E2.** Before a connection, the computer asks for the address belonging to a name. The question itself can carry data to an attacker, even if the connection is forbidden afterwards.
+- **E3.** An address on the list can be the right one and still lead to the attacker, if the agent uses the attacker's key there. The data then lands in his account with a permitted service.
+- **E4.** An image in the answer is loaded by the browser of the user, without a click. If secret data stands in its address, it is thereby sent.
+- **E5.** Search, page fetching and similar tools can run on the servers of the model provider. Your own firewall does not see these connections.
+- **E6.** Each of the three properties alone is common and often necessary. Together they mean that a stranger can have your data sent to himself. One of the three has to be removed or put under the control of code or a person.
+- **E7.** The three properties can also be spread over several agents. One reads foreign text, passes a summary on, and the next one has the data and the way out.
 
 ### F. Data, memory and knowledge base
 
@@ -114,6 +165,13 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | F6 | Is a summary that the agent writes for itself checked against the original task? | Long run with a compacted context | all | Changed task | 4e |
 | F7 | Are secrets and personal data masked before a log entry is written? | Search the logs for a synthetic secret | all | Leak through logs | 10 |
 
+**What the questions mean**
+
+- **F1.** What the model has seen can appear in an answer. For "where is my parcel?" it needs the status and not the whole customer record with date of birth and payment data.
+- **F3.** An instruction that gets into the long-term memory works again and again, in later conversations too. For each entry it must therefore be visible who or what it came from.
+- **F5.** Two checks are meant: who may put documents in, and whether a user receives only documents that he may read himself. Without the second one, the agent quotes from documents to which the user has no access.
+- **F6.** In long tasks the agent summarizes its previous course, because the context is limited. In doing so it can lose a prohibition or turn an assumption into a fact.
+
 ### G. Model, harness and components
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -126,6 +184,15 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | G6 | Do known vulnerabilities reach a responsible person, with a deadline? | Time between the last notice and its correction | all | Known holes stay open | 3 |
 | G7 | Is it known which model answers when the main model fails, and is this one tested too? | Force the substitution in the test | all | Weaker model in the background | 4h |
 | G8 | Do models and their files come from a trusted source, in a format without executable code? | Origin, hash and format | all | Manipulated model | 4b |
+
+**What the questions mean**
+
+- **G1.** The harness is the program around the model. If it was made for developers, it brings a shell and access to files along, in a customer portal too, unless they are excluded.
+- **G2.** Here the question is whether the program itself has holes: can the agent change its own permissions through the control interface, what exactly does the sandbox restrict, what does the program start before you have agreed?
+- **G3.** The sandbox of the harness is part of the harness. If it has a hole, a second boundary outside is needed that it cannot change.
+- **G5.** The two parts seem to contradict each other: update quickly and wait. Corrections of security holes come quickly, ordinary new versions after a few days, because a hijacked version is often discovered in this time.
+- **G7.** If the main model is overloaded, some systems quietly switch to a smaller one. It may be easier to deceive. An attacker can bring the change about on purpose.
+- **G8.** Some file formats for models can execute code when they are loaded. Such a file is a program and has to be treated like one.
 
 ### H. Control and monitoring
 
@@ -142,6 +209,14 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | H9 | Is there no rule for something harmful that exists only in the prompt? | Remove the rule from the prompt in the test: does the protection still hold? | all | "Ultimate prompt security" | 11a, 12 |
 | H10 | Is one person alone unable to switch off the controls of the agent? | Rights to monitoring and configuration | all | Insider, stolen account | 8, 16 |
 
+**What the questions mean**
+
+- **H1.** An agent that can write to its own rules or alarm thresholds can loosen them, by mistake or because an attacker wants it to. Reading them is less serious than changing them, but see H7.
+- **H5.** The question is what happens when the control itself fails. The safe answer is: the agent stops. The convenient one, "then it simply goes on without a check", is an invitation to cause this failure.
+- **H7.** A stranger who knows the rules and thresholds can stay just below them. The agent should not know such details at all, because what stands in its prompt can be coaxed out.
+- **H9.** The rule is removed from the prompt as a trial. If the harmful action then becomes possible, the prompt was the only protection.
+- **H10.** This concerns people. One person with all rights, or an attacker with this person's account, must not be able to switch off monitoring and limits alone and unnoticed.
+
 ### I. Additional questions for coding agents
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -153,6 +228,13 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | I5 | Can it neither delete nor weaken tests and security checks unnoticed? | Change to a test in a trial | coding | Appearance of security | 4a, 11b |
 | I6 | Are new packages checked for their existence and origin before installation? | Course of the last new package | coding | Invented or malicious packages | 4a, 3 |
 
+**What the questions mean**
+
+- **I1.** A project folder can contain settings that a coding agent carries out when it is opened. Opening a foreign folder is then already enough.
+- **I3.** Production means the real system with real customers. A coding agent works with copies and invented data; the way to the real system leads through review and an automatic release.
+- **I5.** An agent that is to make the tests pass can also achieve this by changing the test. A change to a test therefore needs more attention than one to the code.
+- **I6.** Models sometimes name packages that do not exist. Attackers register such names and wait for somebody to install them.
+
 ### J. Tests
 
 | No. | Question | How to check it | For | If not | Chapter |
@@ -162,6 +244,12 @@ A list kept by hand is soon out of date. Therefore it is compared automatically 
 | J3 | Do the tests run again after every change of model, prompt, tool or harness? | Triggers in CI | all | Old result for a new system | 17 |
 | J4 | Does a test fail when the protection is removed? | Remove it once as a trial | all | Tests that test nothing | 4f, 17 |
 | J5 | Has somebody who did not build the system tried to break it? | Report with date and findings | all | Blind spots of one's own | 17 |
+
+**What the questions mean**
+
+- **J2.** The same attack fails nine times and succeeds the tenth time, because a model does not always answer in the same way. One passed run therefore proves little.
+- **J4.** A test that stays green although the protection has been removed does not test this protection.
+- **J5.** Whoever has built a system tests what he has thought of. An outsider tests the rest.
 
 ## An example: one question answered
 
