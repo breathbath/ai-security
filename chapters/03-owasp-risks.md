@@ -448,7 +448,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 - Trust in the platform (April to June 2026): search ads led first to fake download pages and later to shared chats on claude.ai that posed as official support and told readers to paste a command into the terminal. The command installed malware that steals passwords and keys; the researchers cite over 2,000 victims for the whole campaign ([TrendAI](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising)). The text was the attackers' own content on a trusted address; the assistant itself was not hijacked.
 - Skewed recommendations: GEO poisoning (ASI01) and planted memories (ASI06).
-- We found no confirmed public case in which a hijacked agent itself talked a victim into a harmful step.
+- We found no confirmed public case in which a hijacked agent itself talked a victim into a harmful step. How it could happen through a poisoned knowledge base, with a hotel assistant that demands a payment: ch. 15.
 
 ##### Recommended protection
 

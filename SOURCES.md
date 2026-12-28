@@ -596,6 +596,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- ['A scammer messaged me through Booking.com's app'](https://www.which.co.uk/news/article/a-scammer-messaged-me-through-booking.coms-app-aE4XI5J2w1hd) — Which?, 29 January 2025
 - [Art. 5 GDPR: Principles relating to processing of personal data](https://gdpr-info.eu/art-5-gdpr/) — gdpr-info.eu
 - [Art. 17 GDPR: Right to erasure](https://gdpr-info.eu/art-17-gdpr/) — gdpr-info.eu
 - [Talk Is Not Always Cheap — AI Chatbot's Misinformation Leads to Liability](https://cassels.com/?p=18555) — Cassels, 23 February 2024
