@@ -29,7 +29,7 @@ So hardening is not a substitute for a good design. An agent with broad rights t
 
 | Layer | What is removed or closed | How to recognize that it worked | Details |
 | --- | --- | --- | --- |
-| Tools | Everything the task does not use, including tools that a harness brings along | The list offered to the model equals the approved list | ch. 4k, 12 |
+| Tools | Everything the task does not use, including tools that a harness brings along; above all tools with open logic, such as a command line | The list offered to the model equals the approved list | ch. 4k, 12 |
 | Arguments of tools | Free text, free addresses, free paths, where a fixed value is enough | A call with a foreign value is refused | ch. 12, "open-ended tool" |
 | Rights and keys | Rights beyond the task, permanent keys, keys in the environment | A search in the agent's environment finds no key | ch. 10 |
 | Harness | Automatic loading of settings, extensions and instruction files; modes without checks; open control interfaces | A planted settings file has no effect | ch. 4i, 13 |
@@ -47,7 +47,7 @@ The table is a map and not a program that every agent has to go through in full.
 1. **Write down what the task needs.** This is the approved list: tools, destinations, data, rights. Without it nobody can say what is superfluous.
 2. **Find out everything that is potentially there,** above all what nobody has switched on, because it is available by default:
    - *Tools:* the built-in ones of the harness, those of extensions and skills, those of the model provider. The running agent counts, not the configuration. The two can differ: in one widespread library a list of "allowed" tools determines only which ones run without a question, and the others remain available ([Anthropic](https://code.claude.com/docs/en/agent-sdk/permissions.md)).
-   - *Servers:* connected MCP servers, also those that come from a project folder, a user account or the settings of the organization, and each single tool that they offer.
+   - *Servers:* connected MCP servers, also those that come from a project folder, a user account or the settings of the organization, and each single tool that they offer. The protocol has a request for this that returns the list of tools; the list can change while the server is running ([MCP specification](https://modelcontextprotocol.io/specification/2025-06-18/server/tools)).
    - *Access:* keys in the environment, in files and in logged-in programs; rights of the account under which the agent runs, including those it inherits from groups and roles.
    - *Ways out:* which addresses can be reached, including name resolution and internal services (map: ch. 9).
    - *The environment:* programs in the container, readable and writable folders, neighboring processes (ch. 4j).
@@ -58,6 +58,24 @@ The table is a map and not a program that every agent has to go through in full.
 5. **Record the result as a baseline and compare automatically.** Every update of the harness, the framework or the provider can bring new functions. Without a comparison the agent grows back.
 
 Existing agents are best hardened in small steps, with a look at the logs: which tools were called in the last weeks, and by whom? What was never used is a candidate for removal, but not a certain one. A rarely needed tool, such as the one for the annual report, would appear unused as well. So the owner of the agent is asked before it is removed.
+
+## Tools are weighed, not counted
+
+A list with five tools looks short. If one of them is called "bash", it is not. Bash is the command line of many Linux systems, and as a tool it often appears in the list exactly under this name. For the model it is one tool with essentially one field, the command ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). What is written into this field can be anything, because a command line is not only an operating surface but a complete programming language ([GNU](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html)). Through this one entry the agent can start every program on the computer that its account may start: read files, build connections, look at processes. If a program is missing, it writes one. So one line in the list can weigh more than all the others together.
+
+Such tools have open logic: the operation is not fixed by the tool but arrives with the call (ch. 12, "open-ended tool"). The command line is the clearest example, but not the only one:
+
+- running code, for example in Python;
+- any database query instead of a fixed one;
+- a browser that the agent operates freely, or a request to any address;
+- a tool behind which another agent works out for itself what to do;
+- a harmless-looking helper that calls one of these internally, for example a converter that passes a file name on to the command line.
+
+Therefore every tool on the list gets a second question. The first one is: is it needed? The second one is: does it itself determine what happens, or does the caller? This is how to deal with tools of the second kind:
+
+1. **Agent in an application: remove it.** In its place comes a tool with a fixed operation. "Show the status of order N" instead of "run this query". Usually it turns out that the agent used the open tool for only three or four operations.
+2. **Agent that needs it for its work, such as a coding agent: the list of tools no longer says anything about the limits.** What the account, the sandbox and the network permit now counts. This is where the hardening takes place (ch. 4j and 13).
+3. **A list of permitted commands is not a boundary.** It helps against mistakes, but the text of a command can be written in many ways, and permitted programs can often start others. Anthropic calls such a check in its own documentation a tripwire and names isolation as the real control ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool)). A list of forbidden commands is weaker still, because it misses everything that nobody has thought of.
 
 ## Two kinds of agents, two degrees
 
@@ -88,6 +106,7 @@ A test in CI that compares tools, destinations and rights of the running agent w
 - Do not add a tool, a destination, a right or a library without entering it in the approved list and naming the task that needs it.
 - Remove what is no longer used in the same change. Do not leave it switched off.
 - Exclude the built-in tools of a harness explicitly.
+- Do not add a tool that executes what it receives (command line, code, free queries, free addresses). Propose a fixed operation. If this is not possible, stop and ask.
 - Write a test for each removed ability that shows that it is no longer available.
 - If something does not work after hardening, name what is missing. Do not loosen the baseline.
 ```
@@ -95,5 +114,6 @@ A test in CI that compares tools, destinations and rights of the running agent w
 ### Control: what the person reviews
 
 - What can this agent do that it has not done in the last three months, and who still needs it?
+- Which tools on the list execute what the caller sends them, and what limits them if not the list?
 - Which entry of the approved list would you no longer approve today?
 - When was the baseline last compared with the running agent?

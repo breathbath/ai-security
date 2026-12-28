@@ -586,6 +586,7 @@ A list of the tools is not enough; what counts is what each of them makes possib
 | Does it return private or internal data to the model? | What the model has seen can appear in an answer or in the next call | Return only the needed fields, with the rights of the user who asks (ASI03) |
 | Does it bring in text that strangers can write? | It is an entrance for indirect injection (ASI01) | Mark the origin; keep the text away from steps that act (ch. 6, 7) |
 | Do its arguments come from the user or freely from the model? | Whoever influences the conversation influences the call | Closed tool: fixed operation, narrow values, checked by code (ch. 12) |
+| Does it execute what it receives, such as a command, code or a free query? | One entry in the list then stands for everything the account may do; a command line is a programming language | Remove it or replace it with fixed operations; where it is needed, limit the environment (ch. 8a) |
 | Does it change something, and can that be undone? | Harm arises without any leak | Limits; confirmation by a person for what cannot be undone (ch. 7) |
 | Does each call cost money or reach other people? | Denial of wallet, spam in the company's name | Quotas (ch. 8) |
 

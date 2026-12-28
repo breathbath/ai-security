@@ -404,6 +404,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8a. Agent hardening: removing what the task does not need](chapters/08a-agent-hardening.md)
 
+- [Bash tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/bash-tool) — Anthropic, Claude Platform Docs
+- [Tools (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) — Model Context Protocol
+- [What is a shell? (Bash Reference Manual)](https://www.gnu.org/software/bash/manual/html_node/What-is-a-shell_003f.html) — GNU
 - [Hardening](https://csrc.nist.gov/glossary/term/hardening) — NIST Computer Security Resource Center, glossary (from SP 800-152)
 - [CM-7: Least Functionality](https://csf.tools/reference/nist-sp-800-53/r5/cm/cm-7/) — NIST SP 800-53 Rev. 5, via CSF Tools
 - [Minimal or distroless images](https://docs.docker.com/dhi/core-concepts/distroless/) — Docker documentation
