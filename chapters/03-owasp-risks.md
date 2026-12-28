@@ -788,7 +788,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 - As for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent (OWASP lists mutual authentication, signed messages, nonces and timestamps, [OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 - An agent acts on another agent's message only when it is a structured request with checked fields; free text, including translations and summaries, never triggers an action.
 - Permissions follow the person on whose behalf the request is made, not the agent that passes it on, and nobody can raise them by sending something to the account.
-- Against a compromised neighbor, only permissions help.
+- Against a deceived neighbor, authentication and signatures do not help, because it really is the sender. A fixed format enforced by code stops instructions in free text from traveling on through it (ch. 12, "agent telegraph"). Against a permitted command with a harmful value, permissions, limits and a confirmation for large actions help.
 - Within one process, network protection is not needed, but a strict message schema and per-agent permissions are.
 
 ### 12. Cascading failures (ASI08)
