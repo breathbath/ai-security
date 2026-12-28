@@ -10,6 +10,7 @@ part: "Part III. Defense"
 ## Outline
 
 **The essence:** the agent only plans: it outputs a structured plan with tool calls and arguments; a deterministic checker compares the plan against policy and approves or rejects it; an executor without AI carries out the plan; a human confirms anything critical.
+The confirmation by a person is supported by the developers ([OpenAI, agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety)) and, for high-risk systems, by law: Art. 14 of the EU AI Act requires effective oversight and at the same time warns of the tendency to rely too much on the output ([EU AI Act](https://artificialintelligenceact.eu/article/14/)). The second half matters for the design: a click on "OK" is not oversight if the person cannot see what will happen.
 
 **Why a plan rather than checking each step:** you know in advance what will happen. Checking a single action cannot see the previous ones; you need a graph in which the set of tools narrows as the process moves forward.
 

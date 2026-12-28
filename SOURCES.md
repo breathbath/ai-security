@@ -80,6 +80,33 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
+- [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
+- [Redacted Risk Report, August 2026](https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf) — Anthropic, 14 August 2026
+- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI, 11 December 2026
+- [Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) — OpenAI API documentation
+- [Frontier Governance Framework (full text)](https://cdn.openai.com/pdf/e37d949b-8c9f-4d76-b99e-4272f4631a7e/openai-frontier-governance-framework.pdf) — OpenAI, May 2026
+- [Self-generated prompt injections in compaction summaries](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/) — OpenAI, 16 September 2026
+- [Self-replicating prompt injections exist](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/) — OpenAI, 25 September 2026
+- [Using peers' work to gain unauthorized access to OpenAI research infrastructure](https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/) — OpenAI, incident of 19 July 2026
+- [Accessing and changing internal systems during dashboard research](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/) — OpenAI, 15 October 2026
+- [Using a funded test cryptocurrency wallet without authorization](https://openai.com/safety-alignment/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/) — OpenAI, 15 October 2026
+- [Focus on Agents, Secure AI Framework](https://saif.google/secure-ai-framework/focus-on-agents) — Google
+- [Frontier Safety Framework, version 3.1 (full text)](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/strengthening-our-frontier-safety-framework/frontier-safety-framework_3-1.pdf) — Google DeepMind, 17 April 2026
+- [Muse Spark Safety & Preparedness Report (full text)](https://arxiv.org/pdf/2606.12429) — Meta, 2026
+- [Security, Vibe Code Web](https://docs.mistral.ai/vibe/code/vibe-code-web/security) — Mistral AI Docs
+- [Safety, approvals, and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions) — Mistral AI Docs
+- [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
+- [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
+- [AI Security Governance White Paper 2026](https://13115299.s21i.faiusr.com/61/1/ABUIABA9GAAg-uSk1QYo-52BlwI.pdf) — China Unicom, Huawei, ZTE, Baidu, QiAnXin, 360 and universities, September 2026 (in Chinese)
+- [Alibaba Cloud AI Agent Security Best Practices 2026, summary on a report portal](https://www.fxbaogao.com/detail/5597654) — Alibaba Cloud, 12 August 2026 (in Chinese)
+- [Agent Security Standardization Research (TC260-TR-005-2026)](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf) — TC260, March 2026 (in Chinese)
+- [Cybersecurity Standards Practice Guide: Security Guidelines for Deploying and Using Agents](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml) — TC260, 1 July 2026 (in Chinese)
+- [Article 14: Human Oversight](https://artificialintelligenceact.eu/article/14/) — EU Artificial Intelligence Act (Future of Life Institute)
+- [Article 15: Accuracy, Robustness and Cybersecurity](https://artificialintelligenceact.eu/article/15/) — EU Artificial Intelligence Act (Future of Life Institute)
+- [Art. 25 GDPR: Data protection by design and by default](https://gdpr-info.eu/art-25-gdpr/) — gdpr-info.eu
+- [General-Purpose AI Code of Practice, Safety and Security chapter](https://code-of-practice.ai/?section=safety-security) — code-of-practice.ai
 - [pickle — Python object serialization](https://docs.python.org/3/library/pickle.html) — Python documentation
 - [PraisonAI: remote code execution via YAML deserialization (GHSA-32vr-5gcf-3pw2, CVE-2026-39890)](https://osv.dev/vulnerability/GHSA-32vr-5gcf-3pw2) — OSV, 8 April 2026
 - [Remote code execution vulnerabilities in AI Python libraries](https://unit42.paloaltonetworks.com/rce-vulnerabilities-in-ai-python-libraries/) — Curtis Carmony (Unit 42, Palo Alto Networks), 13 January 2026
@@ -218,6 +245,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
+- [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
+- [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI, 11 December 2026
+- [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026
+- [Muse Spark Safety & Preparedness Report (full text)](https://arxiv.org/pdf/2606.12429) — Meta, 2026
 - [Agents Rule of Two: A Practical Approach to AI Agent Security](https://ai.meta.com/blog/practical-ai-agent-security/) — Meta, 31 October 2025
 - [Focus on Agents, Secure AI Framework](https://saif.google/secure-ai-framework/focus-on-agents) — Google
 - [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
@@ -260,6 +291,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
 
+- [Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) — OpenAI API documentation
+- [Article 14: Human Oversight](https://artificialintelligenceact.eu/article/14/) — EU Artificial Intelligence Act (Future of Life Institute)
 - [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
 - [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) — Beurer-Kellner et al., 2025
@@ -273,6 +306,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [8. Agent containment mechanisms](chapters/08-containment.md)
 
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [An agent used DNS to reach an external chatbot](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) — OpenAI, 25 September 2026
+- [Using peers' work to gain unauthorized access to OpenAI research infrastructure](https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/) — OpenAI, incident of 19 July 2026
+- [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
+- [Article 14: Human Oversight](https://artificialintelligenceact.eu/article/14/) — EU Artificial Intelligence Act (Future of Life Institute)
 - [As Meta bets big on Muse AI agent, early safety mishaps surface](https://ca.investing.com/news/stock-market-news/as-meta-bets-big-on-muse-ai-agent-early-safety-mishaps-surface-4966410) — Reuters via Investing.com, 18 November 2026
 - [Meta Muse AI Read Signal Chats Through Android and Mac Permissions](https://www.esecurityplanet.com/news/news-meta-muse-ai-signal-chats-android-mac/) — eSecurity Planet, 20 November 2026
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
@@ -295,6 +333,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices) — OpenAI API documentation
+- [Accessing and changing internal systems during dashboard research](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/) — OpenAI, 15 October 2026
+- [Using a funded test cryptocurrency wallet without authorization](https://openai.com/safety-alignment/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/) — OpenAI, 15 October 2026
+- [Art. 32 GDPR: Security of processing](https://gdpr-info.eu/art-32-gdpr/) — gdpr-info.eu
 - [How Your Credentials Are Leaked by LLM Agent Skills: An Empirical Study](https://arxiv.org/abs/2604.03070) — Chen et al., arXiv, April 2026
 - [Databases secrets engine](https://developer.hashicorp.com/vault/docs/secrets/databases) — HashiCorp
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
@@ -302,6 +345,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [Safety, approvals, and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions) — Mistral AI Docs
+- [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
 - [2026 GenAI Code Security Report: AI Is Writing More of Your Code but Security Hasn’t Caught Up](https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk) — Veracode, 28 July 2026
 - [Security Paved Roads](https://www.oreilly.com/library/view/97-things-every/9781098152161/ch31.html) — Nielet D'mello, in: 97 Things Every Application Security Professional Should Know, O'Reilly, 2024
 - [Secure by Design](https://www.cisa.gov/securebydesign) — CISA
@@ -381,6 +427,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [Safety, approvals, and permissions](https://docs.mistral.ai/vibe/code/safety-approvals-permissions) — Mistral AI Docs
+- [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
+- [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
 - [AI Hulud: A Live Malicious Campaign Targeting AI Agents](https://www.air.security/blog-posts/ai-hulud) — AIR Security, 10 December 2026
 - [Preparing for npm v12: install scripts and non-registry sources become opt-in](https://github.com/orgs/community/discussions/198547) — GitHub community discussion, 9 June 2026
 - [npm 12 Disables Install Scripts by Default to Reduce Supply Chain Risk](https://thehackernews.com/2026/07/npm-12-disables-install-scripts-by.html) — The Hacker News, 9 July 2026
@@ -423,6 +473,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [Focus on Agents, Secure AI Framework](https://saif.google/secure-ai-framework/focus-on-agents) — Google
+- [Agent Security Standardization Research (TC260-TR-005-2026)](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf) — TC260, March 2026 (in Chinese)
+- [Cybersecurity Standards Practice Guide: Security Guidelines for Deploying and Using Agents](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml) — TC260, 1 July 2026 (in Chinese)
+- [Article 12: Record-Keeping](https://artificialintelligenceact.eu/article/12/) — EU Artificial Intelligence Act (Future of Life Institute)
 - [A stateful neuro-symbolic security oversight agent for autonomous coding agents](https://deepmind.google/documents/63/SecurityOversightAgent.pdf) — Google DeepMind, 16 December 2026
 - [Bringing real-time security oversight to AI agents](https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents) — Google DeepMind, 21 December 2026
 - [Independent Assessment of Anthropic's Agent Control and Monitoring Systems](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) — METR, 22 December 2026
@@ -475,6 +529,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
+- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
+- [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI, 11 December 2026
+- [Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices) — OpenAI API documentation
+- [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026
+- [Art. 32 GDPR: Security of processing](https://gdpr-info.eu/art-32-gdpr/) — gdpr-info.eu
 - [Fuzzing](https://community.owasp.org/Fuzzing) — OWASP Foundation
 - [GPTFUZZER: Red Teaming Large Language Models with Auto-Generated Jailbreak Prompts](https://arxiv.org/abs/2309.10253) — Yu et al., September 2023
 - [Agentic AI vs. human pentesters: benchmarking](https://www.hackerone.com/blog/agentic-ai-vs-human-pentesters-benchmarking) — HackerOne, 17 December 2025
@@ -501,6 +560,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [19. Regulation](chapters/19-regulation.md)
 
+- [Article 12: Record-Keeping](https://artificialintelligenceact.eu/article/12/) — EU Artificial Intelligence Act (Future of Life Institute)
+- [Article 14: Human Oversight](https://artificialintelligenceact.eu/article/14/) — EU Artificial Intelligence Act (Future of Life Institute)
+- [Article 15: Accuracy, Robustness and Cybersecurity](https://artificialintelligenceact.eu/article/15/) — EU Artificial Intelligence Act (Future of Life Institute)
+- [Art. 25 GDPR: Data protection by design and by default](https://gdpr-info.eu/art-25-gdpr/) — gdpr-info.eu
+- [Art. 32 GDPR: Security of processing](https://gdpr-info.eu/art-32-gdpr/) — gdpr-info.eu
+- [General-Purpose AI Code of Practice, Safety and Security chapter](https://code-of-practice.ai/?section=safety-security) — code-of-practice.ai
 - [Deployment Safety Hub, system cards](https://deploymentsafety.openai.com/) — OpenAI
 - [Frontier AI Risk Management Framework in Practice, version 1.5](https://arxiv.org/html/2602.14457) — Shanghai AI Laboratory, February 2026
 - [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026

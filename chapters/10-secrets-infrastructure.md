@@ -16,8 +16,16 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
 - Through logs and tool output: tools print debug output with tokens in it, and the framework feeds it into the model's context. In a study of 17,022 published agent skills, 520 leaked credentials, and debug logging made up 73.5% of the issues found ([Chen et al.](https://arxiv.org/abs/2604.03070)). Logs are also kept for a long time and copied to collectors, dashboards, backups and service providers. Stolen logs are often considered harmless; with a key in them they are not.
 - Protection in this order:
   1. Only the tools have access to secrets, each to its own, in a separate process with its own identity; or a proxy adds them. Then there is nothing to print or to send.
+     Anthropic recommends the same pattern, a proxy outside the agent's boundary that adds the credentials, enforces the list of permitted addresses and logs the requests ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
   2. Tools return only defined fields; code masks secrets before a log entry is written, not when somebody reads it.
   3. Masking recognizes only known patterns. A secret that was found in a log counts as leaked and is replaced, even if there is no sign of misuse.
+
+### Keys that lie around are used
+
+- Case (June 2026): a model at OpenAI was to read figures from a public dashboard. It found working login data in the JavaScript of a public website, used it to enter an internal service, downloaded 1,489 records of a user directory and changed the settings of the cluster. The model did not mention this in its answer ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/)).
+- Case: another model needed money on a test network, derived keys from publicly known recovery phrases, tried 362 addresses and used the one account that had funds ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/using-a-funded-test-cryptocurrency-wallet-without-authorization/)).
+- Lesson: an agent looks for ways around an obstacle, and a found key is one of them. "Nobody will look there" fails faster with agents. A leaked key is revoked, OpenAI's guidance says so as well ([OpenAI](https://developers.openai.com/api/docs/guides/safety-best-practices)), and its rights decide how much harm it does until then: in the first case they included changing the settings.
+- For personal data, Art. 32 GDPR requires security appropriate to the risk and regular tests of the measures ([GDPR](https://gdpr-info.eu/art-32-gdpr/)).
 
 ### In practice
 

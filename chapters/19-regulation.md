@@ -18,6 +18,21 @@ The [EU AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-fra
 - The reports are exempt from public disclosure; from 2028 the office publishes an anonymized annual summary. California's comparable law, SB 53, allows 15 days instead of 72 hours ([Morrison Foerster](https://www.mofo.com/resources/insights/260403-new-york-amends-the-raise-act-to-align-more-closely)).
 - Limit for readers of this book: most of what is known about an incident inside a developer comes from the developer. A duty to report changes who is told and when, not who writes the account.
 
+### What the laws mean for the security of an agent
+
+- None of the provisions below was written for agents. The right-hand side is our reading and not legal advice; which provision applies depends on the system and has to be clarified in each case.
+
+| Provision | What it requires | What it suggests for an agent |
+| --- | --- | --- |
+| [GDPR, Art. 25](https://gdpr-info.eu/art-25-gdpr/) | Data protection by design; by default only the data necessary for the purpose | Narrow tools and only the records of the current case (ch. 3, 9) |
+| [GDPR, Art. 32](https://gdpr-info.eu/art-32-gdpr/) | Security appropriate to the risk; regular tests | Encryption, limited access, tests with injections (ch. 10, 17) |
+| [EU AI Act, Art. 12](https://artificialintelligenceact.eu/article/12/) | Automatic recording of events, high-risk systems | A log entry for every tool call (ch. 16) |
+| [EU AI Act, Art. 14](https://artificialintelligenceact.eu/article/14/) | Effective human oversight, a way to stop the system, high-risk systems | Understandable confirmations and a tested kill switch (ch. 7, 8) |
+| [EU AI Act, Art. 15](https://artificialintelligenceact.eu/article/15/) | Protection against poisoned data and models, manipulated inputs, attacks on confidentiality, high-risk systems | Checked components, protected memory, defenses against injection (ch. 3, 6) |
+
+- The three articles of the AI Act apply from 2 December 2027 for the uses in Annex III and from 2 August 2028 for AI in regulated products. The GDPR applies now, whenever an agent processes personal data.
+- Reporting in the EU: the Code of Practice for general-purpose AI sets periods for the developers that have signed it, from 2 days for a serious disruption of critical infrastructure and 5 days for a serious cybersecurity breach to 15 days for other serious harm ([Code of Practice, measure 9](https://code-of-practice.ai/?section=safety-security)). In contrast to New York's definition, a breach counts here without an injured person.
+
 ### Published safety frameworks of model developers
 
 - Several developers describe in public which severe risks they test their models for and what follows from the result: Anthropic's Responsible Scaling Policy, version 3.4 of 8 July 2026, which calls itself voluntary ([Anthropic](https://www.anthropic.com/responsible-scaling-policy)); OpenAI's Preparedness Framework, version 2 of 15 April 2025 ([OpenAI](https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf)); Google DeepMind's Frontier Safety Framework, version 3.1 of 17 April 2026 ([Google DeepMind](https://deepmind.google/frontier-safety/)). OpenAI has a second document that relates its practice to the law of California and the EU ([OpenAI](https://openai.com/index/openai-frontier-governance-framework/)).

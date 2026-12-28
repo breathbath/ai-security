@@ -39,6 +39,16 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 - What they have in common: permissions and approval outside the model stand next to filters and prompts, not behind them. This supports the conclusion of this chapter.
 - Limits: the recommendations describe the provider's own products and change with them. A model from another provider needs its own tests, and following a list does not replace a threat model of the application (ch. 1b).
 
+### What the developers measure: resistance to indirect injection
+
+- Anthropic, Claude Opus 5.6: in its internal tests on coding tasks 1.9% of new attacks succeeded without additional safeguards and less than 0.1% with them. For agents built directly on the interface, without the protections of Anthropic's products, it was 13.1% for new attacks ([Anthropic, sec. 5.2.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)).
+- OpenAI, GPT-6.3 Astra: 99.66% of single attacks resisted in one test, 82.41% in a harder one with generated environments. In the harder test all of five attempts were resisted in only 59.03% of the cases, less than with the previous model ([OpenAI, sec. 3.3](https://deploymentsafety.openai.com/gpt-6-3-astra)).
+- Google DeepMind, Gemini 4 Argon: measures how many scenarios survive a given number of attempts by an attacker who adapts, because fixed test sets are soon solved ([Google DeepMind, sec. 6.1](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)).
+- Meta, Muse Spark: in one test the highest success rate of attacks among the models compared; Meta calls prompt injection unsolved for all models ([Meta, sec. 3.2](https://arxiv.org/pdf/2606.12429)).
+- Mistral and DeepSeek: no comparable figures in the documents read.
+- The figures cannot be ranked against each other, because tests, attackers and number of attempts differ. Three lessons hold for all: repeated attempts raise the rate, new attacks succeed more often than known ones in Anthropic's custom-agent and several other tests, and a newer model can be worse than its predecessor.
+- For the design: whoever builds on the plain interface does not inherit the protection of the provider's product. Test your own agent again after every change of model (ch. 17), and plan as if one attempt succeeds.
+
 ### Real techniques used by providers
 
 Spotlighting (Microsoft): marking external data so the model can tell it apart from instructions ([Hines et al.](https://arxiv.org/abs/2403.14720)); checking links before opening them in ChatGPT ([OpenAI](https://openai.com/index/ai-agent-link-safety)); Gemini's layered defense ([Google](https://blog.google/security/mitigating-prompt-injection-attacks/)); the EchoLeak fix ([Reddy and Gujral](https://arxiv.org/abs/2509.10540): a server-side fix, May 2025) via output filtering (unverified: Microsoft has not published what the fix changed). A detailed review is ahead.

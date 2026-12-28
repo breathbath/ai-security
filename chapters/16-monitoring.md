@@ -9,6 +9,11 @@ What to log, how to spot anomalies, what to do after an alert fires.
 
 ## Outline
 
+### Who else demands records and monitoring
+
+- For high-risk systems the EU AI Act requires that events can be recorded automatically over the whole life of the system ([Art. 12](https://artificialintelligenceact.eu/article/12/)), applicable from December 2027 or August 2028 depending on the system. Google names observability as a control for both main risks of agents ([Google](https://saif.google/secure-ai-framework/focus-on-agents)). TC260 treats missing or altered logs as a risk of its own and recommends encrypted and signed logs ([TC260, AIA09](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)); its guide asks for logging in as much detail as is feasible ([TC260](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml)).
+- What a log does not do: it prevents nothing, and it can contain personal data and secrets itself (ch. 10). Record what is needed to reconstruct an incident, mask the rest and set a storage period.
+
 ### Layered detection
 
 - Cheap code rules on all text fields: invisible characters, links, HTML, command phrases.
