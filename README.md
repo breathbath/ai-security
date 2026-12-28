@@ -63,6 +63,11 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 - [Ch. 4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 - [Ch. 4b. Training-related model risks](chapters/04b-training-risks.md)
 - [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
+- [Ch. 4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
+- [Ch. 4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
+- [Ch. 4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
+- [Ch. 4g. Forgotten agents: the end of the life cycle](chapters/04g-forgotten-agents.md)
+- [Ch. 4h. The weaker model in the background](chapters/04h-forced-fallback.md)
 
 ### Part III. Defense
 

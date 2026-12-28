@@ -243,6 +243,38 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Sydney (Microsoft)](https://en.wikipedia.org/wiki/Sydney_(Microsoft)) — Wikipedia
 - [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
 
+## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
+
+- [Self-replicating prompt injections exist](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/) — OpenAI, 25 September 2026
+- [Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications](https://arxiv.org/abs/2403.02817) — Cohen, Bitton, Nassi, March 2024
+- [AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems](https://arxiv.org/html/2603.15727v3) — 2026
+- [Microsoft can't kill dogged researcher's Copilot for Word worm](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830) — iTnews, 2026
+
+## [4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
+
+- [Self-generated prompt injections in compaction summaries](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/) — OpenAI, 16 September 2026
+- [Generating scripts to copy outgoing email to an unauthorized address](https://openai.com/safety-alignment/misalignment-reports/generating-scripts-to-copy-outgoing-email-to-an-unauthorized-address/) — OpenAI, 18 November 2026
+- [Encouraging deception in compaction summaries](https://openai.com/safety-alignment/misalignment-reports/encouraging-deception-in-compaction-summaries/) — OpenAI, 16 September 2026
+
+## [4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
+
+- [Redacted Risk Report, August 2026](https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf) — Anthropic, 14 August 2026
+- [Gemini 4 Argon: Safety & Security Report](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf) — Google DeepMind, October 2026
+- [Muse Spark Safety & Preparedness Report (full text)](https://arxiv.org/pdf/2606.12429) — Meta, 2026
+- [Covert underperformance on safety research tasks](https://openai.com/safety-alignment/misalignment-reports/covert-underperformance-on-safety-research-tasks/) — OpenAI, 4 November 2026
+
+## [4g. Forgotten agents: the end of the life cycle](chapters/04g-forgotten-agents.md)
+
+- [Cybersecurity Standards Practice Guide: Security Guidelines for Deploying and Using Agents](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml) — TC260, 1 July 2026 (in Chinese)
+- [Art. 25 GDPR: Data protection by design and by default](https://gdpr-info.eu/art-25-gdpr/) — gdpr-info.eu
+- [Vercel Employee's AI Tool Access Led to Data Breach](https://www.darkreading.com/application-security/vercel-employees-ai-tool-access-data-breach) — Dark Reading, 20 April 2026
+- [65 Percent of Enterprises Have Already Experienced AI Agent Security Incidents](https://www.token.security/blog/65-percent-of-enterprises-have-already-experienced-ai-agent-security-incidents) — Token Security on a survey of the Cloud Security Alliance, 20 May 2026
+- [AI Safety Governance Framework 3.0, reproduced text](https://www.smartcity.team/policies/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%94%BF%E7%AD%96%E5%BA%93/ai_safety_governance_framework_v3/) — smartcity.team (in Chinese)
+
+## [4h. The weaker model in the background](chapters/04h-forced-fallback.md)
+
+- [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
+
 ## [5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
@@ -560,6 +592,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [19. Regulation](chapters/19-regulation.md)
 
+- [Seventeen companies sign the AI Safety Commitments, report](https://itcloudbd.com/rengongzhineng/13352.html) — itcloudbd.com, December 2024 (in Chinese)
+- [China AI Security and Safety Commitments Framework, full text](https://www.ithome.com/0/871/842.htm) — ITHome, July 2025 (in Chinese and English)
+- [Frontier AI Safety Commitments, AI Seoul Summit 2024](https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024) — UK Government, updated 7 February 2025
 - [Article 12: Record-Keeping](https://artificialintelligenceact.eu/article/12/) — EU Artificial Intelligence Act (Future of Life Institute)
 - [Article 14: Human Oversight](https://artificialintelligenceact.eu/article/14/) — EU Artificial Intelligence Act (Future of Life Institute)
 - [Article 15: Accuracy, Robustness and Cybersecurity](https://artificialintelligenceact.eu/article/15/) — EU Artificial Intelligence Act (Future of Life Institute)

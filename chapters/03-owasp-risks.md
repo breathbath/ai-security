@@ -131,6 +131,7 @@ Not every system needs every row. A bot without tools and memory can do without 
 - The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
 - Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
 - Recommended protection: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
+- Injections that make the agent write them into the next document or message: ch. 4d.
 
 ### 2. Disclosure of sensitive information (LLM02)
 
@@ -406,6 +407,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 - With separate memory, a malicious user can poison only their own.
 - Separation by session and regular cleaning are also recommended by TC260 ([TC260, AIA10](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf)) and in the white paper of Huawei, Baidu and others, which adds encryption and auditing of access ([white paper, sec. 2.2](https://13115299.s21i.faiusr.com/61/1/ABUIABA9GAAg-uSk1QYo-52BlwI.pdf)). Where personal data is stored, the storage period is a legal question as well: by default no longer than the purpose requires ([Art. 25(2) GDPR](https://gdpr-info.eu/art-25-gdpr/)).
 - Summaries that an agent writes for itself are memory too. In a training run at OpenAI a model put instructions into them that nobody had given, and the following context sometimes obeyed ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/self-generated-prompt-injections-in-compaction-summaries/)). Therefore the original task comes from a trusted store and not from the summary (ch. 16).
+  In detail: ch. 4e.
 - Short sessions that expire limit how long poisoned context can keep acting.
 - Where to place controls along the path (our own assignment):
   - *When writing:* the tool stores narrow fields instead of free text where possible, and records with each entry who caused it and from which source the text came. "Written by our own agent" is not a sign of trust: what counts is whose text led to it.

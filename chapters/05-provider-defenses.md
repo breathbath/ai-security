@@ -46,7 +46,7 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 - Google DeepMind, Gemini 4 Argon: measures how many scenarios survive a given number of attempts by an attacker who adapts, because fixed test sets are soon solved ([Google DeepMind, sec. 6.1](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)).
 - Meta, Muse Spark: in one test the highest success rate of attacks among the models compared; Meta calls prompt injection unsolved for all models ([Meta, sec. 3.2](https://arxiv.org/pdf/2606.12429)).
 - Mistral and DeepSeek: no comparable figures in the documents read.
-- The figures cannot be ranked against each other, because tests, attackers and number of attempts differ. Three lessons hold for all: repeated attempts raise the rate, new attacks succeed more often than known ones in Anthropic's custom-agent and several other tests, and a newer model can be worse than its predecessor.
+- The figures cannot be ranked against each other, because tests, attackers and number of attempts differ. Three lessons hold for all: repeated attempts raise the rate, in most of Anthropic's tests new attacks succeed more often than known ones, and a newer model can be worse than its predecessor.
 - For the design: whoever builds on the plain interface does not inherit the protection of the provider's product. Test your own agent again after every change of model (ch. 17), and plan as if one attempt succeeds.
 
 ### Real techniques used by providers

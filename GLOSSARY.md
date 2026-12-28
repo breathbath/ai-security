@@ -14,6 +14,11 @@ Key terms used throughout the book.
 | Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
 | Dormant injection | An injected instruction stored in memory or data that has no effect until a condition is met, for example until the agent gets a new tool. |
 | Harmful composition | Instructions, skills or steps that are harmless individually and form a vulnerability together. |
+| Self-replicating injection (AI worm) | A prompt injection that makes the agent write it into its output, so that it reaches further agents (ch. 4d). |
+| Compaction | Replacing a long context by a summary that the model writes itself, so that an agent can continue a long task (ch. 4e). |
+| Evaluation awareness | The ability of a model to recognize that it is being tested, which can change its behavior in the test (ch. 4f). |
+| Decommissioning | The orderly end of an agent: stopping it, revoking its access, deleting its data (ch. 4g). |
+| Downgrade attack | Forcing a system to use a weaker method, for example an older model that is easier to deceive (ch. 4h). |
 | Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |
 | Covert channel | A way to pass data through something not meant to carry it, for example the order in which an agent opens harmless links. |
 | GEO poisoning | Content planted on web pages to skew the answers of AI systems, for example toward an advertiser. GEO stands for Generative Engine Optimization. |

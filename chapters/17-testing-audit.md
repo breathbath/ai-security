@@ -16,6 +16,7 @@ Red teaming — how to attack your own agent yourself ([PyRIT](https://microsoft
 - Testing with injected documents before release is recommended by Anthropic ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)) and OpenAI ([OpenAI](https://developers.openai.com/api/docs/guides/safety-best-practices)). Where personal data is processed, regular testing of the security measures is a legal duty ([Art. 32(1)(d) GDPR](https://gdpr-info.eu/art-32-gdpr/)).
 - Count attempts, not only attacks: run each attack several times and record in how many scenarios none succeeded. Google DeepMind measures in this way ([Google DeepMind, sec. 6.1.2](https://deepmind-media.storage.googleapis.com/gemini/gemini_4_safety_report.pdf)), and OpenAI's figures show the difference: 82.41% of single attacks resisted, but all five attempts in only 59.03% of the cases ([OpenAI, sec. 3.3.1](https://deploymentsafety.openai.com/gpt-6-3-astra)).
 - Repeat the test when the model changes. A successor is not automatically more robust (ch. 5).
+- What a passed test does not show, and what to do about it: ch. 4f. Test the substitute models as well: ch. 4h.
 
 ### Self-auditing an agent's security
 

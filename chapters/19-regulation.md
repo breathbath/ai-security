@@ -49,6 +49,17 @@ The [EU AI Act](https://digital-strategy.ec.europa.eu/en/policies/regulatory-fra
 - How to use them when choosing a model: look for the success rate of indirect prompt injection, the conditions of the test, and whether it was measured with or without additional safeguards. Figures from different developers are comparable only if the test is the same. A low rate is not zero, and an attacker can repeat the attempt.
 - Limit: the developer chooses what to test and what to publish.
 
+### Voluntary commitments of the industry
+
+- Seoul, May 2024: 16 companies, later 20, among them Amazon, Anthropic, Google, Meta, Microsoft, Mistral, OpenAI and the Chinese company Zhipu, committed themselves to defining thresholds for severe risks, publishing a safety framework and stopping the development or use of a model if a risk cannot be kept below the threshold ([UK Government](https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024/frontier-ai-safety-commitments-ai-seoul-summit-2024)). This explains why the published frameworks (above) resemble each other.
+- China, December 2024: 17 companies signed the AI Safety Commitments of the industry alliance AIIA, among them Alibaba, Baidu, DeepSeek, Huawei, Tencent and Zhipu ([report with the list](https://itcloudbd.com/rengongzhineng/13352.html)). A framework of July 2025 with a similar text adds the misuse of advanced AI and international cooperation; the report on it does not name the signatories ([text in Chinese and English](https://www.ithome.com/0/871/842.htm)).
+- What the Chinese commitments contain, by degree of concreteness:
+  - checkable: a named person responsible for security, attack tests before every release or update, encryption and access control for business data, regular penetration tests, an emergency procedure, publication of the limits of the model;
+  - general: agents appear in 2024 only as a field in which risks are to be studied;
+  - missing: thresholds, deadlines and consequences of a violation.
+- For concrete instructions on agents the documents of TC260 are therefore more useful (next section). The value of the commitments lies elsewhere: they are a public promise that a customer can refer to when asking for test results.
+- Limit: signing is not proof of compliance, in Seoul as in China.
+
 ### Chinese standards and sources on agents
 
 - TC260, China's national committee for cybersecurity standards, published version 3.0 of its AI Safety Governance Framework on 14 September 2026 ([TC260](https://www.tc260.org.cn/tc260/xwdt1/202609/d513a007d04347f58e483fabaefb34b8.shtml), in Chinese). An appendix on agents follows the life cycle from design to decommissioning. It names prompt injection, tool poisoning, memory poisoning and credentials that are not revoked, and asks for denial by default when an approval fails ([reproduced text](https://www.smartcity.team/policies/%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%94%BF%E7%AD%96%E5%BA%93/ai_safety_governance_framework_v3/), in Chinese).
