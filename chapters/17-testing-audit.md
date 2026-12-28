@@ -65,7 +65,7 @@ A tool is rarely dangerous alone; the combination is. Combinations can be found 
 
 - reads text that a stranger could have written (reviews, emails, web pages, logs);
 - sees private data;
-- sends something out or changes something.
+- sends something out or changes something. Opening a link or loading an image counts as sending, because the address can carry data. The questions for a finer classification are in ch. 3 (ASI02).
 
 Meta's "Agents Rule of Two" uses the same three properties and allows an agent at most two of them within one session; if all three are needed, the agent must not run on its own but needs supervision, for example human approval ([Meta](https://ai.meta.com/blog/practical-ai-agent-security/)). It counts changing state as well as communicating outside, because a refund or a deletion does harm without any leak.
 

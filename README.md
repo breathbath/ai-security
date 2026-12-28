@@ -62,6 +62,7 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 - [Ch. 4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
 - [Ch. 4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 - [Ch. 4b. Training-related model risks](chapters/04b-training-risks.md)
+- [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 
 ### Part III. Defense
 
