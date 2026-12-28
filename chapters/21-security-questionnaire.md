@@ -934,6 +934,7 @@ Signs:
 - the message has fixed fields, but one of them, such as "notes" or "instructions", takes any text and the receiver follows it;
 - nobody can list which kinds of messages exist;
 - the receiver cannot tell which agent sent a message and for which user;
+- only the form of a message is checked and not whether it fits the state of the system, for example whether the order exists, belongs to the customer and has already been refunded;
 - the schema is not strict: it lets unknown or missing fields pass;
 - the check covers messages from other agents, but not what the agent fetches for itself, such as a comment on an order;
 - there is a schema, but it consists of one text field, or a framework generated it and nobody has read it;
