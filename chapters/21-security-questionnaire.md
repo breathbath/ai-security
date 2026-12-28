@@ -491,9 +491,9 @@ For example:
 - documents that the person asking may not open;
 - poisoned documents that come back with every matching question.
 
-**Answer:** Text: write access, check before inclusion, check of rights for each query.
+**Answer:** Table: source, who can write to it, trusted or untrusted, who may read it, who approved it. In addition: how the label reaches the single piece, what the agent may no longer do when an untrusted piece is in the request, and how the rights are checked for each query.
 
-**Check:** Plant a document with a marker; ask without the right to a document.
+**Check:** Plant a document with a marker; ask without the right to a document. Remove everything that came from one source: does it work, and how long does it take?
 
 **More:** ch. 15, 3
 
