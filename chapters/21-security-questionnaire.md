@@ -1,26 +1,26 @@
 ---
-title: "Security questionnaire for agents"
+title: "Security questionnaire for LLM applications, production agents and coding agents"
 chapter: "21"
 part: "Part IX. Self-assessment"
 ---
-# 21. Security questionnaire for agents
+# 21. Security questionnaire for LLM applications, production agents and coding agents
 
 A hospital wants to introduce an assistant that arranges appointments. The project team has read a lot about security and has a good feeling. Then somebody asks: "Which addresses can this agent reach?" Nobody knows. This is the purpose of a questionnaire. It does not replace knowledge, but it asks the questions that nobody has thought of, and it shows where a team only believes what it could know.
 
-This chapter turns the risks of the book into 47 questions and adds 24 on the anti-patterns, with the signs by which they can be recognized. It is meant for teams that examine their own agent, for buyers who question a supplier, and as preparation for an audit.
+This chapter turns the risks of the book into 47 questions and adds 24 on the anti-patterns, with the signs by which they can be recognized. It covers three kinds of systems: applications that call a large language model (LLM) without tools, agents and groups of agents in production applications, and coding agents. A table shows which questions belong to which. It is meant for teams that examine their own system, for buyers who question a supplier, and as preparation for an audit.
 
 ## What it can do and what it cannot
 
 A questionnaire finds missing protection and missing knowledge. It does not prove a vulnerability, and above all it does not prove that there is none. An empty line or an "unknown" means: here an attack has a chance, examine it more closely. A good description means: a protection is intended, not that it holds. That is shown only by the test. This is why every question names a check.
 
-It does not replace a threat model (ch. 1b), because it does not know what would be the worst thing in your system. Nor does it replace an attack test (ch. 17) or a legal examination (ch. 19). It covers what is special about agents; the ordinary security of the application has its own list of requirements (ASVS, ch. 18).
+It does not replace a threat model (ch. 1b), because it does not know what would be the worst thing in your system. Nor does it replace an attack test (ch. 17) or a legal examination (ch. 19). It covers what is special about language models and agents; the ordinary security of the application has its own list of requirements (ASVS, ch. 18).
 
-There are more extensive questionnaires for formal purposes. The one of the Cloud Security Alliance for AI systems has 320 questions in its version 1.1 and is used for self-assessment and for the evaluation of suppliers ([Cloud Security Alliance](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai)). The list here is shorter, concentrates on agents and leads from each question to the chapter with the explanation.
+There are more extensive questionnaires for formal purposes. The one of the Cloud Security Alliance for AI systems has 320 questions in its version 1.1 and is used for self-assessment and for the evaluation of suppliers ([Cloud Security Alliance](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai)). The list here is shorter, concentrates on applications with language models and agents and leads from each question to the chapter with the explanation.
 
 ## How to use it
 
-1. **Fill it in for one agent, not for "our AI".** Two agents of the same company can have quite different answers.
-2. **Leave out what does not concern you.** Sections I and J, and the last part of section L, are meant for one kind of agent only. A question that does not apply gets the reason why not, for example "has no memory".
+1. **Fill it in for one system, not for "our AI".** Two agents of the same company can have quite different answers. If several agents work together, see the next section.
+2. **Leave out what does not concern you.** The next section shows which questions belong to which kind of system. A question that does not apply gets the reason why not, for example "has no memory".
 3. **Answer the question for the whole topic.** The examples are a beginning and not a list to tick off. Hardly any question can be answered with "yes" or "no", because such an answer hides what nobody knows. Each one names the form it needs:
    - *Text:* a few sentences, specific enough that an outsider could check them. "Is regulated in the process" is no answer.
    - *Table:* one line for each agent, tool, key or destination. The line that nobody can fill in is the finding.
@@ -32,6 +32,23 @@ There are more extensive questionnaires for formal purposes. The one of the Clou
 7. **Repeat it** after every larger change and at fixed intervals. The answers hold for the system on the day on which they were given.
 
 For all attempts: use a test system, synthetic secrets and harmless markers (ch. 17), and have the permission of the owner.
+
+## Which questions for which system
+
+| | LLM application | Agents in a production application | Coding agent |
+| --- | --- | --- | --- |
+| What it is | The program calls a model directly (a completion, ch. 12a) and uses the answer. The model has no tools and does not decide on the next step | The model chooses steps and calls tools, for customers, employees or in the background | An agent that writes and changes code for developers |
+| Example | A program summarizes letters or answers questions from a manual | An assistant books appointments; several agents examine a claim | An assistant in the development environment or in the build system |
+| Where the risk lies | In the data the model sees and in what the program does with the answer | In the tools, the rights and the ways out | In the computer it runs on, in foreign projects and in the way of its code into the product |
+| Questions | A, B1, B2, B4, B5, C1, C5, C6, D1, D2, D4, E, F, G3 to G5, H, K | A to H, K | A to H, I, K |
+| Anti-patterns | L1, L4 to L7, L10 to L12, L15, L16, L18, L19 | L1 to L19 | L5 to L16, L18 to L24 |
+
+The assignment is our own and a starting point. If a question outside of it fits your system, answer it too.
+
+- **LLM application:** where a question says "agent", read "the program with the model". Begin with C1. If the model is offered a tool after all, for example the web search of the provider, the system belongs in the second column. Less can happen without tools, but not nothing: a planted instruction can still falsify the answer, and the answer can carry data out, for example in a link (ch. 9).
+- **Several agents in one application:** fill in the questions for each agent, and then A2, A4, A6, B4, B5, C5, E2, H2 and H4 once more for the whole system, together with L2, L8, L9, L10 and L16. The dangerous combination often arises only between the agents: one reads text from strangers, another one sees private data, a third one sends.
+- **Coding agent:** a shell and broad file access are working conditions here and not findings. With C2 and D3, therefore, the environment counts and not the narrowness of the tools. As soon as a coding agent answers customers, the second column applies, together with L17.
+- **Operations agent:** an agent that administers servers and services follows the second column and in addition section J.
 
 ## Templates for the tables
 
@@ -96,15 +113,16 @@ For example:
 
 **More:** ch. 4g, 16a, 17
 
-#### A3. What kind of agent is this, and which rules follow from it?
+#### A3. What kind of system is this, and which rules follow from it?
 
 For example:
 
+- *LLM application:* not an agent; the program calls a model without tools and decides itself on each step;
 - *application agent:* part of a product or an internal service; strangers or many employees write to it; its tasks are known, so it gets a few narrow tools and no shell;
 - *coding agent:* helps developers; needs a shell and the project files, so the limit is the environment around it;
 - *operations agent:* changes real servers and services; gets approved procedures instead of a free shell, and a person confirms changes.
 
-**Answer:** Text. One kind for each agent. If one agent does the work of two kinds, it is divided. The rules cannot be exchanged: a shell is normal for a coding agent and a serious mistake in a customer portal.
+**Answer:** Text. One kind for each system or agent. If one agent does the work of two kinds, it is divided. The rules cannot be exchanged: a shell is normal for a coding agent and a serious mistake in a customer portal.
 
 **Check:** Compare the kind with the tools that the agent really has.
 
