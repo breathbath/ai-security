@@ -509,6 +509,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
+- [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
+- [Defeating Prompt Injections by Design (HTML version)](https://arxiv.org/html/2503.18813) — arXiv
 - [Focus on Agents, Secure AI Framework](https://saif.google/secure-ai-framework/focus-on-agents) — Google
 - [Agent Security Standardization Research (TC260-TR-005-2026)](https://www.tc260.org.cn/tc260/ztyj/202608/1b3efb266f1944dcaa4f3b2c93f1bd02/files/9ab38942efc046e6919e76d9c4ff5531.pdf) — TC260, March 2026 (in Chinese)
 - [Cybersecurity Standards Practice Guide: Security Guidelines for Deploying and Using Agents](https://www.tc260.org.cn/tc260/tzgg/202607/98b6f259f8a3428b8fe1cfea3c0fb19e.shtml) — TC260, 1 July 2026 (in Chinese)

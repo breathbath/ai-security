@@ -87,6 +87,8 @@ Source: the 2025 paper ["Design Patterns for Securing LLM Agents against Prompt 
 
 A [research paper](https://arxiv.org/abs/2503.18813) (Google, Google DeepMind and ETH Zurich), not a built-in Gemini defense (unverified). The privileged model sees only the user's request and writes a program-plan before any external data is read; the isolated model reads untrusted data but cannot call tools. Every value carries a label of its provenance and allowed readers ([capabilities](https://arxiv.org/html/2503.18813), sec. 5.3), and the label is kept as the value is passed on, so the "one step later" bypass doesn't work. Covered in detail together with the Dual LLM and Code-Then-Execute patterns.
 
+How it compares with a guard that is itself a language model, and what it costs in functionality: ch. 16.
+
 ### In practice
 
 #### Architecture: how to plan it

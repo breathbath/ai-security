@@ -129,6 +129,25 @@ A model-based monitor can fail in two ways: it can alter the evidence, and it ca
   4. **Its view of commands has gaps.** Nested or disguised shell commands can escape the analysis ([paper, sec. 9](https://deepmind.google/documents/63/SecurityOversightAgent.pdf)).
   5. **Some attackers are excluded.** Users who attack through their own agent, models that scheme covertly and a manipulated harness, that is, the program around the model, are outside its threat model ([paper, sec. 2.4](https://deepmind.google/documents/63/SecurityOversightAgent.pdf)). The EIM1 case, in which a person changed the harness, falls into this gap.
 - What has to stand next to it: fixed rules for actions that are never permitted, least privilege and a sandbox (against 1, 2 and 4); the origin of files stored beyond the session, or a fresh workspace for every session (against 3); control over who may change the harness (against 5). The oversight agent is one layer among several and not the only protection. It has no power to loosen the other layers.
+
+##### Recommendation: a guard that does not have to be persuaded
+
+- Every guard that is a language model and reads text from strangers can be persuaded by it. Better training makes this rarer and does not remove the cause, because instructions and data reach the model as one text (ch. 1a). Simply hiding the text from the guard makes it blind: to judge whether an email may go to an address, it has to know where the address comes from.
+- The way out is to let code keep the origin instead of having a model judge it. CaMeL, a design by researchers at Google, Google DeepMind and ETH Zurich, works like this (ch. 6, section 6.7): one model sees only the user's request and writes the plan; a second one without tools reads the untrusted text; code carries the origin of every value along and checks each tool call against fixed policies ([paper, sec. 5](https://arxiv.org/html/2503.18813)). A deceived reader can deliver a wrong value, but it cannot call a tool or change the plan.
+
+| | Oversight agent | CaMeL |
+| --- | --- | --- |
+| Who decides about an action | Rules in code, for about a third of the calls with the help of a language model ([sec. 5.1](https://deepmind.google/documents/63/SecurityOversightAgent.pdf)) | Policies in code |
+| What happens when a model is deceived | A dangerous action can be permitted | A wrong value, but no new action |
+| Which agent it suits | Flexible agents with open tasks, such as coding agents | Tasks whose steps can be planned from the request |
+| Main cost | Remaining risk, needless questions | Less functionality, policies have to be written |
+
+- Recommendation (our own conclusion): for actions with serious consequences, such as payments, sending data out or changing rights, the origin of the values is checked by code, and an oversight agent comes on top. Where the task is open and cannot be planned, the oversight agent remains, with narrow rights and a sandbox.
+- What this costs, above all in functionality:
+  - The planning model does not see what the tools return. Tasks in which a text decides about the next step ("do what the email asks for") are hardly possible, and this is exactly what the design is meant to prevent. In a benchmark CaMeL solved 77% of the tasks, an unprotected system 84% ([abstract](https://arxiv.org/abs/2503.18813)).
+  - Somebody has to write and maintain the policies, and the tools have to take part ([sec. 9.1 and 9.3](https://arxiv.org/html/2503.18813)).
+  - Too strict policies lead to many questions, and people who are asked too often approve without looking ([sec. 9.2](https://arxiv.org/html/2503.18813)).
+- What it does not protect against: wrong content without a wrong action, such as a distorted summary, and side channels, through which information can be inferred from the behavior of the system ([sec. 3.1 and 7](https://arxiv.org/html/2503.18813)). The text of the answer therefore still needs its own check (ch. 1b).
 - Cost: in an audit of 1,327 blocks, 39.5% of those not caused by errors concerned something the developer had already authorized ([paper, sec. 5.1](https://deepmind.google/documents/63/SecurityOversightAgent.pdf)). Needless questions feed approval fatigue (ch. 2).
 
 #### Example: alerts that are lost on the way to a person
