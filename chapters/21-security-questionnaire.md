@@ -916,6 +916,7 @@ Signs:
 
 Signs:
 
+- a second model checks the messages, because they are free text and code could not check them;
 - the agent judges whether a request is permitted;
 - it checks its own result;
 - a model has the last word on another agent;
