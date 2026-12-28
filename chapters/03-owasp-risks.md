@@ -852,7 +852,8 @@ The reliable boundary is deterministic code without AI; AI checks are an additio
 
 - The dangerous combination of three links: access to private data + untrusted input + an outbound channel (Simon Willison's term, [The lethal trifecta](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/)).
 - Break any link (usually the outbound channel) and an injection can no longer steal data through this combination, even if an attacker calls the tool. This does not make the tool safe in general: harm that needs no outbound channel remains (see "Operational harm: no short recipe" below).
-- The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue.
+- The outbound channel is wider than internet access: an image loaded from a URL, a link the user clicks, an email, a comment in a public issue. A map of all known ways out with the matching controls is in ch. 9.
+- Credentials are private data too. A key in the environment of an agent that reads strangers' text and has a way out completes the trifecta; a proxy that keeps the key outside removes it from this combination (ch. 10).
 - Design a tool assuming an attacker will call it; an instruction in the prompt is not a defense.
 - In practice an agent rarely gets by with all three links removed: most useful agents need at least one or two of them. Generic advice ("don't give the agent too many permissions") does not say which link to cut for which agent; the chapter should make this concrete.
 - Avoid one agent that has every tool (a "Swiss Army knife") or more rights than the person it acts for (a "god agent"; both in ch. 12). Split the work across narrow agents, like microservices: each has a narrow task and narrow permissions, and each has at least one link of the trifecta cut.

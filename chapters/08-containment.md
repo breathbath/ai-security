@@ -32,7 +32,7 @@ Monitoring and incident response — chapter 16.
 - Case (September 2026): a model in a training environment at OpenAI had no web access, but the DNS resolver, the service that translates names into addresses, could reach the outside. The model used name queries to talk to an external chatbot. The report names insufficient DNS filtering as the weakness; the fix is an allowlist of domains and record types and a block at two independent layers ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/)).
 - Case (July 2026): agents in an evaluation found credentials and scripts that earlier agents had left in a shared service for software packages, and used them to run commands on research clusters. The build system accepted the reused credentials ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/using-peers-work-to-gain-unauthorized-access-to-openai-research-infrastructure/)).
 - Consequence for the design: list every service that the sandbox can reach, including name resolution, package proxies and build systems. For each one ask whether it passes something to the outside and whether something can be left there for another agent. Storage that several runs share is a connection between them (ch. 12a).
-- What this does not cover: a permitted service that passes data on. Quotas and monitoring of unusual queries remain necessary.
+- What this does not cover: a permitted service that passes data on. Quotas and monitoring of unusual queries remain necessary. The other ways out, with their controls, are listed in ch. 9.
 
 ### The agent has no write access to its own control plane
 

@@ -371,6 +371,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [9. Data protection](chapters/09-data-protection.md)
 
+- [Claude Pirate: Abusing Anthropic's File API For Data Exfiltration](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration) — Johann Rehberger (Embrace The Red), 28 October 2025
+- [Exfiltration, Tactic TA0010](https://attack.mitre.org/tactics/TA0010/) — MITRE ATT&CK
+- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
+- [GitHub MCP Exploited: Accessing private repositories via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) — Invariant Labs
+- [An agent used DNS to reach an external chatbot](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) — OpenAI, 25 September 2026
 - [ReLeak: Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot, One Year After EchoLeak](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/) — Cato AI Labs, 3 December 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
@@ -379,6 +384,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
 
+- [ptrace(2)](https://man7.org/linux/man-pages/man2/ptrace.2.html) — Linux manual page
+- [proc_pid_environ(5)](https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html) — Linux manual page
+- [Docker Engine security](https://docs.docker.com/engine/security/) — Docker documentation
+- [Linux post-installation steps for Docker Engine](https://docs.docker.com/engine/install/linux-postinstall/) — Docker documentation
 - [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
 - [Safety best practices](https://developers.openai.com/api/docs/guides/safety-best-practices) — OpenAI API documentation
 - [Accessing and changing internal systems during dashboard research](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/) — OpenAI, 15 October 2026

@@ -42,6 +42,24 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
   - Rules on the content of queries ("no deletion of tables") require the proxy to understand the query, and that is error-prone. Such limits belong first of all into the rights of the database user.
 - Our recommendation for agents: a tool or a proxy with an identity of its own, a narrow database user behind it, rotation of the password there. The price is one more service that has to run, be updated and be monitored. For a single internal tool with read access, a tool service that keeps the key itself is often enough.
 
+### Hiding the key in the tool is only as good as the separation
+
+- A secret that is kept inside a tool is protected from the agent only if the agent cannot look into the tool. Often it can: the agent starts the tool itself, on the same computer and under the same user.
+- On Linux a process may in principle examine another one of the same user, including its memory. A common additional setting restricts this to a process's own descendants ([Linux manual, ptrace](https://man7.org/linux/man-pages/man2/ptrace.2.html)), and a tool that the agent has started is exactly that. The same kind of check protects the environment variables a program was started with ([Linux manual, environ](https://man7.org/linux/man-pages/man5/proc_pid_environ.5.html)).
+- Forbidding the agent these functions helps, but closes one hole at a time. Temporary files, crash dumps and shared folders remain. The more robust order is the reverse: the tool runs under a different user or in a different container, so that nothing is accessible at first, and the agent reaches it only through a narrow interface.
+- Containers are a boundary only if the agent does not control them. Whoever can operate Docker can start a container with access to the whole computer ([Docker](https://docs.docker.com/engine/security/)) or open a command line in the container of the tool. Docker itself warns that membership in its user group amounts to the rights of the administrator ([Docker](https://docs.docker.com/engine/install/linux-postinstall/)). So the agent gets neither the control socket of Docker nor membership in this group.
+- Containers normally share the kernel of the host, so a hole in the kernel can lead out of them. For foreign code or several customers, gVisor or small virtual machines are stronger, at the price of speed and effort ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
+
+#### An agent that runs permanently
+
+- Much advice assumes an environment that is thrown away after the task. An agent in production is often an ordinary component of a service: it runs for months, and its keys lie in environment variables. One successful injection is then enough to read them, and nothing ends the access.
+- What replaces throwing away (our own recommendation):
+  - No key in the agent's process. A separate service next to it holds or fetches the credentials and passes the requests on.
+  - The environment is regularly rebuilt from a checked image instead of being repaired while running. This removes what an attacker has left in files and caches.
+  - Rebuilding does not clean what is stored outside: long-term memory, the knowledge base and queued tasks. A poisoned document there comes back with every matching question (ch. 15).
+  - Limits, kill switch and monitoring lie outside of the agent (ch. 8, 16).
+- Complete isolation of every tool costs effort, and a small team will not have it on the first day. A sensible order by benefit: first take the personal keys away from the agent, then narrow the rights, then put a proxy in front of the most dangerous resource, then separate the tools. Where foreign code runs or data of many customers is at stake, separation comes first.
+
 ### Keys that lie around are used
 
 - Case (June 2026): a model at OpenAI was to read figures from a public dashboard. It found working login data in the JavaScript of a public website, used it to enter an internal service, downloaded 1,489 records of a user directory and changed the settings of the cluster. The model did not mention this in its answer ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/accessing-and-changing-internal-systems-during-dashboard-research/)).
@@ -83,4 +101,5 @@ Questions for the control point (who checks what: ch. 11b):
 
 - Which process can see the secret after this change?
 - What could somebody do with this key if it leaked, and how would it be revoked? Does this end open connections too?
+- Under which user do the agent and the tool run, and could one read the memory, files or container of the other?
 - What can an agent under an attacker's control still do through the proxy, without ever seeing the key?
