@@ -481,6 +481,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
+- [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
+- [The Dual LLM pattern for building AI assistants that can resist prompt injection](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/) — Simon Willison, 25 April 2023
+- [Defeating Prompt Injections by Design (full text)](https://arxiv.org/html/2503.18813) — Debenedetti et al. (CaMeL), arXiv, March 2025
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (CaMeL), arXiv, March 2025
 - [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025

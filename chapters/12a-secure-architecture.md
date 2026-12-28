@@ -57,7 +57,24 @@ The other chapters start from a risk and end with a defense. This one starts fro
 
 The goal is an architecture in which a new agent cannot complete the lethal trifecta (ch. 3) by accident. Checking after every change (ch. 17) finds the problem; these principles make it less likely to arise.
 
-**Principle 1, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
+**Principle 1, the agent decides and the tools have the access.** The process in which the model runs holds as little as possible: no secrets, no network, and private data only where the task requires it. Everything else lives in tools, that is, in ordinary code outside of the agent. The starting question is not "what do we forbid?" but "what does this agent need for its work?", and the answer is usually short.
+
+| What | Where it lives | What the agent keeps | What still gets through |
+| --- | --- | --- | --- |
+| Secrets | In the tool service or a proxy; better still no permanent secret at all, but a workload identity, with which a program proves who it is (ch. 10) | Nothing | Misuse of what the tool permits |
+| Network | In the tool. Each tool knows its own destination and its own account | Local connections to its tools and to the entrance through which the model is called, also when the model is hosted elsewhere. No name resolution to the outside | Data hidden in the arguments of a call, for example in a search query |
+| Private data | In the tool, wherever the task allows it | A result or a reference instead of the content | Conclusions drawn from results; data that the agent has to read after all |
+
+- The network rule is enforced from outside, by the firewall or the network settings of the container, and not by a setting that the agent could change. New and unknown ways out then lead nowhere, because there is no connection they could use.
+- For private data there are three levels. The strictest one that the task allows is chosen:
+  1. *The tool answers the question.* The agent asks "may this order be returned?" and receives yes or no with a reason code, not the customer's record.
+  2. *The agent moves a reference.* It works with "address of customer 1", and code inserts the real value at the end. The idea comes from the Dual LLM pattern, where the controlling model handles only names of variables ([Simon Willison](https://simonwillison.net/2023/Apr/25/dual-llm-pattern/); ch. 6).
+  3. *The agent reads the content,* because it has to understand it, for example to summarize a letter. Then only the necessary fields are loaded, with the rights of the user, and the rules of the trifecta apply in full.
+- Moving an ability into a tool does not remove it. If the agent chooses the arguments freely, a tool with network access is still the agent's way out, and the trifecta is complete as before (ch. 3). What is gained is a place at which code can decide. So the tool fixes the destination and the account, limits the arguments to narrow fields, and checks the user's permissions itself, as OWASP demands ([OWASP LLM06:2025](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)).
+- The separation has to be real: the tool runs as a process of its own, under a different user or in a different container, otherwise the agent reads the tool's memory or files (ch. 10). Anthropic describes the same construction, an agent without a network interface of its own that reaches the outside only through a proxy which adds the credentials ([Anthropic](https://code.claude.com/docs/en/agent-sdk/secure-deployment)).
+- Cost: every new destination needs a tool or an entry in a list, and the tools become the most valuable target in the system. An agent whose work consists of exploring, such as a coding or research agent, cannot be cut this narrowly. For it, the list of destinations and the separation of reading and acting carry more weight.
+
+**Principle 2, isolation by default.** Agents have no access to each other, and a new one starts with no connections.
 
 - Each part of the application has its own identity, credentials, storage, memory and network rules. An agent that is not connected to the others cannot supply the missing link for them.
 - A connection is opened explicitly, in one direction, and leads through code: a message with a fixed schema, checked by a deterministic gateway, not a conversation between models.
@@ -66,9 +83,9 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - Isolation prevents a trifecta between agents, not inside one. A new agent that has all three links by itself is dangerous even with no connections, so each agent is checked on its own first.
 - Cost: more components, and more interfaces to maintain. Separate by data and purpose, not by every function.
 
-**Principle 2, at most two links per component.** Each agent declares in the inventory (ch. 17) which of the three it has. Code refuses to deploy one that declares all three. A component with two links is still able to do damage (ch. 3, operational harm).
+**Principle 3, at most two links per component.** Each agent declares in the inventory (ch. 17) which of the three it has. Code refuses to deploy one that declares all three. A component with two links is still able to do damage (ch. 3, operational harm).
 
-**Principle 3, labels travel with the data.** This is information-flow control, and it covers the connections that isolation has to leave open.
+**Principle 4, labels travel with the data.** This is information-flow control, and it covers the connections that isolation has to leave open.
 
 - Every value carries where it came from and who may read it; whatever is derived from it inherits the labels. CaMeL implements this in an interpreter that tracks dependencies between values and checks a policy before each tool call ([Debenedetti et al.](https://arxiv.org/abs/2503.18813); ch. 6). Fides from Microsoft tracks confidentiality and integrity labels and enforces policies deterministically ([Costa et al.](https://arxiv.org/abs/2505.23643)).
 - Without such an interpreter, assume the coarse version: everything a model writes inherits the labels of everything in its context, because nobody can tell which part influenced the output.
@@ -77,7 +94,7 @@ The goal is an architecture in which a new agent cannot complete the lethal trif
 - Only code that enforces a narrow format may remove a label, never a model.
 - Limits named by the CaMeL authors: somebody has to write and maintain the policies, side channels remain, and attacks that only change the text of an answer are out of scope ([Debenedetti et al.](https://arxiv.org/html/2503.18813)).
 
-**How the principles fit together:** isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.
+**How the principles fit together:** moving access into the tools creates the places where code can decide, isolation reduces the number of connections, the two-link rule limits each component, labels control what flows through the connections that remain. None of them replaces the check when the system changes.
 
 ### Ways to limit what an agent does
 
@@ -130,11 +147,12 @@ A closed agent (ch. 12) needs several kinds of limits, because each one stops so
 
 #### Architecture: how to plan it
 
-- The whole chapter; in short: the model proposes, code decides, and connections are opened explicitly.
+- The whole chapter; in short: the model proposes, code decides, access lives in the tools, and connections are opened explicitly.
 
 #### Tools: what enforces and checks it
 
 - [Import Linter](https://import-linter.readthedocs.io/en/stable/) (Python), whose contracts forbid agent code to import the database client.
+- Network rules of the container or the cluster that close everything by default, and a test in CI that tries to reach an outside address from the agent's environment. It must fail.
 - The trifecta check in CI, a script of your own that reads the tool inventory (ch. 17).
 
 #### Agent: what to tell the coding agent
@@ -143,6 +161,7 @@ Rules to add to the instructions when the task concerns the architecture (how to
 
 ```
 - Do not import a database or HTTP client in agent code. Use the tool interface.
+- Do not give the agent's process a secret or a network permission. If it needs an ability, propose a tool with a fixed destination and narrow arguments.
 - Do not connect two agents directly or through a shared store. Propose a schema and ask.
 - Register every new tool with its input and output schema, labels, limits and permitted steps.
 - Before a change to agents, tools or data sources, write down the three trifecta links and the state-changing tools of every affected agent. If all three links meet, stop.
@@ -155,3 +174,4 @@ Questions for the control point (who checks what: ch. 11b):
 - Draw the data flow of the change. Does the drawing match the code?
 - Which agent becomes more powerful through this change, directly or through another agent?
 - Which rule of the change exists only in a prompt?
+- Does the agent really need to see this content, or would a result or a reference be enough?

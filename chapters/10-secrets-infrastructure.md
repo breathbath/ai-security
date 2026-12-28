@@ -42,6 +42,8 @@ Keys, sandboxes, access: no secret in the agent's environment, a proxy injects t
   - Rules on the content of queries ("no deletion of tables") require the proxy to understand the query, and that is error-prone. Such limits belong first of all into the rights of the database user.
 - Our recommendation for agents: a tool or a proxy with an identity of its own, a narrow database user behind it, rotation of the password there. The price is one more service that has to run, be updated and be monitored. For a single internal tool with read access, a tool service that keeps the key itself is often enough.
 
+The same idea applies to the network and to private data: ch. 12a, principle 1.
+
 ### Hiding the key in the tool is only as good as the separation
 
 - A secret that is kept inside a tool is protected from the agent only if the agent cannot look into the tool. Often it can: the agent starts the tool itself, on the same computer and under the same user.
