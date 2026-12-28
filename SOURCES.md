@@ -486,6 +486,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
 
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
+- [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/) — OpenAI, April 2025
 - [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
 - [CVE-2026-82533: DeepSeek Harness Vulnerability Lets AI Agents Escape Their Own Sandbox](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/) — OX Security, 8 September 2026
 - [God object](https://en.wikipedia.org/wiki/God_object) — Wikipedia
