@@ -493,6 +493,8 @@ For example:
 - documents that the person asking may not open;
 - records about single persons, such as bookings or orders, that got into the index by mistake;
 - a cache with finished answers that several customers share;
+- one index for all readers, in which rights are filtered only after the search;
+- a database behind the search that can be reached without a login;
 - a customer review that the agent treats like a company rule;
 - entries that the agent writes itself, for example "solutions" from conversations;
 - poisoned documents that come back with every matching question.
