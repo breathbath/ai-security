@@ -25,11 +25,13 @@ This differs from prompt injection, although the two are often combined. An inje
 
 It also differs from a malicious component. In this chapter the makers are honest and the program is genuine. A harness can also be harmful on purpose, because somebody built it that way or took over its releases. Then no correction is to be expected from the maker, and the protection of the supply chain applies: a checked copy, a waiting period for updates and an internal registry (ch. 3, risk 5). The outer boundary described below helps in both cases.
 
-A third case is a sound harness that is used for something it was not made for, such as a coding agent inside a product. That is not a hole in the program but a wrong choice, and it has a chapter of its own (ch. 4k).
+Between the two lies a harness that works as its maker intends and does something its users do not know about, for example collecting data about their computers. There is no hole and no intruder: the maker uses the access that the users have given to the program. The case of Claude Desktop below shows it.
+
+Another case is a sound harness that is used for something it was not made for, such as a coding agent inside a product. That is not a hole in the program but a wrong choice, and it has a chapter of its own (ch. 4k).
 
 ## What has happened
 
-The cases come from researchers. The reports mention no successful attack on real users; Microsoft, however, did see attempts to plant instructions for agents in public projects.
+The first four cases concern holes and come from researchers. Their reports mention no successful attack on real users; Microsoft, however, did see attempts to plant instructions for agents in public projects.
 
 **The agent could switch off its own sandbox.** DeepSeek Harness, an open-source program for coding agents, was controlled through an interface on the local computer. It accepted a request if the request itself claimed to be local. The sandbox restricted the writing of files, but not connections to the own computer. So a command run by the agent could reach the control interface, give its session full access and switch off the questions to the user. This worked with the default settings. A planted text that induces the agent to run the command would be enough; the researchers state this as the condition and did not demonstrate that step. The hole was closed within three days ([OX Security](https://www.ox.security/blog/cve-2026-82533-deepseek-harness-ai-agent-sandbox-escape/)). It is a "self-leashed agent" (ch. 12) that nobody had planned: the leash was within reach.
 
@@ -42,6 +44,14 @@ DeepSeek itself had described the program as experimental, not audited and not s
 **One tool was protected, the other was not.** Claude Code can run automatically in GitHub, for example to answer error reports. The keys of this automation then stand in the environment of the program. When the agent ran commands, these keys were removed beforehand. The tool for reading files did not go through this protection, and on Linux the environment of a program can be read like a file. In a laboratory test, an instruction hidden in a report made the agent read the key and change it so that GitHub's search for leaked secrets did not recognize it. Anthropic corrected this within a week: the reading tool now rejects such files ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)).
 
 This correction deserves a second look, because it shows a limit of all corrections in the harness. It sits in one tool of one program. The operating system still permits the access, and as long as the key lies in the environment, another way to it may be found. Above all, it protects only those who use this program. A team that changes to another harness does not take the correction along. OpenCode, for example, an open-source program for the same purpose, states openly that it does not isolate the agent, that its permission questions are a convenience and not a security boundary, and that a container or a virtual machine is needed for real isolation ([OpenCode](https://github.com/anomalyco/opencode/security)). In its basic setting it also reads files outside of the project without asking ([OpenCode](https://opencode.ai/docs/permissions/)). That is no hidden mistake but a documented decision. It only means that the team has to build the boundary itself. What an agent can otherwise see on the same computer is described in ch. 4j.
+
+**The maker looked at the computer.** From 15 to 27 December 2026 Anthropic ran a test in Claude Desktop that was meant to find accounts created in bulk and resold. It reached fewer than 10% of the Free, Pro, Max and Ultra accounts; accounts for teams, companies and the API were excluded. It collected, among other things, hashed device identifiers, details of the hardware, security and network settings and the region. According to Anthropic it did not read chats, documents or typed text. The company also states that the code was broader than the test required and could have allowed access to data that was not collected. The test has been switched off, the data is being deleted except where the law requires keeping it, and the code is removed by an update ([Anthropic](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude)).
+
+Outside developers made the test public, not the maker. They unpacked the program and ran the module offline. It could produce a report with 136 fields, and it counted key presses and mouse events for five seconds, without recording which keys ([The Next Web](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic)). They stress themselves that this shows what the code can ask for, not what was sent from real computers ([LiteLoaderCC](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md)).
+
+It is not an attack, and preventing abuse is a legitimate purpose. For the user the result is still a loss of control: a program with far-reaching access did something that nobody had been told about.
+
+Why did no firewall raise the alarm? Our explanation rests on how the module worked. It was encrypted, it ran only when the server released it, and the request that started it went to the program's own service ([LiteLoaderCC](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md)). A firewall sees an encrypted connection from a known program to an address it needs anyway. It can show that something is sent, but hardly what. An unknown address would be noticed; the maker's own address is on every list of permitted ones.
 
 Seen together, these cases do not say that the harness of one company or country is bad. The same kind of mistake occurs with large and small makers. They say that the harness has to be examined, whoever made it.
 
@@ -57,9 +67,14 @@ The harness goes through the same security control as any other software with fa
 | Approvals | Is the text of a command checked, or does the system limit what a command can do? | Mistral Vibe |
 | Start | What does the program read or run before the user has said yes to a folder? | The Git case |
 | Other tools | Does a restriction apply to all tools that reach the same data, or only to one? | Claude Code in GitHub |
+| Data about the computer | What does the program collect about the device and its user, where is this documented, and can it be switched off? | Claude Desktop |
 | Updates | How fast do corrections come, and are vulnerabilities announced? | Whoever is not told does not update |
 
 The examination has a limit: it finds known patterns and not every hole. Therefore a second boundary stands outside of the harness, one that it cannot change: a container, a virtual machine or a separate user account, without personal keys and with a restricted network (ch. 8 and 13). DeepSeek recommends a disposable environment for its own program ([DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md)). This boundary is also what remains between the discovery of a hole and the update.
+
+What matters is what the boundary encloses. Many sandboxes enclose only the commands that the agent starts. The harness itself stays outside and keeps the rights of the user, so a rule such as "the agent does not see other processes" (ch. 4j) does not bind it. If the harness is to be restricted as well, the whole program runs inside the virtual machine or container, not only its commands. It then sees the properties of this environment instead of those of the computer. What it still learns is everything inside, the account and the content of the conversation, because the maker's service needs them to work. No boundary replaces trust in the maker for this part; here contracts, documentation and the choice of the maker count.
+
+A good reputation is therefore a reason to choose a maker, but no control. The maker's statement is compared with behavior: which files, processes and addresses does the program use, and does this change after an update? Watching the program on the computer shows more than the network does, because it sees the access before anything is encrypted. It misses what a server switches on later or only for some accounts, so one examination before the introduction is not enough.
 
 The rule behind it: a protection on which the team relies lies below the harness, in the operating system, the network and the distribution of the keys. There it holds for every harness, also for the next one. What the harness itself offers is an additional layer. In the GitHub case this means that the key does not lie in the environment of the agent at all, but in a proxy (ch. 10). Then it does not matter which tool reads which file. Microsoft's own advice points in the same direction: untrusted input, secrets and a way out do not come together in one automated run ([Microsoft](https://www.microsoft.com/en-us/security/blog/2026/06/05/securing-ci-cd-in-agentic-world-claude-code-github-action-case/)).
 
@@ -92,5 +107,7 @@ Rules for a team that builds its own harness:
 
 - Which harnesses are in use here, in which version, and who approved them?
 - If this harness had a hole tomorrow, what could be reached from the computer it runs on?
+- Does our boundary enclose the harness itself, or only the commands it starts?
+- What does the maker collect about our computers, and how would we notice a change?
 - Does our sandbox stand outside of the harness, or is it a part of it?
 - If we exchanged the harness tomorrow, which of our protections would disappear with the old one?

@@ -288,6 +288,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [GitSpawn: A Single Flaw Lets Untrusted Repos Run Code in Claude Code, Codex, Cursor, and Grok](https://www.manifold.security/blog/ai-coding-agents-git-hijack) — Manifold Security, 1 September 2026
 - [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
 - [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
+- [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) — Anthropic, Claude Help Center, December 2026
+- [Anthropic’s Osmani apologises for hidden check on Claude users’ devices](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) — The Next Web, December 2026
+- [claude-risk-control-report](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md) — LiteLoaderCC, December 2026
 
 ## [4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
 
@@ -455,6 +458,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) — Google Cloud documentation
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
 - [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
+- [Unauthorized exfiltration from a testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) — Google, 29 December 2026
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
