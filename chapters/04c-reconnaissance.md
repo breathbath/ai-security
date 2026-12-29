@@ -221,8 +221,7 @@ Rules to add to the instructions when the task concerns prompts, tool descriptio
 ```
 - Do not write secrets, internal addresses, thresholds or descriptions of security checks into prompts or tool descriptions.
 - Return error codes from tools. Write the reason to the log, not into the answer to the model.
-- Offer only the tools that the logged-in user may use in this step.
-- Do not give an agent that talks to users a tool that reads its own code, configuration, list of tools or earlier runs. Remove diagnostic functions from the release.
+- Offer only the tools that the logged-in user may use in this step, and none that reads the agent's own code, configuration or earlier runs.
 - Do not send an answer to the user past the output filter, also not in error cases and when streaming.
 - Do not implement a protection as a sentence in the prompt. If no other place exists, stop and ask.
 ```
