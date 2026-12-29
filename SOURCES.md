@@ -235,6 +235,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Poisoning Web-Scale Training Datasets is Practical](https://arxiv.org/abs/2302.10149) — arXiv
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+- [Scalable Extraction of Training Data from (Production) Language Models](https://arxiv.org/abs/2311.17035) — Nasr et al., arXiv, November 2023 ([full text](https://arxiv.org/pdf/2311.17035))
+- [Research finds 12,000 'Live' API Keys and Passwords in DeepSeek's Training Data](https://trufflesecurity.com/blog/research-finds-12-000-live-api-keys-and-passwords-in-deepseek-s-training-data) — Truffle Security, 27 February 2025
+- [Opinion 28/2024 on certain data protection aspects related to the processing of personal data in the context of AI models](https://edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf) — European Data Protection Board, December 2024
+- [Leaner Training, Lower Leakage: Revisiting Memorization in LLM Fine-Tuning with LoRA](https://arxiv.org/pdf/2506.20856) — Wang and Li, arXiv, 2025
+- [South Korea: The First Case Where the Personal Information Protection Act was Applied to an AI System](https://fpf.org/blog/south-korea-the-first-case-where-the-personal-information-protection-act-was-applied-to-an-ai-system/) — Future of Privacy Forum, 21 May 2021
+- [A South Korean Chatbot Shows Just How Sloppy Tech Companies Can Be With User Data](https://slate.com/technology/2021/04/scatterlab-lee-luda-chatbot-kakaotalk-ai-privacy.html) — Heesoo Jang (Slate), 2 April 2021
+- [LLM02:2026 Sensitive Information Disclosure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md) — OWASP GenAI Security Project, 2026
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 

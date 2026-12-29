@@ -137,7 +137,7 @@ Not every system needs every row. A bot without tools and memory can do without 
 
 - It does not need an attacker. A model can repeat parts of its training data; a search can hand over documents that the user may not see, because rights were not checked. OWASP names oversharing in the connected sources as one of the two main causes ([LLM02:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md)).
 - The answer is not the only way out: arguments of tool calls, logs and embeddings disclose data too (same source).
-- Protection: check rights at the source, before anything reaches the model (ch. 9).
+- Protection: check rights at the source, before anything reaches the model (ch. 9). What a model has learned in training is beyond any check of rights; confidential data therefore does not belong in the training (ch. 4b).
 
 ### 3. Exposed hidden context (LLM08)
 
