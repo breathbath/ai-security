@@ -254,6 +254,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
 - [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 - [Llama Prompt Guard 2 model card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta, Hugging Face
+- [Jailbreak Defense in a Narrow Domain: Limitations of Existing Methods and a New Transcript-Classifier Approach](https://arxiv.org/abs/2412.02159) — Wang et al., arXiv, December 2024
 
 ## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 
