@@ -245,6 +245,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
 - [Sydney (Microsoft)](https://en.wikipedia.org/wiki/Sydney_(Microsoft)) — Wikipedia
 - [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
+- [Amazon Health AI agent research](https://reinsec.io/blog/amazon-health-ai-agent-research/) — Netanel Rubin (Rein Security), 28 December 2026
+- [Researchers tricked Amazon’s Health AI into listing its own flaws](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities) — The Next Web, 28 December 2026
 
 ## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 
