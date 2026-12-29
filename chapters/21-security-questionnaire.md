@@ -146,7 +146,8 @@ For example:
 - tools and MCP servers;
 - skills, plugins and extensions;
 - the harness, that is, the program around the model;
-- frameworks and libraries.
+- frameworks and libraries;
+- processes in the background, such as the import that regularly reads all documents for the knowledge base, and the libraries it uses.
 
 **Answer:** Table: version, origin, rights, owner, agents that use it, date and result of the audit. The depth depends on the risk: a skill that consists only of text takes a short path, although its text is read too; a component with scripts, network access or keys takes the full one.
 
