@@ -207,6 +207,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
 - [Agentic misalignment: How LLMs could be insider threats](https://www.anthropic.com/research/agentic-misalignment) — Anthropic, 20 June 2025
 - [RepliBench: Evaluating the Autonomous Replication Capabilities of Language Model Agents](https://arxiv.org/abs/2504.18565) — Black et al. (UK AI Security Institute), April 2025
 - [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) — Bengio et al., February 2026
