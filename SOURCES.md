@@ -77,6 +77,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
 - [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
+- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
@@ -248,6 +250,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Amazon Health AI agent research](https://reinsec.io/blog/amazon-health-ai-agent-research/) — Netanel Rubin (Rein Security), 28 December 2026
 - [Researchers tricked Amazon’s Health AI into listing its own flaws](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities) — The Next Web, 28 December 2026
 - [Block denied topics to help remove harmful content](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.md) — Amazon Bedrock documentation, Amazon Web Services
+- [A Flexible Large Language Models Guardrail Development Methodology Applied to Off-Topic Prompt Detection](https://arxiv.org/abs/2411.12946) — Chua et al., arXiv, November 2024
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
+- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 
 ## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 
