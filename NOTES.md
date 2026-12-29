@@ -247,3 +247,7 @@ The number 4 is free until then, and 4a to 4k keep their numbers. With the split
 - First pass over all of these sources (decision by the author: all in parallel). Known risks received links to the developers, laws and Chinese standards at the existing recommendations; risks that were missing received chapters of their own (4d to 4h). Read only in part, because the documents are long: the system cards of Anthropic and OpenAI, the reports of Google DeepMind and Meta, Anthropic's risk report. Of OpenAI's 29 reports on misalignment ten were read.
 - The author considers Chinese sources a strength of the book, because few Western readers look at them. Qualified: OWASP published its list for agents in December 2025, before the TC260 documents on agents of 2026, so the book does not claim that China was first. Where the Chinese guidance goes further is the end of an agent's life (ch. 4g).
 - Open: the special commitment on agents that the Chinese industry alliance started in February 2026 (only a news report was found, not the text); a commitment on GEO from the same meeting, which concerns GEO poisoning (ch. 3).
+
+## 29 December 2026: training of models is not the subject
+
+- Decision by the author: the book is not written for people who develop or train models. Risks of training are described briefly and from the view of those who use a model or have one trained further on the data of their company; practical advice for training large models is left out. Done in ch. 4b.

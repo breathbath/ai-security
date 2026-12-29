@@ -222,15 +222,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [4b. Training-related model risks](chapters/04b-training-risks.md)
 
 - [A small number of samples can poison LLMs](https://www.anthropic.com/research/small-samples-poison) — Anthropic
-- [Examining backdoor data poisoning at scale](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale) — UK AI Security Institute
 - [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) — JFrog
 - [Exploring Typo Squatting Threats in the Hugging Face Ecosystem (Internetware 2025 - Research Track) - Internetware 2025](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem) — Internetware 2025
-- [LLM03:2025 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/) — OWASP GenAI Security Project
 - [Loading models](https://huggingface.co/docs/transformers/main/en/models) — Hugging Face
 - [Machine Learning Bill of Materials (AI/ML-BOM)](https://cyclonedx.org/capabilities/mlbom/) — CycloneDX
 - [Malicious Hugging Face model masquerading as OpenAI release hits 244K downloads](https://www.infoworld.com/article/4169418/malicious-hugging-face-model-masquerading-as-openai-release-hits-244k-downloads-2.html) — InfoWorld
-- [OWASP LLM04: 2025 Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/) — OWASP GenAI Security Project
-- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
 - [Poisoning Web-Scale Training Datasets is Practical](https://arxiv.org/abs/2302.10149) — arXiv
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
@@ -247,6 +243,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/) — Microsoft, 25 March 2016
 - [A well-funded Moscow-based global 'news' network has infected Western artificial intelligence tools worldwide with Russian propaganda](https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global) — NewsGuard, March 2025
 - [Is Russia really 'grooming' Western AI?](https://www.aljazeera.com/opinions/2025/7/8/is-russia-really-grooming-western) — Al Jazeera, 8 July 2025
+- [Inference-Time Backdoors via Chat Templates: From LLM Supply Chains to Agentic System Compromise](https://arxiv.org/pdf/2602.04653) — Fogel et al., arXiv, 2026
+- [Malicious GGUF models on Hugging Face](https://malspark.com/blog/malicious-gguf-models-hugging-face/) — Malspark, November 2026
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 
