@@ -618,6 +618,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020
 - [File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) — OWASP Cheat Sheet Series
 - [ASVS 5.0, V5 File Handling](https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x14-V5-File-Handling.md) — OWASP
+- [Microsoft says bug causes Copilot to summarize confidential emails](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/) — BleepingComputer, 18 February 2026
+- [Slack patches Slack AI issue that could have allowed insider phishing](https://scworld.com/news/slack-patches-slack-ai-issue-that-could-have-allowed-insider-phishing) — SC Media, 22 August 2024
+- [SearchLeak](https://varonis.com/blog/searchleak) — Varonis Threat Labs, 15 June 2026
+- [Presidio](https://github.com/microsoft/presidio) — Microsoft, open-source project
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 

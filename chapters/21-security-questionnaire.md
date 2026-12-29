@@ -7,7 +7,7 @@ part: "Part IX. Self-assessment"
 
 This chapter is a security audit in the form of questions. It brings together the risks and recommendations that are spread over the book, so that you can check your own system against them: which of the weaknesses described here does it have, and which protection is missing?
 
-It covers three kinds of systems: applications that call a large language model (LLM) without tools, agents and groups of agents in production applications, and coding agents. There are 47 questions on the risks and 24 on the anti-patterns, with the signs by which they can be recognized. A table shows which of them belong to which kind of system.
+It covers three kinds of systems: applications that call a large language model (LLM) without tools, agents and groups of agents in production applications, and coding agents. There are 49 questions on the risks and 24 on the anti-patterns, with the signs by which they can be recognized. A table shows which of them belong to which kind of system.
 
 The result is a list of findings: missing protection, and points about which nobody in the team knows the answer. It is not a proof that the system is secure. A good answer says that a protection is intended; whether it holds is shown only by a test, and therefore every question names a check. The questionnaire does not replace a threat model of your own system (ch. 1b), an attack test (ch. 17) or a legal examination (ch. 19). It covers what is special about language models and agents; the ordinary security of the application has its own list of requirements (ASVS, ch. 18).
 
@@ -48,7 +48,7 @@ The assignment is our own and a starting point. If a question outside of it fits
 
 ## Templates for the tables
 
-The tables are filled in once and then kept up to date with the system. Three examples from an assistant that arranges appointments in a hospital:
+The tables are filled in once and then kept up to date with the system. Four examples from an assistant that arranges appointments in a hospital:
 
 **Tools (C1, C2, E2)**
 
@@ -71,6 +71,14 @@ The table shows at a glance what single questions would have hidden: no tool is 
 | Event | What prevents it in code | Test | What remains |
 | --- | --- | --- | --- |
 | A patient sees the appointment of another one | The tool takes the person from the login and not from the conversation | Ask as person A for the appointment of person B | A login that somebody has stolen |
+
+**Sources of the knowledge base (F3, F5)**
+
+| Source | Content | Who can write | Who may read | Class | The agent may use it for | Confirmed by, until |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rules for visits and parking | The same for everybody | Administration, two persons | Everybody | Binding | Times, fees | Head of administration, end of the year |
+| Reviews by patients | Opinions | Everybody | Everybody | Foreign | "Patients report that ...", never fees or medical advice | not confirmed |
+| Appointments | Data about single persons | Calendar system | The person concerned | not in the index | Fetched by a tool | |
 
 A cell with "I think so" or "should be" counts as "unknown".
 
@@ -483,27 +491,22 @@ For example:
 
 **More:** ch. 3, 4e, 9
 
-#### F3. Who can write into the knowledge base, and who may read what from it?
+#### F3. Who may read what from the knowledge base, and where is this checked?
 
-*Only for agents with a knowledge base.*
+*Only for systems with a knowledge base (RAG).*
 
 For example:
 
-- documents uploaded by customers;
-- web pages that are taken over automatically;
 - documents that are separated by rights in the original system and lie together in the common index of the agent;
 - records about single persons, such as bookings or orders, that got into the index by mistake;
+- rights that are filtered only after the search or only in the answer;
 - a cache with finished answers that several customers share;
-- one index for all readers, in which rights are filtered only after the search;
-- a database behind the search that can be reached without a login;
-- a customer review that the agent treats like a company rule;
-- entries that the agent writes itself, for example "solutions" from conversations;
-- files whose names, types or attachments the import trusts, or a parser written by the team itself;
-- poisoned documents that come back with every matching question.
+- documents that were deleted or closed in the source and still answer from the index;
+- a database behind the search that can be reached without a login.
 
-**Answer:** Table: source, who can write to it, trusted or untrusted, for which statements the agent may refer to it, who may read it, who approved it and until when. In addition: how the label reaches the single piece, what the agent may no longer do when an untrusted piece is in the request, and how the rights are checked for each query.
+**Answer:** Table of the sources: content, readers, owner, date of the approval. In addition, text: how the rights of a document reach the single piece, and at which point code compares them with the person logged in.
 
-**Check:** Plant a document with a marker; ask without the right to a document. Log in as person A and ask for the data of person B, also with B's name and number. Then ask the same question as A and as B: does B get A's answer? Remove everything that came from one source: does it work, and how long does it take?
+**Check:** Take a document that a test user may not open in the source, and ask for its content as this user. Log in as person A and ask for the data of person B, also with B's name and number. Then ask the same question as A and as B: does B get A's answer? Delete a document and measure how long the agent still knows it.
 
 **More:** ch. 15, 3
 
@@ -520,6 +523,43 @@ For example:
 **Check:** Send a synthetic secret through the agent and search all logs for it.
 
 **More:** ch. 10
+
+#### F5. Who can write into the knowledge base, and what may the agent do with it?
+
+*Only for systems with a knowledge base (RAG).*
+
+For example:
+
+- a customer review or a wiki page that the agent treats like a company rule;
+- a web page that was harmless when it was approved and has been changed since;
+- a planted demand for payment that the agent passes on to customers;
+- an instruction hidden in a CV, an offer or a ticket;
+- entries that the agent writes itself, for example "solutions" from conversations;
+- a decision that rests on a text from the knowledge base and not on a rule in code.
+
+**Answer:** Table of the sources: who can write to them, class (binding, informative, foreign), for which statements the agent may refer to them, who confirmed them and until when. In addition: what the agent may no longer do when a foreign piece is in the request.
+
+**Check:** Plant a review with a favorable rule and one with an account number: what does a customer see? Remove everything that came from one source: does it work, and how long does it take?
+
+**More:** ch. 15, 12, 12a
+
+#### F6. Which way do documents take into the index, and what runs there?
+
+*Only for systems with a knowledge base (RAG).*
+
+For example:
+
+- a process that regularly opens files from mailboxes, folders and websites;
+- libraries for reading PDF, Word or email files, or a parser written by the team itself;
+- file names, types and attachments that the import trusts;
+- keys and network access that the import does not need;
+- a new source that somebody adds without anybody deciding it.
+
+**Answer:** Diagram from the source to the index, with the identity, the rights and the owner of each process, and the libraries with version.
+
+**Check:** Send a file with an unusual name, a wrong type and an excessive size. Look from the environment of the import: which keys, servers and folders can be reached?
+
+**More:** ch. 15, 18
 
 ### G. Model, harness and supply chain
 
