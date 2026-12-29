@@ -183,6 +183,8 @@ Logs are not the only mirror. An agent can also have tools that show it its own 
 
 A memory of its own behavior has the same effect, only more slowly. If the agent notes across many conversations what it was asked, what was refused and which wording succeeded, it collects the pattern of its limits by itself. The attacker no longer has to compare the refusals. They ask the agent for a summary.
 
+This needs no attacker at the beginning. An agent that works for weeks or months observes a lot in passing: this step fails often, this check does not react to a certain format, this service answers without a login. Each note is harmless and even looks useful. Together they are a list of the weak points of the system, written by the one who knows it from the inside, and it lies ready for the first person who asks for it or gets at the memory. Such a collection should not come into being at all. If the agent comes across a problem, it reports it through a one-way channel to the team and does not keep it: it can write there but not read.
+
 - *No introspection tools.* The agent in the product has no function that reads its code, its configuration, its full list of tools or its earlier runs. Diagnostic functions are removed from the released version and not merely forbidden in the prompt.
 - *Memory about the task, not about itself.* Permitted entries are fixed as fields, for example the language or the preferred branch. Refusals, errors, reasons and assessments of its own behavior are not among them. Code checks this when an entry is written.
 - *No memory across users.* What the agent experienced with one user does not appear with another.
