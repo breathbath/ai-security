@@ -1,4 +1,4 @@
-# AI Agent Security — a Textbook
+# How Not to Get Hacked by Your Own Agent: Practical Defense for AI Systems
 
 **Approach:** claims rest on published sources: research papers, security standards, provider documentation and reports of real attacks.
 

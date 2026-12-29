@@ -226,7 +226,7 @@ To clarify before publication:
 
 ## 29 December 2026: the title of the book
 
-- The author looks for a catchy title that is easy to remember and suggests "AI security through the eyes of a hacker" as a possible addition. Not decided; the README keeps the working title "AI Agent Security — a Textbook" until then.
+- The author looks for a catchy title that is easy to remember and suggests "AI security through the eyes of a hacker" as a possible addition. Decided at the end of this section; the working title was "AI Agent Security — a Textbook".
 - Candidates for the title:
   - "Hacked by Asking" (the agent's recommendation): names what is new, an attack in ordinary language, and matches the opening case of ch. 1.
   - "Obedient to Strangers": names the root cause, an agent that follows instructions from anyone whose text it reads.
@@ -249,3 +249,5 @@ To clarify before publication:
 - New recommendation: "Hacked by Your Own Agent", subtitle "Practical Defense for AI Agents". The reader is the victim and the agent the culprit, so it cannot be read as a guide to hacking tools. It also covers an agent that oversteps its task without an attacker.
 - Variants: "How Not to Get Hacked by Your Own Agent" (keeps the author's "how not to", longer); "Your Agent, Their Orders" (no hacker at all, names the hijacked agent precisely, but leaves out failures without an attacker).
 - Open: a web search found no book under these names; trademarks and book catalogs have not been checked.
+- Decision by the author: the title is "How Not to Get Hacked by Your Own Agent". It keeps the "how not to" and promises a solution, not only a threat. Its cost is the length; "Hacked by Your Own Agent" can serve as the short form.
+- Subtitle: the author's wording is "Practical Defence for AI Security". The README uses "Practical Defense for AI Systems", proposed by the agent: what is defended is the system, not the security, and "AI systems" also covers applications without agents (ch. 1) without repeating "agent". To be confirmed by the author. "Practical AI Security" is not available, it is the title of a book by Harriet Farlow (No Starch Press, June 2026).
