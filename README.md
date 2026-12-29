@@ -1,4 +1,4 @@
-# How Not to Get Hacked by Your Own Agent: A Practical Guide to AI Security
+# Before Your Agent Hacks You: A Practical Guide to AI Security
 
 **Approach:** claims rest on published sources: research papers, security standards, provider documentation and reports of real attacks.
 
