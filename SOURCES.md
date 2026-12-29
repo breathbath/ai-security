@@ -596,6 +596,12 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [Celebrating 20 years of Apache Lucene](https://www.elastic.co/celebrating-lucene) — Elastic
+- [Apache Tika](https://tika.apache.org/) — Apache Tika project, news archive
+- [unstructured, release history](https://pypi.org/project/unstructured/#history) — Python Package Index
+- [langchain, release history](https://pypi.org/project/langchain/#history) — Python Package Index
+- [langchain-text-splitters, release history](https://pypi.org/project/langchain-text-splitters/#history) — Python Package Index
+- [docling, release history](https://pypi.org/project/docling/#history) — Python Package Index
 - [Unstructured.io flaw enables path traversal by email attachment](https://www.scworld.com/news/unstructured-io-flaw-enables-path-traversal-by-email-attachment) — SC Media, 13 February 2026
 - [Agentic AI (article on exposed RAG components)](https://www.trendmicro.com/en_no/research/24/k/agentic-ai.html) — Trend Micro, 4 December 2024
 - [CVE-2025-66516: Apache Tika core, parsers, PDF parser module](https://www.openwall.com/lists/oss-security/2025/12/04/2) — Apache Tika project, oss-security, 4 December 2025
