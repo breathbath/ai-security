@@ -253,6 +253,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [A Flexible Large Language Models Guardrail Development Methodology Applied to Off-Topic Prompt Detection](https://arxiv.org/abs/2411.12946) — Chua et al., arXiv, November 2024
 - [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
 - [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
+- [Llama Prompt Guard 2 model card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta, Hugging Face
 
 ## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 
@@ -368,6 +369,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
 - [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
 
 ## [6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 
