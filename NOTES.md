@@ -2,6 +2,10 @@
 
 Ideas and decisions that do not belong to a single chapter.
 
+## To do
+
+- Split the list of risks (ch. 3) into chapters, one per risk. Decided by the author on 27 December and confirmed on 29 December 2026, deliberately not started yet. Condition: the open pull requests are merged, and the author says when. Division and order of the work: "Splitting the list of risks" below.
+
 ## 2026-12-27: the attacker's view in every risk
 
 **Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
