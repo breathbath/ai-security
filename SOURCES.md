@@ -596,6 +596,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [Unstructured.io flaw enables path traversal by email attachment](https://www.scworld.com/news/unstructured-io-flaw-enables-path-traversal-by-email-attachment) — SC Media, 13 February 2026
+- [Agentic AI (article on exposed RAG components)](https://www.trendmicro.com/en_no/research/24/k/agentic-ai.html) — Trend Micro, 4 December 2024
 - [CVE-2025-66516: Apache Tika core, parsers, PDF parser module](https://www.openwall.com/lists/oss-security/2025/12/04/2) — Apache Tika project, oss-security, 4 December 2025
 - [Vector Database Security Risks](https://orca.security/resources/blog/vector-database-security-risks/) — Orca Security, 19 May 2026
 - [LLM09:2026 Vector and Embedding Weaknesses (web version)](https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/) — OWASP GenAI Security Project
