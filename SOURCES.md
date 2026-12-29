@@ -596,14 +596,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
-- [Celebrating 20 years of Apache Lucene](https://www.elastic.co/celebrating-lucene) — Elastic
 - [Apache Tika](https://tika.apache.org/) — Apache Tika project, news archive
 - [unstructured, release history](https://pypi.org/project/unstructured/#history) — Python Package Index
-- [langchain, release history](https://pypi.org/project/langchain/#history) — Python Package Index
-- [langchain-text-splitters, release history](https://pypi.org/project/langchain-text-splitters/#history) — Python Package Index
 - [docling, release history](https://pypi.org/project/docling/#history) — Python Package Index
 - [Unstructured.io flaw enables path traversal by email attachment](https://www.scworld.com/news/unstructured-io-flaw-enables-path-traversal-by-email-attachment) — SC Media, 13 February 2026
-- [Agentic AI (article on exposed RAG components)](https://www.trendmicro.com/en_no/research/24/k/agentic-ai.html) — Trend Micro, 4 December 2024
 - [CVE-2025-66516: Apache Tika core, parsers, PDF parser module](https://www.openwall.com/lists/oss-security/2025/12/04/2) — Apache Tika project, oss-security, 4 December 2025
 - [Vector Database Security Risks](https://orca.security/resources/blog/vector-database-security-risks/) — Orca Security, 19 May 2026
 - [LLM09:2026 Vector and Embedding Weaknesses (web version)](https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/) — OWASP GenAI Security Project
@@ -620,6 +616,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
 - [PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models](https://arxiv.org/abs/2402.07867) — Zou et al., 2024
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020
+- [File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) — OWASP Cheat Sheet Series
+- [ASVS 5.0, V5 File Handling](https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x14-V5-File-Handling.md) — OWASP
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
