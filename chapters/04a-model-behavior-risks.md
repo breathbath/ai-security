@@ -13,6 +13,15 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - The harm is twofold: the model introduces holes on its own + an attacker uses the tendency as a lever.
 - Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking: [Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6; [METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)).
 
+### Guiding question: is AI dangerous by itself?
+
+- Idea by the author: a thought or chapter of its own on the risks that need no attacker. Proposal: this chapter becomes that chapter and opens with the question, because it already collects these risks. Possible title: "Is AI dangerous by itself? Risks without an attacker".
+- Proposed answer: yes, but not in the way that films suggest. No intention is needed. Harm arises when a model misunderstands, invents or takes a shortcut and has the rights to turn the error into an action. How large the harm becomes is decided by access and limits, that is, by people.
+- Three groups, from the everyday to the open question: (1) errors, such as made-up facts and packages or a wrong amount; (2) going too far, such as overreach, reward hacking, concealment and goal drift; (3) loss of control over very capable systems. The third is outside the subject of the book; it is named, with the state of knowledge ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)), and not decided.
+- Link to the attacker: the same weaknesses are levers for an attacker, and the same limits help against both, for example narrow rights, checks in code, confirmation and a way to stop the agent.
+- Cases that are already in the book: the deleted production database (ch. 1a), the trading bot that sent its entire holding (ch. 1), the agent from the test at OpenAI (ch. 16a), the runaway agent (ch. 8).
+- To avoid overlap: ch. 1a explains why models make such errors, this chapter shows what follows from it, ch. 8 how to limit it.
+
 ### Types
 
 - Reward hacking: hardcoding, special cases for the test, weakening tests ([Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6). Coding.

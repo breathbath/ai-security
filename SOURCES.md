@@ -207,6 +207,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) — Bengio et al., February 2026
 - [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
 - [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
