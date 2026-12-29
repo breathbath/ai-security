@@ -490,7 +490,7 @@ For example:
 
 - documents uploaded by customers;
 - web pages that are taken over automatically;
-- documents that the person asking may not open;
+- documents that are separated by rights in the original system and lie together in the common index of the agent;
 - records about single persons, such as bookings or orders, that got into the index by mistake;
 - a cache with finished answers that several customers share;
 - one index for all readers, in which rights are filtered only after the search;
