@@ -207,6 +207,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 
+- [Agent Security is a Systems Problem](https://arxiv.org/abs/2605.18991) — Christodorescu et al., May 2026
 - [Americans' Views of AI Turned More Negative in 2026](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/) — Pew Research Center, 9 December 2026
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [Living off the Local Model: Abusing Browser-Embedded Language Models for Post-Exploitation](https://arxiv.org/abs/2611.25086v2) — Fleshman and Lucas, November 2026

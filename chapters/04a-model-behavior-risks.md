@@ -7,7 +7,23 @@ part: "Part II. Threats"
 
 Many people are afraid that artificial intelligence will one day turn against us. In a survey of October 2026, 42% of adults in the United States considered it extremely or very likely that AI will cause major harm to humans within the next 20 years ([Pew Research Center](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/)). What frightens us most is usually what we cannot explain and what seems to come from outside.
 
-Much of the harm that AI has done so far can be explained. An agent deletes the wrong database, sends away too much money or takes a shortcut that nobody wanted, and nobody has attacked it. This chapter is about these risks. It shows where they come from, how they differ from ill will, and why the answer to them lies in our hands.
+Much of the harm that AI has done so far can be explained. An agent deletes the wrong database, sends away too much money or takes a shortcut that nobody wanted, and nobody has attacked it. This chapter is about these risks. It explains what AI is from the point of view of security, shows where the risks come from and how they differ from ill will, and why the answer to them lies in our hands.
+
+## What AI is, from the point of view of security
+
+Electricity has no ill will, and it can kill. Nobody waited until it became kind, and nobody gave it up. People learned how it behaves and invented insulation, fuses and rules, and today we switch on the light without fear. AI can be looked at in the same way: as a power that wants nothing from us and that has to be led along safe paths.
+
+The comparison has a limit, and this limit is what is special about AI. Electricity does not read letters and does not look for a way to complete a task. AI stands between two things that we know well:
+
+- **An ordinary program** does what its developers have written. It can contain errors, but it does not think of anything new.
+- **A person** decides for himself, but also bears the consequences. He can be asked for his reasons, can be held responsible and has something to lose.
+- **An AI agent** chooses its own steps, almost like a person, and bears no consequences, just like a program. It cannot be punished, and it has no job or reputation to lose that we could rely on.
+
+In one sentence: **an AI agent is a tool that chooses its own way to a goal that somebody else has set.** The goal comes from people, and so does the responsibility. Only the way is its own, and that is why the way needs limits.
+
+What AI is beyond that, whether it understands anything or could one day feel something, is a great question for philosophy. Security can work without the answer. It does not ask "what does it want?" but "what can it reach, and what happens if it is wrong?" Researchers in the field draw the same conclusion for the design. They treat the model as a component that is not trusted, and have the rules that matter enforced by the system around it ([Christodorescu et al.](https://arxiv.org/abs/2605.18991)). Not trusted does not mean hostile. We do not trust electricity either. We trust the fuse.
+
+This is good news. We do not have to find out what goes on inside an AI in order to be safe from it. We have to build the fuses, and that is a craft that can be learned. This book teaches it.
 
 ## How harm arises without an attacker
 
@@ -118,6 +134,7 @@ These rules make errors rarer. They do not prevent them, because a model can bre
 
 ### Decisions and objections from the discussion
 
+- Purpose of the chapter, by the author: take away fears, give motivation and explain what AI is from the point of view of security, also in the most general, philosophical sense.
 - Decision by the author: no history of weapons, no image of sword and shield. The section only takes away the fear and says that not somebody else but we can do it, and that it is within our power. The worm of 1988 is the only historical example.
 - "Removes most threats" is not used, because no source gives such a quantity.
 - To work out: the sections below, which treat the single kinds of behavior.
