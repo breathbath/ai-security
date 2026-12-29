@@ -223,3 +223,17 @@ To clarify before publication:
 - First pass over all of these sources (decision by the author: all in parallel). Known risks received links to the developers, laws and Chinese standards at the existing recommendations; risks that were missing received chapters of their own (4d to 4h). Read only in part, because the documents are long: the system cards of Anthropic and OpenAI, the reports of Google DeepMind and Meta, Anthropic's risk report. Of OpenAI's 29 reports on misalignment ten were read.
 - The author considers Chinese sources a strength of the book, because few Western readers look at them. Qualified: OWASP published its list for agents in December 2025, before the TC260 documents on agents of 2026, so the book does not claim that China was first. Where the Chinese guidance goes further is the end of an agent's life (ch. 4g).
 - Open: the special commitment on agents that the Chinese industry alliance started in February 2026 (only a news report was found, not the text); a commitment on GEO from the same meeting, which concerns GEO poisoning (ch. 3).
+
+## 29 December 2026: the title of the book
+
+- The author looks for a catchy title that is easy to remember and suggests "AI security through the eyes of a hacker" as a possible addition. Not decided; the README keeps the working title "AI Agent Security — a Textbook" until then.
+- Candidates for the title:
+  - "Hacked by Asking" (the agent's recommendation): names what is new, an attack in ordinary language, and matches the opening case of ch. 1.
+  - "Obedient to Strangers": names the root cause, an agent that follows instructions from anyone whose text it reads.
+  - "A Polite Request Was Enough": taken from the opening of ch. 1; reads like a story, but is long.
+  - "What Can Somebody Make It Do?": the central question of the README; closest to security-driven development, but does not say what "it" is.
+- Candidates for the subtitle: "AI Agent Security Through a Hacker's Eyes"; "AI Agent Security: See It Like a Hacker, Build It Like an Engineer".
+- For the hacker in the subtitle: every risk opens with the attacker's view. Against using it alone: the main focus of the book is defense and its readers are not security experts, so it could suggest a hacking manual. It therefore belongs in the subtitle, and the longer version also names the building.
+- Limit of "Hacked by Asking": it does not cover failures without an attacker (ch. 4a) or weaknesses of the harness (ch. 4i). The subtitle has to carry the full scope.
+- Set aside: "Hacking AI" is the title of a book of January 2026; "Double Agent" is used by several security vendors and blogs; "Too Helpful to Be Safe" is the title of a paper; "God Agent" is an anti-pattern of ch. 12 and could be read as a recommendation.
+- Open: a web search found no book called "Hacked by Asking", but this is not a trademark or catalog check. "Obedient to Strangers" and the other candidates have not been checked separately.
