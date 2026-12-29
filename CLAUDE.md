@@ -89,6 +89,11 @@ Every vulnerability or risk in the book is written in the same order:
 - The content rules above still apply: English only, no personal information, nothing about the author's own projects.
 - Commit after each meaningful addition, with a message that says what was added, and push it to a working branch, never to `main`, so nothing is lost if the session ends. See "Review before publishing".
 
+## Access to repositories
+
+- Work with this repository only through the connected GitHub access (attach it to the session, clone it, use the GitHub API). Never open its web pages to read files, branches or pull requests.
+- The same holds for other repositories on GitHub: try the connected access first. Open a web page only if that access is refused, and say so.
+
 ## Review before publishing
 
 The agent reads external websites while working on this book, so a prompt injection could reach the text through it and spread to readers and to other agents that read the repository.
