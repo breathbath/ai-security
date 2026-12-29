@@ -261,7 +261,7 @@ When one agent changes its role, for example a coding agent that is asked to "qu
 
 #### Using the list
 
-The signs by which each entry can be recognized in an existing system stand in the questionnaire (ch. 21, section L). Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
+The signs by which each entry can be recognized in an existing system stand in the questionnaire (ch. 21, part 3). Decide first which class the agent belongs to, then go through its part of the list in the design review, and give it to the coding agent as review criteria (ch. 11b). For each entry that applies, either fix it or record who accepted the risk and until when.
 
 ### In practice
 
