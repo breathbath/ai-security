@@ -75,7 +75,6 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 ### Part II. Threats
 
 - [Ch. 3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
-- [Ch. 4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
 - [Ch. 4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 - [Ch. 4b. Training-related model risks](chapters/04b-training-risks.md)
 - [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)

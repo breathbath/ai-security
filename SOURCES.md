@@ -70,6 +70,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Threats — Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn
 - [Toxic Flow Analysis](https://invariantlabs.ai/blog/toxic-flow-analysis) — Beurer-Kellner et al. (Invariant Labs), 29 July 2025
+- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
@@ -202,10 +203,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Hidden in Memory: Sleeper Memory Poisoning in LLM Agents](https://arxiv.org/abs/2605.15338) — Pulipaka et al., arXiv, May 2026
 - [New prompt injection papers: Agents Rule of Two and The Attacker Moves Second](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) — Simon Willison, 2 November 2025
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
-
-## [4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
-
-- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 
 ## [4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 
