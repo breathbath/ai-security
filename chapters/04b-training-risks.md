@@ -23,6 +23,20 @@ The case resembles private documents in the index of a public assistant (ch. 15)
 | Finding it | The document can be searched for and found | Nobody can list what the model has memorized; tests show only samples |
 | Removing it | Delete the document and its copies | There is no entry to delete. The reliable way is to clean the data and train again |
 
+### Training does not hide, it opens
+
+The risk is greatest where nobody expects it: inside a company. The company takes a finished model and trains it further on its own documents, for an internal assistant. Minutes of the management, a planned takeover, salaries, the weak points of a product get into the data, on purpose or by accident. This seems harmless, because the documents themselves were not handed out and the model consists only of numbers.
+
+The opposite is true. **Whoever may use the model has to be treated as if they had access to all of its training data.** Training does not lock a document away; it hands its content to everybody who may ask. This concerns three groups:
+
+- *Employees* who may use the assistant but may not read the document. The levels of access that the company has set up over years end at the training, because the model does not know from which folder a sentence came and who was allowed to open it.
+- *An intruder with an employee's account.* They do not have to search through drives. They ask about processes, decisions and secrets in ordinary words, and the assistant sorts and explains the answers.
+- *Whoever gets hold of the file with the weights.* They can question the model on their own computer as often as they like, without a filter, a limit or a log. The weights therefore need the same protection as the most confidential document in the training data.
+
+The rule is stricter than what can be shown for each case. Not every sentence can be drawn out of a model again: a text that occurred once is memorized less often than one that was repeated, and some answers are invented. But nobody can say beforehand which sentences are affected. For the design only the cautious assumption is therefore useful.
+
+It follows that levels of access cannot be built into a model. An instruction such as "tell salaries only to the personnel department" is a request to the model and not a control (ch. 12, "ultimate prompt security"). If different people may know different things, there are two sound ways: the confidential part stays outside, in an index or a tool where code checks the rights for every request (ch. 15), or there is a separate model for each group of readers.
+
 ### What has happened
 
 In South Korea the company ScatterLab offered an app that analyzed couples' chats. It used about 9.4 billion of these private messages from 600,000 people to train its chatbot Iruda, without removing names, telephone numbers and addresses. The users had not clearly agreed to this. The chatbot chose its replies from a database of about 100 million further messages ([Future of Privacy Forum](https://fpf.org/blog/south-korea-the-first-case-where-the-personal-information-protection-act-was-applied-to-an-ai-system/)). After the launch users noticed names, nicknames and addresses in its answers ([Slate](https://slate.com/technology/2021/04/scatterlab-lee-luda-chatbot-kakaotalk-ai-privacy.html)). In April 2021 the data protection authority imposed a fine of 103.3 million won, about 92,900 dollars ([Future of Privacy Forum](https://fpf.org/blog/south-korea-the-first-case-where-the-personal-information-protection-act-was-applied-to-an-ai-system/)). The case joins both mistakes, the training and the database. The reports do not say from which of the two the single answers came.
@@ -33,14 +47,14 @@ That large models can be affected too was shown by researchers in 2023. They bro
 
 *Before the training* lies the only point at which the problem can be solved completely.
 
-- *Permitted sources only.* For every data set it is recorded where it comes from, what it contains, who may see it and whether it may be used for training. An export "with everything" is not a source.
+- *Permitted sources only, and a record of them.* For every data set it is recorded where it comes from, what it contains, who may see it, who released it for training and which version of the model has seen it. The test question for each source: may everybody who will use this model read this document? If not, it stays out. An export "with everything" is not a source.
 - *Do not train what can be looked up.* Facts about customers, prices and contracts belong into a tool or an index that checks rights, not into the model. Fine-tuning is for style, form and technical language. This removes most of the reasons for putting confidential data into it.
 - *Code searches for names, numbers, keys and passwords* and removes them. A key that has been found is also replaced, because it has been lying in a place where it does not belong.
 - *Remove repetitions.* In experiments with complete fine-tuning, repeated texts were memorized more strongly. A sparing method that changes only a small added part of the model (LoRA) memorized far less; stronger attacks were not tested ([Wang and Li](https://arxiv.org/pdf/2506.20856)).
 
 *After the training* only damage limitation remains.
 
-- *Whoever may use the model must be allowed to know its training data.* A model trained on data of the personnel department stays with the personnel department. For different groups of readers there are different models, or the data stays outside.
+- *Access to the model and to its weights follows the most confidential document in its training.* A model trained on data of the personnel department stays with the personnel department. This also applies to copies, test systems and backups of the weights.
 - *Markers.* Before the training invented customers and invented keys are put into the data. If the finished model can be brought to name them, it reveals real ones too. If it does not, this proves nothing, because other questions may succeed.
 - *The output filter* (ch. 4c) stops patterns such as keys and telephone numbers. It does not recognize a trade secret in ordinary words.
 - *Keep the training data and its versions.* Without them nobody can say afterwards what the model has seen, and nobody can train it again without the mistake.
