@@ -596,6 +596,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [15. RAG security risks](chapters/15-rag.md)
 
+- [CVE-2025-66516: Apache Tika core, parsers, PDF parser module](https://www.openwall.com/lists/oss-security/2025/12/04/2) — Apache Tika project, oss-security, 4 December 2025
 - [Vector Database Security Risks](https://orca.security/resources/blog/vector-database-security-risks/) — Orca Security, 19 May 2026
 - [LLM09:2026 Vector and Embedding Weaknesses (web version)](https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/) — OWASP GenAI Security Project
 - [Fake profiles on Facebook target holiday scam victims](https://which.co.uk/news/article/fake-profiles-on-facebook-target-holiday-scam-victims-aprcI5z9OxqT) — Which?, 22 May 2026
