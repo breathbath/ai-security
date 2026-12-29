@@ -62,6 +62,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
+- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 - [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
@@ -77,8 +79,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
 - [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
-- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
-- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
