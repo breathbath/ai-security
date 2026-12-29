@@ -177,6 +177,21 @@ Chapter 8 requires that the agent cannot *change* its controls. Against reconnai
 
 *What it costs.* The agent cannot help with troubleshooting in the chat. This is what the reference number is for: a member of the support staff looks it up in the log.
 
+### No tools for observing itself
+
+Logs are not the only mirror. An agent can also have tools that show it its own construction: one that lists all tools with their parameters, one that reads its configuration or its source code, one that returns the course of earlier runs. Such functions are practical during development and easily remain in the product. In the hands of an attacker they turn a guess into an exact answer. The recommendations of this section are our own and concern agents that talk to users; a coding agent has to read code, and for it other rules apply (ch. 13).
+
+A memory of its own behavior has the same effect, only more slowly. If the agent notes across many conversations what it was asked, what was refused and which wording succeeded, it collects the pattern of its limits by itself. The attacker no longer has to compare the refusals. They ask the agent for a summary.
+
+- *No introspection tools.* The agent in the product has no function that reads its code, its configuration, its full list of tools or its earlier runs. Diagnostic functions are removed from the released version and not merely forbidden in the prompt.
+- *Memory about the task, not about itself.* Permitted entries are fixed as fields, for example the language or the preferred branch. Refusals, errors, reasons and assessments of its own behavior are not among them. Code checks this when an entry is written.
+- *No memory across users.* What the agent experienced with one user does not appear with another.
+- *Evaluation takes place elsewhere.* Somebody has to observe the behavior of the agent, in order to notice attacks and to improve it. This is the job of the monitoring and of the team (ch. 16), and the result does not return to the agent as text.
+
+*What still gets through.* Within one conversation the agent sees its own answers and can draw conclusions from them, as described above. This cannot be switched off, because it needs the conversation for its work; a limited length and a fresh start for each task keep the material small. And an attacker can keep notes themselves, over many conversations and accounts. Against this only limits on attempts, monitoring and rights enforced in code help. The output filter remains the last layer: it stops names of tools and passages of code, but often not a weakness described in ordinary words.
+
+*What it costs.* The agent does not learn from its mistakes by itself. Improvements go through the team, which reviews them and releases a new version. That is slower, but it also means that nobody can teach the agent something harmful in conversation.
+
 ### Two objections
 
 First, transparency has its value: customers have a right to know that they are talking to an AI, what it can do and why a request was refused. This does not contradict the protection. "I can help with orders and returns" is a good public description, and it should be written deliberately instead of being left to the model. Second, too much secrecy makes the agent unhelpful. An agent that treats every question about itself as an attack annoys honest people, who ask such questions out of curiosity. Questions of this kind are therefore a reason to watch, not a reason to block.
@@ -190,6 +205,7 @@ First, transparency has its value: customers have a right to know that they are 
 - Checks, thresholds and rights lie in code behind the agent. The agent learns the result, not the rule.
 - The agent has a fixed public description of its abilities, written by people.
 - The agent in contact with users has neither write nor read access to logs, monitoring and the configuration of the checks.
+- The agent in contact with users has no tools that show its own code, configuration or earlier runs, and its memory holds nothing about its own behavior.
 - Documents about the protection are stored where neither the search of the agent nor its memory can reach them.
 - Every answer passes an output filter in code. Internal names are chosen so that they do not occur in ordinary conversation.
 
@@ -206,6 +222,7 @@ Rules to add to the instructions when the task concerns prompts, tool descriptio
 - Do not write secrets, internal addresses, thresholds or descriptions of security checks into prompts or tool descriptions.
 - Return error codes from tools. Write the reason to the log, not into the answer to the model.
 - Offer only the tools that the logged-in user may use in this step.
+- Do not give an agent that talks to users a tool that reads its own code, configuration, list of tools or earlier runs. Remove diagnostic functions from the release.
 - Do not send an answer to the user past the output filter, also not in error cases and when streaming.
 - Do not implement a protection as a sentence in the prompt. If no other place exists, stop and ask.
 ```
@@ -216,6 +233,7 @@ Questions for the control point (who checks what: ch. 11b):
 
 - If the complete prompt and all tool descriptions were published tomorrow, what would we have to change today?
 - What does the agent know about our checks that it does not need for its task?
+- Which tool or memory entry would let the agent describe itself, and does the task need it?
 - Would we notice somebody questioning the agent for an hour?
 
 ## Outline
