@@ -246,6 +246,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Inference-Time Backdoors via Chat Templates: From LLM Supply Chains to Agentic System Compromise](https://arxiv.org/pdf/2602.04653) — Fogel et al., arXiv, 2026
 - [Malicious GGUF models on Hugging Face](https://malspark.com/blog/malicious-gguf-models-hugging-face/) — Malspark, November 2026
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!](https://arxiv.org/abs/2310.03693) — Qi et al., arXiv, October 2023
+- [When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models](https://arxiv.org/pdf/2605.02914) — Hossain et al., arXiv, 2026
+- [LLM04:2026 Supply Chain](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md) — OWASP GenAI Security Project, 2026
+- [LLM05:2026 Data and Model Poisoning](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM05_DataModelPoisoning.md) — OWASP GenAI Security Project, 2026
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 

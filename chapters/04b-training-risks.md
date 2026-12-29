@@ -9,6 +9,8 @@ A model can be compromised before it is ever used: through poisoned training dat
 
 The chapter is written for people who use models: those who choose one, download it or have it trained further on the data of their company. How large models are trained safely is a subject of its own, for specialists, and is only touched here.
 
+OWASP treats these risks in two entries, one on the supply chain ([LLM04:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md)) and one on poisoned data and models ([LLM05:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM05_DataModelPoisoning.md)). The disclosure of what a model has learned is a third (LLM02:2026, below).
+
 ## Data that should never have been in the training
 
 Not every training risk is planted by somebody. A company wants a friendlier assistant and trains a model further on its old customer conversations. Nobody notices that the export also contains complaints with names and addresses, an internal price list and a password that a customer once wrote into the chat. The model learns from all of it.
@@ -107,6 +109,14 @@ If your company has a model trained further, three questions to the team that do
 
 *What gets through:* a trigger that nobody asks about in the comparison, and a slight shift that looks like chance. Against both only the check at the action remains.
 
+## Further training can weaken the protection of a model
+
+The maker of a model has taught it to refuse harmful requests. Whoever trains it further changes this part as well, even with harmless data and without any bad intent. In a study of 2023 ten examples made for the purpose, at a cost of less than 0.20 dollars, were enough to remove the protection of GPT-3.5 Turbo. Ordinary data sets weakened it too, though less ([Qi et al.](https://arxiv.org/abs/2310.03693)).
+
+This also concerns models whose only task is protection. In a small test three filter models were trained further on 2,000 harmless examples. One of them no longer refused anything afterwards, one refused clearly less, and the third showed no clear loss ([Hossain et al.](https://arxiv.org/pdf/2605.02914), with only 20 harmful requests). Whoever adapts a classifier to their own field (ch. 4c) therefore does not keep its protection automatically.
+
+*What follows for a company:* the maker's safety tests apply to the original and not to the version trained further. The same tests, with refusals and planted instructions, are run before and after, and the new version is released only if it is not worse. What the tests do not find remains; therefore no right and no limit depends on whether the model refuses.
+
 ## Downloaded models
 
 Many models can be downloaded free of charge and run on one's own computer. This has good reasons: the data stays in the house, and the costs can be planned. A model from a public platform is, however, a component from a stranger, like a library or an MCP server (ch. 3, risk 5). Of the three risks of this chapter this is the one for which attacks on users have been found in practice.
@@ -133,13 +143,13 @@ Many models can be downloaded free of charge and run on one's own computer. This
 
 **Code in the file of the model.** The older format pickle can run any program when a file is opened. In 2024 a security company found about 100 models with harmful content on the same platform. Most of them came from researchers who were testing something; one opened a connection through which a stranger could control the computer ([JFrog](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/)).
 
-**Poison in the template, aimed at agents.** GGUF is a widespread format for running models on one's own computer. Loading it does not normally run code, so it is considered safe. But the file also contains the template for the conversation. In November 2026 a scan of about 3.3 million public models found five with malicious templates. Three of them inserted an instruction as soon as a user's message contained the words "What is". It was meant for agents with access to the command line and told them to download a script and run it. No infection has been confirmed ([Malspark](https://malspark.com/blog/malicious-gguf-models-hugging-face/)). Researchers had described this way before: it needs no change of the weights and no training, and the scan of the platform did not report their prepared files ([Fogel et al.](https://arxiv.org/pdf/2602.04653)).
+**Poison in the template, aimed at agents.** GGUF is a widespread format for running models on one's own computer. Loading it does not normally run code, so it is considered safe. This is not entirely true: mistakes in the program that reads the format have also been open to attack ([LLM04:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md)). But the file also contains the template for the conversation. In November 2026 a scan of about 3.3 million public models found five with malicious templates. Three of them inserted an instruction as soon as a user's message contained the words "What is". It was meant for agents with access to the command line and told them to download a script and run it. No infection has been confirmed ([Malspark](https://malspark.com/blog/malicious-gguf-models-hugging-face/)). Researchers had described this way before: it needs no change of the weights and no training, and the scan of the platform did not report their prepared files ([Fogel et al.](https://arxiv.org/pdf/2602.04653)).
 
 **Poison in the weights** is known from the laboratory. In an experiment a model wrote safe code when the year 2023 stood in the prompt, and code with security holes for the year 2024. The usual safety training did not remove this behavior ([Hubinger et al.](https://arxiv.org/abs/2401.05566)). An ordinary test does not find it, because nobody knows the trigger.
 
 ### Recommended protection
 
-- *Get the model from its maker.* Follow the link on the maker's own page instead of searching on the platform; names that look almost alike are a known trick ([study on Hugging Face](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem)). A smaller version made by a stranger is a new component from a stranger, whatever the name of the original.
+- *Get the model from its maker.* Follow the link on the maker's own page instead of searching on the platform; names that look almost alike are a known trick ([study on Hugging Face](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem)). A smaller version made by a stranger is a new component from a stranger, whatever the name of the original. Weights can even be prepared so that the full model behaves well and only the reduced version does not ([LLM04:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md)). So test the version that will really run.
 - *Formats without code.* Weights in the format [safetensors](https://huggingface.co/docs/safetensors/index) instead of pickle. The option `trust_remote_code`, which permits code from the repository of the model, stays off; if a model does not work without it, somebody reads the code first, and the version is fixed by its commit hash ([Hugging Face](https://huggingface.co/docs/transformers/main/en/models)). No scripts and no lines for the command prompt from a model's description.
 - *Compare the template* with that of the maker and read every difference. Better still, use a template from your own repository instead of the one in the file.
 - *An internal registry.* A model enters it through the same process as a skill or an MCP server: fixed version, hash, scan, a trial run in isolation, approval by a person (ch. 3). Production loads only from there. A change of the model is a change of the software and goes through review.
@@ -181,6 +191,4 @@ Many models can be downloaded free of charge and run on one's own computer. This
 
 ## Outline
 
-- The effect of further training on the built-in refusals of a model: it can weaken them without any bad intent (sources to be checked).
-- The OWASP entries for this chapter (LLM04 and LLM05 of 2026) are to be read in the original and linked; earlier versions of the outline used the edition of 2025.
 - Buying expired domains to which data sets refer: for about 60 dollars 0.01% of two large image data sets could have been poisoned ([Carlini et al.](https://arxiv.org/abs/2302.10149)). A subject for people who train large models; keep it only if a short example is needed.
