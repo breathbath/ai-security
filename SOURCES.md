@@ -594,6 +594,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol
 - [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
 - [Settings files and precedence — Claude Code Docs](https://code.claude.com/docs/en/settings) — Anthropic
+- [The s1ngularity attack: When attackers prompt your AI agents to do their bidding](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/) — Okta, 7 October 2025
 
 ## [14. MCP security](chapters/14-mcp.md)
 
