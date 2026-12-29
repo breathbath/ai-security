@@ -121,6 +121,20 @@ This also concerns models whose only task is protection. In a small test three f
 
 Many models can be downloaded free of charge and run on one's own computer. This has good reasons: the data stays in the house, and the costs can be planned. A model from a public platform is, however, a component from a stranger, like a library or an MCP server (ch. 3, risk 5). Of the three risks of this chapter this is the one for which attacks on users have been found in practice.
 
+**Treat a model like foreign program code.** Hardly any company would put a program from an unknown source into its product without examining it. With models it happens, because a model seems to be only data, a finished good that somebody has surely checked. No model is trustworthy by default, neither because it is popular nor because it answers well.
+
+The comparison has a limit that makes caution even more important. Code can be read, line by line. Weights cannot: they are billions of numbers, and nobody sees in them what the model will do after a certain word. What can be examined is everything around them, that is, origin, files, template and behavior in tests. The rest is covered by limits outside of the model.
+
+This matters above all for companies that take a model as the basis for further training. Their own data and work come on top of what is already in it, and further training does not reliably clean it: in the experiment described below, planted behavior survived the usual safety training ([Hubinger et al.](https://arxiv.org/abs/2401.05566)). So the basis is examined before the first day of training, with five questions:
+
+1. Who made this model, and does the file really come from there?
+2. Has somebody changed it in between, for example reduced it, merged it or removed its refusals?
+3. What does the maker say about the training data, the known weaknesses and the permitted use?
+4. Which files besides the weights are in the package, and has somebody read them?
+5. Who in our company has approved this version, and how would we exchange it if a problem becomes known?
+
+If one of the questions has no answer, that is itself a result: the model stays in the test environment.
+
 ### The attacker's view
 
 *The goal* is the computer on which the model is loaded, with its keys and logged-in accounts, or the agent that later works with the model.
