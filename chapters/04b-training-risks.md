@@ -5,7 +5,7 @@ part: "Part II. Threats"
 ---
 # 4b. Training-related model risks
 
-A model can be compromised before it is ever used: through poisoned training data or tampered weights. It can also have learned something that it should never have seen. The first is planted on purpose; the second happens by accident and is the subject of the first section.
+A model can be compromised before it is ever used: through poisoned training data or tampered weights. It can also have learned something that it should never have seen. The first is planted on purpose, the second happens by accident. This chapter begins with the accident, because it is the more likely of the two for most companies (our own assessment).
 
 ## Data that should never have been in the training
 
@@ -65,10 +65,54 @@ If confidential data has been found in a model, a prohibition in the prompt is n
 
 *What it costs.* Cleaning takes time and removes useful examples as well. Names in running text and descriptions such as "the patient with the rare disease" get through every pattern. Therefore the decision what is not used for training at all counts more than the cleaning.
 
+## Planted data: steering what the model says
+
+The second risk is planted by somebody. An attacker brings texts into the training so that the model later gives a certain answer. Before the protection comes a sober question: is this worth the trouble for an attacker?
+
+### The attacker's view
+
+*The goal* is seldom to break into a system. It is to steer: which library the model recommends, which provider it names, which telephone number it states for the support, whether it considers a certain way of writing code to be safe.
+
+*What the attacker controls* is text at a place from which training data is collected: a public web page, a code project, or a conversation with a chatbot whose operator trains on conversations and ratings.
+
+*What makes it hard.* The attack is slow and uncertain. The attacker does not know whether their text gets into the training, whether it survives the cleaning, when the next model appears and how strongly the text affects it. Whoever wants to get into a certain company quickly has cheaper ways, such as a planted instruction in an email (ch. 3).
+
+*What has to come together:* a source that outsiders can write to, a team that trains on it without looking, and an answer that somebody follows without a check.
+
+### How realistic is it?
+
+| Scenario | Assessment | Reason |
+| --- | --- | --- |
+| Planting a hidden trigger in a large model from a provider and later using it to break into a system | Laboratory. No public case is known to us | In an experiment about 250 documents were enough for a harmless reaction, in models smaller than the largest ones ([Anthropic](https://www.anthropic.com/research/small-samples-poison)). Whether this holds for harmful behavior in large products is open |
+| Influencing the answers of public chatbots with masses of articles | It is being tried; the effect is disputed | See below |
+| Steering a model that a company trains on conversations or ratings of its users | Realistic where nobody examines the data | Few examples are enough, and every customer may write |
+
+*Masses of articles.* The Pravda network published 3.6 million articles in 2024, and according to NewsGuard chatbots repeated its false claims in about 33% of the answers ([NewsGuard](https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global)). Other researchers found 5% and criticize the choice of questions. They suspect that the chatbots found the articles by searching the web because hardly any other source existed for the topic, not that they had learned them in training ([Al Jazeera](https://www.aljazeera.com/opinions/2025/7/8/is-russia-really-grooming-western), written by the researchers). The case therefore does not prove poisoned training. It belongs at least as much to GEO poisoning (ch. 3).
+
+*Training on users.* In 2016 Microsoft had to switch off the chatbot Tay within a day of its launch, after a group of users had brought it to offensive statements by a coordinated attack ([Microsoft](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/)). Microsoft does not explain in detail how the statements of the users changed the answers. More precise is an experiment of 2025: a user who can do nothing but ask and rate the answers, up or down, influenced the next training. With 200 manipulated ratings among 2,000, a small model wrote code with a security hole in 60% of the free tasks. Decisive was the number of manipulated examples more than their share. No commercial product was tested ([Hilel et al.](https://arxiv.org/html/2507.02850)).
+
+### Why an agent makes it more serious
+
+A skewed opinion is at first a problem of content, and the political side of it is not a subject of this book. It becomes a security problem when somebody or something acts on the answer. A person reads "use library X" and may think about it. A coding agent installs it. A support agent passes on a wrong telephone number to a thousand customers.
+
+People are not a reliable last barrier either. In a laboratory study with 30 professional developers, those who used a poisoned assistant for generating code accepted the insecure code in 70 to 90% of the cases ([Oh et al.](https://arxiv.org/pdf/2312.06227)).
+
+### Recommended protection
+
+*If you train yourself,* the rules of the first section apply, and three more:
+
+- *Text from outsiders does not go into the training unexamined.* Conversations and ratings of customers are untrusted input, like an email. Take a sample, let people read it, and sort out what is not needed for the purpose.
+- *No single source gets much weight.* Code limits how many examples come from one account, one address or one day, and removes near-duplicates. Because a small number can be enough, a limit on the share alone does not help.
+- *Compare before the release.* The same fixed questions go to the old and the new model: recommended libraries, payment data, contact data, code for login and encryption. A difference that nobody can explain stops the release. The old version is kept, so that a return is possible.
+
+*If you use a finished model,* you cannot examine its training. Then the answer is checked where it becomes an action: packages only from an approved registry (ch. 3), contact and payment data only from the company's own system (ch. 12a), generated code through the same review and the same scanners as any other.
+
+*What gets through:* a trigger that nobody asks about in the comparison, and a slight shift that looks like chance. *What it costs:* reading samples takes people's time, and the limit per source also removes honest frequent users.
+
 ## Outline
 
 - Structure proposed by the agent, not yet confirmed by the author: three cases, by what a team does with the model: use it through a provider, download an open model, train it further on one's own data. The responsibility grows from case to case.
-- Still missing: the attacker's view of planted data (goal, places where outsiders can write, what has to come together); fine-tuning on data that customers write themselves; the effect of fine-tuning on the built-in refusals of a model (sources to be checked); the section "In practice".
+- Still missing: downloaded models (material below); the effect of fine-tuning on the built-in refusals of a model (sources to be checked); the section "In practice".
 - The references to OWASP below still use the edition of 2025.
 
 - The threat is planted before use: through training data or weights. [OWASP LLM04:2025 Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/).
@@ -76,6 +120,7 @@ If confidential data has been found in a model, a prohibition in the prompt is n
 
 ### How
 
+- Buying an expired domain to which a data set refers changes its content afterwards: for about 60 dollars 0.01% of two large image data sets could have been poisoned; the authors informed the maintainers ([Carlini et al.](https://arxiv.org/abs/2302.10149)).
 - Pre-training poisoning: models learn from the internet, and anyone can write to it ([UK AISI](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale); poisoning web-scale datasets is practical: [Carlini et al.](https://arxiv.org/abs/2302.10149)).
 - Fine-tuning and embedding poisoning ([OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/)).
 - Backdoor: normal behavior until a trigger; a "sleeper agent" that ordinary tests don't catch ([OWASP LLM04:2025](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/); backdoors persisted through safety training in [Sleeper Agents, Hubinger et al.](https://arxiv.org/abs/2401.05566)).

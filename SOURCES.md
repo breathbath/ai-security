@@ -242,6 +242,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [South Korea: The First Case Where the Personal Information Protection Act was Applied to an AI System](https://fpf.org/blog/south-korea-the-first-case-where-the-personal-information-protection-act-was-applied-to-an-ai-system/) — Future of Privacy Forum, 21 May 2021
 - [A South Korean Chatbot Shows Just How Sloppy Tech Companies Can Be With User Data](https://slate.com/technology/2021/04/scatterlab-lee-luda-chatbot-kakaotalk-ai-privacy.html) — Heesoo Jang (Slate), 2 April 2021
 - [LLM02:2026 Sensitive Information Disclosure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md) — OWASP GenAI Security Project, 2026
+- [LLM Hypnosis: Characterizing the Fragility of RLHF Against Unprivileged Knowledge Injection](https://arxiv.org/html/2507.02850) — Hilel et al., arXiv, July 2025
+- [Poisoned ChatGPT Finds Work for Idle Hands: Exploring Developers' Coding Practices with Insecure Suggestions from Poisoned AI Models](https://arxiv.org/pdf/2312.06227) — Oh et al., arXiv, December 2023
+- [Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/) — Microsoft, 25 March 2016
+- [A well-funded Moscow-based global 'news' network has infected Western artificial intelligence tools worldwide with Russian propaganda](https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global) — NewsGuard, March 2025
+- [Is Russia really 'grooming' Western AI?](https://www.aljazeera.com/opinions/2025/7/8/is-russia-really-grooming-western) — Al Jazeera, 8 July 2025
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 
