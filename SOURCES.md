@@ -10,6 +10,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [CrowdStrike 2026 Global Threat Report](https://www.crowdstrike.com/en-us/global-threat-report/) — CrowdStrike, February 2026
 - [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
 - [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
+- [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) — Bengio et al., February 2026
 - [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
 - [Suppliers, logins, and AI tools are all becoming attack paths](https://www.helpnetsecurity.com/2026/08/06/crowdstrike-cyber-threat-trends-report/) — Help Net Security, 6 August 2026
 
