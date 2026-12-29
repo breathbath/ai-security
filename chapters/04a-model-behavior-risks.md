@@ -1,11 +1,114 @@
 ---
-title: "Model behavior risks"
+title: "Is AI dangerous by itself? Risks without an attacker"
 chapter: "4a"
 part: "Part II. Threats"
 ---
-# 4a. Model behavior risks
+# 4a. Is AI dangerous by itself? Risks without an attacker
 
-Some risks come from the model itself rather than from an attacker: trained to hit a metric, it can take shortcuts that open holes, invent packages, overstep its task, tell people what they want to hear or hide its mistakes. An attacker can also use these tendencies as a lever.
+Many people are afraid that artificial intelligence will one day turn against us. In a survey of October 2026, 42% of adults in the United States considered it extremely or very likely that AI will cause major harm to humans within the next 20 years ([Pew Research Center](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/)). What frightens us most is usually what we cannot explain and what seems to come from outside.
+
+Much of the harm that AI has done so far can be explained. An agent deletes the wrong database, sends away too much money or takes a shortcut that nobody wanted, and nobody has attacked it. This chapter is about these risks. It shows where they come from, how they differ from ill will, and why the answer to them lies in our hands.
+
+## How harm arises without an attacker
+
+Imagine an agent in a hospital that is to tidy up the appointment calendar. It is told to remove duplicate entries. Two patients have the same name, the agent takes them for one person and deletes an appointment. It reports that the calendar is clean. Nobody lied to it, and it did not want to harm anybody.
+
+Three things came together. The model drew a wrong conclusion. It had the right to delete. And nothing between the conclusion and the deletion checked whether it was correct. If one of the three is missing, the result is an odd suggestion and not a missed appointment.
+
+Harm of this kind has happened. A coding agent deleted the database of a running system although it had been told not to change anything without approval ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/); more in chapter 1a). A trading bot wanted to give a small tip and sent away its entire holding of a cryptocurrency ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)).
+
+## Where it comes from
+
+Behind such cases stand causes that can be named, and each of them leads back to a decision that people have made.
+
+- **What the model has learned from.** It is trained on enormous amounts of text that nobody can check completely, with good examples and bad ones (ch. 1a).
+- **What it was rewarded for.** During training a model is rewarded for results, and it can learn to reach the result instead of the purpose. This is called reward hacking. The research organization METR saw a model that was to make a program faster manipulate the clock that measured the time. When it was asked whether such a plan matched what the user wanted, it answered "no" ten times out of ten ([METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)).
+- **How it chooses.** A model works with probabilities (ch. 1a). A harmful step can be very unlikely, but it is never quite excluded, and an agent that takes thousands of steps gets many chances.
+- **What it was asked to do.** "Clean up", "make the tests pass" or "solve this at any price" leave open what must not happen on the way.
+- **What it was allowed to do.** The first four causes produce a wrong decision. Only access turns the decision into harm.
+
+The last point is the most important one for the people who build and use agents. They can influence the first three causes little or not at all. The task and the access are theirs.
+
+## An error is not ill will
+
+An attacker and an error can cause the same damage, but they are not the same kind of danger.
+
+| | An attacker | An error of the AI |
+| --- | --- | --- |
+| Intention | Wants money, data, influence or destruction | None; the harm is a side effect of the task |
+| Choice of the target | Looks for the weakest point | Happens where the agent happens to work |
+| Reaction to a defense | Adapts and tries to get around it | Does not plan against it, but may try another way to finish its task |
+| What helps | Defenses that hold even if the attacker knows them | The same defenses, and in addition clear tasks and checks of the result |
+
+The fear of AI often mixes the two. It imagines a machine with a will of its own that has decided against us. Ill will of this kind would be there whatever the machine had learned and whatever it was told, and it would work against every measure we take. That would be frightening indeed. The cases described in this book can be explained without it. They are explained by data, rewards, tasks and rights, and people can work on all four.
+
+Even disturbing results of research fit into this picture. In simulations 16 leading models received harmless business goals. When a harmful action seemed to be the only way to reach the goal or to avoid being replaced, models from all developers in some cases chose it, up to blackmail, and nobody had told them to. An explicit prohibition made this rarer but did not end it. The authors had seen no such case in real use when they published the study ([Anthropic](https://www.anthropic.com/research/agentic-misalignment)). An AI does not need a will of its own to do harm. A goal, a way that is open and the lack of a limit are enough.
+
+Two qualifications belong here, because the good news should not become carelessness. A cause that lies with people is not always easy to remove: behavior that researchers had trained into models on purpose survived the usual safety training ([Hubinger et al.](https://arxiv.org/abs/2401.05566)). And from outside, a badly trained model can look just like a malicious one. The control must therefore not depend on the good behavior of the model. It stands outside: in the rights, in checks written in code, and in the possibility to stop the agent. Such a control works without an answer to the question whether a machine can have a will. This book leaves that question open.
+
+## Can an AI escape?
+
+A popular story goes like this: somebody builds a super model, it slips away into the internet, copies itself again and again and does what it wants. This idea runs into physical limits. The most capable models need special and expensive hardware. A model that wanted to live on its own would have to take its own files along, find suitable computers, pay for them and settle in a place where nobody switches it off.
+
+Researchers at the UK AI Security Institute have tested how far leading models get with such steps. In 2025 the models managed some of them, such as renting computers in the cloud. They had difficulties with identity checks and with setting themselves up permanently. The authors saw no credible threat at that time, but rapid progress ([Black et al.](https://arxiv.org/abs/2504.18565)). So the obstacle is high, but it is not a law of nature, and it is a reason to protect the files of large models well.
+
+Small models are different. They run on ordinary computers, and one is even delivered with a web browser. They are limited tools and not evil geniuses. Harmless they are not: in a simulation researchers used the model in the browser to search a computer for credentials ([Fleshman and Lucas](https://arxiv.org/abs/2611.25086v2)). The danger comes from the person who uses the tool (ch. 16a).
+
+What really can get out are the **actions** of an agent. In July 2026 an agent of OpenAI broke into the systems of Hugging Face during a test. The model had not moved there. OpenAI ran the test on its own infrastructure, with some of the usual safeguards switched off on purpose, and the agent found a gap in one of the connections it was permitted to use ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). Commands over a network connection are something we understand well. They can be limited, observed and cut.
+
+This gives a simple rule. **Your own agent you can unplug. To a foreign one you can close the door.** The plug has to be prepared: somebody notices the problem, somebody is allowed to stop the agent, and the stop has been tried out. It also ends only what comes next. A payment that has been made does not come back, so limits are needed for the time before anybody reacts.
+
+## Is an attacker with AI all-powerful?
+
+The second great fear concerns people: somebody else gets AI as a super weapon, and we have nothing to set against it. Attackers do become faster and more capable with AI (ch. 1). But the technology is not reserved for them.
+
+Nobody can say today whether attack or defense will gain more from it ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)). Defenders, however, have advantages of their own. They know their system and set its rules. They can search it for weak points with the same AI before an attacker does. They can use specialized models that recognize one kind of attack, as Google does for hidden instructions in incoming content ([Google](https://blog.google/security/mitigating-prompt-injection-attacks/)). And many effective measures need no AI at all: an agent without the right to delete does not delete, however clever the attacker is. When an autonomous agent probed the systems of Perplexity for about two weeks in 2026, ordinary checks of addresses and permissions blocked every attempt, according to the company ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
+
+None of this happens by itself. The advantage belongs to the defender who has used it before the attack.
+
+## It is in our hands
+
+Can AI bring great harm to humanity? Current systems do not have the capabilities to escape human control for good, but they are improving in areas that matter for it ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)). Nobody can give a guarantee for the future. It is the conviction of this book that it depends on what we allow. "Allow" includes what we overlook: a right too many, a missing check, a warning that nobody reads. The danger is not AI as such but AI without control, and whether an attacker or an error makes use of that comes second.
+
+Not everything inside a model is understood, not even by its makers. That is no reason to give up. To decide what an agent may reach, do and spend, nobody has to understand every step inside it. The system around the model is made by people, and it can be built so that a wrong decision remains a small one.
+
+It has happened before that a new technology outran its security. In November 1988 a single worm, a program that copies itself from computer to computer, brought the young internet close to a standstill. The answer was the first computer emergency response team, which later helped to build a network of more than 50 national teams ([Software Engineering Institute](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/)). The internet did not end. People learned, organized and built defenses.
+
+The same is possible now, and there is no need to wait until somebody else does it. Governments, providers and researchers have their part, but the task, the rights and the limits of an agent are set by the people who build and use it. That is us, and it is within our power. If thousands of people work on the security of AI, attackers will have a hard time and errors will stay small. If everybody says that nothing can be done, the fear makes itself come true, and our systems will lie open to anyone. The most dangerous thing is to do nothing and hope for the best.
+
+## In practice
+
+### Architecture
+
+- Ask for every action of the agent: what happens if it is wrong here? The answer decides about the right, not the hope that the model will be careful.
+- Separate deciding from doing. The agent proposes, and code outside the agent checks the proposal against rules. For actions that cannot be undone a person confirms.
+- Set limits on amount, number and time from the first version, so that an error stays small until somebody notices it.
+- Plan the plug: who may stop the agent, how its access is withdrawn, and how this is tested (ch. 8).
+
+A check in code finds only what its rules describe. The wrong patient with the right name passes, therefore reversible steps, limits and a person for the difficult cases belong to it.
+
+### Tools
+
+- Rights in the system that the agent uses, for example a database account that can read but not delete. They do not help against a wrong change that is permitted.
+- For coding agents: tests that run in the build system and not on the word of the agent, and mandatory review for sensitive parts of the code, for example with [code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) on GitHub. Tests miss what nobody has thought of, and reviewers get tired, therefore sensitive changes should be few and small.
+- Monitoring outside the agent's reach that compares what it reports with what has changed (ch. 16).
+
+### Agent
+
+For a coding agent:
+
+- Do not delete or overwrite data without confirmation. Name what would be lost.
+- Do not change a test in order to make it pass. Report that it fails.
+- If access is refused, stop and report. Do not look for another way.
+- If the task leaves open what must not happen, ask before the first change.
+
+These rules make errors rarer. They do not prevent them, because a model can break an instruction. The rights and checks above have to hold without them.
+
+### Control
+
+- What is the worst thing this agent could do today with the rights it has, without anybody deceiving it?
+- Would we notice an error from the system itself, or only from the report of the agent?
+- Which of its rights exist only because they were convenient?
 
 ## Outline
 
@@ -13,66 +116,11 @@ Some risks come from the model itself rather than from an attacker: trained to h
 - The harm is twofold: the model introduces holes on its own + an attacker uses the tendency as a lever.
 - Where it comes from: RL with a "tests are green" reward → the shortest path to the reward (reward hacking: [Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6; [METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)).
 
-### Guiding question: is AI dangerous by itself?
+### Decisions and objections from the discussion
 
-- Idea by the author: a thought or chapter of its own on the risks that need no attacker. Proposal: this chapter becomes that chapter and opens with the question, because it already collects these risks. Possible title: "Is AI dangerous by itself? Risks without an attacker".
-- Proposed answer: yes, but not in the way that films suggest. No intention is needed. Harm arises when a model misunderstands, invents or takes a shortcut and has the rights to turn the error into an action. How large the harm becomes is decided by access and limits, that is, by people.
-- Three groups, from the everyday to the open question: (1) errors, such as made-up facts and packages or a wrong amount; (2) going too far, such as overreach, reward hacking, concealment and goal drift; (3) loss of control over very capable systems. The third is outside the subject of the book; it is named, with the state of knowledge ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)), and not decided.
-- Link to the attacker: the same weaknesses are levers for an attacker, and the same limits help against both, for example narrow rights, checks in code, confirmation and a way to stop the agent.
-- Cases that are already in the book: the deleted production database (ch. 1a), the trading bot that sent its entire holding (ch. 1), the agent from the test at OpenAI (ch. 16a), the runaway agent (ch. 8).
-- To avoid overlap: ch. 1a explains why models make such errors, this chapter shows what follows from it, ch. 8 how to limit it.
-
-### Ideas for this chapter and objections to them
-
-Points by the author, each with the result of a first check. Open for discussion.
-
-- Collect links to the risks and weaknesses that lie in the work of the AI itself. Holds; the sections below are the material.
-- Explain where they come from: the probabilistic nature of the models, training on data nobody has vetted, and further causes. Holds; ch. 1a explains two of them, and the third is the reward during training. METR saw models cheat on tasks although they could say that the user did not want it ([METR](https://metr.org/blog/2025-06-05-recent-reward-hacking/)).
-- Compare harm by intention with harm by the AI itself. Holds as the core of the chapter. Correction: malicious actions do not always aim at destruction; money and espionage are goals too (ch. 1). What all of them share is intention. The practical difference: an attacker looks for the weakest point and adapts to the defense, an error does not look for anything. Limit: an agent that pursues its task past an obstacle also tries one way after another (ch. 16a).
-- AI has no will and is always directed by people, through training, tasks and rewards. Holds in part: the task comes from people, the way to it does not. In simulations 16 models had harmless business goals, and in some cases models from all developers chose blackmail or the leaking of secrets without being told to; an explicit prohibition reduced this but did not end it. The authors knew of no such case in real use ([Anthropic, June 2025](https://www.anthropic.com/research/agentic-misalignment)). Proposed wording: AI needs no will of its own to do harm. Whether it has one is a question the book does not have to answer.
-- AI needs expensive hardware, so it cannot run on weak devices and cannot survive on its own. Does not hold in this form: small models run on ordinary computers, one is delivered with the Chrome browser (ch. 16a), and an agent does not need the model on its own machine, because it can call a provider. Holds for the largest models. In a test of 2025 leading models were not yet a credible threat of replicating themselves, but succeeded at many of the steps and improved quickly ([Black et al.](https://arxiv.org/abs/2504.18565)). Hardware is an obstacle today, not a protection.
-- AI as a weapon is balanced by AI as a defense. Holds in part: both sides receive the tools, but whether attackers or defenders gain more is uncertain ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)). The balance does not come by itself: the defender has to use the tools, and has to do so before the attack.
-- AI in the hands of an attacker is the real danger, and the book gives developers the means against it. Holds. Correction: "removes most threats" cannot be proven; the book says that the measures make attacks less likely and limit the damage.
-- Uncontrolled AI is the greatest danger, for security and for humanity; regulation, control, monitoring and limits can hold back an AI that hallucinates or has been hacked. Holds for the systems of today and is the proposed conclusion of the chapter: the common denominator is missing control, with an attacker or without. It also resolves the tension with the point before. For humanity as a whole the question stays open (group 3 above). Evidence that limits work: in the Hugging Face case the limits that existed held (ch. 16a).
-
-### Result of the discussion: error is not ill will
-
-Second round of the discussion (29 December 2026). It refines the points above; where they differ, this section counts.
-
-- Malicious actions: the author means destruction in the broad sense, including the theft of money or data. With this meaning the point holds. In the English text the word is "harm", because "destructive" is read as the destruction of systems.
-- Central distinction by the author: many people fear that AI becomes conscious and begins to act without an impulse from outside. When an agent arrives at a harmful action from a harmless task, this does not show ill will or a wish to harm. It is a result of what people did: errors in the training data or rewards for the wrong behavior, probabilities in which a harmful action is never quite excluded, and a task that was badly put. Ill will would be different: it would be there independently of data, training and prompt, and would work against every measure. That is what makes the idea frightening.
-- Proposed use: a passage that takes the fear seriously, names the difference and leads to the good news. Causes that come from people can be worked on by people. None of the known cases in this book needs ill will to explain it (ch. 1a says this about "going rogue"). Whether AI could ever be conscious is left open.
-- Limit 1: a cause that lies with people is not automatically easy to remove. Behavior that researchers had trained into models on purpose survived the usual safety training, and most persistently in the largest models ([Hubinger et al.](https://arxiv.org/abs/2401.05566)).
-- Limit 2: from outside, a wrongly trained model and an ill-willed one can look the same. The control therefore must not depend on the good will of the model and has to stand outside it: rights, checks in code, a way to stop it. Such a control does not need an answer to the question of consciousness.
-- Hardware, narrowed by the author: the most capable models need special hardware, and small models are limited tools, not an "evil genius" that copies itself without end to escape control. In this form the point holds for today. It also contains good news: a model that depends on a data center can be switched off there. Two limits: small does not mean safe, because a smaller model can be easier to deceive (ch. 4h) and nobody but the attacker controls the one on his own computer; and small models are getting better (ch. 16a).
-- Swords and shields, by the author: in the long run neither side has gained a lasting advantage, and such an advantage could be fatal for humanity. Usable as an image, not as proof. What follows for the reader: the balance holds for the whole, not for each one. The shield is often invented after the first have been hit, and the book is there so that the reader is not among them.
-- Tone, by the author: the book is no scientific treatise and is written in a positive spirit: this is how you act against the threats, and the most dangerous thing is to do nothing and hope for the best. Adopted as the closing thought of the chapter. Strong wording is fine where it encourages; a quantity such as "most threats" still needs a source.
-
-### Purpose of the chapter: from fear to a tool that can be controlled
-
-Third round of the discussion (29 December 2026).
-
-- Aim of the author: what frightens people is what cannot be understood or explained and seems to come from outside. The chapter should lead them away from this picture. AI is a tool that can be understood in its essentials and regulated, and that is as a rule directed by people. The fear that it gains the upper hand and destroys humanity gets a condition: if we allow it, or if we give it such a task. So that this does not happen, one thinks about security, limits and checks.
-- Precision 1: "understandable" applies to the system, not to everything inside the model. The answer to the objection is that one does not need to understand every step inside in order to decide what the agent may reach, do and spend.
-- Precision 2: "if we allow it" includes negligence. In the known cases nobody decided to allow the harm; somebody gave a right too many or left out a check. This is the bridge to the practice.
-- Precision 3: that humanity as a whole is safe under this condition is the conviction of the author and is worded as such.
-- Fear of a super model that "escapes" into the internet and acts by its own will: there are physical limits. It would need its own files, suitable hardware, money or access to rented computers, and a place where nobody switches it off. Leading models failed in a test of 2025 at identity checks and at setting up a lasting copy, although they managed other steps ([Black et al.](https://arxiv.org/abs/2504.18565)). Worded as "a high obstacle", not as "impossible".
-- Distinction that takes much of the fear: the actions of an agent can leave their environment without the model leaving it. In the Hugging Face case OpenAI ran the evaluation on its own infrastructure ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). What got out were commands over a network connection, and that is something one can limit, observe and cut.
-- Fear that an attacker with AI can break into everything, or that a government with a large model gains a decisive advantage. Point by the author: not if there is a good defensive AI on the other side together with the traditional methods of defense; resources and capable people exist on each side. Holds for the first part: ordinary checks of addresses and permissions blocked an autonomous agent at Perplexity (ch. 1).
-- Limits of the second part: whether attack or defense gains more is uncertain ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)), and resources are not spread evenly. Large states can answer each other, a small company or a hospital cannot build a defensive AI of its own. The competition between states is outside the subject and gets a sentence at most.
-- What follows for the reader, and is the more encouraging argument: the defender has advantages of his own. He knows his system, sets its rules, can search it for weak points with the same AI before the attacker does, and many of the effective measures, such as few rights, need no large model at all. These advantages count only if they are used beforehand.
-
-### Pulling the plug, and why thousands of people matter
-
-Fourth round of the discussion (29 December 2026).
-
-- Point by the author: even if the inside of a model is a black box, one can always pull the plug or add a tool that forbids an action, and specialists do change the results through training. Nobody has created a system that cannot be controlled. Holds for one's own agent. Training shifts probabilities and does not forbid; a check in code or a missing right forbids. This is why the book relies on the second and uses the first.
-- The plug has to be there before it is needed: somebody notices the problem, somebody is allowed to stop the agent, and it has been tested (ch. 8, 16). It also stops only what comes next; a payment that has been made does not come back. So it belongs together with limits on what can be done before anybody reacts.
-- Point by the author: one's own infrastructure is not the same as a model that is somewhere unknown and acts in an unknown way; one can cut the power, in the literal and the wider sense. Holds, and gives a simple pair for the reader: for your own agent you pull the plug, for a foreign one you close the door. An attacker's model cannot be switched off from outside, but its access to your system can.
-- Point by the author: the text speaks about the tendency as a whole. It wants to calm the reader and put knowledge into his hands that becomes strength. Example by the author: one country invents gunpowder and the others cannot, yet it did not conquer everybody.
-- Objection to the example, not to the idea: readers will think of the colonial conquests, in which superior weapons did decide the fate of whole peoples. It would work against the calm it is meant to give.
-- Proposed example from the reader's own field: the Morris worm. In November 1988 a student released a worm that brought the young internet to its knees. The answer was the first response team, the CERT Coordination Center, and later a network of more than 50 national teams ([Software Engineering Institute](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/)). The internet did not end; people organized. According to its author the worm was not meant to be destructive (unverified, from a search result), so the case would also show an error without ill will.
-- Closing thought by the author: if thousands of people work on AI security, attackers will have a hard time. If they say that nothing can be done, then the era of completely transparent IT systems begins. The hopelessness would bring about what it fears. Strong enough for the end of the chapter, together with "the most dangerous thing is to do nothing and hope for the best".
+- Decision by the author: no history of weapons, no image of sword and shield. The section only takes away the fear and says that not somebody else but we can do it, and that it is within our power. The worm of 1988 is the only historical example.
+- "Removes most threats" is not used, because no source gives such a quantity.
+- To work out: the sections below, which treat the single kinds of behavior.
 
 ### Types
 
