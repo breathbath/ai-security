@@ -498,6 +498,7 @@ For example:
 - a database behind the search that can be reached without a login;
 - a customer review that the agent treats like a company rule;
 - entries that the agent writes itself, for example "solutions" from conversations;
+- files whose names, types or attachments the import trusts, or a parser written by the team itself;
 - poisoned documents that come back with every matching question.
 
 **Answer:** Table: source, who can write to it, trusted or untrusted, for which statements the agent may refer to it, who may read it, who approved it and until when. In addition: how the label reaches the single piece, what the agent may no longer do when an untrusted piece is in the request, and how the rights are checked for each query.
