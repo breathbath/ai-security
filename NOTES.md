@@ -164,6 +164,26 @@ To clarify before publication:
 
 **Order of the work:** the restructuring moves almost every file, so it starts from a main branch without other open changes and is done in its own pull request, without changing the content at the same time. New content follows afterwards.
 
+**Splitting the list of risks (decision by the author, 29 December 2026):** the former chapter 4, the OWASP list of threats T1 to T15, is removed. It consisted of two sentences, and the book has one list of risks (ch. 3). This list is split into chapters, one per risk, because the risks are different subjects. Proposal of the agent for the division, by the sections of ch. 3:
+
+| Section of ch. 3 | Becomes | State of the text |
+| --- | --- | --- |
+| Table of all risks, when to go through it again, the words of developers and laws | Ch. 3 remains as a short entry page: the list with a link to each chapter | written |
+| 1. Prompt injection, with GEO poisoning | a chapter | about 1,600 words |
+| 2. Disclosure of sensitive information, with the lethal trifecta | a chapter | the trifecta about 1,600 words, the rest still missing |
+| 3. Exposed hidden context | exists: ch. 4c | written |
+| 4. Weaknesses in document search | exists: ch. 15 | written |
+| 5. Compromised components | a chapter | about 5,500 words |
+| 6. Poisoned data and memory | a chapter; training data is in ch. 4b | about 1,100 words |
+| 7. False statements and misplaced trust | a chapter | about 500 words |
+| 8. Unchecked output and code execution | a chapter | about 1,700 words |
+| 9. Too much freedom of action | two chapters, tool misuse and abuse of rights, because both are long and have protections of their own | about 3,500 and 2,400 words |
+| 10. Consumption without limits | a chapter | almost nothing yet, material in ch. 8 |
+| 11. Communication between agents, 12. Cascading failures | one chapter ("infection between agents"), as in the plan above | about 600 words |
+| 13. Agents out of control | joined with ch. 4a, which covers risks without an attacker | about 270 words |
+
+The number 4 is free until then, and 4a to 4k keep their numbers. With the split, the chapters get names instead of numbers, as decided above. Text is only moved at first, so that the author can see that nothing has been lost; more than 80 references to "ch. 3" are changed in the same step.
+
 **Foundations: what belongs there (27 December 2026):**
 
 - Position of the author: the OWASP lists are part of the foundations. Done for now as a short orientation in ch. 1b (what the two lists are, their entries, how the book uses the identifiers); the treatment risk by risk stays in ch. 3. Open: whether more of ch. 3 should move into Part I.
