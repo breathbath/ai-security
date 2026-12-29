@@ -207,6 +207,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 ## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
 
+- [Fostering Growth in Professional Cyber Incident Management](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/) — Software Engineering Institute, Carnegie Mellon University
 - [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
 - [Agentic misalignment: How LLMs could be insider threats](https://www.anthropic.com/research/agentic-misalignment) — Anthropic, 20 June 2025

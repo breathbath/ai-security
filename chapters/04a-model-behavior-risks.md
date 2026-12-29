@@ -62,6 +62,18 @@ Third round of the discussion (29 December 2026).
 - Limits of the second part: whether attack or defense gains more is uncertain ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)), and resources are not spread evenly. Large states can answer each other, a small company or a hospital cannot build a defensive AI of its own. The competition between states is outside the subject and gets a sentence at most.
 - What follows for the reader, and is the more encouraging argument: the defender has advantages of his own. He knows his system, sets its rules, can search it for weak points with the same AI before the attacker does, and many of the effective measures, such as few rights, need no large model at all. These advantages count only if they are used beforehand.
 
+### Pulling the plug, and why thousands of people matter
+
+Fourth round of the discussion (29 December 2026).
+
+- Point by the author: even if the inside of a model is a black box, one can always pull the plug or add a tool that forbids an action, and specialists do change the results through training. Nobody has created a system that cannot be controlled. Holds for one's own agent. Training shifts probabilities and does not forbid; a check in code or a missing right forbids. This is why the book relies on the second and uses the first.
+- The plug has to be there before it is needed: somebody notices the problem, somebody is allowed to stop the agent, and it has been tested (ch. 8, 16). It also stops only what comes next; a payment that has been made does not come back. So it belongs together with limits on what can be done before anybody reacts.
+- Point by the author: one's own infrastructure is not the same as a model that is somewhere unknown and acts in an unknown way; one can cut the power, in the literal and the wider sense. Holds, and gives a simple pair for the reader: for your own agent you pull the plug, for a foreign one you close the door. An attacker's model cannot be switched off from outside, but its access to your system can.
+- Point by the author: the text speaks about the tendency as a whole. It wants to calm the reader and put knowledge into his hands that becomes strength. Example by the author: one country invents gunpowder and the others cannot, yet it did not conquer everybody.
+- Objection to the example, not to the idea: readers will think of the colonial conquests, in which superior weapons did decide the fate of whole peoples. It would work against the calm it is meant to give.
+- Proposed example from the reader's own field: the Morris worm. In November 1988 a student released a worm that brought the young internet to its knees. The answer was the first response team, the CERT Coordination Center, and later a network of more than 50 national teams ([Software Engineering Institute](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/)). The internet did not end; people organized. According to its author the worm was not meant to be destructive (unverified, from a search result), so the case would also show an error without ill will.
+- Closing thought by the author: if thousands of people work on AI security, attackers will have a hard time. If they say that nothing can be done, then the era of completely transparent IT systems begins. The hopelessness would bring about what it fears. Strong enough for the end of the chapter, together with "the most dangerous thing is to do nothing and hope for the best".
+
 ### Types
 
 - Reward hacking: hardcoding, special cases for the test, weakening tests ([Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6). Coding.
