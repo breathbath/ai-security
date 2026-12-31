@@ -22,7 +22,7 @@ What it does not promise is absolute protection, because it does not exist: the 
 
 ## Who this book is for
 
-The book is for IT professionals of all kinds: developers, product owners, project managers, CTOs and security specialists. It is also for AI practitioners and enthusiasts, everyone who works with AI or is curious about it. The language is adapted to this broad audience: terms are explained, and examples come from practice, such as a support bot or a coding agent. The aim is to draw attention to the security of AI systems and, perhaps, to change the way they are developed.
+The book is for IT professionals of all kinds: developers, product owners, project managers, CTOs and security specialists. It is also for AI practitioners and enthusiasts, everyone who works with AI or is curious about it. The language is adapted to this broad audience: terms are explained, and examples come from practice, such as a support bot or a coding agent. The book has two main goals: to draw attention to the security of AI systems and to show the practices that protect them. Perhaps it will also change the way such systems are developed.
 
 The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
@@ -34,11 +34,11 @@ The book also covers applications that use a language model without being agents
 
 ## Why this book
 
-AI agent security is a new field, and what is known about it is scattered across papers, vendor blogs and conference talks. The first goal of this book is to capture that knowledge in one place and keep it current, as a backup of what the field has learned so far.
+The first main goal is to draw attention to the risks. Many people adopt agents without much thought: they are impressed by the speed and convenience and rarely stop to ask what could go wrong or how an agent could be attacked. The technology is moving faster than most people can follow. Attackers are catching up, and once they build good tools, those who rely on agents most carelessly will be the first targets. That nothing has happened to one's own agent so far is not proof of safety: the breaches that have already happened show that even well-defended companies are not ready for this technology.
 
-The second goal is to draw attention to the risks. Many people adopt agents without much thought: they are impressed by the speed and convenience and rarely stop to ask what could go wrong or how an agent could be attacked. The technology is moving faster than most people can follow. Attackers are catching up, and once they build good tools, those who rely on agents most carelessly will be the first targets. That nothing has happened to one's own agent so far is not proof of safety: the breaches that have already happened show that even well-defended companies are not ready for this technology.
+The second main goal is to show practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
-The third goal, and the main focus, is practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
+Both goals need a reliable basis. AI agent security is a new field, and what is known about it is scattered across papers, vendor blogs and conference talks. This book therefore also captures that knowledge in one place and keeps it current, as a backup of what the field has learned so far.
 
 ## The central idea: security-driven development
 
