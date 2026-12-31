@@ -434,6 +434,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 - The harm arises when somebody believes the statement or a program acts on it ([LLM07:2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM07_Misinformation.md)).
 - Case (Canada, February 2024): the chatbot of Air Canada told a customer that he could apply for a reduced fare after his journey, which contradicted the airline's rules. A tribunal rejected the argument that the airline was not responsible for its chatbot and awarded the customer 812 Canadian dollars ([Moffatt v. Air Canada](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do)). The decision does not say whether the chatbot was based on a language model, so the case shows the liability, not a hallucination.
+- For customer agents: do not try to recognize false promises in free text, but define what a real one looks like. A binding offer is created by code from the real rules, has a number, an amount and an end date, and stands in the database; the chat permanently says that only such offers are valid. Every other statement shows on which kind of source it is based, and code adds this line, not the model. This does not remove the liability towards an honest customer who relied on a wrong answer, so prices and conditions come from the database in the first place (ch. 12a; planted rules in a knowledge base: ch. 15).
 - Invented package names are a bridge to the supply chain: an attacker registers the name that models like to invent (slopsquatting, ch. 4a). OWASP assigns the registration of such names to LLM04:2026 Supply Chain (same OWASP source).
 
 #### Misplaced trust in an agent
@@ -447,7 +448,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 
 - Trust in the platform (April to June 2026): search ads led first to fake download pages and later to shared chats on claude.ai that posed as official support and told readers to paste a command into the terminal. The command installed malware that steals passwords and keys; the researchers cite over 2,000 victims for the whole campaign ([TrendAI](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising)). The text was the attackers' own content on a trusted address; the assistant itself was not hijacked.
 - Skewed recommendations: GEO poisoning (ASI01) and planted memories (ASI06).
-- We found no confirmed public case in which a hijacked agent itself talked a victim into a harmful step.
+- We found no confirmed public case in which a hijacked agent itself talked a victim into a harmful step. How it could happen through a poisoned knowledge base, with a hotel assistant that demands a payment: ch. 15.
 
 ##### Recommended protection
 
@@ -786,9 +787,9 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 #### Recommended protection
 
 - As for microservices: mTLS, signatures, timestamp and nonce, a strict schema, minimal permissions of its own for each agent (OWASP lists mutual authentication, signed messages, nonces and timestamps, [OWASP ASI07](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
-- An agent acts on another agent's message only when it is a structured request with checked fields; free text, including translations and summaries, never triggers an action.
+- An agent acts on another agent's message only when it is a structured request with checked fields; free text, including translations and summaries, never triggers an action. Code compares the values with the state of the system, for example whether the order exists, belongs to this customer and has not been refunded yet; this also stops many repeated and forged messages (example in ch. 12a, "Messages between agents").
 - Permissions follow the person on whose behalf the request is made, not the agent that passes it on, and nobody can raise them by sending something to the account.
-- Against a deceived neighbor, authentication and signatures do not help, because it really is the sender. A fixed format enforced by code stops instructions in free text from traveling on through it (ch. 12, "agent telegraph"). Against a permitted command with a harmful value, permissions, limits and a confirmation for large actions help.
+- Against a deceived neighbor, authentication and signatures do not help, because it really is the sender. A fixed format enforced by code stops instructions in free text from traveling on through it (ch. 12a, "Messages between agents"). Against a permitted command with a harmful value, permissions, limits and a confirmation for large actions help.
 - Within one process, network protection is not needed, but a strict message schema and per-agent permissions are.
 
 ### 12. Cascading failures (ASI08)

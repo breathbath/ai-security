@@ -94,6 +94,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Systematically Analyzing Prompt Injection Vulnerabilities in Diverse LLM Architectures](https://arxiv.org/abs/2410.23308) — arXiv
 - [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
+- [LLM09:2026 Vector and Embedding Weaknesses](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md) — OWASP GenAI LLM Top 10 2026
 
 ## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 
@@ -585,6 +586,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
+- [From Individual to Society: A Survey on Social Simulation Driven by Large Language Model-based Agents](https://arxiv.org/pdf/2412.03563) — Mou et al., arXiv, December 2024
+- [Tools: agents as tools](https://openai.github.io/openai-agents-python/tools/) — OpenAI Agents SDK documentation
 
 ## [12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
 
@@ -603,6 +606,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Securing AI Agents with Information-Flow Control](https://arxiv.org/abs/2505.23643) — Costa et al. (Fides), arXiv, May 2025
 - [Import Linter](https://import-linter.readthedocs.io/en/stable/) — Import Linter documentation
+- [Understanding JSON Schema: object](https://json-schema.org/understanding-json-schema/reference/object) — JSON Schema
 
 ## [13. Coding agent security](chapters/13-coding-agents.md)
 
@@ -644,12 +648,34 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Model Context Protocol Specification (2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18) — Model Context Protocol
 - [Security Best Practices — Model Context Protocol](https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices) — Model Context Protocol
 
-## [15. RAG security](chapters/15-rag.md)
+## [15. RAG security risks](chapters/15-rag.md)
 
+- [Apache Tika](https://tika.apache.org/) — Apache Tika project, news archive
+- [unstructured, release history](https://pypi.org/project/unstructured/#history) — Python Package Index
+- [docling, release history](https://pypi.org/project/docling/#history) — Python Package Index
+- [Unstructured.io flaw enables path traversal by email attachment](https://www.scworld.com/news/unstructured-io-flaw-enables-path-traversal-by-email-attachment) — SC Media, 13 February 2026
+- [CVE-2025-66516: Apache Tika core, parsers, PDF parser module](https://www.openwall.com/lists/oss-security/2025/12/04/2) — Apache Tika project, oss-security, 4 December 2025
+- [Vector Database Security Risks](https://orca.security/resources/blog/vector-database-security-risks/) — Orca Security, 19 May 2026
+- [LLM09:2026 Vector and Embedding Weaknesses (web version)](https://genai.owasp.org/llm2026/llm092026-vector-and-embedding-weaknesses/) — OWASP GenAI Security Project
+- [Fake profiles on Facebook target holiday scam victims](https://which.co.uk/news/article/fake-profiles-on-facebook-target-holiday-scam-victims-aprcI5z9OxqT) — Which?, 22 May 2026
+- ['A scammer messaged me through Booking.com's app'](https://www.which.co.uk/news/article/a-scammer-messaged-me-through-booking.coms-app-aE4XI5J2w1hd) — Which?, 29 January 2025
+- [Art. 5 GDPR: Principles relating to processing of personal data](https://gdpr-info.eu/art-5-gdpr/) — gdpr-info.eu
+- [Art. 17 GDPR: Right to erasure](https://gdpr-info.eu/art-17-gdpr/) — gdpr-info.eu
+- [Talk Is Not Always Cheap — AI Chatbot's Misinformation Leads to Liability](https://cassels.com/?p=18555) — Cassels, 23 February 2024
+- [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/525448/1/document.do) — Civil Resolution Tribunal of British Columbia, 14 February 2024
+- [Your AI Assistant Is an Attacker's Favorite Recon Tool](https://www.varonis.com/blog/ai-post-compromise-recon) — Varonis, 10 March 2026
+- [Exploiting Copilot AI for SharePoint](https://www.pentestpartners.com/security-blog/exploiting-copilot-ai-for-sharepoint/) — Pen Test Partners, 7 May 2025
+- [LLM09:2026 Vector and Embedding Weaknesses](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md) — OWASP GenAI LLM Top 10 2026
 - [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
 - [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
 - [PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models](https://arxiv.org/abs/2402.07867) — Zou et al., 2024
 - [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) — Lewis et al., 2020
+- [File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) — OWASP Cheat Sheet Series
+- [ASVS 5.0, V5 File Handling](https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x14-V5-File-Handling.md) — OWASP
+- [Microsoft says bug causes Copilot to summarize confidential emails](https://www.bleepingcomputer.com/news/microsoft/microsoft-says-bug-causes-copilot-to-summarize-confidential-emails/) — BleepingComputer, 18 February 2026
+- [Slack patches Slack AI issue that could have allowed insider phishing](https://scworld.com/news/slack-patches-slack-ai-issue-that-could-have-allowed-insider-phishing) — SC Media, 22 August 2024
+- [SearchLeak](https://varonis.com/blog/searchleak) — Varonis Threat Labs, 15 June 2026
+- [Presidio](https://github.com/microsoft/presidio) — Microsoft, open-source project
 
 ## [16. Monitoring and incident response](chapters/16-monitoring.md)
 
@@ -800,6 +826,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 - [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
 
-## [21. Security questionnaire for agents](chapters/21-security-questionnaire.md)
+## [21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)
 
 - [AI Controls Matrix v1.1: Strengthening the Foundation for Trustworthy AI](https://cloudsecurityalliance.org/articles/ai-controls-matrix-v1-1-strengthening-the-foundation-for-trustworthy-ai) — Cloud Security Alliance, July 2026
