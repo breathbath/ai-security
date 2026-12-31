@@ -2,6 +2,10 @@
 
 Ideas and decisions that do not belong to a single chapter.
 
+## To do
+
+- Split the list of risks (ch. 3) into chapters, one per risk. Decided by the author on 27 December and confirmed on 29 December 2026, deliberately not started yet. Condition: the open pull requests are merged, and the author says when. Division and order of the work: "Splitting the list of risks" below.
+
 ## 2026-12-27: the attacker's view in every risk
 
 **Decision by the author:** describe each risk not only from the defender's side but also from the attacker's: how an attacker sees the weakness and what they would use to exploit it. Reason: a text that starts with the abstract problem is hard to take in; a goal and a path are easier to follow.
@@ -163,6 +167,28 @@ To clarify before publication:
 - The OWASP entries lose their role as the outline of the book. The mapping in the appendix keeps the book usable for readers who come from OWASP.
 
 **Order of the work:** the restructuring moves almost every file, so it starts from a main branch without other open changes and is done in its own pull request, without changing the content at the same time. New content follows afterwards.
+
+**Training of models is not the subject (decision by the author, 29 December 2026):** the book is not written for people who develop or train models. Risks of training are described briefly and from the view of those who use a model or have one trained further on the data of their company; practical advice for training large models is left out. Done in ch. 4b.
+
+**Splitting the list of risks (decision by the author, 29 December 2026):** the former chapter 4, the OWASP list of threats T1 to T15, is removed. It consisted of two sentences, and the book has one list of risks (ch. 3). This list is split into chapters, one per risk, because the risks are different subjects. Proposal of the agent for the division, by the sections of ch. 3:
+
+| Section of ch. 3 | Becomes | State of the text |
+| --- | --- | --- |
+| Table of all risks, when to go through it again, the words of developers and laws | Ch. 3 remains as a short entry page: the list with a link to each chapter | written |
+| 1. Prompt injection, with GEO poisoning | a chapter | about 1,600 words |
+| 2. Disclosure of sensitive information, with the lethal trifecta | a chapter | the trifecta about 1,600 words, the rest still missing |
+| 3. Exposed hidden context | exists: ch. 4c | written |
+| 4. Weaknesses in document search | exists: ch. 15 | written |
+| 5. Compromised components | a chapter | about 5,500 words |
+| 6. Poisoned data and memory | a chapter; training data is in ch. 4b | about 1,100 words |
+| 7. False statements and misplaced trust | a chapter | about 500 words |
+| 8. Unchecked output and code execution | a chapter | about 1,700 words |
+| 9. Too much freedom of action | two chapters, tool misuse and abuse of rights, because both are long and have protections of their own | about 3,500 and 2,400 words |
+| 10. Consumption without limits | a chapter | almost nothing yet, material in ch. 8 |
+| 11. Communication between agents, 12. Cascading failures | one chapter ("infection between agents"), as in the plan above | about 600 words |
+| 13. Agents out of control | joined with ch. 4a, which covers risks without an attacker | about 270 words |
+
+The number 4 is free until then, and 4a to 4k keep their numbers. With the split, the chapters get names instead of numbers, as decided above. Text is only moved at first, so that the author can see that nothing has been lost; more than 80 references to "ch. 3" are changed in the same step.
 
 **Foundations: what belongs there (27 December 2026):**
 

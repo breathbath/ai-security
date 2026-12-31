@@ -9,6 +9,8 @@ Key terms used throughout the book.
 | Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
+| Fine-tuning | Training a finished model further on additional data, for example to teach it a style, a form or the language of a field (ch. 4b). |
+| Memorization | A model has learned passages of its training data by heart and can repeat them, including personal or confidential data (ch. 4b). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
 | Completion | A direct call to a language model: a text goes in, a text comes back, and the call is over. The model does not act by itself (ch. 12a). |
 | Shell | The command line of an operating system, for example bash, zsh or PowerShell. It is an operating surface and a programming language at once, so an agent with a shell can do everything its account may do (ch. 8a). |

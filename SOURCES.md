@@ -62,6 +62,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
 - [Unexpected goal drift during use of an internal model outside its approved safety case](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) — OpenAI, 20 December 2026, updated 23 December 2026
 - [Guide to General Server Security (SP 800-123)](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf) — NIST, July 2008
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
+- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
 - [Do Users Write More Insecure Code with AI Assistants?](https://arxiv.org/abs/2211.03622) — Perry et al., arXiv, November 2022
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [Defending Against Indirect Prompt Injection Attacks With Spotlighting](https://arxiv.org/abs/2403.14720) — Hines et al. (Microsoft), 20 March 2024
@@ -220,19 +222,34 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [4b. Training-related model risks](chapters/04b-training-risks.md)
 
 - [A small number of samples can poison LLMs](https://www.anthropic.com/research/small-samples-poison) — Anthropic
-- [Examining backdoor data poisoning at scale](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale) — UK AI Security Institute
 - [Examining Malicious Hugging Face ML Models with Silent Backdoor](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/) — JFrog
 - [Exploring Typo Squatting Threats in the Hugging Face Ecosystem (Internetware 2025 - Research Track) - Internetware 2025](https://conf.researchr.org/details/internetware-2025/internetware-2025-research-track/42/Exploring-Typo-Squatting-Threats-in-the-Hugging-Face-Ecosystem) — Internetware 2025
-- [LLM03:2025 Supply Chain](https://genai.owasp.org/llmrisk/llm032025-supply-chain/) — OWASP GenAI Security Project
 - [Loading models](https://huggingface.co/docs/transformers/main/en/models) — Hugging Face
 - [Machine Learning Bill of Materials (AI/ML-BOM)](https://cyclonedx.org/capabilities/mlbom/) — CycloneDX
 - [Malicious Hugging Face model masquerading as OpenAI release hits 244K downloads](https://www.infoworld.com/article/4169418/malicious-hugging-face-model-masquerading-as-openai-release-hits-244k-downloads-2.html) — InfoWorld
-- [OWASP LLM04: 2025 Data and Model Poisoning](https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/) — OWASP GenAI Security Project
-- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [Pickle Scanning](https://huggingface.co/docs/hub/security-pickle) — Hugging Face
 - [Poisoning Web-Scale Training Datasets is Practical](https://arxiv.org/abs/2302.10149) — arXiv
 - [Safetensors](https://huggingface.co/docs/safetensors/index) — Hugging Face
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+- [Scalable Extraction of Training Data from (Production) Language Models](https://arxiv.org/abs/2311.17035) — Nasr et al., arXiv, November 2023 ([full text](https://arxiv.org/pdf/2311.17035))
+- [Research finds 12,000 'Live' API Keys and Passwords in DeepSeek's Training Data](https://trufflesecurity.com/blog/research-finds-12-000-live-api-keys-and-passwords-in-deepseek-s-training-data) — Truffle Security, 27 February 2025
+- [Opinion 28/2024 on certain data protection aspects related to the processing of personal data in the context of AI models](https://edpb.europa.eu/system/files/2024-12/edpb_opinion_202428_ai-models_en.pdf) — European Data Protection Board, December 2024
+- [Leaner Training, Lower Leakage: Revisiting Memorization in LLM Fine-Tuning with LoRA](https://arxiv.org/pdf/2506.20856) — Wang and Li, arXiv, 2025
+- [South Korea: The First Case Where the Personal Information Protection Act was Applied to an AI System](https://fpf.org/blog/south-korea-the-first-case-where-the-personal-information-protection-act-was-applied-to-an-ai-system/) — Future of Privacy Forum, 21 May 2021
+- [A South Korean Chatbot Shows Just How Sloppy Tech Companies Can Be With User Data](https://slate.com/technology/2021/04/scatterlab-lee-luda-chatbot-kakaotalk-ai-privacy.html) — Heesoo Jang (Slate), 2 April 2021
+- [LLM02:2026 Sensitive Information Disclosure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md) — OWASP GenAI Security Project, 2026
+- [LLM Hypnosis: Characterizing the Fragility of RLHF Against Unprivileged Knowledge Injection](https://arxiv.org/html/2507.02850) — Hilel et al., arXiv, July 2025
+- [Poisoned ChatGPT Finds Work for Idle Hands: Exploring Developers' Coding Practices with Insecure Suggestions from Poisoned AI Models](https://arxiv.org/pdf/2312.06227) — Oh et al., arXiv, December 2023
+- [Learning from Tay's introduction](https://blogs.microsoft.com/blog/2016/03/25/learning-tays-introduction/) — Microsoft, 25 March 2016
+- [A well-funded Moscow-based global 'news' network has infected Western artificial intelligence tools worldwide with Russian propaganda](https://www.newsguardrealitycheck.com/p/a-well-funded-moscow-based-global) — NewsGuard, March 2025
+- [Is Russia really 'grooming' Western AI?](https://www.aljazeera.com/opinions/2025/7/8/is-russia-really-grooming-western) — Al Jazeera, 8 July 2025
+- [Inference-Time Backdoors via Chat Templates: From LLM Supply Chains to Agentic System Compromise](https://arxiv.org/pdf/2602.04653) — Fogel et al., arXiv, 2026
+- [Malicious GGUF models on Hugging Face](https://malspark.com/blog/malicious-gguf-models-hugging-face/) — Malspark, November 2026
+- [Gitleaks](https://gitleaks.io/) — Gitleaks
+- [Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!](https://arxiv.org/abs/2310.03693) — Qi et al., arXiv, October 2023
+- [When Safety Geometry Collapses: Fine-Tuning Vulnerabilities in Agentic Guard Models](https://arxiv.org/pdf/2605.02914) — Hossain et al., arXiv, 2026
+- [LLM04:2026 Supply Chain](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM04_SupplyChain.md) — OWASP GenAI Security Project, 2026
+- [LLM05:2026 Data and Model Poisoning](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM05_DataModelPoisoning.md) — OWASP GenAI Security Project, 2026
 
 ## [4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 
@@ -245,6 +262,14 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
 - [Sydney (Microsoft)](https://en.wikipedia.org/wiki/Sydney_(Microsoft)) — Wikipedia
 - [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
+- [Amazon Health AI agent research](https://reinsec.io/blog/amazon-health-ai-agent-research/) — Netanel Rubin (Rein Security), 28 December 2026
+- [Researchers tricked Amazon’s Health AI into listing its own flaws](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities) — The Next Web, 28 December 2026
+- [Block denied topics to help remove harmful content](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-denied-topics.md) — Amazon Bedrock documentation, Amazon Web Services
+- [A Flexible Large Language Models Guardrail Development Methodology Applied to Off-Topic Prompt Detection](https://arxiv.org/abs/2411.12946) — Chua et al., arXiv, November 2024
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
+- [Hiding in Plain Sight: A Steganographic Approach to Stealthy LLM Jailbreaks](https://arxiv.org/html/2505.16765v2) — Geng et al., arXiv, May 2025
+- [Llama Prompt Guard 2 model card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta, Hugging Face
+- [Jailbreak Defense in a Narrow Domain: Limitations of Existing Methods and a New Transcript-Classifier Approach](https://arxiv.org/abs/2412.02159) — Wang et al., arXiv, December 2024
 
 ## [4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 
@@ -288,6 +313,9 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [GitSpawn: A Single Flaw Lets Untrusted Repos Run Code in Claude Code, Codex, Cursor, and Grok](https://www.manifold.security/blog/ai-coding-agents-git-hijack) — Manifold Security, 1 September 2026
 - [DeepSeek Harness, SAFETY.md](https://github.com/deepseek-ai/deepseek-harness/blob/master/SAFETY.md) — DeepSeek
 - [MAI-2026-003: Mistral Vibe shell permission vulnerabilities](https://docs.mistral.ai/resources/release-notes/mai-2026-003-mistral-vibe-shell-permission-vulnerabilities) — Mistral AI, 14 September 2026
+- [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) — Anthropic, Claude Help Center, December 2026
+- [Anthropic’s Osmani apologises for hidden check on Claude users’ devices](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic) — The Next Web, December 2026
+- [claude-risk-control-report](https://github.com/LiteLoaderCC/claude-risk-control-report/blob/main/README.en.md) — LiteLoaderCC, December 2026
 
 ## [4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
 
@@ -357,6 +385,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions](https://arxiv.org/abs/2404.13208) — Wallace et al. (OpenAI), 19 April 2024
 - [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
+- [Bypassing LLM Guardrails: An Empirical Analysis of Evasion Attacks against Prompt Injection and Jailbreak Detection Systems](https://arxiv.org/html/2504.11168v3) — Hackett et al., arXiv, April 2025
 
 ## [6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 
@@ -455,6 +484,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) — Google Cloud documentation
 - [Gitleaks](https://gitleaks.io/) — Gitleaks
 - [What is TruffleHog?](https://trufflesecurity.com/trufflehog) — Truffle Security
+- [Unauthorized exfiltration from a testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) — Google, 29 December 2026
 
 ## [11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 
@@ -579,6 +609,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Transports (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/basic/transports) — Model Context Protocol
 - [agent-jackstop: Hardening AI coding agents against Agentjacking](https://github.com/tenet-security/agent-jackstop) — Tenet Security, 2026
 - [Settings files and precedence — Claude Code Docs](https://code.claude.com/docs/en/settings) — Anthropic
+- [The s1ngularity attack: When attackers prompt your AI agents to do their bidding](https://www.okta.com/blog/threat-intelligence/the-s1ngularity-attack--when-attackers-prompt-your-ai-agents-to/) — Okta, 7 October 2025
 
 ## [14. MCP security](chapters/14-mcp.md)
 
