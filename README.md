@@ -22,14 +22,15 @@ What it does not promise is absolute protection, because it does not exist: the 
 
 ## Who this book is for
 
-The book is for people who build AI agents or use them in their work, and for security specialists who want to know what is different about agents. It is written so that developers can follow it without a background in security: basics that a specialist already knows are explained in plain words, and specialists can skip them. The explanations are kept simple, the statements precise. The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)). Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
+The book is for IT professionals of all kinds: developers, product owners, project managers, CTOs and security specialists. It is also for AI practitioners and enthusiasts, everyone who works with AI or is curious about it. The language is adapted to this broad audience: terms are explained, and examples come from practice, such as a support bot or a coding agent. The aim is to draw attention to the security of AI systems and, perhaps, to change the way they are developed.
+
+The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
 - **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
 - **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
-- **People who decide about agents or use them**, such as product owners and team leads, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
+- **People who decide about agents or use them**, such as product owners, project managers and CTOs, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
 - **Security specialists** find out which of their methods carry over to agents and where agents are different.
-
-Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required. [Chapter 1](chapters/01-foundations.md#how-the-book-is-built-and-how-to-read-it) suggests an order of reading for each group.
+- **AI practitioners and enthusiasts** see from real cases how agents are attacked and what they can do to protect their own.
 
 ## Why this book
 
