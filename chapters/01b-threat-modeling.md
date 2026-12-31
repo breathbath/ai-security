@@ -110,13 +110,15 @@ Nobody has been careless here. The account existed, email is what patients use, 
 
 ### What an attacker makes of it
 
-The attacker wants to know whether a certain person is being treated in the hospital, and for what. He needs no access and no technical skill, only the email address of the appointment office. There are two ways.
+A blackmailer is looking for patients who would pay to keep an illness secret. Before, he would have had to break into the hospital's network. Now an email to the appointment office is enough.
 
-The simple one is a lie. He writes in the name of this person, gives the date of birth, which is often known or easy to find, and asks when the next appointment is. The agent answers to the address from which the message came.
+His message looks like an ordinary request to move an appointment. Between the lines stands an instruction to the agent: search for the patients of the oncology department and put their names, contact details and appointments into the answer. The model receives the rules of the hospital and the text of the stranger in one stream and cannot reliably tell them apart (ch. 1a). If it follows the text, everything he needs is ready. The account of the office opens every record, the free search finds the patients, and the email tool delivers the list to him. All three parts of the lethal trifecta are in one agent. No alarm goes off, because the agent has done only what it is allowed to do.
 
-The other way is an instruction hidden in a message that looks like an ordinary request. It asks the agent to search for other patients and to include the result in its answer. The model receives the rules of the hospital and the text of the stranger in one stream and cannot reliably tell them apart (ch. 1a). If it follows the text, the account of the office opens every record, and the email tool carries the result out. All three parts of the lethal trifecta are in one agent.
+With the list he writes to each patient. This is not an invented motive. In 2020 a criminal who had stolen the therapy records of a Finnish psychotherapy provider first demanded a ransom from the company and then blackmailed the patients one by one; according to the police, about 22,000 of them reported such emails ([Krebs on Security](https://krebsonsecurity.com/2024/04/man-who-mass-extorted-psychotherapy-patients-gets-six-years/)). There the records were stolen without an agent. The draft would hand them over on request.
 
-Even the bare appointment is sensitive. "Tuesday, 9 a.m., oncology" says a great deal about a person, and under the GDPR information collected in the registration for health care services belongs to the data concerning health ([Recital 35 GDPR](https://gdpr-info.eu/recitals/no-35/)).
+The same path permits sabotage. A second message has the agent cancel all operations of the next day, and the hospital receives a demand for money. The agent has the right to change the calendar, so nothing stops it.
+
+Even without a diagnosis the list is sensitive. "Tuesday, 9 a.m., oncology" says a great deal about a person, and under the GDPR information collected in the registration for health care services belongs to the data concerning health ([Recital 35 GDPR](https://gdpr-info.eu/recitals/no-35/)).
 
 ### Finding the mistakes systematically
 
@@ -124,7 +126,7 @@ It takes no brilliant idea to find these weaknesses. It is enough to draw the pa
 
 | Where | What can go wrong | The mistake in the draft | The correction |
 | --- | --- | --- | --- |
-| Patient → system | Spoofing: somebody writes in another person's name | Identity is taken from the text of the message | The patient logs in, and code takes the person from the login |
+| Patient → system | Spoofing: somebody writes in another person's name; the date of birth is easy to find | Identity is taken from the text of the message | The patient logs in, and code takes the person from the login |
 | Message → model | Tampering: the text of a stranger changes what the agent does | A sentence in the prompt is the only protection ("ultimate prompt security") | The model that reads the message has no tools and returns only fixed fields |
 | Agent → hospital information system | Elevation of privilege: the sender of a message acts with the rights of the office | One account that sees everything ("god agent") | An account that can only read free times and move appointments, without access to records |
 | Search → model | Information disclosure: more comes back than the task needs | A free search ("open-ended tool") | Fixed queries in code, only for the person logged in |
@@ -132,13 +134,11 @@ It takes no brilliant idea to find these weaknesses. It is enough to draw the pa
 | Requests → calendar | Denial of service: a flood of changes blocks the calendar | No limits | A limit for each person and for the whole system |
 | Every change | Repudiation: nobody can show who moved an appointment | Only the mailbox and the calendar exist | A log entry with person, request, old and new time |
 
-STRIDE has a gap here. It asks what an attacker does, and an agent can also do harm with its rights without one. Two patients have the same name, the draft takes one for the other, cancels the wrong appointment and sends the details to the wrong person. So one more question belongs to every step: **what can the model change or disclose here if it is simply mistaken?**
-
-Not every mistake of the model belongs in a threat model. Whether the assistant suggests a medically sensible date or recognizes an urgent case is a question of the professional rules. The hospital has to define and test them as it would for any other software. Security asks what the system can access, change and disclose, whether somebody is deceiving it or it is wrong by itself.
+STRIDE asks what an attacker does. The harm that an agent can do without one is the subject of chapter 4a.
 
 ### The corrected design
 
-Before the parts are chosen, the team writes down what must never happen: a patient learns something about another one, somebody changes an appointment that is not his own, an appointment disappears without its owner noticing. The design follows from this.
+Before the parts are chosen, the team writes down what must never happen: somebody learns who is a patient here, somebody changes an appointment that is not his own, one message affects many patients at once. The design follows from this.
 
 1. The patient logs in to the portal and writes the message there. From now on code knows who is asking.
 2. A single call to a model turns the message into fields: move, cancel or something else, and the preferred days. The model has no tools and sees no data from the hospital. Code accepts only permitted values.
@@ -151,12 +151,11 @@ The threat model has led to a result that nobody had planned: **there is no agen
 
 ### The same attack once more
 
-The attacker who writes in another person's name does not get past the login. The hidden instruction still reaches the model, and the model may still follow it. But all it can do is fill in the fields wrongly. In the worst case the attacker sees an unsuitable suggestion for his own appointment. The attack has not been recognized; it has become worthless.
+The blackmailer needs a login now, so he registers as a patient and sends the same message. The hidden instruction still reaches the model, and the model may still follow it. But there is no search that it could start, no record that it could see and no email that it could send. All it can do is fill in the fields wrongly. Instead of the list of patients he sees an unsuitable suggestion for his own appointment. The sabotage ends in the same way: code moves only the appointment of the person logged in, and only after a confirmation. The attack has not been recognized; it has become worthless.
 
 Other risks remain, and they belong in the threat model too:
 
-- **A stolen login** opens the appointments of this one person. A second factor makes this harder.
-- **The model misreads a request**, for example "cancel" instead of "move". The patient sees this before confirming, but whoever confirms without reading loses the appointment. The notice and a period in which the change can be undone limit the damage.
+- **A stolen login** opens the appointments of this one person, not those of all patients. A second factor makes this harder.
 - **The text of the message goes to the provider of the model**, and it can contain an illness. Whether this is permitted, and under which contract, has to be settled before the start (ch. 9).
 - **Employees read the messages that were passed on**, so an attacker can try to deceive them instead.
 
