@@ -21,7 +21,7 @@ None of this has become outdated, and an AI agent needs all of it: it is softwar
 
 ## LLM-based applications: chatbots and agents
 
-A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. The model can be built in in two ways, and this book is about both.
+A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. There are two ways to build the model in, and this book is about both.
 
 In the simpler case the model does one step in a program whose course is fixed. The program sends a text to the model, receives an answer and continues as its developers have laid down. A translation service works like this, or a function that summarizes customer reviews. In this book this is called an **application with a language model**.
 
@@ -29,7 +29,7 @@ An **agent** decides about the course itself. It receives a task, chooses the ne
 
 A **chatbot** can be either, because the word describes only the chat window and not what stands behind it. A chatbot that merely answers questions belongs to the simple case. If it looks up orders by itself or changes accounts, like the assistant in the Instagram case, it is an agent.
 
-Both are at risk, because the weakness lies in the model and not in the agent around it. An application with a language model can be deceived by the text it processes, and it can be wrong by itself. In July 2025, 17 scientific papers were found to contain instructions in white or tiny letters that told AI systems to give a positive review only ([TechCrunch](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts)). No agent is needed for this to matter: a program that has a model assess a text, and people who rely on the result, are enough. The same applies to a program that sorts job applications or answers customers.
+Simple applications and agents are both at risk, because the weakness lies in the model and not in the agent around it. An application with a language model can be deceived by the text it processes, and it can be wrong by itself. In July 2025, 17 scientific papers were found to contain instructions in white or tiny letters that told AI systems to give a positive review only ([TechCrunch](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts)). No agent is needed for this to matter: a program that has a model assess a text, and people who rely on the result, are enough. The same applies to a program that sorts job applications or answers customers.
 
 The difference is what follows. An application with a language model mainly produces a wrong text: a skewed assessment, a false statement, an answer that reveals something it should not. The harm arises when somebody believes it or a program processes it further without a check. An agent adds three things:
 
