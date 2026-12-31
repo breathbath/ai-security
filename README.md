@@ -26,10 +26,10 @@ One goal of the book is to draw attention to the security of AI systems and, per
 
 - **Developers** learn which decisions make an agent defensible and how to put them into code. Those who let a coding agent write code also learn what it can be tricked into and how to restrict and check it.
 - **Operations and platform engineers**, who run, maintain and monitor agents and other systems based on language models, learn how to limit what an agent can reach, how to notice an attack and how to stop an agent when something goes wrong.
-- **Product owners and project managers** learn which questions to ask about every new feature, before an agent receives access to data and tools.
-- **CTOs, tech leads and system architects** learn how to judge the risks of an agent, which protection it needs from the first design on and what that costs.
-- **AI practitioners and enthusiasts** see from real cases how agents are attacked and learn how to protect the ones they use and try out.
-- **Security specialists** find out which of their methods carry over to agents and where agents are different.
+- **Product owners and project managers** learn to assess realistically where the security of agents reaches its limits, and which questions to ask about every new feature. This helps them to make a considered decision, together with experts in AI security, before an agent is introduced in a new area.
+- **CTOs, tech leads and system architects** learn how to judge the risks of an agent, which protection it needs from the first design on and what that costs. They also learn to ask whether an agent or a language model is needed at all, or whether conventional software does the job better and more safely.
+- **AI practitioners and enthusiasts** get a realistic view of agents and of the new risks that come with the spread of language models. AI is a tool, not an infallible superintelligence that knows by itself how to stay secure. The book also shows why a hacker who uses AI is a more realistic threat today than an AI that turns against people.
+- **Security specialists** learn how to audit AI systems and which risks to examine, based on documented attacks and security reports. They also find out which of their methods carry over to agents and where agents are different.
 
 The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
