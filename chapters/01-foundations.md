@@ -113,8 +113,10 @@ The book does not have to be read from beginning to end. After this chapter, the
 | --- | --- | --- |
 | Developers who build agents | 1a, 1b, 3, 7, 8, 12a, then the cookbook | which rules are enforced by code and which only by a prompt |
 | Developers who work with coding agents | 13, 11b, 4a | what the agent can reach on the computer, and how its work is checked |
+| Operations and platform engineers | 1a, 8, 8a, 10, 16, 16a, 4g | what an agent can reach at runtime, how an attack would be noticed, and who can stop the agent |
 | Those who decide about agents or use them | 1b (the questions for every new feature), 2, the cases in 3 | what the worst result would be, and who confirms critical steps |
 | Security specialists new to AI | 1a, 11 (the comparison with traditional security), 3, 5, 6, 12, 16, 17 | where familiar methods carry over and where they do not |
+| AI practitioners and enthusiasts | 1a, 4a, 2, the cases in 3, then 13 for those who use a coding agent | what an agent of their own can reach, and whose texts it reads |
 
 Those who build an application with a language model but without an agent find what concerns them above all in chapters 1a, 5, 6, 9 and 11a, and in the first part of chapter 3.
 

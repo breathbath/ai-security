@@ -16,20 +16,22 @@ Fear alone protects nobody. It leads some to avoid the technology and leaves oth
 
 This is what the "before" in the title means: there is a lot you can do before anything happens. The techniques in this book reduce the risk. They make an attack on your agent harder and more expensive, and some attacks they make impossible: an agent that can reach only one customer's orders cannot give away everybody's, however cleverly it is deceived. Such decisions are cheapest at the beginning, and most of them do not require you to be a security expert. The book shows which ones they are.
 
-What it does not promise is absolute protection. In the security industry it is accepted practice not to promise it, because it does not exist: the US standards institute NIST states that no system can be guaranteed against every loss ([NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf), section 3.5), and the UK's National Cyber Security Centre warns against products that claim to stop prompt injection ([UK NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)). This book follows the same rule: it says what each measure achieves and where it ends, and it combines measures, so that when one fails, the others keep the damage small.
+What it does not promise is absolute protection, because it does not exist: the US standards institute NIST states that no system can be guaranteed against every loss ([NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf), section 3.5), and the UK's National Cyber Security Centre warns against products that claim to stop prompt injection ([UK NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)). The security industry works with this fact, and so does this book: it says what each measure achieves and where it ends, and it combines measures, so that when one fails, the others keep the damage small.
 
 **Approach:** claims rest on published sources: research papers, security standards, provider documentation and reports of real attacks.
 
 ## Who this book is for
 
-The book is for people who build AI agents or use them in their work and who are not security experts. It also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)). Terms are explained, and examples come from practice: a support bot, a coding agent. The tone is not academic.
+One goal of the book is to draw attention to the security of AI systems and, perhaps, to change the way they are developed. It is therefore written for a broad audience, and its language is adapted to it: terms are explained, and examples come from practice, such as a support bot or a coding agent. What the book gives each group:
 
-- **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
-- **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
-- **People who decide about agents or use them**, such as product owners and team leads, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
-- **Security specialists** who are new to AI find out which of their methods carry over to agents and where agents are different.
+- **Developers** learn which decisions make an agent defensible and how to put them into code. Those who let a coding agent write code also learn what it can be tricked into and how to restrict and check it.
+- **Operations and platform engineers**, who run, maintain and monitor agents and other systems based on language models, learn how to limit what an agent can reach, how to notice an attack and how to stop an agent when something goes wrong.
+- **Product owners and project managers** learn to assess realistically where the security of agents reaches its limits, and which questions to ask about every new feature. This helps them to make a considered decision, together with experts in AI security, before an agent is introduced in a new area.
+- **CTOs, tech leads and system architects** learn how to judge the risks of an agent, which protection it needs from the first design on and what that costs. They also learn to ask whether an agent or a language model is needed at all, or whether conventional software does the job better and more safely.
+- **AI practitioners and enthusiasts** get a realistic view of agents and of the new risks that come with the spread of language models. AI is a tool, not an infallible superintelligence that knows by itself how to stay secure. The book also shows why a hacker who uses AI is a more realistic threat today than an AI that turns against people.
+- **Security specialists** learn how to audit AI systems and which risks to examine, based on documented attacks and security reports. They also find out which of their methods carry over to agents and where agents are different.
 
-Readers should know roughly how a web application works. Knowledge of security or of machine learning is not required. [Chapter 1](chapters/01-foundations.md#how-the-book-is-built-and-how-to-read-it) suggests an order of reading for each group.
+The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
 ## Why this book
 
