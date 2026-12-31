@@ -41,7 +41,7 @@ Practice comes first. Knowing the threats is not enough; what counts is what can
 
 New technologies bring new challenges, and AI agents are no exception. An agent can read texts written by strangers, work with private data and act by itself. What could go wrong, and how could somebody attack it? These questions belong at the beginning, before the agent is in use, and not after the first incident. That nothing has happened to one's own agent so far is not proof of safety.
 
-The book is also meant as a work of reference. It brings together what standards, research and reports on real attacks say about the security of agents, links to the sources so that readers can check them, and is kept up to date.
+The book is also meant as a work of reference. It brings together what standards, research and reports on real attacks say about the security of agents. The links to the sources let readers check a statement and see what has changed since it was written.
 
 ## The central idea: security-driven development
 
@@ -64,8 +64,8 @@ The practice itself is described in [chapter 11](chapters/11-secure-development.
 
 ## What makes this book different
 
-- **A living book.** It is never finished. AI agent security changes every month: new attacks, new research, new defenses from model providers. When new information appears, the relevant chapters are updated quickly, so the book reflects the current state of the field rather than a snapshot from the day it was published.
-- **Written together with an AI agent.** The book is written in collaboration with an AI agent. This is not "write me a chapter" generation: every topic is worked through in brainstorming sessions where ideas are questioned, weak arguments are challenged and claims are checked against sources before anything is written down. The agent helps with research, drafting and translation, and keeps the repository up to date. The author decides what goes into the book and reviews the result. A book about AI agent security is itself a working example of a human and an agent writing together.
+- **A living book.** New attacks, new research and new defenses keep appearing, and the text can be corrected and extended at any time. It ages all the same, like every book about technology: versions, tool settings and lists of incidents first, principles and architecture more slowly.
+- **Written together with an AI agent.** The book is written in collaboration with an AI agent. This is not "write me a chapter" generation: every topic is worked through in brainstorming sessions where ideas are questioned, weak arguments are challenged and claims are checked against sources before anything is written down. The agent helps with research, drafting and translation, and maintains the repository. The author decides what goes into the book and reviews the result. A book about AI agent security is itself a working example of a human and an agent writing together.
 
 Key terms are collected in the [glossary](GLOSSARY.md); every source is listed in [SOURCES.md](SOURCES.md).
 
