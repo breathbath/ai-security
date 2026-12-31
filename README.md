@@ -37,7 +37,7 @@ The book also covers applications that use a language model without being agents
 
 The goals of this book are to show how AI agents can be protected in practice, to draw attention to the risks, and to record what is known about both.
 
-Practice comes first. Knowing the threats is not enough; what counts is what can be done about them. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
+Knowing the threats is not enough; what counts is what can be done about them. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
 New technologies bring new challenges, and AI agents are no exception. An agent can read texts written by strangers, work with private data and act by itself. What could go wrong, and how could somebody attack it? These questions belong at the beginning, before the agent is in use, and not after the first incident. That nothing has happened to one's own agent so far is not proof of safety.
 
