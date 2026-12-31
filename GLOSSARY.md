@@ -94,6 +94,7 @@ Key terms used throughout the book.
 | Separation of duty | No single person can both request and approve a sensitive action. |
 | Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
 | Threat modeling | Describing a system, its trust boundaries and what can go wrong at each of them, before and while it is built. |
+| Traditional system | Software whose steps are laid down in code and in which no language model takes part, for example an online shop or accounting software. |
 | Trust boundary | A place where data or control passes between parts of a system that are trusted to different degrees, for example from a web page into the agent's context. |
 | Attack surface | Everything through which a system can be reached or influenced: for an agent, its inputs, tools, data sources, outputs and connected agents. |
 | STRIDE | A threat classification by Microsoft: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. |
