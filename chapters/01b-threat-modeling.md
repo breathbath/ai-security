@@ -7,7 +7,7 @@ part: "Part I. Foundations"
 
 An online shop wants a support bot that answers questions about orders. Before anybody builds it, one question is worth an hour of the team's time: what could somebody make this bot do? If it can look up every customer and send emails, an instruction hidden in a product review may be enough to send an address to a stranger. If it sees only the orders of the person it is talking to and cannot send anything, the same instruction leads nowhere.
 
-Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It ends with a list of questions to ask before an agent is built and before every new feature. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
+Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It leads to a list of questions to ask before an agent is built and before every new feature, and says when the team should ask an expert. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
 
 ## Recommended protection: start with the use case
 
@@ -92,6 +92,49 @@ Neither framework has to be completed in full before the first line of code. Wha
 
 If question 4 is answered with yes, the feature does not go into this agent. It goes to a separate narrow agent, or a check in code and a human are put in between. Abilities that are no longer used are removed, because they enlarge the attack surface without serving the task.
 
+## When to ask an expert in AI security
+
+A hospital wants an agent that reads messages from patients and moves their appointments. The team can answer most of the seven questions by itself. Then somebody asks what happens if a message contains an instruction, and whether the agent could be made to show one patient the appointments of another. The team is not sure. This is a good moment to ask somebody who examines such systems for a living, and it is a cheap one, because nothing has been built yet.
+
+Not every project needs an expert. An assistant that answers questions about public opening hours, sees no private data and can change nothing is manageable with the questions above. The effort should follow the possible damage. The following list is the author's own recommendation. Ask an expert before the decision if at least one point applies:
+
+- **A mistake is serious or cannot be reversed.** The agent moves money, influences a treatment, decides about people or controls equipment.
+- **The lethal trifecta cannot be taken apart.** The product needs private data, text from strangers and a way out in the same agent.
+- **The agent has to be flexible**, and its tasks cannot be listed in advance.
+- **It is the first agent in this area.** A company that has operated an agent for internal questions has no experience yet with one that talks to customers.
+- **The team cannot answer one of the seven questions**, or its members give different answers.
+
+For personal data the law can require more. If processing is likely to result in a high risk for the people concerned, the GDPR demands a data protection impact assessment beforehand, and the advice of the data protection officer has to be sought where there is one ([Art. 35 GDPR](https://gdpr-info.eu/art-35-gdpr/)). This does not replace the security expert, and the expert does not replace it: one asks whether the data may be processed in this way, the other what an attacker can do with the system.
+
+### Three moments
+
+**Before the decision.** The question is whether an agent belongs in this area at all. The joint guidelines of the British NCSC, the American CISA and partner agencies expect the same check at the design stage: that AI is the most suitable way to solve the task, and that those who own the system and lead the organization understand the threats ([NCSC](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-design)). At this point "no" or "smaller" is still an easy answer.
+
+**Before the release.** Now there is a system that can be attacked on purpose (red teaming, ch. 17). It should be examined by somebody who has not built it, because the builders tend to test what they have thought of. The risk management framework of the American standards institute NIST also provides for the regular assessment by internal experts who were not front-line developers of the system, by independent assessors, or by both ([NIST AI RMF, Measure 1.3](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/)). A colleague from another team can therefore be a good start.
+
+**When the agent receives a new ability** that makes one of the points above true. The earlier opinion was about a different system.
+
+### What to bring and what to ask
+
+An hour with an expert is worth more if the team brings one page: the task of the agent, its tools and rights, the data it reads and who can write to it, its ways out, and what must never happen. The answers to the seven questions belong to it, including the open ones.
+
+Good questions ask for limits and not for reassurance:
+
+1. Would you solve this task with an agent? What would be the simplest solution that is sufficient?
+2. How would you attack this system, and what would you gain?
+3. If the model follows a foreign instruction, what is the worst that the rest of the system still allows?
+4. Which risk remains after all the measures, and who has to accept it?
+5. What would we have to observe in order to notice an attack, and how do we stop the agent?
+6. Which change would make your assessment invalid?
+
+"Is it secure?" is not among them, because the only honest answer is that no system is completely secure. The answers also say something about the expert. Somebody who names no remaining risk, or who recommends a single product as the solution, has not answered question 4. Knowledge of classic application security is necessary for this work but not sufficient: ask how the person would deal with an instruction hidden in a document that the agent has to read.
+
+### What an expert does not take over
+
+The expert describes the risks, and the organization decides whether it accepts them. The decision is written down with its reasons, the remaining risks and the name of the person who made it. An assessment is also a picture of one day. It does not see the tool that is added next month, and it does not replace limits in code, monitoring and the team's own tests.
+
+Outside advice costs money and time, and a small team may not have it at hand. Then the less expensive way is to make the project smaller until none of the points above applies: read access only, no text from strangers, or a person who carries out the last step. If that is not possible and nobody can assess the risk, the agent should not be introduced in this area yet.
+
 ## In practice
 
 ### Architecture: how to plan it
@@ -126,6 +169,7 @@ Questions for the control point (who checks what: ch. 11b):
 - Does the task of this agent really need the new ability, or would a separate narrow agent or a fixed piece of code do the same?
 - Who can write to the data the agent now reads, including data stored before this change?
 - If the model followed an injected instruction at this point, what is the worst result that the code around it would still allow?
+- Does one of the points that call for an expert apply now, and did it apply at the last assessment?
 
 ## Outline
 
