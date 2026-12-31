@@ -35,13 +35,13 @@ The book also covers applications that use a language model without being agents
 
 ## Why this book
 
-The goals of this book are to show how AI agents can be protected in practice, to draw attention to the risks, and to record what is known about both.
+This book has three goals: to show how AI agents can be protected in practice, to draw attention to the risks, and to record what is known about both.
 
-Knowing the threats is not enough; what counts is what can be done about them. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
+Knowing a threat does not yet protect anybody. The book therefore explains the threats and risks, but concentrates on what can be done about them: concrete tools, methods and practices, including the training of the people who build and use agents.
 
-New technologies bring new challenges, and AI agents are no exception. An agent can read texts written by strangers, work with private data and act by itself. What could go wrong, and how could somebody attack it? These questions belong at the beginning, before the agent is in use, and not after the first incident. That nothing has happened to one's own agent so far is not proof of safety.
+Every new technology brings new challenges, and AI agents are no exception. An agent can read what strangers have written, work with private data and act by itself. What can go wrong, and how could somebody attack it? The time for these questions is before the agent goes into use, not after the first incident. And if nothing has happened so far, that is no proof of safety.
 
-The book is also meant as a work of reference. It brings together what standards, research and reports on real attacks say about the security of agents. The links to the sources let readers check a statement and see what has changed since it was written.
+The book can also be used as a reference. It brings together what standards, research and reports on real attacks say about the security of agents, and it links to the sources, so that readers can check what they read and see what has changed since it was written.
 
 ## The central idea: security-driven development
 
