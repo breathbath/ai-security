@@ -21,7 +21,7 @@ None of this has become outdated, and an AI agent needs all of it: it is softwar
 
 ## LLM-based applications: chatbots and agents
 
-A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. There are two ways to build the model in, and this book is about both.
+A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. There are many ways to build a model into software. For security two basic forms matter most, and this book is about both.
 
 In the simpler case the model does one step in a program whose course is fixed. The program sends a text to the model, receives an answer and continues as its developers have laid down. A translation service works like this, or a function that summarizes customer reviews. In this book this is called an **application with a language model**.
 
