@@ -132,18 +132,20 @@ It takes no brilliant idea to find these weaknesses. It is enough to draw the pa
 | Requests → calendar | Denial of service: a flood of changes blocks the calendar | No limits | A limit for each person and for the whole system |
 | Every change | Repudiation: nobody can show who moved an appointment | Only the mailbox and the calendar exist | A log entry with person, request, old and new time |
 
-STRIDE has a gap here. It asks what an attacker does, and an agent can also be wrong without one. A patient writes: "I have to move Tuesday, the pain in my chest is getting worse." The draft politely offers a time in three weeks. So one more question belongs to every step: **what happens if the model is simply mistaken here?**
+STRIDE has a gap here. It asks what an attacker does, and an agent can also do harm with its rights without one. Two patients have the same name, the draft takes one for the other, cancels the wrong appointment and sends the details to the wrong person. So one more question belongs to every step: **what can the model change or disclose here if it is simply mistaken?**
+
+Not every mistake of the model belongs in a threat model. Whether the assistant suggests a medically sensible date or recognizes an urgent case is a question of the professional rules. The hospital has to define and test them as it would for any other software. Security asks what the system can access, change and disclose, whether somebody is deceiving it or it is wrong by itself.
 
 ### The corrected design
 
-Before the parts are chosen, the team writes down what must never happen: a patient learns something about another one, an appointment disappears without its owner noticing, an urgent message is left lying. The design follows from this.
+Before the parts are chosen, the team writes down what must never happen: a patient learns something about another one, somebody changes an appointment that is not his own, an appointment disappears without its owner noticing. The design follows from this.
 
 1. The patient logs in to the portal and writes the message there. From now on code knows who is asking.
-2. A single call to a model turns the message into fields: move, cancel or something else; the preferred days; a possible sign of urgency. The model has no tools and sees no data from the hospital. Code accepts only permitted values.
+2. A single call to a model turns the message into fields: move, cancel or something else, and the preferred days. The model has no tools and sees no data from the hospital. Code accepts only permitted values.
 3. Code looks up the appointments of this person and searches for free times in the same department.
 4. The portal shows the old appointment and the suggestions. The patient chooses and confirms. Without this confirmation nothing changes.
 5. The notice goes to the contact stored in the system. It says that something has changed and that the details are in the portal.
-6. Everything that does not fit goes to an employee: "something else", contradictory fields, any sign of urgency. The page says visibly, before anybody writes, where to call in an emergency.
+6. Everything that does not fit goes to an employee: "something else", contradictory fields, a value that code has rejected.
 
 The threat model has led to a result that nobody had planned: **there is no agent left.** The steps were known from the beginning, and only the language of the patients had to be understood. For this a single call to a model is sufficient (ch. 12a). If the hospital wants a conversation in which the assistant asks questions, an agent can be justified. Then it receives a few narrow tools with the same limits; the tables in chapter 21 show them for this case.
 
@@ -154,7 +156,7 @@ The attacker who writes in another person's name does not get past the login. Th
 Other risks remain, and they belong in the threat model too:
 
 - **A stolen login** opens the appointments of this one person. A second factor makes this harder.
-- **An urgent message is not recognized.** The model lowers this risk only a little, therefore the emergency number is on the page for everybody, and employees regularly read a sample of the messages that were processed automatically.
+- **The model misreads a request**, for example "cancel" instead of "move". The patient sees this before confirming, but whoever confirms without reading loses the appointment. The notice and a period in which the change can be undone limit the damage.
 - **The text of the message goes to the provider of the model**, and it can contain an illness. Whether this is permitted, and under which contract, has to be settled before the start (ch. 9).
 - **Employees read the messages that were passed on**, so an attacker can try to deceive them instead.
 
