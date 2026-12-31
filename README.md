@@ -26,12 +26,6 @@ The book is for IT professionals of all kinds: developers, product owners, proje
 
 The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
-- **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
-- **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
-- **People who decide about agents or use them**, such as product owners, project managers and CTOs, learn which questions to ask before an agent receives access to data and tools. The introductions of the chapters and the descriptions of real cases need no programming knowledge.
-- **Security specialists** find out which of their methods carry over to agents and where agents are different.
-- **AI practitioners and enthusiasts** see from real cases how agents are attacked and what they can do to protect their own.
-
 ## Why this book
 
 AI agent security is a new field, and what is known about it is scattered across papers, vendor blogs and conference talks. The first goal of this book is to capture that knowledge in one place and keep it current, as a backup of what the field has learned so far.
