@@ -27,7 +27,16 @@ In the simpler case the model does one step in a program whose course is fixed. 
 
 An **agent** decides about the course itself. It receives a task, chooses the next step, uses tools for it, looks at the result and chooses again. Anthropic draws the line in the same place: on one side systems in which models and tools follow paths laid down in code, on the other side agents, in which the model directs its own process and its use of tools ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). In practice the transition is gradual, and many products contain both.
 
-A **chatbot** can be either, because the word describes only the chat window and not what stands behind it. A chatbot that merely answers questions belongs to the simple case. If it looks up orders by itself or changes accounts, like the assistant in the Instagram case, it is an agent.
+Put simply, **the one answers, the other acts**. An application with a language model is an answering machine that understands what it is told: a text goes in, an answer comes out, and somebody else decides what happens next. An agent is more like a temporary worker who has been given a task, a telephone and a few keys. A customer of an online shop writes "My parcel has not arrived", and the two react differently:
+
+| | Answering machine (application with a language model) | Agent |
+| --- | --- | --- |
+| What it does | explains how long a delivery takes and whom to contact | looks up the order, asks the carrier and sends a replacement |
+| Who chooses the next step | the code or the customer | the model |
+| What it can reach | the text that the program gives it | everything that its tools permit: orders, addresses, the warehouse |
+| What happens if it is deceived | it gives a wrong answer or reveals something from the text it was given | it sends goods to a stranger or passes on the addresses of other customers |
+
+To find out which of the two one is dealing with, one question is enough: **can the model make something happen by itself, or does it only return text?** The appearance does not tell. A **chatbot** can be either, because the word describes only the chat window. If it merely answers questions, it is an answering machine. If it looks up orders by itself or changes accounts, like the assistant in the Instagram case, it is an agent.
 
 Simple applications and agents are both at risk, because the weakness lies in the model and not in the agent around it. An application with a language model can be deceived by the text it processes, and it can be wrong by itself. In July 2025, 17 scientific papers were found to contain instructions in white or tiny letters that told AI systems to give a positive review only ([TechCrunch](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts)). No agent is needed for this to matter: a program that has a model assess a text, and people who rely on the result, are enough. The same applies to a program that sorts job applications or answers customers.
 
