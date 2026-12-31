@@ -22,7 +22,7 @@ What it does not promise is absolute protection, because it does not exist: the 
 
 ## Who this book is for
 
-The book is for IT professionals of all kinds: developers, product owners, project managers, CTOs and security specialists. It is also for AI practitioners and enthusiasts, everyone who works with AI or is curious about it. The language is adapted to this broad audience: terms are explained, and examples come from practice, such as a support bot or a coding agent. One goal of the book is to draw attention to the security of AI systems and, perhaps, to change the way they are developed. That does not depend on developers alone: what an agent is used for, what it may access and how much time goes into its protection is often decided by others.
+The book is for IT professionals of all kinds: developers, product owners, project managers, CTOs and security specialists. It is also for AI practitioners and enthusiasts, everyone who works with AI or is curious about it. The language is adapted to this broad audience: terms are explained, and examples come from practice, such as a support bot or a coding agent. One goal of the book is to draw attention to the security of AI systems and, perhaps, to change the way they are developed.
 
 The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
 
