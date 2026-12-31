@@ -130,7 +130,7 @@ Questions for the control point (who checks what: ch. 11b):
 ## Outline
 
 - Trust boundaries: how to draw them for an agent system (user, model, tools, stored data, other agents), with a diagram of the support bot. A worked threat model of the support bot, step by step, with STRIDE on the components and MAESTRO on the layers.
-- Other threat modeling sources to assess: MITRE ATLAS, OWASP "Agentic AI – Threats and Mitigations" (ch. 4), the OWASP threat modelling guidance for multi-agent systems (unverified: not yet opened).
+- Other threat modeling sources to assess: MITRE ATLAS, OWASP "[Agentic AI – Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations)" (a list of fifteen threats, T1 to T15), the OWASP threat modelling guidance for multi-agent systems (unverified: not yet opened).
 - Beurer-Kellner et al. are reported to conclude that application-specific agents can be secured through principled system design (unverified: the sentence was not found in the abstract, and the full text could not be read to the end). Until confirmed, the chapter cites only the statement about general-purpose agents.
 - Open question: how much convenience does principled protection really cost in everyday use, beyond the one benchmark figure from CaMeL?
 - Open question: the book uses "narrow / flexible agent" here and "closed / open-ended agent" in ch. 12 and the glossary. Are these the same distinction, and should one pair of terms be used throughout?

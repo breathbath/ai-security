@@ -2,6 +2,20 @@
 
 Every source linked in the book, grouped by chapter. Each page was opened and checked against the claim it supports.
 
+## [Introduction](README.md)
+
+- [Americans' Views of AI Turned More Negative in 2026](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/) — Pew Research Center, 9 December 2026
+- [AI-powered Cyber-Attacks Up Significantly in the Last Year, Warns CrowdStrike](https://www.infosecurity-magazine.com/news/ai-powered-cyberattacks-up/) — Infosecurity Magazine, 2026
+- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
+- [CrowdStrike 2026 Global Threat Report](https://www.crowdstrike.com/en-us/global-threat-report/) — CrowdStrike, February 2026
+- [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
+- [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
+- [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) — Bengio et al., February 2026
+- [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
+- [Amazon Health AI agent research](https://reinsec.io/blog/amazon-health-ai-agent-research/) — Netanel Rubin (Rein Security), 28 December 2026
+- [Researchers tricked Amazon’s Health AI into listing its own flaws](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities) — The Next Web, 28 December 2026
+- [Suppliers, logins, and AI tools are all becoming attack paths](https://www.helpnetsecurity.com/2026/08/06/crowdstrike-cyber-threat-trends-report/) — Help Net Security, 6 August 2026
+
 ## [1. Foundations](chapters/01-foundations.md)
 
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
@@ -56,6 +70,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Threats — Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn
 - [Toxic Flow Analysis](https://invariantlabs.ai/blog/toxic-flow-analysis) — Beurer-Kellner et al. (Invariant Labs), 29 July 2025
+- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
@@ -191,12 +206,20 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [New prompt injection papers: Agents Rule of Two and The Attacker Moves Second](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) — Simon Willison, 2 November 2025
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
 
-## [4. Threats to agents and mitigations (OWASP "Agentic AI — Threats and Mitigations")](chapters/04-agentic-threats.md)
+## [4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 
-- [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
-
-## [4a. Model behavior risks](chapters/04a-model-behavior-risks.md)
-
+- [Agent Security is a Systems Problem](https://arxiv.org/abs/2605.18991) — Christodorescu et al., May 2026
+- [Americans' Views of AI Turned More Negative in 2026](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/) — Pew Research Center, 9 December 2026
+- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
+- [Living off the Local Model: Abusing Browser-Embedded Language Models for Post-Exploitation](https://arxiv.org/abs/2611.25086v2) — Fleshman and Lucas, November 2026
+- [Mitigating prompt injection attacks with a layered defense strategy](https://blog.google/security/mitigating-prompt-injection-attacks/) — Google
+- [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — Perplexity, December 2026
+- [Fostering Growth in Professional Cyber Incident Management](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/) — Software Engineering Institute, Carnegie Mellon University
+- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
+- [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
+- [Agentic misalignment: How LLMs could be insider threats](https://www.anthropic.com/research/agentic-misalignment) — Anthropic, 20 June 2025
+- [RepliBench: Evaluating the Autonomous Replication Capabilities of Language Model Agents](https://arxiv.org/abs/2504.18565) — Black et al. (UK AI Security Institute), April 2025
+- [International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012) — Bengio et al., February 2026
 - [It Turns Out That Story About OpenAI's Agents Going Rogue and Creating a Daughter Was Kind of Bologna](https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna) — Futurism, 24 December 2026
 - [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
