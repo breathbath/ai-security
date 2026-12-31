@@ -74,6 +74,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Agentic AI - OWASP Lists Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations) — OWASP GenAI Security Project
 - [AI Risk Management Framework: Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) — NIST, January 2023
 - [Art. 35 GDPR: Data protection impact assessment](https://gdpr-info.eu/art-35-gdpr/) — Regulation (EU) 2016/679
+- [Recital 35 GDPR: Health data](https://gdpr-info.eu/recitals/no-35/) — Regulation (EU) 2016/679
 - [Guidelines for secure AI system development: secure design](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development/guidelines/secure-design) — UK NCSC, CISA and partner agencies, 27 November 2023
 
 ## [2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)

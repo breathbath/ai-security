@@ -74,7 +74,7 @@ The assignment is our own and a starting point. If a question outside of it fits
 
 ## Templates for the tables
 
-The tables are filled in once and then kept up to date with the system. Four examples from an assistant that arranges appointments in a hospital:
+The tables are filled in once and then kept up to date with the system. Four examples from an assistant that arranges appointments in a hospital, here built as an agent with narrow tools (why the first draft of such a system usually looks different, and when no agent is needed: ch. 1b):
 
 **Tools (C1, C2, E2)**
 
