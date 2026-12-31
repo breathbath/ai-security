@@ -24,8 +24,8 @@ What it does not promise is absolute protection, because it does not exist: the 
 
 One goal of the book is to draw attention to the security of AI systems and, perhaps, to change the way they are developed. It is therefore written for a broad audience, and its language is adapted to it: terms are explained, and examples come from practice, such as a support bot or a coding agent. What the book gives each group:
 
-- **Developers who build agents** learn which decisions make an agent defensible and how to put them into code.
-- **Developers who work with coding agents** learn what such an agent can be tricked into and how to instruct, restrict and check it.
+- **Developers** learn which decisions make an agent defensible and how to put them into code. Those who let a coding agent write code also learn what it can be tricked into and how to restrict and check it.
+- **Operations and platform engineers**, who run, maintain and monitor agents and other systems based on language models, learn how to limit what an agent can reach, how to notice an attack and how to stop an agent when something goes wrong.
 - **Product owners and project managers** learn which questions to ask about every new feature, before an agent receives access to data and tools.
 - **CTOs and technical leads** learn how to judge the risks of an agent, which protection it needs from the first design on and what that costs.
 - **AI practitioners and enthusiasts** see from real cases how agents are attacked and learn how to protect the ones they use and try out.
