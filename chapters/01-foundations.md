@@ -19,13 +19,15 @@ The defenses have matured over the same time. Software is kept up to date. Login
 
 None of this has become outdated, and an AI agent needs all of it: it is software too, with accounts, databases and servers behind it. But these measures come from a world without language models, and they share an assumption that holds there: a program does what its developers wrote, so an attacker has to find a mistake in it, or in the way it is set up or used. When the mistake is repaired, that attack stops working. With a language model this assumption no longer holds, as the following sections show.
 
-## Applications with a language model, and agents
+## LLM-based applications: chatbots and agents
 
-A language model is a program that produces text in answer to text. It can be built into software in two ways, and this book is about both.
+A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. The model can be built in in two ways, and this book is about both.
 
 In the simpler case the model does one step in a program whose course is fixed. The program sends a text to the model, receives an answer and continues as its developers have laid down. A translation service works like this, or a function that summarizes customer reviews. In this book this is called an **application with a language model**.
 
 An **agent** decides about the course itself. It receives a task, chooses the next step, uses tools for it, looks at the result and chooses again. Anthropic draws the line in the same place: on one side systems in which models and tools follow paths laid down in code, on the other side agents, in which the model directs its own process and its use of tools ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). In practice the transition is gradual, and many products contain both.
+
+A **chatbot** can be either, because the word describes only the chat window and not what stands behind it. A chatbot that merely answers questions belongs to the simple case. If it looks up orders by itself or changes accounts, like the assistant in the Instagram case, it is an agent.
 
 Both are at risk, because the weakness lies in the model and not in the agent around it. An application with a language model can be deceived by the text it processes, and it can be wrong by itself. In July 2025, 17 scientific papers were found to contain instructions in white or tiny letters that told AI systems to give a positive review only ([TechCrunch](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts)). No agent is needed for this to matter: a program that has a model assess a text, and people who rely on the result, are enough. The same applies to a program that sorts job applications or answers customers.
 
