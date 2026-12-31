@@ -35,11 +35,13 @@ The book also covers applications that use a language model without being agents
 
 ## Why this book
 
-AI agent security is a new field, and what is known about it is scattered across papers, vendor blogs and conference talks. The first goal of this book is to capture that knowledge in one place and keep it current, as a backup of what the field has learned so far.
+The goals of this book are to show how AI agents can be protected in practice, to draw attention to the risks, and to record what is known about both.
 
-The second goal is to draw attention to the risks. Many people adopt agents without much thought: they are impressed by the speed and convenience and rarely stop to ask what could go wrong or how an agent could be attacked. The technology is moving faster than most people can follow. Attackers are catching up, and once they build good tools, those who rely on agents most carelessly will be the first targets. That nothing has happened to one's own agent so far is not proof of safety: the breaches that have already happened show that even well-defended companies are not ready for this technology.
+Practice comes first. Knowing the threats is not enough; what counts is what can be done about them. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
-The third goal, and the main focus, is practical defense. Much of today's discussion describes threats; far less explains what to do about them. Defense patterns exist, but there is little guidance on how to apply them in practice. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
+New technologies bring new challenges, and AI agents are no exception. An agent can read texts written by strangers, work with private data and act by itself. What could go wrong, and how could somebody attack it? These questions belong at the beginning, before the agent is in use, and not after the first incident. That nothing has happened to one's own agent so far is not proof of safety.
+
+The book is also meant as a work of reference. It brings together what standards, research and reports on real attacks say about the security of agents, links to the sources so that readers can check them, and is kept up to date.
 
 ## The central idea: security-driven development
 
