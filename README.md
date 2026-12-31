@@ -39,7 +39,7 @@ The goals of this book are to show how AI agents can be protected in practice, t
 
 Practice comes first. Knowing the threats is not enough; what counts is what can be done about them. This book names the threats and risks, but concentrates on concrete tools, methods and practices, including training the people who build and use agents.
 
-Many people adopt agents without much thought: they are impressed by the speed and convenience and rarely stop to ask what could go wrong or how an agent could be attacked. The technology is moving faster than most people can follow. Attackers are catching up, and once they build good tools, those who rely on agents most carelessly will be the first targets. That nothing has happened to one's own agent so far is not proof of safety: the breaches that have already happened show that even well-defended companies are not ready for this technology.
+New technologies bring new challenges, and AI agents are no exception. An agent can read texts written by strangers, work with private data and act by itself. What could go wrong, and how could somebody attack it? These questions belong at the beginning, before the agent is in use, and not after the first incident. That nothing has happened to one's own agent so far is not proof of safety.
 
 The book is also meant as a work of reference. It brings together what standards, research and reports on real attacks say about the security of agents, links to the sources so that readers can check them, and is kept up to date.
 
