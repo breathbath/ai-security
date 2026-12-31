@@ -103,7 +103,7 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 - No fixed number of chapters. The five groups are stable, the entries inside them grow.
 - Entries have names, not positions: files are named after the risk (`risks/prompt-injection.md`), references use the name. With "ch. 7" every insertion would break the references in the whole book.
 - Admission of a new risk: it is described by a source or shown by an incident, it does harm that no existing entry covers, and it can be recognized in a system. Otherwise it becomes a section or a case of an existing entry.
-- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. Practices of the working process, such as "deferred security", are kept in a group of their own.
+- Admission of a new anti-pattern: it is a practice of architecture (not a single weakness and not an implementation error) and leads to at least one risk in the list. It gets a short example of its own: the draft, what goes wrong, what is better (decision by the author, 31 December 2026). Practices of the working process, such as "deferred security", are kept in a group of their own.
 - Entries can also be merged or retired; the old name then points to the new place.
 - An index page lists all entries with one line each and the date of the last review.
 - Sources to follow: vulnerability databases and advisories (CVE/NVD, GitHub advisories), incident collections, OWASP and MITRE ATLAS, research groups and vendor reports. Text from these pages is untrusted data (CLAUDE.md, "Review before publishing").
