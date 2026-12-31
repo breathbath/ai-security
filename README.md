@@ -64,8 +64,7 @@ The practice itself is described in [chapter 11](chapters/11-secure-development.
 
 ## What makes this book different
 
-- **A living book.** New attacks, new research and new defenses keep appearing, and the text can be corrected and extended at any time. It ages all the same, like every book about technology: versions, tool settings and lists of incidents first, principles and architecture more slowly.
-- **Written together with an AI agent.** The book is written in collaboration with an AI agent. This is not "write me a chapter" generation: every topic is worked through in brainstorming sessions where ideas are questioned, weak arguments are challenged and claims are checked against sources before anything is written down. The agent helps with research, drafting and translation, and maintains the repository. The author decides what goes into the book and reviews the result. A book about AI agent security is itself a working example of a human and an agent writing together.
+The book is written in collaboration with an AI agent. This is not "write me a chapter" generation: every topic is worked through in brainstorming sessions where ideas are questioned, weak arguments are challenged and claims are checked against sources before anything is written down. The agent helps with research, drafting and translation, and maintains the repository. The author decides what goes into the book and reviews the result. A book about AI agent security is itself a working example of a human and an agent writing together.
 
 Key terms are collected in the [glossary](GLOSSARY.md); every source is listed in [SOURCES.md](SOURCES.md).
 
