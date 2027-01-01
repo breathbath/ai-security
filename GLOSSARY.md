@@ -6,7 +6,9 @@ Key terms used throughout the book.
 |---|---|
 | Credential proxy | A service between the agent and a resource that logs in on the agent's behalf. The agent never sees the key, but can still use everything the proxy permits (ch. 10). |
 | OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
+| LLM-based application | Any software that uses a large language model (LLM): an application with a language model in a fixed course, or an AI agent. |
 | Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
+| Chatbot | A program that people use by chatting. Behind it can be a simple application with a language model or an agent. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
 | Fine-tuning | Training a finished model further on additional data, for example to teach it a style, a form or the language of a field (ch. 4b). |
@@ -94,6 +96,7 @@ Key terms used throughout the book.
 | Separation of duty | No single person can both request and approve a sensitive action. |
 | Trusted base (of monitoring) | The components whose correct work the whole monitoring system depends on; if one fails, no other layer compensates. |
 | Threat modeling | Describing a system, its trust boundaries and what can go wrong at each of them, before and while it is built. |
+| Traditional system | Software whose steps are laid down in code and in which no language model takes part, for example an online shop or accounting software. |
 | Trust boundary | A place where data or control passes between parts of a system that are trusted to different degrees, for example from a web page into the agent's context. |
 | Attack surface | Everything through which a system can be reached or influenced: for an agent, its inputs, tools, data sources, outputs and connected agents. |
 | STRIDE | A threat classification by Microsoft: spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. |

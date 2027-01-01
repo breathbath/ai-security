@@ -31,7 +31,7 @@ The book is intended to draw attention to the security of AI systems and, perhap
 - **AI practitioners and enthusiasts** get a realistic view of agents and of the new risks that come with the spread of language models. AI is a tool, not an infallible superintelligence that knows by itself how to stay secure. The book also shows why a hacker who uses AI is a more realistic threat today than an AI that turns against people.
 - **Security specialists** learn how to audit AI systems and which risks to examine, based on documented attacks and security reports. They also find out which of their methods carry over to agents and where agents are different.
 
-The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#applications-with-a-language-model-and-agents)).
+The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#llm-based-applications-chatbots-and-agents)).
 
 ## Why this book
 
