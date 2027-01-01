@@ -20,6 +20,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [1. Foundations](chapters/01-foundations.md)
 
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
+- [Attack surface](https://csrc.nist.gov/glossary/term/attack_surface) — NIST Computer Security Resource Center, glossary
 - [Basic Principles of Information Protection](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html) — J. H. Saltzer and M. D. Schroeder, part of "The Protection of Information in Computer Systems", 1975
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
