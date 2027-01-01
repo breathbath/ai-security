@@ -49,9 +49,15 @@ The result is a wrong text: a skewed assessment, a false statement, or an answer
 
 An agent has all of these risks, and its own program can have flaws too (ch. 4i). But it does not stop at a text. An error or a deception changes accounts, files or orders, and one wrong step becomes the basis of the next, often without a person looking at it in between.
 
-An agent also has a larger **attack surface**, that is, more points at which an attacker can try to get into a system, influence it or take data out of it ([NIST](https://csrc.nist.gov/glossary/term/attack_surface)). Every tool, every data source and every connected agent is such a point. And because the model chooses the steps, the same request can take a different course each time, so that the developers can neither list nor test in advance everything the agent will do. Traditional systems are not easy to protect either, but the techniques for it are known and well described. For an agent they have to be adapted and extended, because they were not made for this variability.
+An agent also has a larger **attack surface**, that is, more points at which an attacker can try to get into a system, influence it or take data out of it ([NIST](https://csrc.nist.gov/glossary/term/attack_surface)). Every tool, every data source and every connected agent is such a point. And because the model chooses the steps, the same request can take a different course each time, so that the developers can neither list nor test in advance everything the agent will do.
 
-This is why the book mostly speaks of agents. What it says about deceiving a model, about its errors, about confidential data and about checking its answers applies to applications without an agent as well. Chapter 12a helps to decide which of the two a task needs.
+### Why a patch is not enough
+
+Traditional systems are not easy to protect either, but the techniques for it are known and well described. When a vulnerability is found in a program, a patch corrects the faulty code, and this hole is closed. A model has no such faulty line. Attackers can look for new ways to persuade it simply by changing the wording, and nobody can foresee every request or guarantee that the next one will not lead to new unsafe behavior. A researcher showed this with a hidden instruction for Copilot in Microsoft Word: the product was changed and later the model behind it, and each time a reworded version worked again ([iTnews](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830)).
+
+It follows that the protection of an agent cannot rest on recognizing every bad request. Its core is a set of firm limits at the point where the agent calls its tools. The tools are traditional programs, and there the known techniques work: code checks which tool is called, with which values, for whom and up to what amount, and refuses everything else, whatever wording has persuaded the model. Such limits do not cover everything. They do not notice a false answer, or a harmful action that stays within what is allowed. So they have to be narrow, and other measures go with them, which this chapter describes further below.
+
+The book mostly speaks of agents, because they can do the greater harm. What it says about deceiving a model, about its errors, about confidential data and about checking its answers applies to applications without an agent as well. Chapter 12a helps to decide which of the two a task needs.
 
 ## New risks from language models and agents
 
