@@ -20,6 +20,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 ## [1. Foundations](chapters/01-foundations.md)
 
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
+- [Attack surface](https://csrc.nist.gov/glossary/term/attack_surface) — NIST Computer Security Resource Center, glossary
 - [Basic Principles of Information Protection](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html) — J. H. Saltzer and M. D. Schroeder, part of "The Protection of Information in Computer Systems", 1975
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
@@ -36,9 +37,11 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Least privilege](https://csrc.nist.gov/glossary/term/least_privilege) — NIST Computer Security Resource Center, glossary
 - [Mitigating prompt injection attacks with a layered defense strategy](https://blog.google/security/mitigating-prompt-injection-attacks/) — Google
 - [Mitigating prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses) — Anthropic
+- [Microsoft can't kill dogged researcher's Copilot for Word worm](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830) — iTnews, 31 July 2026
 - [NCSC Annual Review 2026: the impact of AI on the cyber threat](https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/ai-impact-cyber-threat) — UK NCSC, 3 November 2026
 - [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
 - [Security](https://code.claude.com/docs/en/security) — Anthropic
+- [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](https://arxiv.org/abs/2507.20526) — Zou et al. (Gray Swan AI, UK AI Security Institute), 28 July 2025
 - [Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds) — Verizon, 19 May 2026
 
 ## [1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
@@ -307,7 +310,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Self-replicating prompt injections exist](https://openai.com/safety-alignment/misalignment-reports/self-replicating-prompt-injections-exist/) — OpenAI, 25 September 2026
 - [Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications](https://arxiv.org/abs/2403.02817) — Cohen, Bitton, Nassi, March 2024
 - [AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems](https://arxiv.org/html/2603.15727v3) — 2026
-- [Microsoft can't kill dogged researcher's Copilot for Word worm](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830) — iTnews, 2026
+- [Microsoft can't kill dogged researcher's Copilot for Word worm](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830) — iTnews, 31 July 2026
 
 ## [4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
 
