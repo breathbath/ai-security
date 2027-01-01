@@ -39,7 +39,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Mitigating prompt injections in browser use](https://www.anthropic.com/research/prompt-injection-defenses) — Anthropic
 - [Microsoft can't kill dogged researcher's Copilot for Word worm](https://www.itnews.com.au/news/microsoft-cant-kill-dogged-researchers-copilot-for-word-worm-627830) — iTnews, 31 July 2026
 - [NCSC Annual Review 2026: the impact of AI on the cyber threat](https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/ai-impact-cyber-threat) — UK NCSC, 3 November 2026
-- [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
 - [Security](https://code.claude.com/docs/en/security) — Anthropic
 - [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](https://arxiv.org/abs/2507.20526) — Zou et al. (Gray Swan AI, UK AI Security Institute), 28 July 2025
 - [Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds) — Verizon, 19 May 2026
