@@ -78,6 +78,6 @@ For the damage it makes little difference whether an agent was deceived or mista
 This is what the book is for. It proposes practices that eliminate some of the risks and reduce the others to a level one can work with: some make a wrong decision less likely, others make sure that little happens when it occurs. No single one is enough, but together they make it possible to use agents for real work with good reason. This chapter only introduces the two causes. Those who want to go straight to the protection find it here:
 
 - how to find the risks of one's own system: [chapter 1b](01b-threat-modeling.md);
-- protection against prompt injection: [chapter 6](06-prompt-injection-patterns.md);
+- protection against prompt injection: [chapter 3a](03a-prompt-injection.md);
 - how code and people check the decisions of an agent: [chapter 7](07-plan-tool-human.md);
 - how to limit what an agent can do at all: [chapter 8](08-containment.md).

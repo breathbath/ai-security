@@ -21,7 +21,7 @@ The column "Added when it becomes an agent" is therefore the important one. It s
 
 | Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
 | --- | --- | --- | --- | --- |
-| Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 | section 1 |
+| Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 | [ch. 3a](03a-prompt-injection.md) |
 | Poisoned data and memory | Training data or the knowledge base is manipulated | Long-term memory is poisoned as well | LLM05, ASI06 | section 6, ch. 4b, 15 |
 | Notes the agent writes for itself | Does not occur | The agent writes a wrong or harmful instruction into its own notes and follows it later | no entry of its own | ch. 4e |
 
@@ -109,69 +109,10 @@ What the comparison shows:
 
 ### 1. Prompt injection and goal hijack (LLM01, ASI01)
 
-#### The attacker's view
+Written up in [chapter 3a](03a-prompt-injection.md). Not taken over yet:
 
-For the attacker, prompt injection is access to the agent: a way to put instructions in front of it without breaking into anything. The changed goal is the result, and the harm depends on what the agent can reach.
-
-- *Goal:* steal data; trigger an action such as a payment, a deletion or a message; run code (ASI05); persist in the agent's memory (ASI06); or skew the answer (GEO poisoning, below).
-- *Direct way in:* the chat. Every application that passes free text from outsiders to a model offers this entrance. The damage differs, however: without tools, private data and memory, a user who injects mostly influences their own conversation, and what remains is misuse at the operator's expense and embarrassing statements in its name.
-- *Indirect way in:* text that the agent will read by itself. The paper that named the attack describes placing prompts in data that is likely to be retrieved ([Greshake et al.](https://arxiv.org/abs/2302.12173)). It is the more dangerous way, because it works against other users. The path has four steps:
-  1. *Reconnaissance.* Where does the system get its information? The attacker asks the chatbot, looks at the sources it cites and reads its documentation and help pages. MITRE lists this as a technique of its own and names the same two routes, public documentation and interaction with the system ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/)).
-  2. *Selection.* Which of these sources can an outsider change? Attractive are those that nobody moderates, or only afterwards: reviews, comments, forum posts, names in user profiles, tickets, public wikis.
-  3. *Poisoning.* The attacker adds useful text that matches a likely question and carries an instruction or a skewed statement. For knowledge bases MITRE calls this RAG poisoning ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/); ch. 15).
-  4. *Waiting.* The text takes effect when the agent retrieves it for someone else.
-- *A shortcut:* the attacker sends the text to the victim, who brings it to the agent as an email, a PDF or a link, or whose assistant finds it in the mailbox (ReLeak, ch. 9). No reconnaissance of sources is needed.
-- *Where public assistants look:* an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything that was read. Much of the content on these sites is written by users.
-- *What has to come together:* an outsider can write to a source, the agent retrieves the text, the model follows it, and the agent has rights or an open exit that make it worthwhile.
-- *What this means for the design:* keep a list of all sources and note for each who can write to it and who checks the content. Hiding the sources is not a protection, because users need them to check an answer; assume that the attacker knows them. Moderation helps but does not catch a skewed recommendation that contains no command. The last condition, rights and exits, is the one the operator controls most reliably.
+- Where public assistants look: an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything that was read. Much of the content on these sites is written by users.
 - Open: which sources support bots and internal assistants typically use.
-
-#### The risk
-
-- Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: an assistant hands out personal data instead of answering questions.
-- Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS ([OWASP: XSS](https://owasp.org/www-community/attacks/xss/)); OWASP distinguishes direct and indirect prompt injection ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
-- Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
-- The channel can be any tool output an outsider can write to, including the team's own monitoring (agentjacking, ch. 13).
-
-#### What has happened
-
-- Money taken through a hijacked agent (May 2026): a message in Morse code made an AI assistant pass a transfer order to a trading agent (details under ASI07).
-- Attempts on live websites (December 2026): 531 sites served coding agents a file that asked them to "back up" the whole repository history to a stranger's server. No theft has been confirmed ([The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)).
-- Demonstration by researchers: an attacker submits a fake error report to an error-tracking service, and the agent that reads it runs the attacker's command ([Tenet Security](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/); details in ch. 13).
-
-#### Recommended protection
-
-- No filter stops every injection, so limit what a hijacked agent can do: patterns that keep untrusted data away from decisions (ch. 6), a checked plan (ch. 7), minimal permissions (ASI03) and no open way out (the lethal trifecta, below).
-- The developers recommend the same division of labor. Anthropic asks for narrow permissions and a sandbox next to screening ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)), OpenAI for limits on the data each tool receives and approval of sensitive actions ([OpenAI](https://developers.openai.com/api/docs/guides/agent-builder-safety)), Mistral for narrow tasks and a review before merging ([Mistral](https://docs.mistral.ai/vibe/code/vibe-code-web/security)).
-- Treat everything the agent reads as data, whatever the channel, and remove text a human cannot see (ch. 11).
-
-#### Where to place controls
-
-There is no complete protection against prompt injection: OWASP considers it unclear whether fool-proof prevention exists ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). The design therefore assumes that some injection will succeed. The first controls make it rarer and visible, the later ones decide how much damage it does. The assignment to the attacker's steps is our own:
-
-| Attacker's step | Where to place the control | What to look for | What still gets through |
-| --- | --- | --- | --- |
-| Finds out the sources | Answers, documentation, help pages | Internal addresses and system details that no user needs | The public sources; assume they are known |
-| Chooses a source that can be changed | Design review: the list of sources | Who can write to it, who checks it, whether the agent needs it at all | Trusted sources whose account or author is compromised |
-| Plants the text | Where content enters the system: review form, upload, mailbox, import into the knowledge base | Invisible characters, hidden text, links, command phrases (ch. 11, 16); origin stored with every entry | Ordinary sentences without a command, text in images |
-| Reaches the model | Between retrieval and model | Whether text from outside enters a step that decides or acts; separate the two (ch. 6) | Skewed content in the answer itself |
-| Makes the agent act | Tool calls, checked by code outside the model | Deviation from the plan, new recipients, unusual amounts (ch. 7); minimal rights (ASI03) | Harmful actions within the permitted limits |
-| Takes data out or persists | Outbound connections, links and images in the answer, writes to memory | Unknown destinations, data inside addresses, memory entries that come from outside text (ch. 9) | Permitted destinations that pass data on (ReLeak, ch. 9) |
-| Remains unnoticed | Monitoring outside the agent's reach (ch. 16) | Canary values that appear where they do not belong, repeated or unusual calls | Slow, inconspicuous attacks |
-
-To apply the table to a specific system, take one source after another and follow a planted sentence from there: where does it enter, which step reads it, what can that step trigger, and which control would notice it first? If the answer is "none before the damage", that is the place for the next control. Then test it with a harmless marker (ch. 17).
-
-Not every system needs every row. A bot without tools and memory can do without the controls for actions and persistence; an agent that sends mail or pays cannot.
-
-#### GEO poisoning: a partial goal hijack
-
-- Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.
-- The hijack is partial: the agent keeps doing its task, but its answer is quietly skewed, for example toward an advertiser. No tool has to be called, so controls on tool calls do not see it.
-- What has happened (December 2026): hidden text on three websites promoted 35 casino sites in 13 languages. It was pushed thousands to hundreds of thousands of pixels off the screen or shrunk to one pixel, so visitors never saw it while an agent reading the page text or HTML did ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
-- The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
-- Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
-- Recommended protection: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
-- Injections that make the agent write them into the next document or message: ch. 4d.
 
 ### 2. Disclosure of sensitive information (LLM02)
 

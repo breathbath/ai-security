@@ -36,6 +36,7 @@ This repository is a public textbook on AI agent security. It is published as Ma
   2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.
   3. **Agent**: what to tell the coding agent; three to five short rules, prohibitions and stop conditions, each checkable.
   4. **Control**: what the person reviews; two or three questions that require judgment, not a repetition of the rules as a checklist.
+- In the chapters on risks the four parts are divided between the readers: the control questions stand in the main text as "Questions for the team", worded so that somebody without technical knowledge can ask them. Architecture, tools and agent follow directly after them under "Technical details". Chapter 3a is the model for the other chapters on risks: example, attacker's view, risk, cases, protection, questions, technical details, box for security specialists.
 - The section applies what the chapter explains and adds nothing unexplained; the chapter has to be complete without it. A protection is never described only as an instruction. The general method and the basic rules are in ch. 11b and are not repeated.
 - Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
 

@@ -109,7 +109,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
 - [Redacted Risk Report, August 2026](https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf) — Anthropic, 14 August 2026
-- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
 - [Securely deploying AI agents](https://code.claude.com/docs/en/agent-sdk/secure-deployment) — Anthropic, Claude Code Docs
 - [GPT-6.3 Astra System Card](https://deploymentsafety.openai.com/gpt-6-3-astra) — OpenAI, 11 December 2026
 - [Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) — OpenAI API documentation
@@ -155,12 +154,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Schema Reference (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/schema) — Model Context Protocol
 - [Exfiltration via AI Agent Tool Invocation (AML.T0086)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/) — MITRE ATLAS, via MITRE D3FEND
 - [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
-- [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
-- [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
-- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [AI search engines cite Reddit, YouTube, and LinkedIn most: Study](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138) — Danny Goodwin (Search Engine Land), 31 March 2026
 - [AI citation data: no universal top source](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285) — Jen Cornwell (Search Engine Land), 11 March 2026
-- [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
 - [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
 - [Critical Flaw in Langflow AI Platform Under Attack](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack) — Dark Reading, 26 March 2026
 - [claude.ai shared chat abused in malvertising](https://www.trendaisecurity.com/en-us/resources-insights/trendai-security-blog/claudeai-shared-chat-abused-in-malvertising) — TrendAI, 17 June 2026
@@ -177,16 +172,13 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
 - [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org.md) — Anthropic
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
-- [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
 - [Developer Alleges Alibaba Cloud's Official CLI Returned a Phishing Prompt Injection](https://vonng.com/en/ai/aliyun-cli/) — Ruohang Feng, 2 December 2026
 - [Hacking Gemini's Memory with Prompt Injection and Delayed Tool Invocation](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/) — Johann Rehberger (Embrace The Red), 10 February 2025
 - [LangGraph overview](https://docs.langchain.com/oss/python/langgraph/overview) — LangChain
 - [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
 - [LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project
-- [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
 - [Malicious MCP Server on npm postmark-mcp Harvests Emails](https://snyk.io/blog/malicious-mcp-server-on-npm-postmark-mcp-harvests-emails/) — Snyk, September 2025
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
-- [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
 - [Preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md) — OWASP GenAI LLM Top 10 2026
@@ -208,6 +200,22 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
 - [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
 - [OWASP Top 10 for LLM Applications 2026, source texts](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final) — OWASP GenAI Security Project, August 2026
+
+## [3a. Prompt injection: a stranger gives the orders](chapters/03a-prompt-injection.md)
+
+- [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
+- [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
+- [garak: LLM vulnerability scanner](https://garak.ai/) — garak
+- [Gather RAG-Indexed Targets (AML.T0064)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/) — MITRE ATLAS, via MITRE D3FEND
+- [Llama Prompt Guard 2 Model Card](https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M) — Meta
+- [LLM red teaming](https://www.promptfoo.dev/docs/red-team/) — promptfoo documentation
+- [LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) — OWASP GenAI Security Project
+- [Malicious GEO Injections Promoting Casino Websites](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt) — Unit 42 (Palo Alto Networks), 8 December 2026
+- [Mitigate jailbreaks and prompt injections](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks) — Anthropic, Claude Platform Docs
+- [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
+- [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
+- [RAG Poisoning (AML.T0070)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/) — MITRE ATLAS, via MITRE D3FEND
+- [Safety for agent workflows](https://developers.openai.com/api/docs/guides/agent-builder-safety) — OpenAI API documentation
 
 ## [4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 

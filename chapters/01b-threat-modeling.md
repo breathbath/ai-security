@@ -44,7 +44,7 @@ The first is the agent's own tools. A tool that sends an email or creates a tick
 
 The second is the text of the answer. Without a single link the agent can still write "call this number" or "transfer the money to this account", which is social engineering in the agent's name (ch. 3). Code compares phone numbers, email addresses, web addresses written as text and account numbers with the company's own list and removes everything else. Obfuscated forms, such as a number written in words, can slip through, so this check lowers the risk and does not close it.
 
-The third is skewed or false content. An injection in a text can make the assistant recommend a certain offer or state a wrong rule (GEO poisoning, ch. 3). Prices, delivery times and rules for damaged parcels are therefore shown from the database and not in the model's words.
+The third is skewed or false content. An injection in a text can make the assistant recommend a certain offer or state a wrong rule (GEO poisoning, ch. 3a). Prices, delivery times and rules for damaged parcels are therefore shown from the database and not in the model's words.
 
 The fourth is other users' data. If a tool returns too much, the agent will show it, so the tool checks permissions on the backend (ch. 3).
 
