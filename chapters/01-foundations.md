@@ -5,23 +5,15 @@ part: "Part I. Introduction"
 ---
 # 1. Foundations
 
-The introduction to this book begins with strangers who took over Instagram accounts by asking an AI assistant for help. Nobody had to steal a password or get into the owner's mailbox. A polite request to a helpful program was enough.
+"Find a date in May on which all four of us have time, book a table and send everybody an invitation." Until recently this was a sentence for a colleague. A computer program could not do much with it, because every step would have had to be programmed beforehand. An AI agent can take on such a task: it understands the sentence, looks into the calendars, chooses a restaurant and writes the invitations.
 
-This chapter explains what is behind such cases, without going into technical detail. It starts with the security of traditional systems, which has been developed over decades, explains the difference between an application that uses a language model and an agent, shows which risks are new and why attackers have become more dangerous, describes what the providers of the models do about it and what remains for the people who build and use agents, and ends with a guide to the book. The risks are real, and so are the remedies: the purpose of the book is to present practices that remove these risks or reduce them.
+This chapter introduces the subject without going into technical detail. It explains what an agent is, how it differs from a language model that only answers, what people build with agents and what they gain from them. Then it turns to security: how traditional systems are protected, which risks are new, why attackers have become more dangerous, what the providers of the models do about it, and what remains for the people who build and use agents. The risks are real, and so are the remedies: the purpose of the book is to present practices that remove these risks or reduce them.
 
-## Security before AI agents
+## What an agent is
 
-Before we come to agents, a look at the software that existed before them: an online shop, online banking, a booking system, an accounting program. In this book we call these **traditional systems**. What they do is laid down in code, step by step, and no language model takes part in it. People have been learning how to protect them for decades.
+A language model is a program that produces text in answer to text. Asked a question, it answers, and then it waits for the next one. It is like an adviser on the telephone: the advice may be excellent, but the adviser does nothing. An agent is rather like an employee who is given a task, a desk and the keys that the task requires.
 
-Attacks on a shop or a bank's website are therefore nothing new, and the usual ways in are well known. Attackers exploit a flaw in software that has not been updated, log in with a stolen password, trick a person into opening a door for them, or come in through a supplier. In the breaches examined for Verizon's report of 2026, exploited flaws were the starting point in 31%, for the first time ahead of stolen credentials, and a third party was involved in 48% ([Verizon](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds)).
-
-The defenses have matured over the same time. Software is kept up to date. Logins are protected by more than a password. Data from outside is checked before it is used. Every user and every program receives only the access that its task requires, a principle called least privilege ([NIST](https://csrc.nist.gov/glossary/term/least_privilege)), which was already described in the 1970s ([Saltzer and Schroeder](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Activity is recorded, so that an attack can be noticed. And because each of these measures can fail, several are combined, so that what one layer misses is caught by the next. This is known as defense in depth ([NIST](https://csrc.nist.gov/glossary/term/defense_in_depth)).
-
-None of this has become outdated, and an AI agent needs all of it: it is software too, with accounts, databases and servers behind it. But these measures come from a world without language models, and they share an assumption that holds there: a program does what its developers wrote, so an attacker has to find a mistake in it, or in the way it is set up or used. When the mistake is repaired, that attack stops working. With a language model this assumption no longer holds, as the following sections show.
-
-## LLM-based applications: chatbots and agents
-
-A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. Such applications differ above all in how much the model decides.
+Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. Such applications differ above all in how much the model decides.
 
 In an **application with a language model** the course is fixed in code. The program sends a text to the model, receives an answer and continues as its developers have laid down. A translation service works like this, or a function that summarizes customer reviews.
 
@@ -36,7 +28,42 @@ The difference shows when a customer of an online shop writes "My parcel has not
 | How it gets to the result | on a path that is laid down in code | on a path that can be different each time |
 | What the model can reach | the text that the program gives it | everything that its tools permit: orders, addresses, the warehouse |
 
-A **chatbot** can be either, because the word describes only the chat window. The assistant in the Instagram case was an agent: it could change accounts.
+A **chatbot** can be either, because the word describes only the chat window. What counts is not the window but whether there is an agent behind it that can do something.
+
+## What people build with agents
+
+Agents are used wherever a task consists of several steps and the next one depends on what the previous one has found. Some typical examples:
+
+- **Customer service.** An agent answers questions at any hour, looks up the contract or the order, and settles simple cases completely, such as a changed address or a replacement.
+- **Research.** An agent searches many sources, compares what it finds and writes a summary with references.
+- **Work with documents.** An agent reads incoming invoices, compares them with the orders and asks when something does not match.
+- **Software development.** A coding agent finds the cause of an error, changes the program, runs the tests and corrects its own change until they pass.
+- **Operation of computer systems.** An agent looks for the cause of a fault in several systems at once and suggests a repair.
+- **Personal assistance.** An agent sorts the mail, prepares answers and keeps the calendar.
+
+Customer service and programming are also the two fields that Anthropic names as especially suitable: in the one a conversation is combined with actions, in the other tests show whether the result is right ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). Agents are no longer only internal tools. In a survey of 1,106 people by LangChain, a company that offers software for building agents, agents that deal with customers were as common at the end of 2026 as internal ones ([LangChain](https://www.langchain.com/state-of-agent-engineering)).
+
+## What agents make possible
+
+The advantages follow from the way an agent works.
+
+- **One can say what one wants in ordinary language.** Nobody has to learn a program or fill in a form first. People who cannot program can automate a part of their work.
+- **An agent deals with cases nobody has foreseen.** An ordinary program stops where its rules end. An agent looks for a way, which makes it useful for problems whose steps cannot be laid down in advance ([Anthropic](https://www.anthropic.com/research/building-effective-agents)).
+- **It connects systems that did not know each other.** What people used to copy from one window into another, the agent takes along by itself.
+- **It takes over the tiring part.** It reads the hundredth document as patiently as the first, and at night as well. People gain time for what requires judgment, experience and contact with others.
+- **It makes help available to more people.** A small company can offer a service for which it could never have employed a department of its own.
+
+These are good reasons for using agents, and this book does not want to talk anybody out of them. But it is exactly these abilities that have a second side. An agent that understands ordinary language also understands the sentence of a stranger. An agent that finds its own way can find a wrong one. And an agent that connects many systems can do harm in all of them. The introduction to this book tells of strangers who took over Instagram accounts by asking an AI assistant for help. Nobody had to steal a password or get into the owner's mailbox. A polite request to a helpful program was enough. Systems with agents that are built without thinking of this are exposed to new security risks. This is why this book was written.
+
+## Security before AI agents
+
+To see what is new, it helps to look first at the software that existed before agents: an online shop, online banking, a booking system, an accounting program. In this book we call these **traditional systems**. What they do is laid down in code, step by step, and no language model takes part in it. People have been learning how to protect them for decades.
+
+Attacks on a shop or a bank's website are therefore nothing new, and the usual ways in are well known. Attackers exploit a flaw in software that has not been updated, log in with a stolen password, trick a person into opening a door for them, or come in through a supplier. In the breaches examined for Verizon's report of 2026, exploited flaws were the starting point in 31%, for the first time ahead of stolen credentials, and a third party was involved in 48% ([Verizon](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds)).
+
+The defenses have matured over the same time. Software is kept up to date. Logins are protected by more than a password. Data from outside is checked before it is used. Every user and every program receives only the access that its task requires, a principle called least privilege ([NIST](https://csrc.nist.gov/glossary/term/least_privilege)), which was already described in the 1970s ([Saltzer and Schroeder](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html)). Activity is recorded, so that an attack can be noticed. And because each of these measures can fail, several are combined, so that what one layer misses is caught by the next. This is known as defense in depth ([NIST](https://csrc.nist.gov/glossary/term/defense_in_depth)).
+
+None of this has become outdated, and an AI agent needs all of it: it is software too, with accounts, databases and servers behind it. But these measures come from a world without language models, and they share an assumption that holds there: a program does what its developers wrote, so an attacker has to find a mistake in it, or in the way it is set up or used. When the mistake is repaired, that attack stops working. With a language model this assumption no longer holds, as the following sections show.
 
 ## New risks from language models and agents
 
@@ -46,7 +73,7 @@ There is a second reason. A person at work usually knows what safe behavior mean
 
 Imagine a clever and loyal but gullible employee. A stranger who finds the right words can talk this employee into almost anything, and no list of forbidden sentences will prevent it. Nobody would leave such a person alone with the keys to the safe. An agent should be looked at in the same way. The main task is to build a system of security and control in which even the harmful actions of a deceived employee are limited from outside: by narrow rights, by code that checks every call of a tool whatever wording has persuaded the model, by a person who approves what cannot be undone, and by monitoring that notices what has slipped through. How to build such systems properly is the main subject of this book.
 
-All this comes on top of the known risks. The code around the model can have flaws like any other software (for agents see ch. 4i), and the measures of the first section remain necessary.
+All this comes on top of the known risks. The code around the model can have flaws like any other software (for agents see ch. 4i), and the measures described for traditional systems remain necessary.
 
 ### Risks of every application with a language model
 

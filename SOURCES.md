@@ -41,6 +41,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](https://arxiv.org/abs/2507.20526) — Zou et al. (Gray Swan AI, UK AI Security Institute), 28 July 2025
 - [Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds) — Verizon, 19 May 2026
 - [Cybersecurity: AI agent returned 3,000 euros without approval (in Greek)](https://www.huffingtonpost.gr/kinonia/kyvernoasfaleia-ai-agent-3000-evro-kasimis/) — HuffPost Greece, 16 December 2026
+- [2027 State of Agent Engineering](https://www.langchain.com/state-of-agent-engineering) — LangChain, survey of November and December 2026
 
 ## [1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
 

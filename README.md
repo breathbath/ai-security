@@ -33,7 +33,7 @@ The book is intended to draw attention to the security of AI systems and, perhap
 
 The main text is written so that it can be followed without programming knowledge. Where a subject has more depth, a marked box offers it: "Technical details" explains how something works inside, "For security specialists" leads to standards, identifiers and research. Whoever skips the boxes misses no advice and no warning. Chapters on technical subjects, such as architecture or coding agents, are written for everybody as well: they explain what the subject is about and what has to be decided, and give architecture, code and settings separately, as "Technical details" after each section.
 
-The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#llm-based-applications-chatbots-and-agents)).
+The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#what-an-agent-is)).
 
 ## How the book is built
 

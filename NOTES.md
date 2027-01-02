@@ -340,6 +340,6 @@ Plan by the author, 2 January 2027. It replaces the arrangement of the parts in 
 
 Added and agreed: a part on monitoring and testing before the audit; coding agents as a chapter in the part on architecture; laws and standards as an appendix. Breaches in which several mistakes come together stand in part 3, short cases about a single mistake stay in the chapters on risks.
 
-Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire, and add to the introduction what agents have made possible.
+Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire.
 
 Order of the risks, agreed with the author: somebody deceives the agent; the agent is wrong by itself; it is allowed too much; something gets out; a part from outside fails; nobody is watching. The list in ch. 3 follows it and shows for every risk whether it comes from OWASP. The sections below the list and the order of the chapters follow with the split of ch. 3.
