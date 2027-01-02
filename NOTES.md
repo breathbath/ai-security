@@ -302,7 +302,7 @@ Decisions by the author:
 - The audience of the README is broad. The main text is therefore written as if for readers from the business side. Technical readers get boxes, security specialists get boxes with links. The rules are in `CLAUDE.md`, "Content rules".
 - The book does not only describe threats, it gives practical advice. The chapters are checked for places where this is missing.
 
-Qualification: chapters about building (11b, 12a, 13, cookbook) cannot be written for business readers throughout without losing their use for developers. There the rule applies to the introduction and the explanation of the risk.
+Technical chapters (11b, 12a, 13, cookbook) are open to business readers as well (decision by the author): the main text is for everybody, and architecture, code and settings stand at the end under "Technical details".
 
 ### Result of the check (all chapters, by structure and by reading samples)
 
