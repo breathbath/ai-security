@@ -40,7 +40,8 @@ This repository is a public textbook on AI agent security. It is published as Ma
 
 ## Repeated content
 
-- The same measure, term, case or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
+- Examples are unique. Every example, invented or real (an incident, a demonstration by researchers), is told in one chapter only. Another chapter that needs an example gets a different one; otherwise readers get the impression that the book keeps going over the same subject. Within a chapter an example may be continued. Before adding an example, search the whole repository for it. If no other fitting example is known, leave it out or refer to the chapter that tells it in half a sentence, without telling it again.
+- The same measure, term or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
 - Consistency is the agent's job. Whenever a measure, recommendation, definition, figure, version, tool property or case is changed, search the whole repository for it (term, source link, synonyms), including `README.md`, `GLOSSARY.md`, `SOURCES.md` and the cookbook, and update every place in the same pull request.
 - If two places contradict each other, find out from the source which one is right; do not choose silently. Report it in the pull request.
 - The pull request description names the repeated content that was changed and the places that were updated.
