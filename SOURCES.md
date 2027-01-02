@@ -52,7 +52,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
 - [Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions](https://arxiv.org/abs/2108.09293) — Pearce et al., August 2021
 - [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
-- [Epic Crypto Fail: OpenAI Bot Sends 52.4M Tokens by Mistake](https://www.gadgetreview.com/epic-crypto-fail-openai-bot-sends-52-4m-tokens-by-mistake) — Gadget Review, 24 February 2026
 - [Exfiltrating Your ChatGPT Chat History and Memories With Prompt Injection](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration) — Johann Rehberger (Embrace The Red), 1 August 2025
 - [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project
 - [Non-Determinism of "Deterministic" LLM Settings](https://arxiv.org/abs/2408.04667v5) — Atil et al., 2024
