@@ -1,7 +1,7 @@
 ---
 title: "The agent under your name: access to other processes"
 chapter: "4j"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4j. The agent under your name: access to other processes
 

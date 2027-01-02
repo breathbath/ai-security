@@ -1,7 +1,7 @@
 ---
 title: "Secure agent development practices (OWASP \"Securing Agentic Applications\")"
 chapter: "11"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 11. Secure agent development practices (OWASP "Securing Agentic Applications")
 

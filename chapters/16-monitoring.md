@@ -1,7 +1,7 @@
 ---
 title: "Monitoring and incident response"
 chapter: "16"
-part: "Part V. Operations"
+part: "Part VI. Monitoring and testing"
 ---
 # 16. Monitoring and incident response
 

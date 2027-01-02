@@ -1,7 +1,7 @@
 ---
 title: "Secure Prompting"
 chapter: "11a"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 11a. Secure Prompting
 

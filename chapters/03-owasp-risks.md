@@ -1,7 +1,7 @@
 ---
 title: "OWASP risks: LLM applications and agents"
 chapter: "3"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 3. OWASP risks: LLM applications and agents
 

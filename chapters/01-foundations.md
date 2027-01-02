@@ -1,7 +1,7 @@
 ---
 title: "Foundations"
 chapter: "1"
-part: "Part I. Foundations"
+part: "Part I. Introduction"
 ---
 # 1. Foundations
 
@@ -118,19 +118,9 @@ None of these measures is sufficient alone, and this applies to every recommenda
 
 Developers and security specialists need each other here. Developers know what the product has to do and can build a limit in from the beginning, when it costs little. Security specialists know how attackers think and which of the established methods apply. This way of working, in which the possible attacks are considered from the first day, is called security-driven development in this book (ch. 11).
 
-## How the book is built and how to read it
+## How to read the book
 
-The book follows the same path as this chapter: from what can happen, to what can be done, to daily work.
-
-- **Part I, Foundations**, explains the basic ideas. Chapter 1a explains the two root causes behind most risks of agents, chapter 1b shows how to find the risks in one's own system, and chapter 2 collects beliefs about protection that sound right and are not.
-- **Part II, Threats**, comes before the defenses because a measure makes sense only to those who know what it is for.
-- **Part III, Defense**, is arranged by what is protected: the behavior of the model, its actions, the data, the secrets and the infrastructure. Chapter 12a puts the pieces together into one design.
-- **Part IV, Application areas**, covers systems with their own rules, above all coding agents.
-- **Parts V to VII** deal with the time after the release: monitoring, testing, requirements and regulation.
-- **Part VIII, the cookbook**, turns the conclusions into steps, arranged by the stage of a project.
-- **Part IX, self-assessment**, is a questionnaire with which a team examines its own LLM application, its agents in production or its coding agents against the risks of the book (ch. 21).
-
-The book does not have to be read from beginning to end. After this chapter, the order depends on the task:
+The introduction describes the parts of the book and why they follow each other in this order ([How the book is built](../README.md#how-the-book-is-built)). The book does not have to be read from beginning to end. After this chapter, the order depends on the task:
 
 | Reader | Start with | Pay particular attention to |
 | --- | --- | --- |

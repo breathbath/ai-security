@@ -1,7 +1,7 @@
 ---
 title: "Data protection"
 chapter: "9"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 9. Data protection
 

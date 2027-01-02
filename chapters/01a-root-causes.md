@@ -1,7 +1,7 @@
 ---
 title: "Why agents are at risk: two root causes"
 chapter: "1a"
-part: "Part I. Foundations"
+part: "Part I. Introduction"
 ---
 # 1a. Why agents are at risk: two root causes
 

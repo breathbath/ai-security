@@ -1,7 +1,7 @@
 ---
 title: "Secrets and infrastructure"
 chapter: "10"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 10. Secrets and infrastructure
 

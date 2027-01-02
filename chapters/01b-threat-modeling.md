@@ -1,13 +1,13 @@
 ---
 title: "Threat modeling: from the use case to a defensible design"
 chapter: "1b"
-part: "Part I. Foundations"
+part: "Part V. Secure architecture and principles"
 ---
 # 1b. Threat modeling: from the use case to a defensible design
 
 A parcel service wants an assistant that answers questions about shipments. Before anybody builds it, one question is worth an hour of the team's time: what could somebody make this assistant do? If it can look up every customer and send emails, an instruction hidden in a delivery note may be enough to send an address to a stranger. If it sees only the shipments of the person it is talking to and cannot send anything, the same instruction leads nowhere.
 
-Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It leads to a list of questions to ask before an agent is built and before every new feature, shows on a hospital's appointment assistant how a reasonable first draft goes wrong and how it is corrected, and says when the team should ask an expert. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
+Asking this question systematically is called threat modeling. Chapter 1a explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It leads to a list of questions to ask before an agent is built and before every new feature, shows on a hospital's appointment assistant how a reasonable first draft goes wrong and how it is corrected, and says when the team should ask an expert. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
 
 ## Recommended protection: start with the use case
 

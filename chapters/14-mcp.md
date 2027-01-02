@@ -1,7 +1,7 @@
 ---
 title: "MCP security"
 chapter: "14"
-part: "Part IV. Application areas"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 14. MCP security
 

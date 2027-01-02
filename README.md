@@ -35,6 +35,21 @@ The main text is written so that it can be followed without programming knowledg
 
 The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#llm-based-applications-chatbots-and-agents)).
 
+## How the book is built
+
+The book leads from understanding to action. Each part answers the question that the one before it leaves open.
+
+- **Part I, Introduction:** What are applications with a language model and agents, how do they work, and what makes them unsafe?
+- **Part II, Risks and vulnerabilities:** What exactly can go wrong? The risks are treated one by one, each with the protection against it.
+- **Part III, Breaches taken apart:** How does this look in reality? Here several mistakes come together in one case, and the text shows where the chain could have been broken.
+- **Part IV, Anti-patterns and thinking traps:** Why do such systems get built? These are decisions and beliefs that sound right and lead to the risks.
+- **Part V, Secure architecture and principles:** How is it done better? From the question whether an agent is needed at all to the protection of actions, data and secrets, and to work with coding agents.
+- **Part VI, Monitoring and testing:** How does a system stay safe when it is in use, and how is an attack noticed?
+- **Part VII, Audit:** Where does one's own system stand? A questionnaire shows what to ask and how to evaluate the answers, and the cookbook turns the result into steps.
+- **Appendix:** requirements, laws and standards.
+
+Lists such as those of OWASP are not a subject of their own. The text refers to them where it deals with the risk in question. A guide to reading for different groups of readers is at the end of [chapter 1](chapters/01-foundations.md#how-to-read-the-book).
+
 ## Why this book
 
 This book has three goals: to show how AI agents can be protected in practice, to draw attention to the risks, and to record what is known about both.
@@ -55,13 +70,6 @@ It serves the business logic instead of competing with it. "A refund goes only t
 
 The price of the question has also fallen. Much code is now written with coding agents, and the same agent that writes a feature can write the check, the narrow tool and the attack test for it. What remains for people is to decide what must never happen and to verify the result.
 
-The parts of the book follow from it:
-
-- **Threats** show what somebody can make an agent do.
-- **Defense and architecture** show how to design the system so that it cannot be made to do it, or so that little happens if it is.
-- **Operations and testing** show how to keep asking the question while the system, its tools and the attacks change.
-- **The cookbook** turns the answers into steps for daily work.
-
 The practice itself is described in [chapter 11](chapters/11-secure-development.md), its opposites, "deferred security" and "security as an add-on", in [chapter 12](chapters/12-insecure-defenses.md).
 
 ## What makes this book different
@@ -72,14 +80,12 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ## Contents
 
-### Part I. Foundations
+### Part I. Introduction
 
 - [Ch. 1. Foundations](chapters/01-foundations.md)
 - [Ch. 1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
-- [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
-- [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
 
-### Part II. Threats
+### Part II. Risks and vulnerabilities
 
 - [Ch. 3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
 - [Ch. 4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
@@ -87,17 +93,28 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 - [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
 - [Ch. 4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
 - [Ch. 4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
-- [Ch. 4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
 - [Ch. 4g. Forgotten agents: the end of the life cycle](chapters/04g-forgotten-agents.md)
 - [Ch. 4h. The weaker model in the background](chapters/04h-forced-fallback.md)
 - [Ch. 4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
 - [Ch. 4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
 - [Ch. 4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
+- [Ch. 14. MCP security](chapters/14-mcp.md)
+- [Ch. 15. RAG security risks](chapters/15-rag.md)
 
-### Part III. Defense
+### Part III. Breaches taken apart
 
-Defense is organized by what is being protected: model behavior (chapters 5–6), actions and tools (7–8), data (9), secrets and infrastructure (10); general practices and common implementation mistakes are chapters 11–12. Chapter 12a puts the pieces together: how to design an agent application from scratch.
+- [Ch. 16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
 
+### Part IV. Anti-patterns and thinking traps
+
+- [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
+- [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-leashed agent", "Sky's the limit", "Noisy neighbor", "Dev harness in prod", "Deferred security", "Security as an add-on"
+  - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
+
+### Part V. Secure architecture and principles
+
+- [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 - [Ch. 5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
 - [Ch. 6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
 - [Ch. 7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
@@ -108,35 +125,21 @@ Defense is organized by what is being protected: model behavior (chapters 5–6)
 - [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
 - [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
 - [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
-- [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
-  - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-leashed agent", "Sky's the limit", "Noisy neighbor", "Dev harness in prod", "Deferred security", "Security as an add-on"
-  - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 - [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
-
-### Part IV. Application areas
-
 - [Ch. 13. Coding agent security](chapters/13-coding-agents.md)
-- [Ch. 14. MCP security](chapters/14-mcp.md)
-- [Ch. 15. RAG security risks](chapters/15-rag.md)
 
-### Part V. Operations
+### Part VI. Monitoring and testing
 
+- [Ch. 4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
 - [Ch. 16. Monitoring and incident response](chapters/16-monitoring.md)
-- [Ch. 16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
-
-### Part VI. Testing and evaluation
-
 - [Ch. 17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
-### Part VII. Requirements and regulation
+### Part VII. Audit
+
+- [Ch. 21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)
+- [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
+
+### Appendix. Requirements and regulation
 
 - [Ch. 18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
 - [Ch. 19. Regulation](chapters/19-regulation.md)
-
-### Part VIII. Cookbook: a practical guide for developers
-
-- [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
-
-### Part IX. Self-assessment
-
-- [Ch. 21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)

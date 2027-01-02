@@ -1,7 +1,7 @@
 ---
 title: "Is AI dangerous by itself? Risks without an attacker"
 chapter: "4a"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4a. Is AI dangerous by itself? Risks without an attacker
 
@@ -209,7 +209,7 @@ These rules make errors rarer. They do not prevent them, because a model can bre
 - Test status is written by CI, not the agent; look at changes in the diff, not in the summary.
 - Independent tests (from the user's point of view, in a different session): does the functionality exist and does it work.
 - Code review for unintended changes.
-- Automatic reconciliation of claimed versus actual: "touched reservations", but the diff hit payments → flag (tools — Part VIII).
+- Automatic reconciliation of claimed versus actual: "touched reservations", but the diff hit payments → flag (tools: cookbook).
 
 ### Goal drift
 

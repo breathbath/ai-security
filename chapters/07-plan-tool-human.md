@@ -1,7 +1,7 @@
 ---
 title: "The \"plan + tool + human\" scheme"
 chapter: "7"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 7. The "plan + tool + human" scheme
 

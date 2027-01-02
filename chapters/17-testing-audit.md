@@ -1,7 +1,7 @@
 ---
 title: "Agent security testing and auditing"
 chapter: "17"
-part: "Part VI. Testing and evaluation"
+part: "Part VI. Monitoring and testing"
 ---
 # 17. Agent security testing and auditing
 

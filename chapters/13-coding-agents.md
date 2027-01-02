@@ -1,7 +1,7 @@
 ---
 title: "Coding agent security"
 chapter: "13"
-part: "Part IV. Application areas"
+part: "Part V. Secure architecture and principles"
 ---
 # 13. Coding agent security
 

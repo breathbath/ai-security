@@ -1,7 +1,7 @@
 ---
 title: "Forgotten agents: the end of the life cycle"
 chapter: "4g"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4g. Forgotten agents: the end of the life cycle
 

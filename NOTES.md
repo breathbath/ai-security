@@ -338,4 +338,8 @@ Plan by the author, 2 January 2027. It replaces the arrangement of the parts in 
 5. **Secure architecture of agent systems and principles of security.**
 6. **Audit:** which questions to ask and what to look at. It ends with a result: for these answers, do this.
 
-Open, not decided: the place of monitoring and incident response, testing, coding agents, and regulation; the order of the risks within their part.
+Added and agreed: a part on monitoring and testing before the audit; coding agents as a chapter in the part on architecture; laws and standards as an appendix. Breaches in which several mistakes come together stand in part 3, short cases about a single mistake stay in the chapters on risks.
+
+Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire, and add to the introduction what agents have made possible.
+
+Open: the order of the risks within their part.

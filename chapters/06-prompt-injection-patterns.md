@@ -1,7 +1,7 @@
 ---
 title: "Prompt injection defense patterns and CaMeL"
 chapter: "6"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 6. Prompt injection defense patterns and CaMeL
 

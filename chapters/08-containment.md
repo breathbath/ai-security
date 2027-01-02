@@ -1,7 +1,7 @@
 ---
 title: "Agent containment mechanisms"
 chapter: "8"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 8. Agent containment mechanisms
 

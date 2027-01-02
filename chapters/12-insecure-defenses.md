@@ -1,7 +1,7 @@
 ---
 title: "Insecure ways to implement defenses"
 chapter: "12"
-part: "Part III. Defense"
+part: "Part IV. Anti-patterns and thinking traps"
 ---
 # 12. Insecure ways to implement defenses
 

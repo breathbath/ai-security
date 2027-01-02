@@ -126,7 +126,7 @@ The agent reads external websites while working on this book, so a prompt inject
   ---
   title: "Model behavior risks"
   chapter: "4a"
-  part: "Part II. Threats"
+  part: "Part II. Risks and vulnerabilities"
   ---
   # 4a. Model behavior risks
 

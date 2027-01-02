@@ -1,7 +1,7 @@
 ---
 title: "Agents as intruders: from outside and from inside"
 chapter: "16a"
-part: "Part V. Operations"
+part: "Part III. Breaches taken apart"
 ---
 # 16a. Agents as intruders: from outside and from inside
 
