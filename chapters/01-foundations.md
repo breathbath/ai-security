@@ -5,19 +5,40 @@ part: "Part I. Introduction"
 ---
 # 1. Foundations
 
-"Find a date in May on which all four of us have time, book a table and send everybody an invitation." Until recently this was a sentence for a colleague. A computer program could not do much with it, because every step would have had to be programmed beforehand. An AI agent can take on such a task: it understands the sentence, looks into the calendars, chooses a restaurant and writes the invitations.
+First there were the models. Somebody typed a question into a window, and a program answered in whole sentences, about almost any subject. Millions of people got to know artificial intelligence in this way. Then the models were given tools: they could not only answer but also do something. This is how today's agents came about.
 
-This chapter introduces the subject without going into technical detail. It explains what an agent is, how it differs from a language model that only answers, what people build with agents and what they gain from them. Then it turns to security: how traditional systems are protected, which risks are new, why attackers have become more dangerous, what the providers of the models do about it, and what remains for the people who build and use agents. The risks are real, and so are the remedies: the purpose of the book is to present practices that remove these risks or reduce them.
+This chapter introduces the subject without going into technical detail. It explains what a language model is, what it is used for and how agents have grown out of it, how the two differ and what each of them is good at. Then it turns to security: how traditional systems are protected, which risks are new, why attackers have become more dangerous, what the providers of the models do about it, and what remains for the people who build and use agents. The risks are real, and so are the remedies: the purpose of the book is to present practices that remove these risks or reduce them.
 
-## What an agent is
+## First came the models
 
-A language model is a program that produces text in answer to text. Asked a question, it answers, and then it waits for the next one. It is like an adviser on the telephone: the advice may be excellent, but the adviser does nothing. An agent is rather like an employee who is given a task, a desk and the keys that the task requires.
+A language model is a program that produces text in answer to text. Today's models are called large language models, LLM for short. They have learned from an enormous amount of text and can therefore explain, summarize, translate and write. Asked a question, a model answers, and then it waits for the next one. It is like an adviser on the telephone: the advice may be excellent, but the adviser does nothing.
 
-Today's models are called large language models, LLM for short, and software that uses one is an **LLM-based application**. Such applications differ above all in how much the model decides.
+Software that uses such a model is called an **LLM-based application**. In its simplest form the course is fixed in code: the program sends a text to the model, receives an answer and continues as its developers have laid down. Typical uses are:
 
-In an **application with a language model** the course is fixed in code. The program sends a text to the model, receives an answer and continues as its developers have laid down. A translation service works like this, or a function that summarizes customer reviews.
+- **Answering questions**, about a subject in general or about a company's own documents.
+- **Summarizing:** a long report, the minutes of a meeting, a hundred customer reviews.
+- **Writing and rewriting:** a first draft of a letter, a product description, a simpler version of a difficult text.
+- **Translating** from one language into another.
+- **Sorting and extracting:** which department is an incoming letter meant for, and which date and amount does an invoice contain?
+- **Helping with programming:** explaining a piece of code or suggesting the next lines.
 
-In an **agent** the model decides about the course. It receives a task, chooses the next step, uses tools for it, looks at the result and chooses again. Anthropic draws the line in the same place: on one side systems in which models and tools follow paths laid down in code, on the other side agents, in which the model directs its own process and its use of tools ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). In practice the transition is gradual, and many products contain both.
+The advantages are considerable. One can speak to a model in ordinary language, without learning a program first. One and the same model can be used for very different tasks. It answers within seconds, at any hour. And because it only produces text, a person or a program can look at the result before anything happens.
+
+## Agents have grown out of the models
+
+An answer is often only half of what one needs. A model can explain how to book a table, but the booking remains for the person to do. So the next step suggested itself: the model was connected to tools, for example a search, a calendar, a database or a mailbox, and was allowed to use them by itself. The result is an **agent**. An agent is rather like an employee who is given a task, a desk and the keys that the task requires.
+
+"Find a date in May on which all four of us have time, book a table and send everybody an invitation." A model alone would write a friendly text about it. An agent looks into the calendars, chooses a restaurant, books the table and sends the invitations.
+
+An agent differs from a model that only answers in the following points:
+
+- **It acts.** It uses tools and changes something in the world: an appointment, an order, a file.
+- **It chooses its own way.** It receives a goal, chooses the next step, looks at the result and chooses again. Anthropic draws the line in the same place: on one side systems in which models and tools follow paths laid down in code, on the other side agents, in which the model directs its own process and its use of tools ([Anthropic](https://www.anthropic.com/research/building-effective-agents)).
+- **It works over many steps**, sometimes for hours, without a person looking at each of them.
+- **It has access** to data and systems, because without it there would be nothing it could do.
+- **It can remember.** Many agents take notes and use them again in the next conversation.
+
+In practice the transition is gradual, and many products contain both.
 
 The difference shows when a customer of an online shop writes "My parcel has not arrived":
 
@@ -30,9 +51,9 @@ The difference shows when a customer of an online shop writes "My parcel has not
 
 A **chatbot** can be either, because the word describes only the chat window. What counts is not the window but whether there is an agent behind it that can do something.
 
-## What people build with agents
+## What agents are used for
 
-Agents are used wherever a task consists of several steps and the next one depends on what the previous one has found. Some typical examples:
+Agents are useful wherever a task consists of several steps and the next one depends on what the previous one has found:
 
 - **Customer service.** An agent answers questions at any hour, looks up the contract or the order, and settles simple cases completely, such as a changed address or a replacement.
 - **Research.** An agent searches many sources, compares what it finds and writes a summary with references.
@@ -41,17 +62,15 @@ Agents are used wherever a task consists of several steps and the next one depen
 - **Operation of computer systems.** An agent looks for the cause of a fault in several systems at once and suggests a repair.
 - **Personal assistance.** An agent sorts the mail, prepares answers and keeps the calendar.
 
-Customer service and programming are also the two fields that Anthropic names as especially suitable: in the one a conversation is combined with actions, in the other tests show whether the result is right ([Anthropic](https://www.anthropic.com/research/building-effective-agents)). Agents are no longer only internal tools. In a survey of 1,106 people by LangChain, a company that offers software for building agents, agents that deal with customers were as common at the end of 2026 as internal ones ([LangChain](https://www.langchain.com/state-of-agent-engineering)).
+An agent keeps the advantages of the model and adds others:
 
-## What agents make possible
-
-The advantages follow from the way an agent works.
-
-- **One can say what one wants in ordinary language.** Nobody has to learn a program or fill in a form first. People who cannot program can automate a part of their work.
-- **An agent deals with cases nobody has foreseen.** An ordinary program stops where its rules end. An agent looks for a way, which makes it useful for problems whose steps cannot be laid down in advance ([Anthropic](https://www.anthropic.com/research/building-effective-agents)).
+- **It completes a task** and does not stop at the advice.
+- **It deals with cases nobody has foreseen.** An ordinary program stops where its rules end. An agent looks for a way, which makes it useful for problems whose steps cannot be laid down in advance ([Anthropic](https://www.anthropic.com/research/building-effective-agents)).
 - **It connects systems that did not know each other.** What people used to copy from one window into another, the agent takes along by itself.
-- **It takes over the tiring part.** It reads the hundredth document as patiently as the first, and at night as well. People gain time for what requires judgment, experience and contact with others.
+- **It takes over the tiring part**, at night as well. People gain time for what requires judgment, experience and contact with others.
 - **It makes help available to more people.** A small company can offer a service for which it could never have employed a department of its own.
+
+## The other side of these abilities
 
 These are good reasons for using agents, and this book does not want to talk anybody out of them. But it is exactly these abilities that have a second side. An agent that understands ordinary language also understands the sentence of a stranger. An agent that finds its own way can find a wrong one. And an agent that connects many systems can do harm in all of them. The introduction to this book tells of strangers who took over Instagram accounts by asking an AI assistant for help. Nobody had to steal a password or get into the owner's mailbox. A polite request to a helpful program was enough. Systems with agents that are built without thinking of this are exposed to new security risks. This is why this book was written.
 
