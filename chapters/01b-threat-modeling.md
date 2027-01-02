@@ -5,7 +5,7 @@ part: "Part I. Foundations"
 ---
 # 1b. Threat modeling: from the use case to a defensible design
 
-An online shop wants a support bot that answers questions about orders. Before anybody builds it, one question is worth an hour of the team's time: what could somebody make this bot do? If it can look up every customer and send emails, an instruction hidden in a product review may be enough to send an address to a stranger. If it sees only the orders of the person it is talking to and cannot send anything, the same instruction leads nowhere.
+A parcel service wants an assistant that answers questions about shipments. Before anybody builds it, one question is worth an hour of the team's time: what could somebody make this assistant do? If it can look up every customer and send emails, an instruction hidden in a delivery note may be enough to send an address to a stranger. If it sees only the shipments of the person it is talking to and cannot send anything, the same instruction leads nowhere.
 
 Asking this question systematically is called threat modeling. The previous chapter explained why an agent can be deceived and why it can be wrong by itself. This one describes how to choose what it may do, so that neither does much harm. It leads to a list of questions to ask before an agent is built and before every new feature, shows on a hospital's appointment assistant how a reasonable first draft goes wrong and how it is corrected, and says when the team should ask an expert. The most effective decisions are made before any code is written: which task the agent has, which data it sees, and how it can pass information to the outside.
 
@@ -15,9 +15,9 @@ How well an agent can be protected depends first on what it is for.
 
 A flexible agent, such as a general assistant or a coding agent, has to handle many kinds of tasks (the literature speaks of general-purpose agents): read any page, run commands, open links, use private files. Access to private data, exposure to untrusted content and the ability to communicate externally are the three parts of the lethal trifecta ([Simon Willison](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/); ch. 3), and in such an agent all three belong to the product. Defenses reduce the risk without removing it. The authors of a paper on design patterns against prompt injection state it directly: as long as agents and their defenses rely on the current class of language models, they consider it unlikely that general-purpose agents can provide meaningful and reliable safety guarantees, and they propose patterns that constrain what an agent can do instead ([Beurer-Kellner et al.](https://arxiv.org/html/2506.08837)).
 
-A narrow agent has a known task, so it is known in advance which data and which ways out it needs. Everything else can be removed. User expectations help here: someone who writes to a support bot does not expect it to browse websites, open links or send data elsewhere, so removing these abilities costs almost nothing in convenience. The support bot of the online shop would have no web access and no code execution; its tools reach only the orders of the current user; links in its answers lead only to the company's own pages and are inserted by code; it shows no external images; and critical actions are confirmed by the user on a page that the server generates.
+A narrow agent has a known task, so it is known in advance which data and which ways out it needs. Everything else can be removed. User expectations help here: someone who asks about a parcel does not expect the assistant to browse websites, open links or send data elsewhere, so removing these abilities costs almost nothing in convenience. The assistant of the parcel service would have no web access and no code execution; its tools reach only the shipments of the current user; links in its answers lead only to the company's own pages and are inserted by code; it shows no external images; and critical actions are confirmed by the user on a page that the server generates.
 
-Narrow does not mean safe by itself. The support bot still sees private data and still reads text written by strangers, such as reviews, emails and order notes. It becomes defensible because its limits can be strict, not because it is small.
+Narrow does not mean safe by itself. The parcel assistant still sees private data and still reads text written by strangers, such as emails, complaints and delivery notes. It becomes defensible because its limits can be strict, not because it is small.
 
 From this follows a rule for the order of work, which is the author's own conclusion from the points above. Do not take a flexible agent and forbid things one by one. Start from the task with no abilities at all, and add only what the task needs. Where one agent would need everything, split it into several narrow ones (ch. 3). Where a flexible agent is unavoidable, separate by session: private data in one, unknown content in another (ch. 9 and 13).
 
@@ -27,7 +27,7 @@ The cost should be named honestly. A narrow design means saying no to features, 
 
 Every restriction in the table is enforced by code around the model, not by the prompt.
 
-| Way out or in | Narrow agent (support bot) | Flexible agent (assistant, coding agent) |
+| Way out or in | Narrow agent (parcel assistant) | Flexible agent (assistant, coding agent) |
 | --- | --- | --- |
 | Web access | None; only internal sources | Needed for the work; allowlist and confirmations reduce the risk |
 | Tools | A fixed set of the company's own tools, checked arguments | Shell, third-party tools, new ones added at any time |
@@ -44,11 +44,11 @@ The first is the agent's own tools. A tool that sends an email or creates a tick
 
 The second is the text of the answer. Without a single link the agent can still write "call this number" or "transfer the money to this account", which is social engineering in the agent's name (ch. 3). Code compares phone numbers, email addresses, web addresses written as text and account numbers with the company's own list and removes everything else. Obfuscated forms, such as a number written in words, can slip through, so this check lowers the risk and does not close it.
 
-The third is skewed or false content. An injection in a review can make the bot praise a product or state a wrong rule (GEO poisoning, ch. 3). Prices, deadlines and return rules are therefore shown from the database and not in the model's words.
+The third is skewed or false content. An injection in a text can make the assistant recommend a certain offer or state a wrong rule (GEO poisoning, ch. 3). Prices, delivery times and rules for damaged parcels are therefore shown from the database and not in the model's words.
 
 The fourth is other users' data. If a tool returns too much, the agent will show it, so the tool checks permissions on the backend (ch. 3).
 
-The fifth is text that the agent passes on. A ticket or a summary written by the bot is read by employees and by other agents, and an injection can travel inside it. Whoever receives it treats it as untrusted as well.
+The fifth is text that the agent passes on. A ticket or a summary written by the assistant is read by employees and by other agents, and an injection can travel inside it. Whoever receives it treats it as untrusted as well.
 
 The difference to a flexible agent is that this list is short and known, so each gap can get its own check in code. The result is still a reduction of risk and not a guarantee.
 
@@ -56,11 +56,11 @@ The difference to a flexible agent is that this list is short and known, so each
 
 The two types of agent differ in what maintenance looks like.
 
-A flexible agent can do a great deal, and what turns out to be dangerous is forbidden afterwards. That is a blocklist: someone finds a way around, a fix follows, then the next way around. The ChatGPT channel described in chapter 1a went through four such rounds in two years. There is no last patch, which is why this type of agent carries more risk.
+A flexible agent can do a great deal, and what turns out to be dangerous is forbidden afterwards. That is a blocklist: someone finds a way around, a fix follows, then the next way around. The ChatGPT channel described in chapter 5 went through four such rounds in two years. There is no last patch, which is why this type of agent carries more risk.
 
 A narrow agent starts with nothing and receives only what it needs. That is an allowlist: an attack that requires a missing ability fails, even if nobody has thought of that attack yet. A narrow agent needs maintenance too, but mostly of a familiar kind: a bug in a tool, a gap in argument validation, a vulnerable library, a mistake in permissions. This is classic application security, with known methods and tools (ch. 11).
 
-The design holds only as long as nobody widens it. Every new feature enlarges the attack surface: a new tool, data source, field, output format or connected agent. A harmless-looking addition can complete the lethal trifecta, for example when a bot that already reads reviews and sees customer data also learns to send emails.
+The design holds only as long as nobody widens it. Every new feature enlarges the attack surface: a new tool, data source, field, output format or connected agent. A harmless-looking addition can complete the lethal trifecta, for example when an assistant that already reads delivery notes and sees customer data also learns to send emails.
 
 ## A shared vocabulary: the OWASP lists
 

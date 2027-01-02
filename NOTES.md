@@ -115,7 +115,7 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 - Selection: a real, confirmed attack comes before a demonstration by researchers, a demonstration before an invented example; the kind is always stated. A vendor that sells protection is named as such. If only part of a story is confirmed, the text says which part.
 - "Striking" must not decide against "representative": a spectacular case can give a wrong idea of how such attacks usually happen. Where a quieter case is more typical, it is mentioned too.
 - Cases already in the book or in the open changes to chapter 3 are assigned first. For cascading failures and for a hijacked agent that persuades people, a search found no confirmed case. For poisoned knowledge bases and runaway cost the search has yet to be done.
-- A support bot serves as an invented example through the whole book, clearly marked as invented. It connects the groups for readers who read from beginning to end.
+- Cancelled by the author on 2 January 2027: a support bot as an invented example through the whole book. Every example is told in one chapter only, and the chapters take their examples from different fields.
 
 **Two ways through the book (decision by the author):**
 

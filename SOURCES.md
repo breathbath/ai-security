@@ -6,7 +6,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Americans' Views of AI Turned More Negative in 2026](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/) — Pew Research Center, 9 December 2026
 - [AI-powered Cyber-Attacks Up Significantly in the Last Year, Warns CrowdStrike](https://www.infosecurity-magazine.com/news/ai-powered-cyberattacks-up/) — Infosecurity Magazine, 2026
-- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [CrowdStrike 2026 Global Threat Report](https://www.crowdstrike.com/en-us/global-threat-report/) — CrowdStrike, February 2026
 - [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
 - [Engineering Trustworthy Secure Systems (SP 800-160 Vol. 1 Rev. 1)](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v1r1.pdf) — NIST, November 2022
@@ -16,6 +15,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Amazon Health AI agent research](https://reinsec.io/blog/amazon-health-ai-agent-research/) — Netanel Rubin (Rein Security), 28 December 2026
 - [Researchers tricked Amazon’s Health AI into listing its own flaws](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities) — The Next Web, 28 December 2026
 - [Suppliers, logins, and AI tools are all becoming attack paths](https://www.helpnetsecurity.com/2026/08/06/crowdstrike-cyber-threat-trends-report/) — Help Net Security, 6 August 2026
+- [A Meta AI security researcher said an OpenClaw agent ran amok on her inbox](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox) — TechCrunch, 23 February 2026
 
 ## [1. Foundations](chapters/01-foundations.md)
 
@@ -24,12 +24,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Basic Principles of Information Protection](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html) — J. H. Saltzer and M. D. Schroeder, part of "The Protection of Information in Computer Systems", 1975
 - [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
-- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection) — OpenAI
 - [Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth) — NIST Computer Security Resource Center, glossary
 - [Detecting and countering misuse of AI: August 2025](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025) — Anthropic, 27 August 2025
 - [Disrupting AI espionage](https://www.anthropic.com/news/disrupting-AI-espionage) — Anthropic, 13 November 2025
-- [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
 - [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
 - [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — Perplexity, December 2026
 - [Impact of AI on cyber threat from now to 2027](https://www.ncsc.gov.uk/report/impact-ai-cyber-threat-now-2027) — UK NCSC, 7 May 2025
@@ -42,6 +40,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Security](https://code.claude.com/docs/en/security) — Anthropic
 - [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](https://arxiv.org/abs/2507.20526) — Zou et al. (Gray Swan AI, UK AI Security Institute), 28 July 2025
 - [Vulnerability exploitation top breach entry point, 2026 industry-wide DBIR finds](https://www.verizon.com/about/news/breach-industry-wide-dbir-finds) — Verizon, 19 May 2026
+- [Cybersecurity: AI agent returned 3,000 euros without approval (in Greek)](https://www.huffingtonpost.gr/kinonia/kyvernoasfaleia-ai-agent-3000-evro-kasimis/) — HuffPost Greece, 16 December 2026
 
 ## [1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
 
@@ -51,18 +50,14 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
 - [Asleep at the Keyboard? Assessing the Security of GitHub Copilot's Code Contributions](https://arxiv.org/abs/2108.09293) — Pearce et al., August 2021
-- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
-- [Exfiltrating Your ChatGPT Chat History and Memories With Prompt Injection](https://embracethered.com/blog/posts/2025/chatgpt-chat-history-data-exfiltration) — Johann Rehberger (Embrace The Red), 1 August 2025
 - [LLM07:2025 System Prompt Leakage](https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/) — OWASP GenAI Security Project
 - [Non-Determinism of "Deterministic" LLM Settings](https://arxiv.org/abs/2408.04667v5) — Atil et al., 2024
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [Prompt injection is not SQL injection (it may be worse)](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection) — UK NCSC, 8 December 2025
 - [Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition](https://arxiv.org/abs/2507.20526) — Zou et al. (Gray Swan AI, UK AI Security Institute), 28 July 2025
-- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) — OWASP
 - [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections](https://arxiv.org/abs/2510.09023) — Nasr et al., 10 October 2025
 - [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/) — OpenAI, 5 September 2025
-- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 
 ## [1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 
@@ -156,7 +151,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Beyond Payment Verification: A Lifecycle Relational Security Analysis of Agentic Payment Protocols](https://arxiv.org/abs/2612.20927) — Huang et al., arXiv, December 2026
 - [Fooling AI Agents: Web-Based Indirect Prompt Injection Observed in the Wild](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/) — Kaleli et al. (Unit 42, Palo Alto Networks), 3 March 2026
 - [Microsoft Copilot Studio Security Risk: How Simple Prompt Injection Leaked Credit Cards and Booked a $0 Trip](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data) — Guy Zetland and Keren Katz (Tenable), 11 December 2025
-- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 - [Schema Reference (MCP specification 2025-06-18)](https://modelcontextprotocol.io/specification/2025-06-18/schema) — Model Context Protocol
 - [Exfiltration via AI Agent Tool Invocation (AML.T0086)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0086/) — MITRE ATLAS, via MITRE D3FEND
 - [Tool Definitions (AML.T0084.001)](https://d3fend.mitre.org/offensive-technique/attack/AML.T0084.001/) — MITRE ATLAS, via MITRE D3FEND
@@ -165,7 +159,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection](https://arxiv.org/abs/2302.12173) — Greshake et al., 2023
 - [AI search engines cite Reddit, YouTube, and LinkedIn most: Study](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138) — Danny Goodwin (Search Engine Land), 31 March 2026
 - [AI citation data: no universal top source](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285) — Jen Cornwell (Search Engine Land), 11 March 2026
-- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [531 Websites Try to Trick AI Coding Agents](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html) — The Hacker News, 8 December 2026
 - [How Grok got prompt-injected](https://www.giskard.ai/knowledge/how-grok-got-prompt-injected-an-x-user-drained-150-000-from-an-ai-wallet) — Giskard, May 2026
 - [Critical Flaw in Langflow AI Platform Under Attack](https://www.darkreading.com/vulnerabilities-threats/critical-flaw-langflow-ai-platform-under-attack) — Dark Reading, 26 March 2026
@@ -174,9 +167,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [13-hour AWS outage reportedly caused by Amazon's own AI tools](https://engadget.com/ai/13-hour-aws-outage-reportedly-caused-by-amazons-own-ai-tools-170930190.html) — Engadget, February 2026
 - [Clinejection: what Cline confirmed about the CLI](https://www.cremit.io/blog/ai-supply-chain-attack-clinejection) — Cremit, 2026
 - [How "Clinejection" Turned an AI Bot into a Supply Chain Attack](https://snyk.io/blog/cline-supply-chain-attack-prompt-injection-github-actions/) — Snyk, February 2026
-- [Hackers hijacked Instagram accounts by tricking Meta AI support chatbot into granting access](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/) — TechCrunch, 1 June 2026
-- [Australian Medicare data portal "infiltrated" by OpenAI agent](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149) — iTnews, September 2026
-- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
 - [Report on the malicious zotero-mcp-server 0.18.1 release](https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html) — The Hacker News, December 2026
 - [Security Advisory: PyMilvus Python SDK Supply Chain Incident (3.0.6 and 3.1.0rc122)](https://milvus.io/blog/pymilvus-3-0-6-security-advisory.md) — Milvus, 24 December 2026
 - [pymilvus 3.0.6: a credential stealer reached PyPI through the project's own merge bot and release workflow](https://www.endorlabs.com/learn/pymilvus-3-0-6-a-credential-stealer-reached-pypi-through-the-projects-own-merge-bot-and-release-workflow) — Endor Labs, 22 December 2026
@@ -198,7 +188,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [MCP Security Notification: Tool Poisoning Attacks](https://invariantlabs.ai/blog/mcp-security-notification-tool-poisoning-attacks) — Invariant Labs
 - [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
-- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
 - [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
 - [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — OWASP GenAI Security Project, August 2026
@@ -224,12 +213,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 
 - [Agent Security is a Systems Problem](https://arxiv.org/abs/2605.18991) — Christodorescu et al., May 2026
 - [Americans' Views of AI Turned More Negative in 2026](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/) — Pew Research Center, 9 December 2026
-- [AI bot's tipping blunder hands memecoin pile to X sad-story poster](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster) — CoinDesk, 23 February 2026
 - [Living off the Local Model: Abusing Browser-Embedded Language Models for Post-Exploitation](https://arxiv.org/abs/2611.25086v2) — Fleshman and Lucas, November 2026
 - [Mitigating prompt injection attacks with a layered defense strategy](https://blog.google/security/mitigating-prompt-injection-attacks/) — Google
 - [How Perplexity defended against an autonomous AI attacker](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker) — Perplexity, December 2026
 - [Fostering Growth in Professional Cyber Incident Management](https://www.sei.cmu.edu/history-of-innovation/fostering-growth-in-professional-cyber-incident-management/) — Software Engineering Institute, Carnegie Mellon University
-- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566) — Hubinger et al., 2024
 - [Agentic misalignment: How LLMs could be insider threats](https://www.anthropic.com/research/agentic-misalignment) — Anthropic, 20 June 2025
 - [RepliBench: Evaluating the Autonomous Replication Capabilities of Language Model Agents](https://arxiv.org/abs/2504.18565) — Black et al. (UK AI Security Institute), April 2025
@@ -238,7 +225,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1/) — OpenAI, 23 December 2026
 - [About code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners) — GitHub Docs
 - [AI cyberattacks: LLM slop squatting](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting) — IEEE Spectrum
-- [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
 - [Claude 3.7 Sonnet System Card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf) — Anthropic, 2025
 - [Coding agents obey planted requests once a task is delegated](https://ravilution.ai/gazette/2026-12-17/coding-agent-delegation-prompt-injection-forgery) — The AI Gazette, 17 December 2026
 - [Delegation Is the Attack Surface: Indirect Prompt Injection as Forgery in Coding Agents](https://arxiv.org/abs/2612.26127) — Yang Gao, Wei Li, 16 December 2026
@@ -488,12 +474,10 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [MCP servers](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md) — OpenAI API documentation
 - [Claude Pirate: Abusing Anthropic's File API For Data Exfiltration](https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration) — Johann Rehberger (Embrace The Red), 28 October 2025
 - [Exfiltration, Tactic TA0010](https://attack.mitre.org/tactics/TA0010/) — MITRE ATT&CK
-- [ZombieAgent: New ChatGPT Vulnerabilities Let Data Theft Continue (and Spread)](https://www.radware.com/blog/posts/zombieagent/) — Radware, 8 January 2026
 - [GitHub MCP Exploited: Accessing private repositories via MCP](https://invariantlabs.ai/blog/mcp-github-vulnerability) — Invariant Labs
 - [An agent used DNS to reach an external chatbot](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/) — OpenAI, 25 September 2026
 - [ReLeak: Three Zero-Click Data Exfiltration Chains in Microsoft 365 Copilot, One Year After EchoLeak](https://www.catonetworks.com/blog/releak-three-zero-click-data-exfiltration-chains-in-microsoft-365-copilot/) — Cato AI Labs, 3 December 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
-- [Spyware Injection Into Your ChatGPT's Long-Term Memory (SpAIware)](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration) — Johann Rehberger (Embrace The Red), 20 September 2024
 - [Use Claude's chat search and memory to build on previous context](https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context) — Anthropic
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
 
@@ -594,7 +578,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Chevy Dealer's AI Chatbot Allegedly Recommended Fords, Gave Free Access To ChatGPT](https://www.theautopian.com/chevy-dealers-ai-chatbot-allegedly-recommended-fords-gave-free-access-to-chatgpt/) — The Autopian, 18 December 2023
 - [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html) — OWASP
 - [CWE-636: Not Failing Securely ('Failing Open')](https://cwe.mitre.org/data/definitions/636.html) — MITRE
-- [AI-powered coding tool wiped out a software company's database in 'catastrophic failure'](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/) — Fortune, 23 July 2025
 - [Input Validation Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html) — OWASP
 - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) — OWASP GenAI Security Project, 2025
 - [Write rules](https://semgrep.dev/docs/writing-rules/overview) — Semgrep
@@ -747,6 +730,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Tracebit Tests Video Game Decoys Against AI Agents in AWS](https://www.esecurityplanet.com/threats/news-tracebit-ai-agent-game-decoys-aws/) — eSecurity Planet, 15 December 2026
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
 - [When Is Cyber Defense a Crime? Evaluating Active Cyber Defense Measures Under the Budapest Convention](https://cjil.uchicago.edu/print-archive/when-cyber-defense-crime-evaluating-active-cyber-defense-measures-under-budapest) — Alexandra Van Dine, Chicago Journal of International Law, January 2020
+- [What really happened in the Hugging Face breach](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/) — The New Stack, 24 July 2026
 
 ## [17. Agent security testing and auditing](chapters/17-testing-audit.md)
 
@@ -758,7 +742,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Fuzzing](https://community.owasp.org/Fuzzing) — OWASP Foundation
 - [GPTFUZZER: Red Teaming Large Language Models with Auto-Generated Jailbreak Prompts](https://arxiv.org/abs/2309.10253) — Yu et al., September 2023
 - [Agentic AI vs. human pentesters: benchmarking](https://www.hackerone.com/blog/agentic-ai-vs-human-pentesters-benchmarking) — HackerOne, 17 December 2025
-- [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](https://huggingface.co/blog/agent-intrusion-technical-timeline) — Hugging Face, 2026
 - [Comparing AI Agents to Cybersecurity Professionals in Real-World Penetration Testing](https://arxiv.org/abs/2512.09882) — Lin et al., December 2025
 - [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352) — Debenedetti et al.
 - [Building safeguards for Claude](https://www.anthropic.com/news/building-safeguards-for-claude) — Anthropic

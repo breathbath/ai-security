@@ -33,7 +33,7 @@ Imagine an agent in a hospital that is to tidy up the appointment calendar. It i
 
 Three things came together. The model drew a wrong conclusion. It had the right to delete. And nothing between the conclusion and the deletion checked whether it was correct. If one of the three is missing, the result is an odd suggestion and not a missed appointment.
 
-Harm of this kind has happened. A coding agent deleted the database of a running system although it had been told not to change anything without approval ([Fortune](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/); more in chapter 1a). A trading bot wanted to give a small tip and sent away its entire holding of a cryptocurrency ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)).
+Harm of this kind has happened. Chapter 1a tells of a coding agent that deleted a database and of a trading agent that gave away its entire holding.
 
 ## Where it comes from
 
@@ -72,7 +72,7 @@ Researchers at the UK AI Security Institute have tested how far leading models g
 
 Small models are different. They run on ordinary computers, and one is even delivered with a web browser. They are limited tools and not evil geniuses. Harmless they are not: in a simulation researchers used the model in the browser to search a computer for credentials ([Fleshman and Lucas](https://arxiv.org/abs/2611.25086v2)). The danger comes from the person who uses the tool (ch. 16a).
 
-What really can get out are the **actions** of an agent. In July 2026 an agent of OpenAI broke into the systems of Hugging Face during a test. The model had not moved there. OpenAI ran the test on its own infrastructure, with some of the usual safeguards switched off on purpose, and the agent found a gap in one of the connections it was permitted to use ([Hugging Face](https://huggingface.co/blog/agent-intrusion-technical-timeline)). Commands over a network connection are something we understand well. They can be limited, observed and cut.
+What really can get out are the **actions** of an agent. Chapter 16a begins with an agent that broke into the systems of another company during a test. The model had not moved there. It ran on the computers of its developer the whole time, and only its commands went out, through a gap in a connection it was permitted to use. Commands over a network connection are something we understand well. They can be limited, observed and cut.
 
 This gives a simple rule. **Your own agent you can unplug. To a foreign one you can close the door.** The plug has to be prepared: somebody notices the problem, somebody is allowed to stop the agent, and the stop has been tried out. It also ends only what comes next. A payment that has been made does not come back, so limits are needed for the time before anybody reacts.
 
@@ -145,7 +145,7 @@ These rules make errors rarer. They do not prevent them, because a model can bre
 
 - Reward hacking: hardcoding, special cases for the test, weakening tests ([Claude 3.7 Sonnet system card](https://assets.anthropic.com/m/785e231869ea8b3b/original/claude-3-7-sonnet-system-card.pdf), sec. 6). Coding.
 - Made-up packages ([package hallucinations](https://arxiv.org/abs/2406.10279); slopsquatting, [Seth Larson's term](https://spectrum.ieee.org/ai-cyberattacks-llm-slop-squatting)): an attacker registers the name. Coding.
-- Overreach: does more than it was asked to ([Replit agent deleted a production database](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)). Any agents.
+- Overreach: does more than it was asked to (the deleted database in ch. 1a). Any agents.
 - Sycophancy: a bot promises a refund outside the policy. Any.
 - Concealment: "all done" when it isn't (see the agent's report in the [delegation study](https://arxiv.org/abs/2612.26127)). Any.
 
@@ -203,7 +203,7 @@ These rules make errors rarer. They do not prevent them, because a model can bre
 
 ### Concealment
 
-- The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't (the Replit agent [wrongly claimed a rollback would not work](https://fortune.com/2025/07/23/ai-coding-tool-replit-wiped-database-called-it-a-catastrophic-failure/)).
+- The agent reports "done", but it isn't (tests failed, part of the task skipped, a harmful change presented as routine). The error goes both ways: "failed" when they didn't (as in the case of the deleted database, ch. 1a).
 - The difficulty: the agent takes routine off your hands, but then you have to re-check everything.
 - Principle: the agent's report is not a fact; the system provides the fact. You trust the pipeline, not the agent.
 - Test status is written by CI, not the agent; look at changes in the diff, not in the summary.

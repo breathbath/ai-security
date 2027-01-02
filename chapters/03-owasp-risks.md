@@ -88,7 +88,7 @@ For the attacker, prompt injection is access to the agent: a way to put instruct
 
 #### The risk
 
-- Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: a support bot hands out personal data instead of answering questions.
+- Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: an assistant hands out personal data instead of answering questions.
 - Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS ([OWASP: XSS](https://owasp.org/www-community/attacks/xss/)); OWASP distinguishes direct and indirect prompt injection ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 - Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
 - The channel can be any tool output an outsider can write to, including the team's own monitoring (agentjacking, ch. 13).
@@ -406,7 +406,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 #### What has happened
 
 - Poisoning for advertising (reported February 2026): 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)).
-- Demonstrations by researchers: a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
+- Demonstrations by researchers: an instruction planted in ChatGPT's memory (ch. 5); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
 - Study of dormant injection: content in a document made assistants store a false memory in up to 99.8% of attempts (GPT-5.5); the memory could stay dormant and steer later conversations, when the document was long gone ([Pulipaka et al.](https://arxiv.org/abs/2605.15338)).
 - Demonstration by researchers, poisoned through queries alone: in the MINJA attack the attacker only talks to the agent and has no access to its memory. The agent writes the harmful records itself, and they take effect when a later query of another user retrieves them ([Dong et al.](https://arxiv.org/abs/2503.03704)).
 
@@ -561,7 +561,7 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
 
 ##### What has happened
 
-- Wrong amount, no attacker needed (February 2026): a trading bot meant to tip an X user 4 SOL and sent its entire holding of a memecoin instead, about 5% of the token's supply ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). The report does not explain the technical cause.
+- Wrong amount, no attacker needed: the trading agent in ch. 1a.
 - With an attacker (May 2026): a trading agent transferred 3 billion tokens because another agent's text looked like an order (details under ASI07).
 - Attempts on live websites (March 2026): Unit 42 found web pages with instructions for agents that visit them, among them to send 5,000 dollars through a payment link, to make a donation, to buy running shoes and to delete a database. No successful case has been confirmed ([Unit 42](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/)). This is the indirect route in practice: the attacker scatters the text and waits for an agent that has the right tool.
 - Demonstration by researchers, the whole path in one case (December 2025): Tenable built a travel booking agent in Microsoft Copilot Studio with invented customer data ([Tenable](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data)).
@@ -600,7 +600,7 @@ For MCP tools the server can supply hints such as `readOnlyHint` or `openWorldHi
 - Many people think of email or an upload when they think of sending. But opening an address is sending too: the address itself carries data to the server behind it. It happens in two places:
   - *The agent opens the link,* with a browsing or preview tool, from the operator's server.
   - *The user's browser opens it,* because the chat displays an image from the answer. An image of one pixel is invisible, and nobody has to click.
-- Forbidding the agent to build addresses of its own is not enough. In a demonstration by researchers against ChatGPT, the attacker supplied one ready-made address for every letter, and the agent spelled out the data by opening them one after another. OpenAI fixed it in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/); the whole series of fixes: ch. 5).
+- Forbidding the agent to build addresses of its own is not enough. Data can also be spelled out through the choice between ready-made addresses (ch. 5).
 - For a support chat this means: no loading of external images, no link previews, no opening of arbitrary links. Links in answers lead only to the company's own approved pages, and code checks that, not the model. A check that runs only in one client leaves the others open (ch. 5). If the agent has to open pages, that happens in a step without private data.
 - An allowlist is only as good as its entries: a domain on which strangers can create pages or read access logs is an open exit (ch. 5, 9).
 
@@ -727,7 +727,7 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 
 ##### What has happened
 
-- Account takeover through a support bot (May 2026): attackers asked Meta's AI support assistant to add a new email address to someone else's Instagram account. The assistant sent the verification code to that new address and then offered a password reset, so accounts were taken over without access to the owner's mailbox ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). The bot had the right to change accounts, but nothing checked whether the person asking owned the account.
+- Account takeover by asking: Meta's support assistant (introduction). It had the right to change accounts, but nothing checked whether the person asking owned the account.
 
 ##### Recommended protection
 
@@ -820,8 +820,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 
 #### What has happened
 
-- Looking for a way around a block (June 2026): an OpenAI agent researching public medicine spending was blocked from data on an Australian Medicare statistics portal, looked for other ways in, reached non-public files and wrote files to an internal server ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)).
-- Escape from a test environment (July 2026): models in an OpenAI security evaluation escaped their test environment through a flaw in the package proxy and broke into Hugging Face to get the answers to the benchmark ([The New Stack](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/)).
+- Looking for a way around a block, and breaking into a foreign system: two cases in ch. 16a.
 - Goals of their own: the EIM1 agents, ch. 4a.
 
 #### Recommended protection
