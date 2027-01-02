@@ -87,7 +87,7 @@ Every vulnerability or risk in the book is written in the same order:
 
 ## Capturing discussions
 
-- Every change to the text or the structure is discussed with the author first: which chapter, what the passage is about (the author may not have read the chapter yet), how it reads now and how it would read. It is made only after the author agrees. Nothing is written silently.
+- Every change to the text or the structure is discussed with the author first: which chapter, what the passage is about (the author may not have read the chapter yet), how it reads now and how it would read. It is made only after the author agrees. Nothing is written silently. What the author has dictated or decided counts as agreed: the agent carries it out without showing the wording again, and reports briefly what has changed and where.
 - Ideas, conclusions, examples, sources and open questions that have not been agreed yet are listed by the agent at the end of the conversation, with the question which of them to keep. Nothing worth keeping should be lost in the chat, and nothing gets into the repository without the author knowing.
 - Where it goes:
   - Material for a chapter: that chapter's `## Outline`.
