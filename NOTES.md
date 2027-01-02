@@ -327,17 +327,15 @@ Not yet readable for the business side:
 
 Proposed order: 1a and 2 (what most readers see first), then chapter 3 together with its planned split into one chapter per risk, then 5 and 14, then 18 and 19, then the chapters for builders.
 
-### Structure of the chapters (under discussion, nothing decided, no file moved)
+### Structure of the chapters
 
-- Remark by the author: it is not recognizable by which principle the chapters are arranged. The structure should be logical and follow from the narrative and from the subject.
-- Finding: several principles are mixed. Part II follows the OWASP list (ch. 3), and ch. 4a to 4k follow the order in which they were written. Part III is arranged by what is protected, Part IV by kind of system, the later parts by stage of a project. Beliefs and anti-patterns are split between ch. 2 and ch. 12. One subject is therefore spread widely; prompt injection, for example, over ch. 1a, 3, 4d, 5, 6 and 11a.
-- The plan of 25 December 2026 above (one chapter per risk, in groups) already solves most of this, but it was never carried out, and ch. 4c to 4k were added to the old structure.
-- Proposal: one thread for the whole book, the questions a person asks who wants to introduce an agent: What is new here? What can go wrong? How do we build it safely? How do we run it and keep it safe? Reference material follows at the end.
-- Proposal for the part on risks: the groups of the plan, ordered by the way a task takes through an agent.
-  - What it reads: prompt injection, poisoned memory and knowledge bases (ch. 15), notes the agent writes for itself (4e).
-  - How it decides: errors without an attacker (4a), false statements and misplaced trust.
-  - What it may do: excessive rights, misuse of tools, code execution, access to other processes (4j), runaway cost.
-  - What gets out: data theft, leaked secrets, reconnaissance (4c).
-  - What it is made of and connected to: foreign components, models (4b, 4h), the harness (4i, 4k), MCP (14), infection between agents (4d).
-  - Who watches: misleading tests (4f), forgotten agents (4g), failures nobody notices.
-- Open: whether coding agents keep a part of their own, and where the beliefs (ch. 2) and the anti-patterns (ch. 12) stand.
+Plan by the author, 2 January 2027. It replaces the arrangement of the parts in the plan of 25 December 2026; one chapter per risk stays. No file has been moved yet.
+
+1. **Introduction.** What applications with a language model and agents are, how they work and differ, what they are used for and which possibilities they have opened. Then in general terms what makes a model and an agent unsafe, without single risks or anti-patterns. It ends with the reason for the book: systems that are built wrongly are exposed to security risks.
+2. **Risks and vulnerabilities**, one by one. OWASP is not a subject of its own; the text refers to it where it deals with an entry.
+3. **Well-known breaches, taken apart:** where the problem was, what was wrong with the security and how it could have been solved.
+4. **Anti-patterns and thinking traps.**
+5. **Secure architecture of agent systems and principles of security.**
+6. **Audit:** which questions to ask and what to look at. It ends with a result: for these answers, do this.
+
+Open, not decided: the place of monitoring and incident response, testing, coding agents, and regulation; the order of the risks within their part.
