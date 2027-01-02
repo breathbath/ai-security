@@ -308,9 +308,10 @@ Technical chapters (11b, 12a, 13, cookbook) are open to business readers as well
 
 Already close to the goal, with an opening for everybody, a section on protection and "In practice": 1b, 4b to 4k, 8a, 15. They need boxes for technical details, not a new structure.
 
+Chapter 1a is an introduction (decision by the author): it refers to the chapters with the measures and gives no list of its own.
+
 Practical advice is missing or too thin:
 
-- **1a:** the last section states the principle but gives no step to take.
 - **2:** says why each belief is wrong, mostly not what to do instead. Only the trap about local models is worked out.
 - **3, disclosure of sensitive information; exposed hidden context; weaknesses in document search; consumption without limits:** one line of protection or only a pointer to another chapter.
 - **5:** has lessons for one's own agent at the end of the ChatGPT case, but no section that says what follows for somebody who chooses a provider.
