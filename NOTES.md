@@ -294,3 +294,34 @@ The number 4 is free until then, and 4a to 4k keep their numbers. With the split
 - Boundary of the subject (author, 31 December 2026): a wrong professional answer of an agent, such as poor medical advice, is a defect of the business logic and not a security problem. Applied so far: an example of a threat shows somebody with a clear malicious goal and is vivid, not a corner case such as two patients with the same name. Harm that the agent does without an attacker stays the subject of ch. 4a and of the entries in ch. 12 that describe it. Gray area: a wrong answer becomes a security matter when somebody has planted it (poisoned sources, ch. 3 and 15). OWASP also lists misinformation as a risk of its own (LLM07:2026), so ch. 3 keeps it. To check with this boundary: the examples in the other chapters.
 - Goals of the book, order decided by the author on 31 December 2026: first practical defense, then attention, then recording knowledge. One sentence names all three at the beginning; the paragraphs after it develop them without counting ("the first goal", "the second goal"). Statements about the state of the field ("a new field", "knowledge is scattered", "far less explains what to do", "little guidance"), about people ("many adopt agents without much thought"), about attackers ("are catching up") and about companies ("are not ready") are removed from the introduction: they cannot be proven, and much may already exist. The book says what it does itself instead.
 - No promise that the book is up to date or constantly updated (author, 31 December 2026): every book becomes outdated. The entry "A living book" is removed from the introduction. The links let readers check what still holds.
+
+## 2 January 2027: audience, tone and the promise of practical advice
+
+Decisions by the author:
+
+- The audience of the README is broad. The main text is therefore written as if for readers from the business side. Technical readers get boxes, security specialists get boxes with links. The rules are in `CLAUDE.md`, "Content rules".
+- The book does not only describe threats, it gives practical advice. The chapters are checked for places where this is missing.
+
+Qualification: chapters about building (11b, 12a, 13, cookbook) cannot be written for business readers throughout without losing their use for developers. There the rule applies to the introduction and the explanation of the risk.
+
+### Result of the check (all chapters, by structure and by reading samples)
+
+Already close to the goal, with an opening for everybody, a section on protection and "In practice": 1b, 4b to 4k, 8a, 15. They need boxes for technical details, not a new structure.
+
+Practical advice is missing or too thin:
+
+- **1a:** the last section states the principle but gives no step to take.
+- **2:** says why each belief is wrong, mostly not what to do instead. Only the trap about local models is worked out.
+- **3, disclosure of sensitive information; exposed hidden context; weaknesses in document search; consumption without limits:** one line of protection or only a pointer to another chapter.
+- **5:** has lessons for one's own agent at the end of the ChatGPT case, but no section that says what follows for somebody who chooses a provider.
+- **14:** protection only for the Git server. Authorization, tokens and remote servers are bare headings, and there is no guidance on whether to connect a server at all.
+- **18:** one paragraph that explains what ASVS is, without saying how to use it.
+- **19:** the table says what the laws suggest for an agent; the sections on frameworks and reports of model developers do not say what a reader does with them.
+- No section "In practice" although protection is described: 11, 13, 16a.
+
+Not yet readable for the business side:
+
+- The content is still bullet notes under `## Outline`, not prose: 2, 3, 5, 6, 7, 8, 9, 10, 11, 11a, 11b, 12, 13, 14, 16, 17, 19, cookbook, and large parts of 4a, 12a and 16a. This is the largest gap. Writing them as prose is the moment to apply the rules; rewording the notes first would be double work.
+- Identifiers such as LLM01 or ASI03 stand in headings and sentences of chapter 3; they belong in a box for security specialists.
+
+Proposed order: 1a and 2 (what most readers see first), then chapter 3 together with its planned split into one chapter per risk, then 5 and 14, then 18 and 19, then the chapters for builders.
