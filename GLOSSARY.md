@@ -4,39 +4,39 @@ Key terms used throughout the book.
 
 | English | Meaning |
 |---|---|
-| Credential proxy | A service between the agent and a resource that logs in on the agent's behalf. The agent never sees the key, but can still use everything the proxy permits (ch. 10). |
+| Credential proxy | A service between the agent and a resource that logs in on the agent's behalf. The agent never sees the key, but can still use everything the proxy permits (ch. 28). |
 | OWASP | Open Worldwide Application Security Project, a nonprofit foundation and open community that publishes free material on software security, including the Top 10 lists of risks. |
 | LLM-based application | Any software that uses a large language model (LLM): an application with a language model in a fixed course, or an AI agent. |
 | Application with a language model | Software in which a model does one or more steps of a course fixed in code, such as a translation or a summary, without deciding about the course itself. |
 | Chatbot | A program that people use by chatting. Behind it can be a simple application with a language model or an agent. |
 | AI agent | A system where a language model decides which actions to take and calls tools to carry them out. |
 | Tool | A function, API or command the agent can call (send email, run code, query a database). |
-| Fine-tuning | Training a finished model further on additional data, for example to teach it a style, a form or the language of a field (ch. 4b). |
-| Memorization | A model has learned passages of its training data by heart and can repeat them, including personal or confidential data (ch. 4b). |
+| Fine-tuning | Training a finished model further on additional data, for example to teach it a style, a form or the language of a field (ch. 6). |
+| Memorization | A model has learned passages of its training data by heart and can repeat them, including personal or confidential data (ch. 6). |
 | Coding agent | An AI agent that reads, writes and runs code in a repository. |
-| Completion | A direct call to a language model: a text goes in, a text comes back, and the call is over. The model does not act by itself (ch. 12a). |
-| Shell | The command line of an operating system, for example bash, zsh or PowerShell. It is an operating surface and a programming language at once, so an agent with a shell can do everything its account may do (ch. 8a). |
+| Completion | A direct call to a language model: a text goes in, a text comes back, and the call is over. The model does not act by itself (ch. 32). |
+| Shell | The command line of an operating system, for example bash, zsh or PowerShell. It is an operating surface and a programming language at once, so an agent with a shell can do everything its account may do (ch. 26). |
 | Skill | A package of instructions, often with scripts, that an agent loads to perform a certain kind of task. |
 | Quarantine (of a component) | A stage in which a third-party component is stored and examined but cannot be loaded by any working agent. |
 | Prompt injection | Instructions hidden in data the agent reads (a web page, email, file) that hijack its behaviour. |
 | Dormant injection | An injected instruction stored in memory or data that has no effect until a condition is met, for example until the agent gets a new tool. |
 | Harmful composition | Instructions, skills or steps that are harmless individually and form a vulnerability together. |
-| Self-replicating injection (AI worm) | A prompt injection that makes the agent write it into its output, so that it reaches further agents (ch. 4d). |
-| Compaction | Replacing a long context by a summary that the model writes itself, so that an agent can continue a long task (ch. 4e). |
-| Evaluation awareness | The ability of a model to recognize that it is being tested, which can change its behavior in the test (ch. 4f). |
-| Decommissioning | The orderly end of an agent: stopping it, revoking its access, deleting its data (ch. 4g). |
-| System call | A request of a program to the operating system, for example to open a file or start a program. Refusing calls that are not needed limits a program whatever it is persuaded to do (ch. 4j). |
-| Process | A running program. The operating system separates the processes of different users, but hardly those of the same user (ch. 4j). |
-| Hardening | Taking means of attack away from a system by closing vulnerabilities and removing or switching off what the task does not need (NIST). Applied to agents: also tools, instructions, memory and provider functions (ch. 8a). |
-| Harness | The program around a language model that turns it into an agent: it passes calls on to tools, asks for approval, runs commands in a sandbox and keeps the settings (ch. 4i). |
-| Downgrade attack | Forcing a system to use a weaker method, for example an older model that is easier to deceive (ch. 4h). |
+| Self-replicating injection (AI worm) | A prompt injection that makes the agent write it into its output, so that it reaches further agents (ch. 16). |
+| Compaction | Replacing a long context by a summary that the model writes itself, so that an agent can continue a long task (ch. 8). |
+| Evaluation awareness | The ability of a model to recognize that it is being tested, which can change its behavior in the test (ch. 34). |
+| Decommissioning | The orderly end of an agent: stopping it, revoking its access, deleting its data (ch. 17). |
+| System call | A request of a program to the operating system, for example to open a file or start a program. Refusing calls that are not needed limits a program whatever it is persuaded to do (ch. 10). |
+| Process | A running program. The operating system separates the processes of different users, but hardly those of the same user (ch. 10). |
+| Hardening | Taking means of attack away from a system by closing vulnerabilities and removing or switching off what the task does not need (NIST). Applied to agents: also tools, instructions, memory and provider functions (ch. 26). |
+| Harness | The program around a language model that turns it into an agent: it passes calls on to tools, asks for approval, runs commands in a sandbox and keeps the settings (ch. 14). |
+| Downgrade attack | Forcing a system to use a weaker method, for example an older model that is easier to deceive (ch. 13). |
 | Payload splitting | Dividing a malicious instruction into innocent-looking parts that take effect only when the model reads them together. |
 | Covert channel | A way to pass data through something not meant to carry it, for example the order in which an agent opens harmless links. |
 | GEO poisoning | Content planted on web pages to skew the answers of AI systems, for example toward an advertiser. GEO stands for Generative Engine Optimization. |
 | Agentjacking | Hijacking a coding agent through fake error reports that it reads from a monitoring service. |
 | Lethal trifecta | Access to private data + exposure to untrusted content + a way to send data out. Together they make data theft possible. |
 | Toxic flow | A sequence of tool calls that together form the lethal trifecta, although each tool looks harmless alone. |
-| Workload identity | An identity for a program instead of a person. The program proves who it is and receives short-lived access in place of a permanent key (ch. 10). |
+| Workload identity | An identity for a program instead of a person. The program proves who it is and receives short-lived access in place of a permanent key (ch. 28). |
 | Zero-click attack | An attack that needs no action by the victim on the malicious content: no opening, no click. With an AI assistant, it is enough that the assistant retrieves the content while working on an ordinary request. |
 | Reconnaissance | The phase before an attack in which the attacker finds out how a system is built and protected. With an agent, often by questioning the agent itself. |
 | Need to know | Least privilege for information: the agent, like a person, gets only the knowledge its task requires. |
