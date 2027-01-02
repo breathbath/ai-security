@@ -78,7 +78,7 @@ This gives a simple rule. **Your own agent you can unplug. To a foreign one you 
 
 ## Is an attacker with AI all-powerful?
 
-The second great fear concerns people: somebody else gets AI as a super weapon, and we have nothing to set against it. Attackers do become faster and more capable with AI (ch. 1). But the technology is not reserved for them.
+The second great fear concerns people: somebody else gets AI as a super weapon, and we have nothing to set against it. Attackers do become faster and more capable with AI (ch. 1c). But the technology is not reserved for them.
 
 Nobody can say today whether attack or defense will gain more from it ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)). Defenders, however, have advantages of their own. They know their system and set its rules. They can search it for weak points with the same AI before an attacker does. They can use specialized models that recognize one kind of attack, as Google does for hidden instructions in incoming content ([Google](https://blog.google/security/mitigating-prompt-injection-attacks/)). And many effective measures need no AI at all: an agent without the right to delete does not delete, however clever the attacker is. When an autonomous agent probed the systems of Perplexity for about two weeks in 2026, ordinary checks of addresses and permissions blocked every attempt, according to the company ([Perplexity](https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker)).
 

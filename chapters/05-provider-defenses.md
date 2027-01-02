@@ -25,7 +25,7 @@ Providers offer only a probabilistic base layer; the reliable boundary remains t
 - The barriers have side effects that a team has to plan for. According to Anthropic, the filters of Claude Opus 5.6 also stop much legitimate work, such as research in cryptography and, without verification, most defensive security work ([system card, sec. 1.5 and 3.2](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf)). An agent for such tasks needs a planned reaction to a refusal. In the apps an older model takes over and the user is told; developers can switch this on for the interface ([Anthropic](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)), with the consequences described in ch. 4h.
 - Open models: the filters and the monitoring of the provider do not come with the weights. Whoever runs a model on their own hardware keeps layer 1 at most, and it can be removed by further training (ch. 19). Layers 2 to 4 are then their own task (ch. 2).
 - Questions for the choice of a provider: which layers are active on the way we use the model (app, interface, own hardware)? Which are switched off by default? What happens when a filter triggers? What is stored for the monitoring, and for how long?
-- What no layer of the developer covers: the rules of the business. Who may receive a refund and which record belongs to whom is known only to the application (ch. 1).
+- What no layer of the developer covers: the rules of the business. Who may receive a refund and which record belongs to whom is known only to the application (ch. 1c).
 
 ### Classifiers
 

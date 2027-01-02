@@ -82,7 +82,8 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part I. Introduction
 
-- [Ch. 1. Foundations](chapters/01-foundations.md)
+- [Ch. 1. Language models and agents](chapters/01-foundations.md)
+- [Ch. 1c. Introduction to the security of agents and LLM-based applications](chapters/01c-introduction-to-security.md)
 - [Ch. 1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
 
 ### Part II. Risks and vulnerabilities

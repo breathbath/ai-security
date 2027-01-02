@@ -17,12 +17,15 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Suppliers, logins, and AI tools are all becoming attack paths](https://www.helpnetsecurity.com/2026/08/06/crowdstrike-cyber-threat-trends-report/) — Help Net Security, 6 August 2026
 - [A Meta AI security researcher said an OpenClaw agent ran amok on her inbox](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox) — TechCrunch, 23 February 2026
 
-## [1. Foundations](chapters/01-foundations.md)
+## [1. Language models and agents](chapters/01-foundations.md)
+
+- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
+
+## [1c. Introduction to the security of agents and LLM-based applications](chapters/01c-introduction-to-security.md)
 
 - [What defenders need to know about ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) — Microsoft, 25 November 2026
 - [Attack surface](https://csrc.nist.gov/glossary/term/attack_surface) — NIST Computer Security Resource Center, glossary
 - [Basic Principles of Information Protection](https://web.mit.edu/Saltzer/www/publications/protection/Basic.html) — J. H. Saltzer and M. D. Schroeder, part of "The Protection of Information in Computer Systems", 1975
-- [Building effective agents](https://www.anthropic.com/research/building-effective-agents) — Anthropic, 19 December 2024
 - [Researchers seek to influence peer review with hidden AI prompts](https://techcrunch.com/2025/07/06/researchers-seek-to-influence-peer-review-with-hidden-ai-prompts) — TechCrunch, 6 July 2025
 - [Continuously hardening ChatGPT Atlas against prompt injection](https://openai.com/index/hardening-atlas-against-prompt-injection) — OpenAI
 - [Defense in depth](https://csrc.nist.gov/glossary/term/defense_in_depth) — NIST Computer Security Resource Center, glossary
