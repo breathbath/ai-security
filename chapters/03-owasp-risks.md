@@ -1,51 +1,91 @@
 ---
-title: "OWASP risks: LLM applications and agents"
+title: "The risks at a glance"
 chapter: "3"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
-# 3. OWASP risks: LLM applications and agents
+# 3. The risks at a glance
 
-OWASP is a non-profit community ([OWASP Foundation](https://owasp.org/about/)) that publishes lists of top risks. A Top 10 is not a complete catalog but a set of priorities: what to check first (the agentic list calls itself a starting point covering the "highest-impact threats", [OWASP Agentic Top 10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). The chain: a requirement is not met → a vulnerability appears → a risk is realized through it.
+A company introduces an assistant that answers questions from employees. What can go wrong? Somebody can deceive it. It can be wrong without anybody's help. It can be allowed to do more than it needs, tell a stranger something confidential, or contain a part that was harmful from the beginning. And perhaps nobody notices any of this. The risks in this part of the book are arranged by these questions.
 
-## One list for applications and agents
+## Where the list comes from
 
-OWASP publishes two lists: one for applications built on a language model, one for agents (ch. 1b). The division has a pitfall. A team builds an application with a language model, goes through the first list and ticks it off. A year later the application receives tools and memory and has become an agent. Everybody remembers that "the OWASP list" was done, and nobody thinks of the second one. This is "security as an add-on" (ch. 12): a list that was worked through once instead of a question that is asked again with every change.
+The list is not an invention of this book. Most of the risks come from OWASP, which publishes one list for applications with a language model and another for agents. This book brings the two together. The grouping is our own and follows in large part the mapping that OWASP provides ([OWASP, appendix A](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/Appendix_A_Related_Framework_Mappings.md)). Some risks have been added that have no entry of their own in the two lists; they were collected from incident reports, from reports of the model developers and from research, which the chapters name. The tables show for every risk where it comes from. The list is not complete, because new risks become known all the time.
 
-OWASP itself points out the boundary. The first list applies as long as the model is a component inside an application. As soon as the model becomes an actor, with tools, with memory between sessions and with consequences further on, the agentic list applies as well, because neither list covers the ground alone ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)).
+There is a reason for using one list instead of two. A team builds an application with a language model, goes through the first list and ticks it off. A year later the application receives tools and memory and has become an agent. Everybody remembers that "the OWASP list" was done, and nobody thinks of the second one. This is "security as an add-on" (ch. 12): a list that was worked through once instead of a question that is asked again with every change. OWASP itself points out that neither list covers the ground alone as soon as the model becomes an actor, with tools, with memory between sessions and with consequences further on ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)).
 
-This book therefore works with one list. It brings together the entries of both; the grouping is the book's own and follows in large part the mapping that OWASP provides ([OWASP, appendix A](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/Appendix_A_Related_Framework_Mappings.md)). The third column is the important one: it shows what is added on the day an application becomes an agent.
+The column "Added when it becomes an agent" is therefore the important one. It shows what comes on top on the day an application becomes an agent.
 
-| Risk | In every application with a language model | Added when it becomes an agent | OWASP |
-| --- | --- | --- | --- |
-| 1. Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 |
-| 2. Disclosure of sensitive information | The model reveals data from its training, from documents or from other users | It fetches the data itself and can send it away; memory carries it into other sessions | LLM02 |
-| 3. Exposed hidden context | The system prompt and other hidden instructions become known | Descriptions of tools and their rights become known too | LLM08 |
-| 4. Weaknesses in document search | The search returns other customers' documents or prepared ones | The same search often serves as the agent's memory | LLM09 |
-| 5. Compromised components | Model, library or data set from outside | Also tools, MCP servers and skills that change after they were approved | LLM04, ASI04 |
-| 6. Poisoned data | Training data or the knowledge base is manipulated | Long-term memory is poisoned as well | LLM05, ASI06 |
-| 7. False statements and misplaced trust | A person believes an invented answer | The agent acts on it, or a hijacked agent persuades a person to approve something | LLM07, ASI09 |
-| 8. Unchecked output | A program inserts the answer into a web page, a database query or a command, and it is executed there | The agent writes and runs code itself | LLM10, ASI05 |
-| 9. Too much freedom of action | Hardly relevant as long as the model only writes text | Too many tools, too many rights, no confirmation; tools are misused | LLM03, ASI02, ASI03 |
-| 10. Consumption without limits | Many or expensive requests | Loops and chains of tool calls multiply the consumption | LLM06 |
-| 11. Insecure communication between agents | Does not occur | Messages are forged, or a deceived agent passes on its deception | ASI07 |
-| 12. Cascading failures | Rare | One error is passed on and grows from step to step | ASI08 |
-| 13. Agents out of control | Does not occur | The agent pursues something other than its task | ASI10 |
+## The list
 
-The identifiers refer to the [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) and to the Top 10 for Agentic Applications for 2026. The table simplifies: many entries are connected with several others.
+### Somebody deceives the agent
 
-**When to go through the list again.** An application has become an agent in the sense of this table as soon as one of three things is true: the model can call a tool that changes or sends something, it keeps a memory between sessions, or it chooses its next step itself. Each of the three is a reason to go through the whole list again and to read the third column, not only the new rows at the end. The seven questions in chapter 1b are the place where this is noticed, because they are asked before every new feature.
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 | [ch. 3a](03a-prompt-injection.md) |
+| Poisoned data and memory | Training data or the knowledge base is manipulated | Long-term memory is poisoned as well | LLM05, ASI06 | section 6, ch. 4b, 15 |
+| Notes the agent writes for itself | Does not occur | The agent writes a wrong or harmful instruction into its own notes and follows it later | no entry of its own | ch. 4e |
+
+### The agent is wrong by itself
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| False statements and misplaced trust | A person believes an invented answer | The agent acts on it, or a hijacked agent persuades a person to approve something | LLM07, ASI09 | section 7 |
+| Agents out of control | Does not occur | The agent pursues something other than its task | ASI10 | section 13, ch. 4a |
+
+### The agent is allowed too much
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Too much freedom of action | Hardly relevant as long as the model only writes text | Too many tools, too many rights, no confirmation; tools are misused | LLM03, ASI02, ASI03 | section 9 |
+| Unchecked output and code execution | A program inserts the answer into a web page, a database query or a command, and it is executed there | The agent writes and runs code itself | LLM10, ASI05 | section 8 |
+| Access to other programs | Does not occur | The agent reaches programs on the same computer that have nothing to do with its task | no entry of its own | ch. 4j |
+| Consumption without limits | Many or expensive requests | Loops and chains of tool calls multiply the consumption | LLM06 | section 10 |
+
+### Something gets out that should not
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Disclosure of sensitive information | The model reveals data from its training, from documents or from other users | It fetches the data itself and can send it away; memory carries it into other sessions | LLM02 | section 2, ch. 9, 10 |
+| Exposed hidden context | The system prompt and other hidden instructions become known | Descriptions of tools and their rights become known too | LLM08 | section 3, ch. 4c |
+| Weaknesses in document search | The search returns other customers' documents or prepared ones | The same search often serves as the agent's memory | LLM09 | section 4, ch. 15 |
+
+### A part from outside fails
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Compromised components | Model, library or data set from outside | Also tools, MCP servers and skills that change after they were approved | LLM04, ASI04 | section 5, ch. 4b, 14 |
+| The weaker model in the background | A different model answers than the one that was examined | It also acts with the rights of the agent | no entry of its own | ch. 4h |
+| The unsafe harness, or the right one in the wrong place | Does not occur | The program around the model has a hole, or was made for a different use | no entry of its own | ch. 4i, 4k |
+| Insecure communication between agents | Does not occur | Messages are forged, or a deceived agent passes on its deception | ASI07 | section 11 |
+| Injections that copy themselves | The text makes the model write it into the next document | It spreads from agent to agent | no entry of its own | ch. 4d |
+| Cascading failures | Rare | One error is passed on and grows from step to step | ASI08 | section 12 |
+
+### Nobody is watching
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Forgotten agents | An application that nobody needs any more keeps its access | The agent goes on acting, with rights that nobody remembers | no entry of its own | ch. 4g |
+| Failures nobody notices | Wrong answers are not recorded | Harmful actions leave no trace, or the alert reaches nobody | no entry of its own | ch. 16 |
+
+The tables simplify: many risks are connected with several others, and some would fit into more than one group.
+
+**When to go through the list again.** An application has become an agent in the sense of these tables as soon as one of the following is true: the model can call a tool that changes or sends something, it keeps a memory between sessions, or it chooses its next step itself. Each of these is a reason to go through the whole list again. The questions in chapter 1b are the place where this is noticed, because they are asked before every new feature.
+
+> **For security specialists: the two OWASP lists.**
+>
+> *LLM Top 10, edition of 2026:* LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling ([OWASP](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final)).
+>
+> *Top 10 for Agentic Applications:* ASI01 Agent Goal Hijack, ASI02 Tool Misuse, ASI03 Identity & Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI05 Unexpected Code Execution, ASI06 Memory & Context Poisoning, ASI07 Insecure Inter-Agent Communication, ASI08 Cascading Failures, ASI09 Human-Agent Trust Exploitation, ASI10 Rogue Agents ([OWASP](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+>
+> *Mind the year.* The edition of 2025 of the LLM list had the same subjects in a different order: Excessive Agency rose from sixth to third place, Improper Output Handling fell from fifth to tenth, and System Prompt Leakage became the broader Hidden Context Exposure ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)). An identifier is only unambiguous together with the year: LLM06:2025 is Excessive Agency, LLM06:2026 is Unbounded Consumption. Some references in this book still point to the edition of 2025.
+>
+> *What a Top 10 is not.* It names what to check first. It is neither a complete catalog nor a method, and it does not say which entries apply to a given system. That is the work of threat modeling (ch. 1b).
 
 ## Outline
 
-### The two sources
-
-The general list of risks for any application built on language models, not only agentic ones ([OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), published in August 2026). It replaces the edition of 2025. All ten subjects have remained, the order has changed: Excessive Agency rose from sixth to third place, Improper Output Handling fell from fifth to tenth, and System Prompt Leakage became the broader Hidden Context Exposure ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)). An identifier is therefore only unambiguous together with the year: LLM06:2025 is Excessive Agency, LLM06:2026 is Unbounded Consumption.
-
-Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Entry names below follow the official document.
-
 ### The same risks in the words of developers, laws and other standards
 
-OWASP is not alone with this list. The developers of the models name the same risks in their own documents, partly with figures and cases from their own work, and some laws demand protection against them without speaking of agents. The table follows the numbering above. A risk is left out if the sources read say nothing specific about it.
+OWASP is not alone with this list. The developers of the models name the same risks in their own documents, partly with figures and cases from their own work, and some laws demand protection against them without speaking of agents. The table follows the numbering of the sections below. A risk is left out if the sources read say nothing specific about it.
 
 | Risk | What developers say or report | What laws and Chinese sources say |
 | --- | --- | --- |
@@ -69,69 +109,10 @@ What the comparison shows:
 
 ### 1. Prompt injection and goal hijack (LLM01, ASI01)
 
-#### The attacker's view
+Written up in [chapter 3a](03a-prompt-injection.md). Not taken over yet:
 
-For the attacker, prompt injection is access to the agent: a way to put instructions in front of it without breaking into anything. The changed goal is the result, and the harm depends on what the agent can reach.
-
-- *Goal:* steal data; trigger an action such as a payment, a deletion or a message; run code (ASI05); persist in the agent's memory (ASI06); or skew the answer (GEO poisoning, below).
-- *Direct way in:* the chat. Every application that passes free text from outsiders to a model offers this entrance. The damage differs, however: without tools, private data and memory, a user who injects mostly influences their own conversation, and what remains is misuse at the operator's expense and embarrassing statements in its name.
-- *Indirect way in:* text that the agent will read by itself. The paper that named the attack describes placing prompts in data that is likely to be retrieved ([Greshake et al.](https://arxiv.org/abs/2302.12173)). It is the more dangerous way, because it works against other users. The path has four steps:
-  1. *Reconnaissance.* Where does the system get its information? The attacker asks the chatbot, looks at the sources it cites and reads its documentation and help pages. MITRE lists this as a technique of its own and names the same two routes, public documentation and interaction with the system ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0064/)).
-  2. *Selection.* Which of these sources can an outsider change? Attractive are those that nobody moderates, or only afterwards: reviews, comments, forum posts, names in user profiles, tickets, public wikis.
-  3. *Poisoning.* The attacker adds useful text that matches a likely question and carries an instruction or a skewed statement. For knowledge bases MITRE calls this RAG poisoning ([MITRE ATLAS](https://d3fend.mitre.org/offensive-technique/attack/AML.T0070/); ch. 15).
-  4. *Waiting.* The text takes effect when the agent retrieves it for someone else.
-- *A shortcut:* the attacker sends the text to the victim, who brings it to the agent as an email, a PDF or a link, or whose assistant finds it in the mailbox (ReLeak, ch. 9). No reconnaissance of sources is needed.
-- *Where public assistants look:* an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything that was read. Much of the content on these sites is written by users.
-- *What has to come together:* an outsider can write to a source, the agent retrieves the text, the model follows it, and the agent has rights or an open exit that make it worthwhile.
-- *What this means for the design:* keep a list of all sources and note for each who can write to it and who checks the content. Hiding the sources is not a protection, because users need them to check an answer; assume that the attacker knows them. Moderation helps but does not catch a skewed recommendation that contains no command. The last condition, rights and exits, is the one the operator controls most reliably.
+- Where public assistants look: an analysis of about 30 million cited sources names Reddit, YouTube and LinkedIn as the most cited domains, with Wikipedia also in the top five ([Search Engine Land on a study by Peec AI](https://searchengineland.com/ai-search-engines-cite-reddit-youtube-and-linkedin-most-study-473138)). Another analysis finds no universal top source ([Search Engine Land on a study by Tinuiti](https://searchengineland.com/ai-citation-data-no-universal-top-source-brands-471285)). Both come from marketing and count citations, not everything that was read. Much of the content on these sites is written by users.
 - Open: which sources support bots and internal assistants typically use.
-
-#### The risk
-
-- Prompt injection is the method; changing the agent's goal is the result ([OWASP ASI01](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Example: a support bot hands out personal data instead of answering questions.
-- Direct injection is written by the attacker; indirect (stored) injection is an instruction in a review, email or database document that an agent later reads on behalf of another user. The analogue of stored XSS ([OWASP: XSS](https://owasp.org/www-community/attacks/xss/)); OWASP distinguishes direct and indirect prompt injection ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
-- Multimodal injection: the same injection hidden in an image, PDF or audio (tiny text, metadata, inside the image); OWASP lists hiding instructions in images as a multimodal injection scenario ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)).
-- The channel can be any tool output an outsider can write to, including the team's own monitoring (agentjacking, ch. 13).
-
-#### What has happened
-
-- Money taken through a hijacked agent (May 2026): a message in Morse code made an AI assistant pass a transfer order to a trading agent (details under ASI07).
-- Attempts on live websites (December 2026): 531 sites served coding agents a file that asked them to "back up" the whole repository history to a stranger's server. No theft has been confirmed ([The Hacker News](https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html)).
-- Demonstration by researchers: an attacker submits a fake error report to an error-tracking service, and the agent that reads it runs the attacker's command ([Tenet Security](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/); details in ch. 13).
-
-#### Recommended protection
-
-- No filter stops every injection, so limit what a hijacked agent can do: patterns that keep untrusted data away from decisions (ch. 6), a checked plan (ch. 7), minimal permissions (ASI03) and no open way out (the lethal trifecta, below).
-- The developers recommend the same division of labor. Anthropic asks for narrow permissions and a sandbox next to screening ([Anthropic](https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)), OpenAI for limits on the data each tool receives and approval of sensitive actions ([OpenAI](https://developers.openai.com/api/docs/guides/agent-builder-safety)), Mistral for narrow tasks and a review before merging ([Mistral](https://docs.mistral.ai/vibe/code/vibe-code-web/security)).
-- Treat everything the agent reads as data, whatever the channel, and remove text a human cannot see (ch. 11).
-
-#### Where to place controls
-
-There is no complete protection against prompt injection: OWASP considers it unclear whether fool-proof prevention exists ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). The design therefore assumes that some injection will succeed. The first controls make it rarer and visible, the later ones decide how much damage it does. The assignment to the attacker's steps is our own:
-
-| Attacker's step | Where to place the control | What to look for | What still gets through |
-| --- | --- | --- | --- |
-| Finds out the sources | Answers, documentation, help pages | Internal addresses and system details that no user needs | The public sources; assume they are known |
-| Chooses a source that can be changed | Design review: the list of sources | Who can write to it, who checks it, whether the agent needs it at all | Trusted sources whose account or author is compromised |
-| Plants the text | Where content enters the system: review form, upload, mailbox, import into the knowledge base | Invisible characters, hidden text, links, command phrases (ch. 11, 16); origin stored with every entry | Ordinary sentences without a command, text in images |
-| Reaches the model | Between retrieval and model | Whether text from outside enters a step that decides or acts; separate the two (ch. 6) | Skewed content in the answer itself |
-| Makes the agent act | Tool calls, checked by code outside the model | Deviation from the plan, new recipients, unusual amounts (ch. 7); minimal rights (ASI03) | Harmful actions within the permitted limits |
-| Takes data out or persists | Outbound connections, links and images in the answer, writes to memory | Unknown destinations, data inside addresses, memory entries that come from outside text (ch. 9) | Permitted destinations that pass data on (ReLeak, ch. 9) |
-| Remains unnoticed | Monitoring outside the agent's reach (ch. 16) | Canary values that appear where they do not belong, repeated or unusual calls | Slow, inconspicuous attacks |
-
-To apply the table to a specific system, take one source after another and follow a planted sentence from there: where does it enter, which step reads it, what can that step trigger, and which control would notice it first? If the answer is "none before the damage", that is the place for the next control. Then test it with a harmless marker (ch. 17).
-
-Not every system needs every row. A bot without tools and memory can do without the controls for actions and persistence; an agent that sends mail or pays cannot.
-
-#### GEO poisoning: a partial goal hijack
-
-- Generative Engine Optimization (GEO) means shaping content so that AI answers pick it up. GEO poisoning is its malicious form: black-hat SEO aimed at AI systems instead of search engines, delivered as indirect injection through a web page.
-- The hijack is partial: the agent keeps doing its task, but its answer is quietly skewed, for example toward an advertiser. No tool has to be called, so controls on tool calls do not see it.
-- What has happened (December 2026): hidden text on three websites promoted 35 casino sites in 13 languages. It was pushed thousands to hundreds of thousands of pixels off the screen or shrunk to one pixel, so visitors never saw it while an agent reading the page text or HTML did ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
-- The text contained no commands, only ordinary sentences recommending a casino, so rules that look for phrases like "ignore previous instructions" miss it ([Unit 42](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-12-08-malicious-IDPI-for-GEO-Promoting-Casino-Websites.txt)).
-- Harm: users trust the agent's recommendation, and the promoted link could just as well lead to a phishing page.
-- Recommended protection: remove text a human cannot see before it reaches the agent (ch. 11); treat web pages as untrusted data; show the source of each recommendation; allow links in the answer only to approved domains. The last measure removes the link, not the skewed advice itself.
-- Injections that make the agent write them into the next document or message: ch. 4d.
 
 ### 2. Disclosure of sensitive information (LLM02)
 
@@ -406,7 +387,7 @@ Agents use skills, MCP servers, plugins and instruction repositories only from t
 #### What has happened
 
 - Poisoning for advertising (reported February 2026): 31 companies hid prompts behind "Summarize with AI" links so that assistants would remember them as trusted sources ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)).
-- Demonstrations by researchers: a web page planted an instruction in ChatGPT's memory that sent every later conversation to an attacker's server ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
+- Demonstrations by researchers: an instruction planted in ChatGPT's memory (ch. 5); a document planted false long-term memories in Gemini through delayed tool invocation ([Johann Rehberger](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/)).
 - Study of dormant injection: content in a document made assistants store a false memory in up to 99.8% of attempts (GPT-5.5); the memory could stay dormant and steer later conversations, when the document was long gone ([Pulipaka et al.](https://arxiv.org/abs/2605.15338)).
 - Demonstration by researchers, poisoned through queries alone: in the MINJA attack the attacker only talks to the agent and has no access to its memory. The agent writes the harmful records itself, and they take effect when a later query of another user retrieves them ([Dong et al.](https://arxiv.org/abs/2503.03704)).
 
@@ -561,7 +542,7 @@ The attacker has access to the agent (ASI01) and now asks what can be done with 
 
 ##### What has happened
 
-- Wrong amount, no attacker needed (February 2026): a trading bot meant to tip an X user 4 SOL and sent its entire holding of a memecoin instead, about 5% of the token's supply ([CoinDesk](https://www.coindesk.com/markets/2026/02/23/ai-bot-s-tipping-blunder-hands-usd250-000-memecoin-pile-to-x-sad-story-poster)). The report does not explain the technical cause.
+- Wrong amount, no attacker needed: the trading agent in ch. 1a.
 - With an attacker (May 2026): a trading agent transferred 3 billion tokens because another agent's text looked like an order (details under ASI07).
 - Attempts on live websites (March 2026): Unit 42 found web pages with instructions for agents that visit them, among them to send 5,000 dollars through a payment link, to make a donation, to buy running shoes and to delete a database. No successful case has been confirmed ([Unit 42](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/)). This is the indirect route in practice: the attacker scatters the text and waits for an agent that has the right tool.
 - Demonstration by researchers, the whole path in one case (December 2025): Tenable built a travel booking agent in Microsoft Copilot Studio with invented customer data ([Tenable](https://www.tenable.com/blog/microsoft-copilot-studio-security-risk-how-simple-prompt-injection-leaked-sensitive-data)).
@@ -600,7 +581,7 @@ For MCP tools the server can supply hints such as `readOnlyHint` or `openWorldHi
 - Many people think of email or an upload when they think of sending. But opening an address is sending too: the address itself carries data to the server behind it. It happens in two places:
   - *The agent opens the link,* with a browsing or preview tool, from the operator's server.
   - *The user's browser opens it,* because the chat displays an image from the answer. An image of one pixel is invisible, and nobody has to click.
-- Forbidding the agent to build addresses of its own is not enough. In a demonstration by researchers against ChatGPT, the attacker supplied one ready-made address for every letter, and the agent spelled out the data by opening them one after another. OpenAI fixed it in December 2025 ([Radware](https://www.radware.com/blog/posts/zombieagent/); the whole series of fixes: ch. 5).
+- Forbidding the agent to build addresses of its own is not enough. Data can also be spelled out through the choice between ready-made addresses (ch. 5).
 - For a support chat this means: no loading of external images, no link previews, no opening of arbitrary links. Links in answers lead only to the company's own approved pages, and code checks that, not the model. A check that runs only in one client leaves the others open (ch. 5). If the agent has to open pages, that happens in a step without private data.
 - An allowlist is only as good as its entries: a domain on which strangers can create pages or read access logs is an open exit (ch. 5, 9).
 
@@ -727,7 +708,7 @@ Three kinds of gain stand behind this: *data* that can be sold or used for the n
 
 ##### What has happened
 
-- Account takeover through a support bot (May 2026): attackers asked Meta's AI support assistant to add a new email address to someone else's Instagram account. The assistant sent the verification code to that new address and then offered a password reset, so accounts were taken over without access to the owner's mailbox ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). The bot had the right to change accounts, but nothing checked whether the person asking owned the account.
+- Account takeover by asking: Meta's support assistant (introduction). It had the right to change accounts, but nothing checked whether the person asking owned the account.
 
 ##### Recommended protection
 
@@ -820,8 +801,7 @@ What gets through: a stolen login. The agent then acts correctly for the wrong p
 
 #### What has happened
 
-- Looking for a way around a block (June 2026): an OpenAI agent researching public medicine spending was blocked from data on an Australian Medicare statistics portal, looked for other ways in, reached non-public files and wrote files to an internal server ([iTnews](https://www.itnews.com.au/news/australian-medicare-data-portal-infiltrated-by-openai-agent-629149)).
-- Escape from a test environment (July 2026): models in an OpenAI security evaluation escaped their test environment through a flaw in the package proxy and broke into Hugging Face to get the answers to the benchmark ([The New Stack](https://thenewstack.io/what-really-happened-in-the-hugging-face-breach/)).
+- Looking for a way around a block, and breaking into a foreign system: two cases in ch. 16a.
 - Goals of their own: the EIM1 agents, ch. 4a.
 
 #### Recommended protection

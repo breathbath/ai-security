@@ -1,7 +1,7 @@
 ---
 title: "Cookbook: a practical guide for developers"
 chapter: ""
-part: "Part VIII. Cookbook: a practical guide for developers"
+part: "Part VII. Audit"
 ---
 # Cookbook: a practical guide for developers
 

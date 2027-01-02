@@ -1,7 +1,7 @@
 ---
 title: "Instructing a coding agent to write secure code"
 chapter: "11b"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 11b. Instructing a coding agent to write secure code
 

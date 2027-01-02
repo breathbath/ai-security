@@ -1,7 +1,7 @@
 ---
 title: "Agent hardening: removing what the task does not need"
 chapter: "8a"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 8a. Agent hardening: removing what the task does not need
 

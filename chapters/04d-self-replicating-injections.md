@@ -1,7 +1,7 @@
 ---
 title: "Injections that copy themselves"
 chapter: "4d"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4d. Injections that copy themselves
 

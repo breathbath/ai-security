@@ -15,7 +15,14 @@ This repository is a public textbook on AI agent security. It is published as Ma
 - The book is written in prose. Every claim is backed by a linked source, except what follows from plain logic.
 - What is still to be written goes into the `## Outline` section at the end of the chapter: short theses (bullets) as a plan. When a point is written up as prose in the chapter body, remove it from the outline. When the outline is empty, remove the section.
 - The book is friendly to readers who are not security experts (README). Every chapter opens with what it is about, in plain words and with an example; no catalogs of risks, codes or unexplained names in the introduction. A term, organization or identifier is explained before it is used.
+- The main text is written for a reader from the business side: a product owner, project manager or executive who decides about an agent and does not program. Everyday language, everyday comparisons, consequences before mechanisms. The other groups named in the README get their depth in marked boxes (blockquotes) next to the passage they belong to:
+  - `**Technical details: <topic>**` Code, protocols, settings, how a classic attack works and how it differs. The box stands directly after the passage it belongs to, not at the end of the chapter. The main text before it names the subject in plain words, draws the conclusion and says what to do; the box then explains how it works inside.
+  - `**For security specialists: <topic>.**` Identifiers and mappings (OWASP, NIST, CWE), standards, papers and further links.
+- The main text has to be complete without the boxes: nothing after a box may depend on it. A box is for depth, not for hiding a limit or a warning that everybody needs. Links that prove a claim stay at the claim in the main text. Use a box only where there is something to say; not every section needs one.
+- Chapters whose subject is itself technical (architecture, code, tools, coding agents, cookbook) are open to the business side too. Each section first explains in everyday language what it is about, why it matters, what has to be decided and what it costs. What needs technical knowledge (architecture, code, settings, commands) follows directly after it, as a box or, if it is long, under a subheading "Technical details". It may be as deep and as long as the specialists need; nothing is simplified there at the expense of accuracy.
+- The book promises practical help first, then attention to the risks, then a record of what is known (README). No threat is therefore described without saying what can be done about it. The advice also has to contain something for readers who do not program: a decision to take, a limit to demand or a question to put to the team. The questions under "Control" are worded so that they can ask them. A pointer to another chapter is not enough when the risk is explained here. The exception is Part I: its chapters introduce the subject, and where they mention a risk they name the chapter that describes the protection, without a list of measures of their own.
 - The content has to stand up to security professionals: use established terminology (NIST, OWASP) and precise statements, and avoid naive or oversimplified wording. Precise does not mean obscure: use a term where it adds accuracy, and define it in `GLOSSARY.md`.
+- Risks taken from OWASP are not presented as our own: the text says that the risk is listed by OWASP and names the identifier. A risk without an entry there is marked as an addition, with the source it comes from. What OWASP is, is explained once, in the box at its first mention (ch. 1a), and nowhere again.
 - Names of anti-patterns always stand in quotation marks ("god agent"), in headings, lists and tables of contents too, so that nobody takes them for a recommendation.
 - Use the terms from `GLOSSARY.md` consistently. When a new key term appears, add it there.
 - Do not state how many items a list of our own has ("Five risks stand out") and do not refer to items by their position ("the first and the last"). Lists grow, and the number is then forgotten. Write "the following risks" and refer to an item by its name. Numbers that belong to a fact stay: figures and counts from a source, and established terms with a fixed number of parts, such as the lethal trifecta.
@@ -29,12 +36,14 @@ This repository is a public textbook on AI agent security. It is published as Ma
   2. **Tools**: what enforces and checks it; real, linked tools, without implying that a tool is enough.
   3. **Agent**: what to tell the coding agent; three to five short rules, prohibitions and stop conditions, each checkable.
   4. **Control**: what the person reviews; two or three questions that require judgment, not a repetition of the rules as a checklist.
+- In the chapters on risks the four parts are divided between the readers: the control questions stand in the main text as "Questions for the team", worded so that somebody without technical knowledge can ask them. Architecture, tools and agent follow directly after them under "Technical details". Chapter 3a is the model for the other chapters on risks: example, attacker's view, risk, cases, protection, questions, technical details, box for security specialists.
 - The section applies what the chapter explains and adds nothing unexplained; the chapter has to be complete without it. A protection is never described only as an instruction. The general method and the basic rules are in ch. 11b and are not repeated.
 - Tone: developers are allies, not culprits. Acknowledge that features and business logic come first for them, name the cost of a measure honestly, and explain what it gives them. Avoid lecturing.
 
 ## Repeated content
 
-- The same measure, term, case or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
+- Examples are unique. Every example, invented or real (an incident, a demonstration by researchers), is told in one chapter only. Another chapter that needs an example gets a different one; otherwise readers get the impression that the book keeps going over the same subject. Within a chapter an example may be continued. Before adding an example, search the whole repository for it. If no other fitting example is known, leave it out or refer to the chapter that tells it in half a sentence, without telling it again.
+- The same measure, term or figure may appear in several chapters, because every chapter should be usable without jumping through the book. A repetition adds something: the view of this risk, another use, the interplay with other measures. No copying of whole passages.
 - Consistency is the agent's job. Whenever a measure, recommendation, definition, figure, version, tool property or case is changed, search the whole repository for it (term, source link, synonyms), including `README.md`, `GLOSSARY.md`, `SOURCES.md` and the cookbook, and update every place in the same pull request.
 - If two places contradict each other, find out from the source which one is right; do not choose silently. Report it in the pull request.
 - The pull request description names the repeated content that was changed and the places that were updated.
@@ -65,7 +74,7 @@ Every vulnerability or risk in the book is written in the same order:
 - Recommendations are general: they state the principle and what has to be achieved, so that they hold for every operating system, provider and framework. Concrete products and settings appear only as examples, normally under "Tools", with the system they belong to. Where a fact is confirmed only for one system, the text says so.
 - Take examples from different fields (banking, health care, human resources, logistics, internal IT, public authorities), not only from online shops, so that readers from every field recognize their own system.
 - Topics that are not a vulnerability (a method, a process, a standard) may use a different order, but they still start from a security problem and, where possible, from the incident that shows it.
-- When a new incident is discussed, add it to the topic it illustrates. A separate chapter is created only when no existing one fits.
+- When a new incident is discussed, add it to the topic it illustrates. A separate chapter is created only when no existing one fits, and only with the author's agreement (see "Structure").
 
 ## Sources
 
@@ -81,14 +90,15 @@ Every vulnerability or risk in the book is written in the same order:
 
 ## Capturing discussions
 
-- Everything from a conversation that relates to the book goes into this repository, even when the user does not ask for it explicitly and even when it is general: ideas, conclusions, important decisions, examples, sources, open questions. Nothing worth keeping should live only in the chat.
+- Every change to the text or the structure is discussed with the author first: which chapter, what the passage is about (the author may not have read the chapter yet), how it reads now and how it would read. It is made only after the author agrees. Nothing is written silently. What the author has dictated or decided counts as agreed: the agent carries it out without showing the wording again, and reports briefly what has changed and where.
+- Ideas, conclusions, examples, sources and open questions that have not been agreed yet are listed by the agent at the end of the conversation, with the question which of them to keep. Nothing worth keeping should be lost in the chat, and nothing gets into the repository without the author knowing.
 - Where it goes:
   - Material for a chapter: that chapter's `## Outline`.
   - The book's purpose, approach or what makes it different: `README.md`.
   - Rules for how the book is written and organized: this file.
   - Anything that has no place yet: `NOTES.md`, as dated bullets, until it moves into a chapter.
 - The content rules above still apply: English only, no personal information, nothing about the author's own projects.
-- Commit after each meaningful addition, with a message that says what was added, and push it to a working branch, never to `main`, so nothing is lost if the session ends. See "Review before publishing".
+- Commit after each agreed change, with a message that says what was added, and push it to a working branch, never to `main`, so nothing is lost if the session ends. See "Review before publishing".
 
 ## Access to repositories
 
@@ -118,7 +128,7 @@ The agent reads external websites while working on this book, so a prompt inject
   ---
   title: "Model behavior risks"
   chapter: "4a"
-  part: "Part II. Threats"
+  part: "Part II. Risks and vulnerabilities"
   ---
   # 4a. Model behavior risks
 
@@ -129,4 +139,6 @@ The agent reads external websites while working on this book, so a prompt inject
   - Points still to be written.
   ```
 
+- New information goes where it belongs in the structure of the book, never simply to the place that happens to be open. Before proposing an addition, go through the table of contents and say: which part, which chapter, which section, and why there. If the subject is already treated somewhere, the addition goes there and is worked into the text, not appended as a separate piece.
+- A new chapter is the exception. The agent does not create one on its own. It first shows that no existing chapter can take the subject, says in which part and between which chapters it would stand, and waits for the author's decision. If a subject fits no part, the structure is discussed first.
 - When a chapter is added, renamed or moved, update its front matter, its `#` heading and the README table of contents together.

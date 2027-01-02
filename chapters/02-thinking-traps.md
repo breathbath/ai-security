@@ -1,7 +1,7 @@
 ---
 title: "Thinking traps: defense anti-patterns"
 chapter: "2"
-part: "Part I. Foundations"
+part: "Part IV. Anti-patterns and thinking traps"
 ---
 # 2. Thinking traps: defense anti-patterns
 

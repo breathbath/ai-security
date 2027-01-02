@@ -1,7 +1,7 @@
 ---
 title: "The weaker model in the background"
 chapter: "4h"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4h. The weaker model in the background
 

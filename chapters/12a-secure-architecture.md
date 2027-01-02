@@ -1,7 +1,7 @@
 ---
 title: "Secure architecture: designing an agent application from scratch"
 chapter: "12a"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 12a. Secure architecture: designing an agent application from scratch
 

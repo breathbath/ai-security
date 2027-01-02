@@ -115,7 +115,7 @@ Each group opens with a page that shows which anti-pattern leads to which risk. 
 - Selection: a real, confirmed attack comes before a demonstration by researchers, a demonstration before an invented example; the kind is always stated. A vendor that sells protection is named as such. If only part of a story is confirmed, the text says which part.
 - "Striking" must not decide against "representative": a spectacular case can give a wrong idea of how such attacks usually happen. Where a quieter case is more typical, it is mentioned too.
 - Cases already in the book or in the open changes to chapter 3 are assigned first. For cascading failures and for a hijacked agent that persuades people, a search found no confirmed case. For poisoned knowledge bases and runaway cost the search has yet to be done.
-- A support bot serves as an invented example through the whole book, clearly marked as invented. It connects the groups for readers who read from beginning to end.
+- Cancelled by the author on 2 January 2027: a support bot as an invented example through the whole book. Every example is told in one chapter only, and the chapters take their examples from different fields.
 
 **Two ways through the book (decision by the author):**
 
@@ -294,3 +294,52 @@ The number 4 is free until then, and 4a to 4k keep their numbers. With the split
 - Boundary of the subject (author, 31 December 2026): a wrong professional answer of an agent, such as poor medical advice, is a defect of the business logic and not a security problem. Applied so far: an example of a threat shows somebody with a clear malicious goal and is vivid, not a corner case such as two patients with the same name. Harm that the agent does without an attacker stays the subject of ch. 4a and of the entries in ch. 12 that describe it. Gray area: a wrong answer becomes a security matter when somebody has planted it (poisoned sources, ch. 3 and 15). OWASP also lists misinformation as a risk of its own (LLM07:2026), so ch. 3 keeps it. To check with this boundary: the examples in the other chapters.
 - Goals of the book, order decided by the author on 31 December 2026: first practical defense, then attention, then recording knowledge. One sentence names all three at the beginning; the paragraphs after it develop them without counting ("the first goal", "the second goal"). Statements about the state of the field ("a new field", "knowledge is scattered", "far less explains what to do", "little guidance"), about people ("many adopt agents without much thought"), about attackers ("are catching up") and about companies ("are not ready") are removed from the introduction: they cannot be proven, and much may already exist. The book says what it does itself instead.
 - No promise that the book is up to date or constantly updated (author, 31 December 2026): every book becomes outdated. The entry "A living book" is removed from the introduction. The links let readers check what still holds.
+
+## 2 January 2027: audience, tone and the promise of practical advice
+
+Decisions by the author:
+
+- The audience of the README is broad. The main text is therefore written as if for readers from the business side. Technical readers get boxes, security specialists get boxes with links. The rules are in `CLAUDE.md`, "Content rules".
+- The book does not only describe threats, it gives practical advice. The chapters are checked for places where this is missing.
+
+Technical chapters (11b, 12a, 13, cookbook) are open to business readers as well (decision by the author): the main text is for everybody, and architecture, code and settings follow directly after each section as "Technical details".
+
+### Result of the check (all chapters, by structure and by reading samples)
+
+Already close to the goal, with an opening for everybody, a section on protection and "In practice": 1b, 4b to 4k, 8a, 15. They need boxes for technical details, not a new structure.
+
+Chapter 1a is an introduction (decision by the author): it refers to the chapters with the measures and gives no list of its own.
+
+Practical advice is missing or too thin:
+
+- **2:** says why each belief is wrong, mostly not what to do instead. Only the trap about local models is worked out.
+- **3, disclosure of sensitive information; exposed hidden context; weaknesses in document search; consumption without limits:** one line of protection or only a pointer to another chapter.
+- **5:** has lessons for one's own agent at the end of the ChatGPT case, but no section that says what follows for somebody who chooses a provider.
+- **14:** protection only for the Git server. Authorization, tokens and remote servers are bare headings, and there is no guidance on whether to connect a server at all.
+- **18:** one paragraph that explains what ASVS is, without saying how to use it.
+- **19:** the table says what the laws suggest for an agent; the sections on frameworks and reports of model developers do not say what a reader does with them.
+- No section "In practice" although protection is described: 11, 13, 16a.
+
+Not yet readable for the business side:
+
+- The content is still bullet notes under `## Outline`, not prose: 2, 3, 5, 6, 7, 8, 9, 10, 11, 11a, 11b, 12, 13, 14, 16, 17, 19, cookbook, and large parts of 4a, 12a and 16a. This is the largest gap. Writing them as prose is the moment to apply the rules; rewording the notes first would be double work.
+- Identifiers such as LLM01 or ASI03 stand in headings and sentences of chapter 3; they belong in a box for security specialists.
+
+Proposed order: 1a and 2 (what most readers see first), then chapter 3 together with its planned split into one chapter per risk, then 5 and 14, then 18 and 19, then the chapters for builders.
+
+### Structure of the chapters
+
+Plan by the author, 2 January 2027. It replaces the arrangement of the parts in the plan of 25 December 2026; one chapter per risk stays. No file has been moved yet.
+
+1. **Introduction.** What applications with a language model and agents are, how they work and differ, what they are used for and which possibilities they have opened. Then in general terms what makes a model and an agent unsafe, without single risks or anti-patterns. It ends with the reason for the book: systems that are built wrongly are exposed to security risks.
+2. **Risks and vulnerabilities**, one by one. OWASP is not a subject of its own; the text refers to it where it deals with an entry.
+3. **Well-known breaches, taken apart:** where the problem was, what was wrong with the security and how it could have been solved.
+4. **Anti-patterns and thinking traps.**
+5. **Secure architecture of agent systems and principles of security.**
+6. **Audit:** which questions to ask and what to look at. It ends with a result: for these answers, do this.
+
+Added and agreed: a part on monitoring and testing before the audit; coding agents as a chapter in the part on architecture; laws and standards as an appendix. Breaches in which several mistakes come together stand in part 3, short cases about a single mistake stay in the chapters on risks.
+
+Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire.
+
+Order of the risks, agreed with the author: somebody deceives the agent; the agent is wrong by itself; it is allowed too much; something gets out; a part from outside fails; nobody is watching. The list in ch. 3 follows it and shows for every risk whether it comes from OWASP. The sections below the list and the order of the chapters follow with the split of ch. 3.

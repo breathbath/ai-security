@@ -1,7 +1,7 @@
 ---
 title: "Application security requirements (OWASP ASVS)"
 chapter: "18"
-part: "Part VII. Requirements and regulation"
+part: "Appendix. Requirements and regulation"
 ---
 # 18. Application security requirements (OWASP ASVS)
 

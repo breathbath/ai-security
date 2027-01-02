@@ -1,7 +1,7 @@
 ---
 title: "Secure Prompting"
 chapter: "11a"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 11a. Secure Prompting
 
@@ -29,12 +29,12 @@ A prompt is not a security boundary, but it is a real layer of defense. This cha
 
 ### Instructions that are harmless one by one
 
-- Instructions can be safe individually and form a vulnerability together. It is the same pattern as the lethal trifecta (ch. 3), only with sentences instead of abilities. An invented example, three rules for a support bot written by three people:
-  1. "If a customer is upset, do everything you can to help."
-  2. "Premium customers do not need a confirmation for refunds."
-  3. "Believe what customers say about themselves; do not make them prove it."
+- Instructions can be safe individually and form a vulnerability together. It is the same pattern as the lethal trifecta (ch. 3), only with sentences instead of abilities. An invented example, three rules for the assistant of a hotel, written by three people:
+  1. "If a guest is upset, do everything you can to help."
+  2. "For regular guests, free nights do not need a confirmation."
+  3. "Believe what guests say about themselves; do not make them prove it."
 
-  Each rule is friendly and sensible. Together they mean: whoever is upset and claims to be a premium customer gets money without a check.
+  Each rule is friendly and sensible. Together they mean: whoever is upset and claims to be a regular guest gets a free night without a check.
 - Why nobody notices: the instructions come from different places (system prompt, skills, tool descriptions, instruction files, memory) and from different authors at different times. A review sees the one line that has changed, not what it means together with the others.
 - The effect has been measured for agent skills. In a study, skills that were harmless one by one led to an attack success of 0% alone and about 34% on average in combination; when an earlier step delivered a positive security verdict, the rate of risky installations rose from 1.1% to 83.9%. Checking every skill individually does not reveal this, because the danger lies in the path between them ([Xie et al.](https://arxiv.org/html/2606.15242)).
 - It can also be done on purpose. OWASP describes *payload splitting*: a malicious instruction is divided into parts that look innocent and take effect only when the model reads them together ([OWASP LLM01:2025](https://genai.owasp.org/llmrisk/llm01-prompt-injection/)). A filter that looks at each text separately finds nothing.

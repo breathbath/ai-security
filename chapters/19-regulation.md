@@ -1,7 +1,7 @@
 ---
 title: "Regulation"
 chapter: "19"
-part: "Part VII. Requirements and regulation"
+part: "Appendix. Requirements and regulation"
 ---
 # 19. Regulation
 

@@ -1,7 +1,7 @@
 ---
 title: "Training-related model risks"
 chapter: "4b"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4b. Training-related model risks
 

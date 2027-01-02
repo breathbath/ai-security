@@ -1,7 +1,7 @@
 ---
 title: "Notes the agent writes for itself"
 chapter: "4e"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4e. Notes the agent writes for itself
 

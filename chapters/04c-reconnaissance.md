@@ -1,7 +1,7 @@
 ---
 title: "Reconnaissance through the agent"
 chapter: "4c"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4c. Reconnaissance through the agent
 

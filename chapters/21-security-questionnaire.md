@@ -1,7 +1,7 @@
 ---
 title: "Security questionnaire for LLM applications, production agents and coding agents"
 chapter: "21"
-part: "Part IX. Self-assessment"
+part: "Part VII. Audit"
 ---
 # 21. Security questionnaire for LLM applications, production agents and coding agents
 

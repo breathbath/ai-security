@@ -1,7 +1,7 @@
 ---
 title: "The right harness in the wrong place"
 chapter: "4k"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4k. The right harness in the wrong place
 

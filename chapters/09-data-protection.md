@@ -1,7 +1,7 @@
 ---
 title: "Data protection"
 chapter: "9"
-part: "Part III. Defense"
+part: "Part V. Secure architecture and principles"
 ---
 # 9. Data protection
 
@@ -15,7 +15,7 @@ A common assumption: "I'll move everything local and the data is protected." A l
 
 - Memory is convenient: the assistant knows who you are, your family, your work. Many users do not realize how much it has stored, or that it can be added to every new conversation, including those where the assistant reads unknown websites.
 - Risk 1, poisoned memory: text from outside gets saved as if the user had said it and shapes later answers, so recommendations appear and nobody knows where they came from. This already happens commercially: in 60 days Microsoft found 50 different prompts from 31 companies, hidden behind "Summarize with AI" links, that told assistants to remember a company as a trusted source ([Microsoft](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/)). The same route could replace payment details or a contact address (ASI06, ch. 3).
-- Risk 2, leaked data: an injected agent can send out what is in its context, which means the conversation, attached files and memory. A researcher showed a combination of both risks: a web page planted an instruction in ChatGPT's memory, and from then on every message and reply in later chats went to the attacker's server through an invisible image. OpenAI closed that channel, though researchers later found ways around it (ch. 5); writing to memory from a web page remained possible at the time of publication ([Johann Rehberger](https://embracethered.com/blog/posts/2024/chatgpt-macos-app-persistent-data-exfiltration)).
+- Risk 2, leaked data: an injected agent can send out what is in its context, which means the conversation, attached files and memory. Both risks can be combined: an instruction planted in the memory then sends out every later conversation (the case of ChatGPT, ch. 5).
 - What is at stake is more than personal details. People discuss their work with assistants, so a leak can reveal company plans, client data and internal systems, and it shows an attacker who is worth targeting.
 - Assistants with connectors complete the lethal trifecta (ch. 3): private data from memory, mail and files, untrusted text from the web, and a way out. A search query or a page address is a way out too, because data can be placed inside it.
 
@@ -66,7 +66,7 @@ The ways in which data leaves an agent system are described in several chapters.
 | Permitted service, foreign account | The destination is on the list, but the agent uses the attacker's key and uploads into the attacker's account | Proxy that inserts the company's own key and rejects any other | Whatever strangers can see in the company's own account |
 | The model provider's interface | A tool on the provider's side (web search, opening pages, foreign MCP servers) goes out; the connection starts at the provider and not in your network ([Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool), [OpenAI](https://developers.openai.com/api/docs/guides/tools-connectors-mcp.md); ch. 12a) | Gateway in front of the provider that permits only listed fields and tools; switched off in the provider's settings as well | Queries of a tool that is needed and permitted |
 | Image or link in the answer | The user's browser loads the address, for an image without a click | Server: remove or replace external addresses, for all clients | Text that the user copies or types |
-| Choice between harmless links | The order of the opened addresses spells the secret ([Radware](https://www.radware.com/blog/posts/zombieagent/); ch. 5) | Limit per answer and host; no foreign links once private data is in the context | Slow transfer over many conversations |
+| Choice between harmless links | The order of the opened addresses spells the secret (ch. 5) | Limit per answer and host; no foreign links once private data is in the context | Slow transfer over many conversations |
 | Tools with an effect outside | Email, ticket, calendar invitation, webhook, payment reference | Recipient set by code, free text limited, confirmation by a person | A permitted recipient who should not see this content |
 | Publicly visible places | Comment, pull request, commit or package in a public place ([Invariant Labs](https://invariantlabs.ai/blog/mcp-github-vulnerability)) | Separate rights for private and public repositories; no session that reads one and writes the other | Private places that later become public |
 | Name resolution (DNS) | The question for a name contains the data ([OpenAI](https://openai.com/safety-alignment/misalignment-reports/an-agent-used-dns-to-reach-an-external-chatbot/); ch. 8) | Own resolver with a list of permitted names and record types | Little, if it is blocked at two layers |

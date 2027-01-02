@@ -1,7 +1,7 @@
 ---
 title: "The unsafe harness: holes in the program around the model"
 chapter: "4i"
-part: "Part II. Threats"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 4i. The unsafe harness: holes in the program around the model
 

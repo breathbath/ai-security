@@ -1,7 +1,7 @@
 ---
 title: "RAG security risks"
 chapter: "15"
-part: "Part IV. Application areas"
+part: "Part II. Risks and vulnerabilities"
 ---
 # 15. RAG security risks
 
