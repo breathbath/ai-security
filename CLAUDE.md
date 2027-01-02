@@ -87,14 +87,15 @@ Every vulnerability or risk in the book is written in the same order:
 
 ## Capturing discussions
 
-- Everything from a conversation that relates to the book goes into this repository, even when the user does not ask for it explicitly and even when it is general: ideas, conclusions, important decisions, examples, sources, open questions. Nothing worth keeping should live only in the chat.
+- Every change to the text or the structure is discussed with the author first: which chapter, what the passage is about (the author may not have read the chapter yet), how it reads now and how it would read. It is made only after the author agrees. Nothing is written silently.
+- Ideas, conclusions, examples, sources and open questions that have not been agreed yet are listed by the agent at the end of the conversation, with the question which of them to keep. Nothing worth keeping should be lost in the chat, and nothing gets into the repository without the author knowing.
 - Where it goes:
   - Material for a chapter: that chapter's `## Outline`.
   - The book's purpose, approach or what makes it different: `README.md`.
   - Rules for how the book is written and organized: this file.
   - Anything that has no place yet: `NOTES.md`, as dated bullets, until it moves into a chapter.
 - The content rules above still apply: English only, no personal information, nothing about the author's own projects.
-- Commit after each meaningful addition, with a message that says what was added, and push it to a working branch, never to `main`, so nothing is lost if the session ends. See "Review before publishing".
+- Commit after each agreed change, with a message that says what was added, and push it to a working branch, never to `main`, so nothing is lost if the session ends. See "Review before publishing".
 
 ## Access to repositories
 
