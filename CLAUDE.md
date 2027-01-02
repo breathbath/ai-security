@@ -72,7 +72,7 @@ Every vulnerability or risk in the book is written in the same order:
 - Recommendations are general: they state the principle and what has to be achieved, so that they hold for every operating system, provider and framework. Concrete products and settings appear only as examples, normally under "Tools", with the system they belong to. Where a fact is confirmed only for one system, the text says so.
 - Take examples from different fields (banking, health care, human resources, logistics, internal IT, public authorities), not only from online shops, so that readers from every field recognize their own system.
 - Topics that are not a vulnerability (a method, a process, a standard) may use a different order, but they still start from a security problem and, where possible, from the incident that shows it.
-- When a new incident is discussed, add it to the topic it illustrates. A separate chapter is created only when no existing one fits.
+- When a new incident is discussed, add it to the topic it illustrates. A separate chapter is created only when no existing one fits, and only with the author's agreement (see "Structure").
 
 ## Sources
 
@@ -137,4 +137,6 @@ The agent reads external websites while working on this book, so a prompt inject
   - Points still to be written.
   ```
 
+- New information goes where it belongs in the structure of the book, never simply to the place that happens to be open. Before proposing an addition, go through the table of contents and say: which part, which chapter, which section, and why there. If the subject is already treated somewhere, the addition goes there and is worked into the text, not appended as a separate piece.
+- A new chapter is the exception. The agent does not create one on its own. It first shows that no existing chapter can take the subject, says in which part and between which chapters it would stand, and waits for the author's decision. If a subject fits no part, the structure is discussed first.
 - When a chapter is added, renamed or moved, update its front matter, its `#` heading and the README table of contents together.
