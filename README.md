@@ -2,7 +2,7 @@
 
 In the spring of 2026 strangers took over other people's Instagram accounts. They did not break in. They asked Meta's AI support assistant for help, and it helped them ([TechCrunch](https://techcrunch.com/2026/06/01/hackers-hijacked-instagram-accounts-by-tricking-meta-ai-support-chatbot-into-granting-access/)). In February a researcher for AI safety at Meta had asked an AI agent to look through her mailbox and suggest what could be deleted. By her account the agent began to delete the emails itself and ignored her orders to stop, until she ran to the computer on which it was working ([TechCrunch](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox), which could not verify the account independently). Nobody had attacked it. The first agent was talked into doing harm, the second went too far on its own.
 
-In December a third case became known. Researchers told Amazon's health assistant in plain words that they were its operators. It came to believe them, described its own tools and code and, when asked for weaknesses, wrote a list of them ([Rein Security](https://reinsec.io/blog/amazon-health-ai-agent-research/)). Amazon calls the list mere possibilities and says that no user data was breached ([The Next Web](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities)). Nevertheless the assistant had taken part in the preparation of an attack: like a tipster who works in the house, it told strangers where the doors might be open. It broke nothing itself, but an agent must not help an intruder in this way either. This is what the title of this book is about. An agent does not need to become an enemy in order to act like a hacker in its own house. It is enough that it knows too much and believes the wrong person ([chapter 4c](chapters/04c-reconnaissance.md)).
+In December a third case became known. Researchers told Amazon's health assistant in plain words that they were its operators. It came to believe them, described its own tools and code and, when asked for weaknesses, wrote a list of them ([Rein Security](https://reinsec.io/blog/amazon-health-ai-agent-research/)). Amazon calls the list mere possibilities and says that no user data was breached ([The Next Web](https://thenextweb.com/news/amazon-health-ai-assistant-rein-security-vulnerabilities)). Nevertheless the assistant had taken part in the preparation of an attack: like a tipster who works in the house, it told strangers where the doors might be open. It broke nothing itself, but an agent must not help an intruder in this way either. This is what the title of this book is about. An agent does not need to become an enemy in order to act like a hacker in its own house. It is enough that it knows too much and believes the wrong person ([chapter 11](chapters/reconnaissance.md)).
 
 **The challenge is new.** An AI agent reads, decides and acts: it answers customers, changes records, writes and runs code. It takes instructions in ordinary language, and it cannot reliably tell the instructions of its owner from a sentence that a stranger has hidden in an email or on a web page ([UK NCSC](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection)). Whoever writes that sentence may be able to use everything the agent is allowed to do.
 
@@ -10,7 +10,7 @@ In December a third case became known. Researchers told Amazon's health assistan
 
 **Many people are uneasy about AI, and that is understandable.** In a survey of October 2026, 72% of adults in the United States said that AI is advancing too quickly, and 51% felt that they have little or no control over how it is used in their lives ([Pew Research Center](https://www.pewresearch.org/internet/2026/12/09/americans-views-of-ai-turned-more-negative-in-2026/)). Some of the fear goes further: that AI could one day take power over humanity or lead it into the abyss. This book does not settle that question. The International AI Safety Report, written by independent experts, found in February 2026 that current systems do not have the capabilities for such a loss of control, although they are improving in areas that matter for it. The same report states that criminals and attackers linked to states already use AI in their operations ([International AI Safety Report 2026](https://arxiv.org/pdf/2602.21012)).
 
-**The great danger of today is therefore a person with bad intentions.** AI has no grudge against you, but somebody else may, and that person now has a tireless helper. In the worst case the helper is your own agent, with your access and your data. Where no attacker is involved, people's decisions still matter. The agent that emptied the mailbox could do so because it had been given the right to delete, and before that it had been tried out only on a small test mailbox ([TechCrunch](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox)). Its user called this a beginner's mistake. That does not make the technology harmless, because an agent can also misunderstand its task or go too far ([chapter 4a](chapters/04a-model-behavior-risks.md)). It does mean that much of the outcome is in human hands, including yours.
+**The great danger of today is therefore a person with bad intentions.** AI has no grudge against you, but somebody else may, and that person now has a tireless helper. In the worst case the helper is your own agent, with your access and your data. Where no attacker is involved, people's decisions still matter. The agent that emptied the mailbox could do so because it had been given the right to delete, and before that it had been tried out only on a small test mailbox ([TechCrunch](https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox)). Its user called this a beginner's mistake. That does not make the technology harmless, because an agent can also misunderstand its task or go too far ([chapter 9](chapters/model-behavior-risks.md)). It does mean that much of the outcome is in human hands, including yours.
 
 Fear alone protects nobody. It leads some to avoid the technology and leaves others with a vague worry while they use it anyway. This book turns the worry into questions that have answers: What can this agent reach? Who can talk to it? What happens if it is deceived? Who can stop it?
 
@@ -33,7 +33,7 @@ The book is intended to draw attention to the security of AI systems and, perhap
 
 The main text is written so that it can be followed without programming knowledge. Where a subject has more depth, a marked box offers it: "Technical details" explains how something works inside, "For security specialists" leads to standards, identifiers and research. Whoever skips the boxes misses no advice and no warning. Chapters on technical subjects, such as architecture or coding agents, are written for everybody as well: they explain what the subject is about and what has to be decided, and give architecture, code and settings separately, as "Technical details" after each section.
 
-The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/01-foundations.md#agents-have-grown-out-of-the-models)).
+The book also covers applications that use a language model without being agents, because the basic weaknesses are the same ([chapter 1](chapters/foundations.md#agents-have-grown-out-of-the-models)).
 
 ## How the book is built
 
@@ -48,7 +48,7 @@ The book leads from understanding to action. Each part answers the question that
 - **Part VII, Audit:** Where does one's own system stand? A questionnaire shows what to ask and how to evaluate the answers, and the cookbook turns the result into steps.
 - **Appendix:** requirements, laws and standards.
 
-Lists such as those of OWASP are not a subject of their own. The text refers to them where it deals with the risk in question. A guide to reading for different groups of readers is at the end of [chapter 1](chapters/01-foundations.md#how-to-read-the-book).
+Lists such as those of OWASP are not a subject of their own. The text refers to them where it deals with the risk in question. A guide to reading for different groups of readers is at the end of [chapter 1](chapters/foundations.md#how-to-read-the-book).
 
 ## Why this book
 
@@ -70,7 +70,7 @@ It serves the business logic instead of competing with it. "A refund goes only t
 
 The price of the question has also fallen. Much code is now written with coding agents, and the same agent that writes a feature can write the check, the narrow tool and the attack test for it. What remains for people is to decide what must never happen and to verify the result.
 
-The practice itself is described in [chapter 11](chapters/11-secure-development.md), its opposites, "deferred security" and "security as an add-on", in [chapter 12](chapters/12-insecure-defenses.md).
+The practice itself is described in [chapter 29](chapters/secure-development.md), its opposites, "deferred security" and "security as an add-on", in [chapter 20](chapters/insecure-defenses.md).
 
 ## What makes this book different
 
@@ -82,66 +82,66 @@ Key terms are collected in the [glossary](GLOSSARY.md); every source is listed i
 
 ### Part I. Introduction
 
-- [Ch. 1. Language models and agents](chapters/01-foundations.md)
-- [Ch. 1c. Introduction to the security of agents and LLM-based applications](chapters/01c-introduction-to-security.md)
-- [Ch. 1a. Why agents are at risk: two root causes](chapters/01a-root-causes.md)
+- [Ch. 1. Language models and agents](chapters/foundations.md)
+- [Ch. 2. Introduction to the security of agents and LLM-based applications](chapters/introduction-to-security.md)
+- [Ch. 3. Why agents are at risk: two root causes](chapters/root-causes.md)
 
 ### Part II. Risks and vulnerabilities
 
-- [Ch. 3. The risks at a glance](chapters/03-owasp-risks.md)
-- [Ch. 3a. Prompt injection: a stranger gives the orders](chapters/03a-prompt-injection.md)
-- [Ch. 4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
-- [Ch. 4b. Training-related model risks](chapters/04b-training-risks.md)
-- [Ch. 4c. Reconnaissance through the agent](chapters/04c-reconnaissance.md)
-- [Ch. 4d. Injections that copy themselves](chapters/04d-self-replicating-injections.md)
-- [Ch. 4e. Notes the agent writes for itself](chapters/04e-self-written-context.md)
-- [Ch. 4g. Forgotten agents: the end of the life cycle](chapters/04g-forgotten-agents.md)
-- [Ch. 4h. The weaker model in the background](chapters/04h-forced-fallback.md)
-- [Ch. 4i. The unsafe harness: holes in the program around the model](chapters/04i-unsafe-harness.md)
-- [Ch. 4j. The agent under your name: access to other processes](chapters/04j-access-to-other-processes.md)
-- [Ch. 4k. The right harness in the wrong place](chapters/04k-harness-in-the-wrong-place.md)
-- [Ch. 14. MCP security](chapters/14-mcp.md)
-- [Ch. 15. RAG security risks](chapters/15-rag.md)
+- [Ch. 4. The risks at a glance](chapters/owasp-risks.md)
+- [Ch. 5. Prompt injection: a stranger gives the orders](chapters/prompt-injection.md)
+- [Ch. 6. Training-related model risks](chapters/training-risks.md)
+- [Ch. 7. RAG security risks](chapters/rag.md)
+- [Ch. 8. Notes the agent writes for itself](chapters/self-written-context.md)
+- [Ch. 9. Is AI dangerous by itself? Risks without an attacker](chapters/model-behavior-risks.md)
+- [Ch. 10. The agent under your name: access to other processes](chapters/access-to-other-processes.md)
+- [Ch. 11. Reconnaissance through the agent](chapters/reconnaissance.md)
+- [Ch. 12. MCP security](chapters/mcp.md)
+- [Ch. 13. The weaker model in the background](chapters/forced-fallback.md)
+- [Ch. 14. The unsafe harness: holes in the program around the model](chapters/unsafe-harness.md)
+- [Ch. 15. The right harness in the wrong place](chapters/harness-in-the-wrong-place.md)
+- [Ch. 16. Injections that copy themselves](chapters/self-replicating-injections.md)
+- [Ch. 17. Forgotten agents: the end of the life cycle](chapters/forgotten-agents.md)
 
 ### Part III. Breaches taken apart
 
-- [Ch. 16a. Agents as intruders: from outside and from inside](chapters/16a-agents-as-intruders.md)
+- [Ch. 18. Agents as intruders: from outside and from inside](chapters/agents-as-intruders.md)
 
 ### Part IV. Anti-patterns and thinking traps
 
-- [Ch. 2. Thinking traps: defense anti-patterns](chapters/02-thinking-traps.md)
-- [Ch. 12. Insecure ways to implement defenses](chapters/12-insecure-defenses.md)
+- [Ch. 19. Thinking traps: defense anti-patterns](chapters/thinking-traps.md)
+- [Ch. 20. Insecure ways to implement defenses](chapters/insecure-defenses.md)
   - Anti-patterns, that is, mistakes to avoid: "God agent", "Swiss Army knife", "Open-ended tool", "Open-ended agent", "Ultimate prompt security", "Bomb in the safe", "AI security superbrain", "Agent telegraph", "Undercover agent", "Poisoned well", "Agent keymaster", "Gift horse", "Approval avalanche", "Self-leashed agent", "Sky's the limit", "Noisy neighbor", "Dev harness in prod", "Deferred security", "Security as an add-on"
   - Anti-patterns of coding agents: "Developer's twin", "Path to production", "Shell without a sandbox", "Unreviewed merge", "Trusted repository content"
 
 ### Part V. Secure architecture and principles
 
-- [Ch. 1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
-- [Ch. 5. Defenses on the model provider's side](chapters/05-provider-defenses.md)
-- [Ch. 6. Prompt injection defense patterns and CaMeL](chapters/06-prompt-injection-patterns.md)
-- [Ch. 7. The "plan + tool + human" scheme](chapters/07-plan-tool-human.md)
-- [Ch. 8. Agent containment mechanisms](chapters/08-containment.md)
-- [Ch. 8a. Agent hardening: removing what the task does not need](chapters/08a-agent-hardening.md)
-- [Ch. 9. Data protection](chapters/09-data-protection.md)
-- [Ch. 10. Secrets and infrastructure](chapters/10-secrets-infrastructure.md)
-- [Ch. 11. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/11-secure-development.md)
-- [Ch. 11a. Secure Prompting](chapters/11a-secure-prompting.md)
-- [Ch. 11b. Instructing a coding agent to write secure code](chapters/11b-instructing-coding-agents.md)
-- [Ch. 12a. Secure architecture: designing an agent application from scratch](chapters/12a-secure-architecture.md)
-- [Ch. 13. Coding agent security](chapters/13-coding-agents.md)
+- [Ch. 21. Threat modeling: from the use case to a defensible design](chapters/threat-modeling.md)
+- [Ch. 22. Defenses on the model provider's side](chapters/provider-defenses.md)
+- [Ch. 23. Prompt injection defense patterns and CaMeL](chapters/prompt-injection-patterns.md)
+- [Ch. 24. The "plan + tool + human" scheme](chapters/plan-tool-human.md)
+- [Ch. 25. Agent containment mechanisms](chapters/containment.md)
+- [Ch. 26. Agent hardening: removing what the task does not need](chapters/agent-hardening.md)
+- [Ch. 27. Data protection](chapters/data-protection.md)
+- [Ch. 28. Secrets and infrastructure](chapters/secrets-infrastructure.md)
+- [Ch. 29. Secure agent development practices (OWASP "Securing Agentic Applications")](chapters/secure-development.md)
+- [Ch. 30. Secure Prompting](chapters/secure-prompting.md)
+- [Ch. 31. Instructing a coding agent to write secure code](chapters/instructing-coding-agents.md)
+- [Ch. 32. Secure architecture: designing an agent application from scratch](chapters/secure-architecture.md)
+- [Ch. 33. Coding agent security](chapters/coding-agents.md)
 
 ### Part VI. Monitoring and testing
 
-- [Ch. 4f. When a test does not show what the agent will do](chapters/04f-tests-that-mislead.md)
-- [Ch. 16. Monitoring and incident response](chapters/16-monitoring.md)
-- [Ch. 17. Agent security testing and auditing](chapters/17-testing-audit.md)
+- [Ch. 34. When a test does not show what the agent will do](chapters/tests-that-mislead.md)
+- [Ch. 35. Monitoring and incident response](chapters/monitoring.md)
+- [Ch. 36. Agent security testing and auditing](chapters/testing-audit.md)
 
 ### Part VII. Audit
 
-- [Ch. 21. Security questionnaire for LLM applications, production agents and coding agents](chapters/21-security-questionnaire.md)
-- [Cookbook: a practical guide for developers](chapters/20-cookbook.md)
+- [Ch. 37. Security questionnaire for LLM applications, production agents and coding agents](chapters/security-questionnaire.md)
+- [Ch. 38. Cookbook: a practical guide for developers](chapters/cookbook.md)
 
 ### Appendix. Requirements and regulation
 
-- [Ch. 18. Application security requirements (OWASP ASVS)](chapters/18-asvs.md)
-- [Ch. 19. Regulation](chapters/19-regulation.md)
+- [Ch. 39. Application security requirements (OWASP ASVS)](chapters/asvs.md)
+- [Ch. 40. Regulation](chapters/regulation.md)

@@ -340,6 +340,53 @@ Plan by the author, 2 January 2027. It replaces the arrangement of the parts in 
 
 Added and agreed: a part on monitoring and testing before the audit; coding agents as a chapter in the part on architecture; laws and standards as an appendix. Breaches in which several mistakes come together stand in part 3, short cases about a single mistake stay in the chapters on risks.
 
-Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire.
+Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire.
 
 Order of the risks, agreed with the author: somebody deceives the agent; the agent is wrong by itself; it is allowed too much; something gets out; a part from outside fails; nobody is watching. The list in ch. 3 follows it and shows for every risk whether it comes from OWASP. The sections below the list and the order of the chapters follow with the split of ch. 3.
+
+### New numbers of the chapters
+
+Since 2 January 2027 the chapters are numbered in the order of the table of contents, and the file names have no numbers. All notes above this section still use the old numbers:
+
+| Old | New | File |
+| --- | --- | --- |
+| 1 | 1 | `chapters/foundations.md` |
+| 1c | 2 | `chapters/introduction-to-security.md` |
+| 1a | 3 | `chapters/root-causes.md` |
+| 3 | 4 | `chapters/owasp-risks.md` |
+| 3a | 5 | `chapters/prompt-injection.md` |
+| 4b | 6 | `chapters/training-risks.md` |
+| 15 | 7 | `chapters/rag.md` |
+| 4e | 8 | `chapters/self-written-context.md` |
+| 4a | 9 | `chapters/model-behavior-risks.md` |
+| 4j | 10 | `chapters/access-to-other-processes.md` |
+| 4c | 11 | `chapters/reconnaissance.md` |
+| 14 | 12 | `chapters/mcp.md` |
+| 4h | 13 | `chapters/forced-fallback.md` |
+| 4i | 14 | `chapters/unsafe-harness.md` |
+| 4k | 15 | `chapters/harness-in-the-wrong-place.md` |
+| 4d | 16 | `chapters/self-replicating-injections.md` |
+| 4g | 17 | `chapters/forgotten-agents.md` |
+| 16a | 18 | `chapters/agents-as-intruders.md` |
+| 2 | 19 | `chapters/thinking-traps.md` |
+| 12 | 20 | `chapters/insecure-defenses.md` |
+| 1b | 21 | `chapters/threat-modeling.md` |
+| 5 | 22 | `chapters/provider-defenses.md` |
+| 6 | 23 | `chapters/prompt-injection-patterns.md` |
+| 7 | 24 | `chapters/plan-tool-human.md` |
+| 8 | 25 | `chapters/containment.md` |
+| 8a | 26 | `chapters/agent-hardening.md` |
+| 9 | 27 | `chapters/data-protection.md` |
+| 10 | 28 | `chapters/secrets-infrastructure.md` |
+| 11 | 29 | `chapters/secure-development.md` |
+| 11a | 30 | `chapters/secure-prompting.md` |
+| 11b | 31 | `chapters/instructing-coding-agents.md` |
+| 12a | 32 | `chapters/secure-architecture.md` |
+| 13 | 33 | `chapters/coding-agents.md` |
+| 4f | 34 | `chapters/tests-that-mislead.md` |
+| 16 | 35 | `chapters/monitoring.md` |
+| 17 | 36 | `chapters/testing-audit.md` |
+| 21 | 37 | `chapters/security-questionnaire.md` |
+| 20 | 38 | `chapters/cookbook.md` |
+| 18 | 39 | `chapters/asvs.md` |
+| 19 | 40 | `chapters/regulation.md` |
