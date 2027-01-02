@@ -342,4 +342,4 @@ Added and agreed: a part on monitoring and testing before the audit; coding agen
 
 Done: the structure is described in the README, and the table of contents follows it. To do, in a pull request of its own: rename the files and give the chapters names instead of numbers, split ch. 3, divide ch. 9, 10 (leaks to the risks) and 16a (detection to the monitoring), turn the recipes of ch. 20 into answers to the questionnaire, and add to the introduction what agents have made possible.
 
-Open: the order of the risks within their part.
+Order of the risks, agreed with the author: somebody deceives the agent; the agent is wrong by itself; it is allowed too much; something gets out; a part from outside fails; nobody is watching. The list in ch. 3 follows it and shows for every risk whether it comes from OWASP. The sections below the list and the order of the chapters follow with the split of ch. 3.

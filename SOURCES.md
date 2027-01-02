@@ -58,17 +58,15 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [SQL Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html) — OWASP
 - [The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections](https://arxiv.org/abs/2510.09023) — Nasr et al., 10 October 2025
 - [Why language models hallucinate](https://openai.com/index/why-language-models-hallucinate/) — OpenAI, 5 September 2025
+- [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — OWASP GenAI Security Project, August 2026
+- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
+- [About OWASP](https://owasp.org/about/) — OWASP Foundation
 
 ## [1b. Threat modeling: from the use case to a defensible design](chapters/01b-threat-modeling.md)
 
-- [About OWASP](https://owasp.org/about/) — OWASP Foundation
 - [Agentic AI Threat Modeling Framework: MAESTRO](https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro) — Cloud Security Alliance (Ken Huang), February 2025
 - [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) — Debenedetti et al. (Google, Google DeepMind, ETH Zurich), 2025
 - [Design Patterns for Securing LLM Agents against Prompt Injections (full text)](https://arxiv.org/html/2506.08837) — Beurer-Kellner et al., 27 June 2025
-- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
-- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
-- [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — OWASP GenAI Security Project, August 2026
-- [OWASP Top 10 for LLM Applications 2026, source texts](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final) — OWASP GenAI Security Project, August 2026
 - [Snyk Agent Scan: issue codes](https://github.com/snyk/agent-scan/blob/main/docs/issue-codes.md) — Snyk
 - [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) — Simon Willison, 16 June 2025
 - [Threats — Microsoft Threat Modeling Tool](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) — Microsoft Learn
@@ -104,7 +102,7 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [SP 800-137: Information Security Continuous Monitoring (ISCM) for Federal Information Systems and Organizations](https://csrc.nist.gov/pubs/sp/800/137/final) — NIST, September 2011
 - [LLM09:2026 Vector and Embedding Weaknesses](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM09_VectorAndEmbeddingWeaknesses.md) — OWASP GenAI LLM Top 10 2026
 
-## [3. OWASP risks: LLM applications and agents](chapters/03-owasp-risks.md)
+## [3. The risks at a glance](chapters/03-owasp-risks.md)
 
 - [System Card: Claude Opus 5.6 and Sonnet 5.6](https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf) — Anthropic, December 2026
 - [Redacted Risk Report, August 2026](https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf) — Anthropic, 14 August 2026
@@ -176,7 +174,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Mitigating supply chain attacks](https://pnpm.io/supply-chain-security) — pnpm documentation
 - [Manage Claude Code plugins for your organization](https://code.claude.com/docs/en/plugins/org.md) — Anthropic
 - [Snyk Agent Scan](https://github.com/snyk/agent-scan) — Snyk
-- [About OWASP](https://owasp.org/about/) — OWASP Foundation
 - [Cross Site Scripting (XSS)](https://owasp.org/www-community/attacks/xss/) — OWASP Foundation
 - [Developer Alleges Alibaba Cloud's Official CLI Returned a Phishing Prompt Injection](https://vonng.com/en/ai/aliyun-cli/) — Ruohang Feng, 2 December 2026
 - [Hacking Gemini's Memory with Prompt Injection and Delayed Tool Invocation](https://embracethered.com/blog/posts/2025/gemini-memory-persistence-prompt-injection/) — Johann Rehberger (Embrace The Red), 10 February 2025
@@ -189,8 +186,6 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [One Fake Bug Report Hijacked a $250 Billion Company's AI Agent – Then 100+ More](https://tenetsecurity.ai/blog/agentjacking-coding-agents-with-fake-sentry-errors/) — Tenet Security, 17 June 2026
 - [Manipulating AI memory for profit: The rise of AI Recommendation Poisoning](https://www.microsoft.com/security/blog/2026/02/10/ai-recommendation-poisoning/) — Microsoft Defender Security Research Team, 10 February 2026
 - [OWASP Top 10 for Agentic Applications 2026 (PDF)](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf) — OWASP GenAI Security Project, December 2025
-- [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/) — OWASP GenAI Security Project, 9 December 2025
-- [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) — OWASP GenAI Security Project, August 2026
 - [Preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md) — OWASP GenAI LLM Top 10 2026
 - [Appendix A: Related Framework Mappings](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/Appendix_A_Related_Framework_Mappings.md) — OWASP GenAI LLM Top 10 2026
 - [LLM02:2026 Sensitive Information Disclosure](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM02_SensitiveInformationDisclosure.md) — OWASP GenAI LLM Top 10 2026
@@ -208,6 +203,8 @@ Every source linked in the book, grouped by chapter. Each page was opened and ch
 - [Hidden in Memory: Sleeper Memory Poisoning in LLM Agents](https://arxiv.org/abs/2605.15338) — Pulipaka et al., arXiv, May 2026
 - [New prompt injection papers: Agents Rule of Two and The Attacker Moves Second](https://simonwillison.net/2025/Nov/2/new-prompt-injection-papers/) — Simon Willison, 2 November 2025
 - [When the Cloud Provider Prompts Your Agent](https://labs.cloudsecurityalliance.org/research/csa-research-note-alibaba-cloud-cli-agent-prompt-injection-2/) — Cloud Security Alliance, 5 December 2026
+- [OWASP Top 10 for Agentic Applications — The Benchmark for Agentic Security in the Age of Autonomous AI](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/) — OWASP GenAI Security Project, 9 December 2025
+- [OWASP Top 10 for LLM Applications 2026, source texts](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final) — OWASP GenAI Security Project, August 2026
 
 ## [4a. Is AI dangerous by itself? Risks without an attacker](chapters/04a-model-behavior-risks.md)
 

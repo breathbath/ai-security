@@ -1,51 +1,91 @@
 ---
-title: "OWASP risks: LLM applications and agents"
+title: "The risks at a glance"
 chapter: "3"
 part: "Part II. Risks and vulnerabilities"
 ---
-# 3. OWASP risks: LLM applications and agents
+# 3. The risks at a glance
 
-OWASP is a non-profit community ([OWASP Foundation](https://owasp.org/about/)) that publishes lists of top risks. A Top 10 is not a complete catalog but a set of priorities: what to check first (the agentic list calls itself a starting point covering the "highest-impact threats", [OWASP Agentic Top 10](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). The chain: a requirement is not met → a vulnerability appears → a risk is realized through it.
+A company introduces an assistant that answers questions from employees. What can go wrong? Somebody can deceive it. It can be wrong without anybody's help. It can be allowed to do more than it needs, tell a stranger something confidential, or contain a part that was harmful from the beginning. And perhaps nobody notices any of this. The risks in this part of the book are arranged by these questions.
 
-## One list for applications and agents
+## Where the list comes from
 
-OWASP publishes two lists: one for applications built on a language model, one for agents (ch. 1b). The division has a pitfall. A team builds an application with a language model, goes through the first list and ticks it off. A year later the application receives tools and memory and has become an agent. Everybody remembers that "the OWASP list" was done, and nobody thinks of the second one. This is "security as an add-on" (ch. 12): a list that was worked through once instead of a question that is asked again with every change.
+The list is not an invention of this book. Most of the risks come from OWASP, which publishes one list for applications with a language model and another for agents. This book brings the two together. The grouping is our own and follows in large part the mapping that OWASP provides ([OWASP, appendix A](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/Appendix_A_Related_Framework_Mappings.md)). Some risks have been added that have no entry of their own in the two lists; they were collected from incident reports, from reports of the model developers and from research, which the chapters name. The tables show for every risk where it comes from. The list is not complete, because new risks become known all the time.
 
-OWASP itself points out the boundary. The first list applies as long as the model is a component inside an application. As soon as the model becomes an actor, with tools, with memory between sessions and with consequences further on, the agentic list applies as well, because neither list covers the ground alone ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)).
+There is a reason for using one list instead of two. A team builds an application with a language model, goes through the first list and ticks it off. A year later the application receives tools and memory and has become an agent. Everybody remembers that "the OWASP list" was done, and nobody thinks of the second one. This is "security as an add-on" (ch. 12): a list that was worked through once instead of a question that is asked again with every change. OWASP itself points out that neither list covers the ground alone as soon as the model becomes an actor, with tools, with memory between sessions and with consequences further on ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)).
 
-This book therefore works with one list. It brings together the entries of both; the grouping is the book's own and follows in large part the mapping that OWASP provides ([OWASP, appendix A](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/Appendix_A_Related_Framework_Mappings.md)). The third column is the important one: it shows what is added on the day an application becomes an agent.
+The column "Added when it becomes an agent" is therefore the important one. It shows what comes on top on the day an application becomes an agent.
 
-| Risk | In every application with a language model | Added when it becomes an agent | OWASP |
-| --- | --- | --- | --- |
-| 1. Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 |
-| 2. Disclosure of sensitive information | The model reveals data from its training, from documents or from other users | It fetches the data itself and can send it away; memory carries it into other sessions | LLM02 |
-| 3. Exposed hidden context | The system prompt and other hidden instructions become known | Descriptions of tools and their rights become known too | LLM08 |
-| 4. Weaknesses in document search | The search returns other customers' documents or prepared ones | The same search often serves as the agent's memory | LLM09 |
-| 5. Compromised components | Model, library or data set from outside | Also tools, MCP servers and skills that change after they were approved | LLM04, ASI04 |
-| 6. Poisoned data | Training data or the knowledge base is manipulated | Long-term memory is poisoned as well | LLM05, ASI06 |
-| 7. False statements and misplaced trust | A person believes an invented answer | The agent acts on it, or a hijacked agent persuades a person to approve something | LLM07, ASI09 |
-| 8. Unchecked output | A program inserts the answer into a web page, a database query or a command, and it is executed there | The agent writes and runs code itself | LLM10, ASI05 |
-| 9. Too much freedom of action | Hardly relevant as long as the model only writes text | Too many tools, too many rights, no confirmation; tools are misused | LLM03, ASI02, ASI03 |
-| 10. Consumption without limits | Many or expensive requests | Loops and chains of tool calls multiply the consumption | LLM06 |
-| 11. Insecure communication between agents | Does not occur | Messages are forged, or a deceived agent passes on its deception | ASI07 |
-| 12. Cascading failures | Rare | One error is passed on and grows from step to step | ASI08 |
-| 13. Agents out of control | Does not occur | The agent pursues something other than its task | ASI10 |
+## The list
 
-The identifiers refer to the [OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) and to the Top 10 for Agentic Applications for 2026. The table simplifies: many entries are connected with several others.
+### Somebody deceives the agent
 
-**When to go through the list again.** An application has become an agent in the sense of this table as soon as one of three things is true: the model can call a tool that changes or sends something, it keeps a memory between sessions, or it chooses its next step itself. Each of the three is a reason to go through the whole list again and to read the third column, not only the new rows at the end. The seven questions in chapter 1b are the place where this is noticed, because they are asked before every new feature.
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Prompt injection | A planted instruction changes the answer | It changes the goal, and the agent works for the attacker over many steps | LLM01, ASI01 | section 1 |
+| Poisoned data and memory | Training data or the knowledge base is manipulated | Long-term memory is poisoned as well | LLM05, ASI06 | section 6, ch. 4b, 15 |
+| Notes the agent writes for itself | Does not occur | The agent writes a wrong or harmful instruction into its own notes and follows it later | no entry of its own | ch. 4e |
+
+### The agent is wrong by itself
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| False statements and misplaced trust | A person believes an invented answer | The agent acts on it, or a hijacked agent persuades a person to approve something | LLM07, ASI09 | section 7 |
+| Agents out of control | Does not occur | The agent pursues something other than its task | ASI10 | section 13, ch. 4a |
+
+### The agent is allowed too much
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Too much freedom of action | Hardly relevant as long as the model only writes text | Too many tools, too many rights, no confirmation; tools are misused | LLM03, ASI02, ASI03 | section 9 |
+| Unchecked output and code execution | A program inserts the answer into a web page, a database query or a command, and it is executed there | The agent writes and runs code itself | LLM10, ASI05 | section 8 |
+| Access to other programs | Does not occur | The agent reaches programs on the same computer that have nothing to do with its task | no entry of its own | ch. 4j |
+| Consumption without limits | Many or expensive requests | Loops and chains of tool calls multiply the consumption | LLM06 | section 10 |
+
+### Something gets out that should not
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Disclosure of sensitive information | The model reveals data from its training, from documents or from other users | It fetches the data itself and can send it away; memory carries it into other sessions | LLM02 | section 2, ch. 9, 10 |
+| Exposed hidden context | The system prompt and other hidden instructions become known | Descriptions of tools and their rights become known too | LLM08 | section 3, ch. 4c |
+| Weaknesses in document search | The search returns other customers' documents or prepared ones | The same search often serves as the agent's memory | LLM09 | section 4, ch. 15 |
+
+### A part from outside fails
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Compromised components | Model, library or data set from outside | Also tools, MCP servers and skills that change after they were approved | LLM04, ASI04 | section 5, ch. 4b, 14 |
+| The weaker model in the background | A different model answers than the one that was examined | It also acts with the rights of the agent | no entry of its own | ch. 4h |
+| The unsafe harness, or the right one in the wrong place | Does not occur | The program around the model has a hole, or was made for a different use | no entry of its own | ch. 4i, 4k |
+| Insecure communication between agents | Does not occur | Messages are forged, or a deceived agent passes on its deception | ASI07 | section 11 |
+| Injections that copy themselves | The text makes the model write it into the next document | It spreads from agent to agent | no entry of its own | ch. 4d |
+| Cascading failures | Rare | One error is passed on and grows from step to step | ASI08 | section 12 |
+
+### Nobody is watching
+
+| Risk | In every application with a language model | Added when it becomes an agent | Listed by OWASP as | More |
+| --- | --- | --- | --- | --- |
+| Forgotten agents | An application that nobody needs any more keeps its access | The agent goes on acting, with rights that nobody remembers | no entry of its own | ch. 4g |
+| Failures nobody notices | Wrong answers are not recorded | Harmful actions leave no trace, or the alert reaches nobody | no entry of its own | ch. 16 |
+
+The tables simplify: many risks are connected with several others, and some would fit into more than one group.
+
+**When to go through the list again.** An application has become an agent in the sense of these tables as soon as one of the following is true: the model can call a tool that changes or sends something, it keeps a memory between sessions, or it chooses its next step itself. Each of these is a reason to go through the whole list again. The questions in chapter 1b are the place where this is noticed, because they are asked before every new feature.
+
+> **For security specialists: the two OWASP lists.**
+>
+> *LLM Top 10, edition of 2026:* LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling ([OWASP](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final)).
+>
+> *Top 10 for Agentic Applications:* ASI01 Agent Goal Hijack, ASI02 Tool Misuse, ASI03 Identity & Privilege Abuse, ASI04 Agentic Supply Chain Vulnerabilities, ASI05 Unexpected Code Execution, ASI06 Memory & Context Poisoning, ASI07 Insecure Inter-Agent Communication, ASI08 Cascading Failures, ASI09 Human-Agent Trust Exploitation, ASI10 Rogue Agents ([OWASP](https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
+>
+> *Mind the year.* The edition of 2025 of the LLM list had the same subjects in a different order: Excessive Agency rose from sixth to third place, Improper Output Handling fell from fifth to tenth, and System Prompt Leakage became the broader Hidden Context Exposure ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)). An identifier is only unambiguous together with the year: LLM06:2025 is Excessive Agency, LLM06:2026 is Unbounded Consumption. Some references in this book still point to the edition of 2025.
+>
+> *What a Top 10 is not.* It names what to check first. It is neither a complete catalog nor a method, and it does not say which entries apply to a given system. That is the work of threat modeling (ch. 1b).
 
 ## Outline
 
-### The two sources
-
-The general list of risks for any application built on language models, not only agentic ones ([OWASP GenAI LLM Top 10 2026](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/), published in August 2026). It replaces the edition of 2025. All ten subjects have remained, the order has changed: Excessive Agency rose from sixth to third place, Improper Output Handling fell from fifth to tenth, and System Prompt Leakage became the broader Hidden Context Exposure ([OWASP, preface](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/blob/main/2026/final/LLM00_Preface.md)). An identifier is therefore only unambiguous together with the year: LLM06:2025 is Excessive Agency, LLM06:2026 is Unbounded Consumption.
-
-Published by the OWASP GenAI Security Project in December 2025 ([OWASP](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/); [full text](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)). Entry names below follow the official document.
-
 ### The same risks in the words of developers, laws and other standards
 
-OWASP is not alone with this list. The developers of the models name the same risks in their own documents, partly with figures and cases from their own work, and some laws demand protection against them without speaking of agents. The table follows the numbering above. A risk is left out if the sources read say nothing specific about it.
+OWASP is not alone with this list. The developers of the models name the same risks in their own documents, partly with figures and cases from their own work, and some laws demand protection against them without speaking of agents. The table follows the numbering of the sections below. A risk is left out if the sources read say nothing specific about it.
 
 | Risk | What developers say or report | What laws and Chinese sources say |
 | --- | --- | --- |
